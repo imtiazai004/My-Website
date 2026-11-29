@@ -1081,4 +1081,30 @@ Before you switch it on, check four things. One: the agent answers from your rea
 
 Pine Labs is rolling this out to merchants across India, and an Agent App Store is planned by 15 December. The pattern will not stay in India — every payments company has the same data and the same shopkeepers asking the same questions. The dashboard had a thirty-year run. The question is whether the next thirty belong to the shopkeeper who types a sentence and gets an answer. What is the one question about your shop you would ask first?`,
   },
+  {
+    slug: 'ai-marketing-agent-waits-for-your-yes',
+    title: "Your Marketing Runs While You Sleep — the AI Marketing Agent I Build So Nothing Goes Out Until You Say Yes",
+    excerpt:
+      "Overads finished #1 on Product Hunt on 28 November 2026: an AI marketing agent that drafts your posts, watches your ads and writes the Monday report — and waits for your yes before anything goes out or gets spent.",
+    tags: ['AI Agents', 'Small Business', 'Marketing'],
+    content: `Every small business owner knows the midnight shift. The shop closed hours ago, the orders are done, and the marketing is still waiting — the captions unwritten, the ads unchecked, the Monday report still a blank page. Marketing is the second job nobody has time for, and the first thing dropped when the real work piles up. That is the gap an AI marketing agent for small business is built to close: not another dashboard to open, but a worker that drafts the posts, watches the ads and writes the report — and waits for your yes before anything goes out.
+
+Overads, a small bootstrapped team led by founder Shreyak Singh, launched on 28 November 2026 and finished #1 on Product Hunt for the day, with 256 upvotes. You describe a marketing job once — 'every Monday, draft three posts from our blog and show me last week's ad spend' — and it builds a workflow that runs on schedule. It drafts the posts, reports and ad recommendations, publishes to Instagram, Facebook, LinkedIn, X, Bluesky, Mastodon and Pinterest after you approve, and reads your Meta, Google, X and Snapchat ad accounts in one view. One plan, $59 a month, unlimited seats. Those are the company's own numbers — days old, so treat the promises as new, not proven.
+
+The approval gate is the part that matters most, and the part most agent demos quietly skip. An agent that can post to your channels and move your ad money touches two things no owner hands over lightly: the shop's reputation and its wallet. Overads built the gate into its own rules — nothing changes without your yes — and the limits are honest. Meta and Google changes run only after you approve them. X and Snapchat connect read-only, so the agent proposes and a person applies. You can let one workflow publish on its own, but only inside a posting window and a daily limit you set. That is the difference between an agent you trust and one you switch off after the first surprise.
+
+For a shop with no marketing team, the cost of the old way was never just the agency fee — it was the owner, after closing, rewriting the same caption four times, once per network, then opening six tabs on Monday to copy numbers into a deck nobody reads twice. The founder's story starts there: six tabs, one spreadsheet, and the first hour of the week spent copying numbers before a single real decision. A campaign can quietly waste money for days before anyone notices — not through carelessness, but because the information was scattered across too many screens. The agent pulls it into one morning note: what changed, what it costs, what needs your yes.
+
+Here is what that looks like from your side of the counter:
+
+:::demo marketpilot:::
+
+The demo above shows the flow for a bakery: the agent reads last week's Meta ad results, drafts the week's posts across five channels, flags one ad to pause and one budget to raise — and every action sits in an approval queue. The owner taps yes on each one, and only then does anything go out. Nothing posts itself. Nothing spends itself.
+
+So how does a small business build this? Start with the jobs you already repeat every week: the posts, the ad check, the Monday report. Write each one down in one sentence — that is your prompt template. Build it with vibe-coding tools — v0, Lovable, Bolt or Replit — connect your ad accounts and sales data through APIs, and deploy on Vercel or Netlify. Put the approval queue in from the start: the agent drafts, you approve, and the queue is the only path to the outside world.
+
+Before you switch it on, check four things. One: the agent drafts from your real ad and sales data, not a sample. Two: every draft shows what it is about to post and where, before you approve it. Three: every ad change shows the money — the budget, the pause, the saving — before you approve it. Four: nothing is published or spent without your approval — ever. If all four are true, the midnight shift changes: the drafts wait in the morning, you tap yes, and the marketing runs while you sleep.
+
+Overads is a four-person team that launched days ago, and the pattern will not stay theirs for long. The shops that win will not have the cleverest captions. They will be the ones whose marketing never stops, because an agent drafts and the owner keeps the yes. What is the one marketing job you would hand to an agent first — the posts, the ads, or the Monday report?`,
+  },
 ];

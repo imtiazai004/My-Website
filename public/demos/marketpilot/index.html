@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MarketPilot — Your Marketing Runs While You Sleep</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Nunito',system-ui,sans-serif}
+body{background:#fffbeb;min-height:100vh;padding:26px}body.embed{background:transparent!important;padding:0!important;min-height:0!important}body.embed .phone{box-shadow:none!important;border-radius:0!important;padding-top:46px!important}
+.wrap{max-width:560px;margin:0 auto}
+.top{display:flex;align-items:center;margin-bottom:14px}
+.top h1{font-size:24px;font-weight:900;color:#92400e}.top h1 span{color:#b45309}
+.alert{background:#92400e;color:#fff;border-radius:16px;padding:14px 18px;margin-bottom:14px;display:flex;gap:12px;align-items:center;box-shadow:0 6px 18px rgba(146,64,14,.3)}
+.alert .big{font-size:26px;font-weight:900}.alert .txt{font-size:13px;font-weight:700;line-height:1.35}
+.stats{display:flex;gap:10px;margin-bottom:14px}
+.stat{flex:1;background:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 2px 8px rgba(146,64,14,.08);border-top:3px solid #92400e}
+.stat .sv{font-size:20px;font-weight:900;color:#92400e}.stat .sl{font-size:10.5px;color:#92400e;font-weight:700}
+.tabs{display:flex;background:#fff;border-radius:14px;padding:4px;margin-bottom:12px;box-shadow:0 2px 8px rgba(146,64,14,.08)}
+.tab{flex:1;text-align:center;padding:10px 4px;font-size:12px;font-weight:800;color:#92400e;border-radius:10px;cursor:pointer;white-space:nowrap}
+.tab.on{background:#92400e;color:#fff}
+.panel{background:#fff;border-radius:14px;padding:16px 14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(146,64,14,.08)}
+.panel b{font-size:15px;color:#92400e;display:block}
+.panel .q{font-size:12.5px;color:#475569;font-weight:600;margin:4px 0 8px;line-height:1.5}
+.panel .src{font-size:11px;color:#94a3b8;font-weight:700;margin-top:2px}
+.card{background:#fff;border-radius:14px;padding:13px 14px;margin-bottom:10px;box-shadow:0 2px 8px rgba(146,64,14,.08)}
+.card b{font-size:14px;color:#92400e;display:block}
+.card .q{font-size:12.5px;color:#475569;font-weight:600;margin:3px 0 8px;line-height:1.5}
+.card .draft{background:#fffbeb;border-left:3px solid #b45309;border-radius:8px;padding:8px 10px;font-size:12.5px;color:#78350f;font-weight:600;margin-bottom:9px;line-height:1.5}
+.card .act{font-size:12px;color:#b45309;font-weight:800;margin-bottom:9px}
+.card .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.kv{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:#334155;padding:4px 0;border-bottom:1px dashed #e2e8f0}
+.kv:last-child{border-bottom:none}
+.kv span:last-child{color:#92400e;font-weight:900}
+.flag{font-size:10px;font-weight:900;padding:4px 10px;border-radius:12px;white-space:nowrap}
+.flag.wait{background:#fef3c7;color:#92400e}.flag.ok{background:#dcfce7;color:#15803d}.flag.run{background:#ffedd5;color:#92400e}
+.abtn{border:none;font-size:11.5px;font-weight:800;padding:8px 13px;border-radius:10px;cursor:pointer}
+.abtn.run{background:#92400e;color:#fff}.abtn.ok{background:#dcfce7;color:#15803d}.abtn.no{background:#fee2e2;color:#b91c1c}
+.next{width:100%;border:none;background:#92400e;color:#fff;font-size:13.5px;font-weight:900;padding:13px;border-radius:14px;cursor:pointer;box-shadow:0 4px 14px rgba(146,64,14,.35)}
+.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(20px);background:#92400e;color:#fff;padding:12px 22px;border-radius:30px;font-size:13px;font-weight:800;opacity:0;transition:all .3s;z-index:40;pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.foot{text-align:center;font-size:11px;color:#92400e;font-weight:700;margin-top:14px}
+</style>
+</head>
+<body>
+<script>try{if(new URLSearchParams(location.search).get("embed")==="phone")document.body.classList.add("embed")}catch(e){}</script>
+<div class="wrap">
+  <div class="top"><h1>📣 Market<span>Pilot</span></h1></div>
+  <div class="alert"><div class="big">🌙</div><div class="txt">Five drafts, two ad moves, one tired owner. The marketing ran while you slept — nothing goes out until you say yes.</div></div>
+  <div class="stats">
+    <div class="stat"><div class="sv" id="stW">5</div><div class="sl">Waiting for your yes</div></div>
+    <div class="stat"><div class="sv" id="stP">0</div><div class="sl">Published</div></div>
+    <div class="stat"><div class="sv" id="stS">£0</div><div class="sl">Waste saved / week</div></div>
+    <div class="stat"><div class="sv" id="stR">3.2x</div><div class="sl">Best ad ROAS</div></div>
+  </div>
+  <div class="tabs">
+    <div class="tab on" id="queueTab" onclick="setTab('queue')">📋 Approval queue</div>
+    <div class="tab" id="adsTab" onclick="setTab('ads')">📊 Ad accounts</div>
+    <div class="tab" id="pubTab" onclick="setTab('pub')">✅ Published</div>
+  </div>
+  <div id="panel"></div>
+  <div id="gate"></div>
+  <button class="next" id="nextBtn" onclick="nextStep()">Next step → Check the ad accounts</button>
+  <div class="foot">MarketPilot — marketing that waits for your yes. Honey &amp; Crumb · Leeds · Laura Bennett.</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+let TAB='queue';
+const ORDER=['queue','ads','pub'];
+const LABEL={queue:'Check the ad accounts',ads:'See what went out',pub:'Back to the queue'};
+const ITEMS=[
+ {id:'ig',ch:'Instagram',kind:'post',title:'Sourdough Saturday is back',draft:'“Fresh from the oven at 7am — sourdough, seeded bloomer and the last of the cinnamon buns. First come, first served.”',meta:'Scheduled Sat 08:00 · Instagram',done:false},
+ {id:'fb',ch:'Facebook',kind:'post',title:'Weekend offer — 2 loaves for £7',draft:'“Saturday only: any two loaves for £7 in store. Bring a neighbour, get a free cinnamon bun.”',meta:'Scheduled Sat 09:00 · Facebook',done:false},
+ {id:'li',ch:'LinkedIn',kind:'post',title:'How we bake 400 loaves before 7am',draft:'“Four bakers, one oven, 3am start. This is what a small bakery’s morning actually looks like.”',meta:'Scheduled Mon 08:30 · LinkedIn',done:false},
+ {id:'pause',ch:'Meta Ads',kind:'ad',title:'Pause “Winter Cake Box” ad',draft:'Spent £46 in 7 days, 0 orders. The agent recommends pausing it — saves £38 a week.',meta:'Meta Ads · £46 spent · 0 orders',done:false},
+ {id:'raise',ch:'Meta Ads',kind:'ad',title:'Raise “Sourdough Saturday” budget',draft:'£10/day at 3.2x return — the week’s best ad. The agent recommends £15/day for the weekend.',meta:'Meta Ads · £10/day · 3.2x ROAS',done:false}
+];
+function toast(m){const e=document.getElementById('toast');e.textContent=m;e.classList.add('show');clearTimeout(e._x);e._x=setTimeout(()=>e.classList.remove('show'),2800)}
+function setTab(t){TAB=t;['queue','ads','pub'].forEach(x=>document.getElementById(x+'Tab').classList.toggle('on',x===t));document.getElementById('nextBtn').textContent='Next step → '+LABEL[t];render()}
+function nextStep(){const i=ORDER.indexOf(TAB);setTab(ORDER[(i+1)%ORDER.length])}
+function waiting(){return ITEMS.filter(i=>!i.done).length}
+function published(){return ITEMS.filter(i=>i.done).length}
+function saved(){const p=ITEMS.find(i=>i.id==='pause');return p&&p.done?38:0}
+function approve(id){
+ const it=ITEMS.find(i=>i.id===id);
+ if(!it||it.done)return;
+ it.done=true;
+ document.getElementById('stW').textContent=waiting();
+ document.getElementById('stP').textContent=published();
+ document.getElementById('stS').textContent='£'+saved();
+ if(it.kind==='post'){toast('✅ Published to '+it.ch+' — approved by Laura Bennett')}
+ else if(id==='pause'){toast('⏸️ Ad paused — £38 a week saved')}
+ else{toast('📈 Budget raised to £15/day — approved by Laura Bennett')}
+ render();
+}
+function itemCard(it){
+ const btn=it.done
+  ?'<span class="flag ok">✅ APPROVED</span>'
+  :'<button class="abtn ok" onclick="approve(\''+it.id+'\')">✅ Approve</button><button class="abtn no" onclick="toast(\'✏️ Edit the draft first, then approve\')">Edit</button>';
+ return '<div class="card"><b>'+(it.kind==='post'?'📝 ':'💰 ')+it.title+'</b><div class="q">'+it.meta+'</div><div class="draft">'+it.draft+'</div><div class="row">'+btn+'</div></div>';
+}
+function render_gate(){
+ const gate=document.getElementById('gate');
+ if(!gate)return;
+ if(TAB==='queue'){
+  gate.innerHTML = waiting()===0
+  ? '<div class="card"><b>✅ Queue clear — nothing went out without your yes</b><div class="q">5 approvals, 0 surprises. 3 posts published, 1 ad paused, 1 budget raised — every single one on Laura’s word.</div><div class="row"><span class="flag ok">✅ 5 APPROVED</span><span class="flag run">💰 £38/WEEK SAVED</span></div></div>'
+  : '<div class="card"><b>🛡️ Approval gate — nothing posts itself</b><div class="q">The agent drafted everything below from last week’s ad results. Nothing is published and nothing is spent until you approve it — one tap each.</div><div class="row"><span class="flag wait">⏸️ '+waiting()+' WAITING FOR YOUR YES</span><span class="flag run">📊 META · GOOGLE · X · SNAPCHAT</span></div></div>';
+ }else if(TAB==='ads'){
+  gate.innerHTML='<div class="card"><b>📊 What the agent read this morning</b><div class="q">Every ad account in one view — the numbers the agent used to draft the queue. X and Snapchat connect read-only: the agent proposes, a person applies.</div><div class="row"><span class="flag run">👀 READ-ONLY WHERE IT MUST BE</span></div></div>';
+ }else{
+  gate.innerHTML = published()===0
+  ? '<div class="card"><b>⏸️ Nothing published yet</b><div class="q">No approval has been given. Go back to the Approval queue tab — the published list only fills when you tap approve.</div><div class="row"><span class="flag wait">⏸️ WAITING FOR YOUR YES</span></div></div>'
+  : '<div class="card"><b>✅ Out in the world — on your word</b><div class="q">Everything below went out only after Laura approved it. The agent reports the results against the spend, so you can see whether the weekend paid for itself.</div><div class="row"><span class="flag ok">✅ '+published()+' PUBLISHED</span><span class="flag run">💰 £'+saved()+'/WEEK SAVED</span></div></div>';
+ }
+}
+function render(){
+ const panel=document.getElementById('panel');
+ if(TAB==='queue'){
+  panel.innerHTML='<div class="panel"><b>📋 This week’s queue — drafted while you slept</b><div class="q">Three posts across five channels, one ad to pause, one budget to raise. Each one waits for your yes.</div></div>'+ITEMS.map(itemCard).join('');
+ }else if(TAB==='ads'){
+  panel.innerHTML='<div class="panel"><b>📊 Ad accounts — last 7 days</b><div class="q">Read from Meta, Google, X and Snapchat in one view. The agent drafts from these numbers — it never guesses.</div>'
+  +'<div class="kv"><span>Meta Ads</span><span>£210 spent · 3.2x ROAS</span></div>'
+  +'<div class="kv"><span>Google Ads</span><span>£96 spent · 2.1x ROAS</span></div>'
+  +'<div class="kv"><span>X Ads</span><span>Read-only · £0 spent</span></div>'
+  +'<div class="kv"><span>Snapchat Ads</span><span>Read-only · £0 spent</span></div>'
+  +'<div class="kv"><span>Flagged</span><span>Winter Cake Box · £46 · 0 orders</span></div>'
+  +'<div class="src">Source: Meta, Google, X, Snapchat ad accounts · week of 24 Nov · Honey &amp; Crumb, Leeds</div></div>';
+ }else{
+  const done=ITEMS.filter(i=>i.done);
+  panel.innerHTML='<div class="panel"><b>✅ Published — approved by Laura Bennett</b><div class="q">Every item here went out only after one tap. Nothing else has left the building.</div></div>'
+  +(done.length?done.map(it=>'<div class="card"><b>'+(it.kind==='post'?'📝 ':'💰 ')+it.title+'</b><div class="q">'+it.meta+'</div><div class="row"><span class="flag ok">✅ APPROVED &amp; LIVE</span></div></div>').join(''):'<div class="card"><b>⏸️ Empty so far</b><div class="q">Approve something in the queue and it appears here.</div></div>');
+ }
+ render_gate();
+}
+render();
+</script>
+</body>
+</html>

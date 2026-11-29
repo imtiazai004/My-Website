@@ -218,6 +218,9 @@ export const DEMO_APPS: DemoApp[] = [
   { slug: 'shopsense', name: 'ShopSense', industry: 'Retail & shops', post: 'ask-your-shop-anything-ai-agent',
     problem: 'The shop’s numbers live in five dashboards — and the evening is gone before the real question gets asked.',
     description: 'Ask your shop a question in plain words and get an answer from your own sales, stock and refund data — then let the agent draft your Google ad campaign and wait for your approval before anything is spent.' },
+  { slug: 'marketpilot', name: 'MarketPilot', industry: 'Sales & admin', post: 'ai-marketing-agent-waits-for-your-yes',
+    problem: 'Marketing is the second job nobody has time for — and the first thing dropped when the real work piles up.',
+    description: 'An AI marketing agent that drafts the week’s posts, watches your ad accounts and flags what to pause or raise — with your approval before anything goes out or gets spent.' },
 ];
 
 /** Display order on /demos — our core customers first. */
