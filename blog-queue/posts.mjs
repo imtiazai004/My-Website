@@ -1107,4 +1107,28 @@ Before you switch it on, check four things. One: the agent drafts from your real
 
 Overads is a four-person team that launched days ago, and the pattern will not stay theirs for long. The shops that win will not have the cleverest captions. They will be the ones whose marketing never stops, because an agent drafts and the owner keeps the yes. What is the one marketing job you would hand to an agent first — the posts, the ads, or the Monday report?`,
   },
+  {
+    slug: 'ai-marketing-team-15-specialists-hike',
+    title: "Your Marketing Team Is Now 15 AI Specialists \u2014 And They Read Your Real Numbers, Not a Guess",
+    excerpt:
+      "Hike launched on 1 December 2026: a team of 15 AI marketing specialists that works from your own Google Analytics, Search Console and Google Business Profile \u2014 plans from \u00a359 a month, and nothing goes out before you review it.",
+    tags: ["AI Agents", "Small Business", "Marketing"],
+    content: `Most small business owners are not short of marketing ideas. They are short of the time, the expertise and the capacity to act on them. HSBC UK research puts a number on it: 38% of UK small business owners say they do not have the time or money to promote their business, and only 19% of SME leaders feel their business is promoted enough. The marketing never gets done — not because the owner does not care, but because the day is already full of the work that pays. That is the gap an AI marketing team for small business is built to close: not another tool that hands you more to do, but a team that reads your numbers, plans the week and drafts the work — and shows it to you before anything goes out.
+
+Hike launched its marketing operating system on 1 December 2026. It is a team of 15 AI specialist agents — marketing strategy, research, copywriting, content creation, reporting and more — run by a Business Manager agent that brings in the right specialist for each job. The specialists are designed and maintained by Hike, drawing on more than 20 years of hands-on work helping big brands grow. Plans run from £59 to £199 a month, and there is a free Visibility Score that rates how visible a business is across Google, Maps and AI search out of 100 in under five minutes. The company is clear about the limits too: support for agencies follows from January 2027, and its current SEO product is retired in December 2027.
+
+The part that separates this from a generic chatbot is the data. Hike's specialists work from the business's own performance numbers: they connect to Google Analytics, Search Console and Google Business Profile, alongside professional SEO data on keywords, rankings, backlinks and competitors. Behind the scenes, Hike uses Perplexity to research each business from day one, and picks the best model for each marketing task from OpenAI, Anthropic and Google. A chatbot guesses what to post. A team that reads your Analytics knows which search already brings you customers, which post brought the last three orders, and which boost spent money and brought nothing. Work is shared for review before anything is published or changed — the owner stays in control of the reputation and the wallet.
+
+Here is what that looks like from your side of the counter:
+
+:::demo marketcrew:::
+
+The demo above shows the flow for a candle shop: the SEO agent found 12 keywords the shop already ranks for, the content agent drafted the week's posts around the Winter Spice bestseller, and the reporting agent traced £84 of orders to a single Instagram reel — and moved this week's effort to what worked. Every item waits in an approval queue. The owner taps yes on each one, and only then does anything go out. Nothing posts itself. Nothing spends itself.
+
+So how does a small business get this? Start with the jobs you already repeat every week: the posts, the search check, the Monday report. Write each one down in one sentence — that is your prompt template. Build it with vibe-coding tools — v0, Lovable, Bolt or Replit — connect your Google Analytics, Search Console and Google Business Profile through their APIs, and deploy on Vercel or Netlify. Put the review gate in from the start: the agent drafts from your real numbers, you approve, and the queue is the only path to the outside world.
+
+Before you switch it on, check four things. One: the team drafts from your real Analytics and Search Console data, not a sample. Two: every draft shows what it is about to post and where, before you approve it. Three: every report shows the money — which post brought orders and which spend brought nothing — before you approve the next move. Four: nothing is published or spent without your approval — ever. If all four are true, the Monday morning changes: the plan waits in your inbox, you tap yes, and the marketing runs on your numbers, not on a guess.
+
+Hike launched days ago, and the pattern will not stay theirs for long — every marketing tool is racing to work from the business's own data instead of a blank prompt. The shops that win will not have the cleverest captions. They will be the ones whose marketing starts from what their customers already search for and already buy. What is the one marketing job you would hand to a team of specialists first — the plan, the posts, or the report that proves what worked?`,
+  },
 ];

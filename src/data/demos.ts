@@ -221,6 +221,9 @@ export const DEMO_APPS: DemoApp[] = [
   { slug: 'marketpilot', name: 'MarketPilot', industry: 'Sales & admin', post: 'ai-marketing-agent-waits-for-your-yes',
     problem: 'Marketing is the second job nobody has time for — and the first thing dropped when the real work piles up.',
     description: 'An AI marketing agent that drafts the week’s posts, watches your ad accounts and flags what to pause or raise — with your approval before anything goes out or gets spent.' },
+  { slug: 'marketcrew', name: 'MarketCrew', industry: 'Sales & admin', post: 'ai-marketing-team-15-specialists-hike',
+    problem: 'Marketing is the second job nobody has time for — and a generic chatbot guesses what to post instead of reading your numbers.',
+    description: 'A team of 15 AI marketing specialists that plans the week from your own Analytics, Search Console and Business Profile numbers — with your approval before anything goes out.' },
 ];
 
 /** Display order on /demos — our core customers first. */
