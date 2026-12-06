@@ -1131,4 +1131,32 @@ Before you switch it on, check four things. One: the team drafts from your real 
 
 Hike launched days ago, and the pattern will not stay theirs for long — every marketing tool is racing to work from the business's own data instead of a blank prompt. The shops that win will not have the cleverest captions. They will be the ones whose marketing starts from what their customers already search for and already buy. What is the one marketing job you would hand to a team of specialists first — the plan, the posts, or the report that proves what worked?`,
   },
+  {
+    slug: 'wordpress-ai-design-agent-miles',
+    title: "WordPress Just Bought an AI Website Design Agent \u2014 Describe It, Get the Whole Theme",
+    excerpt:
+      "Automattic acquired Miles, an AI website design agent that turns one sentence into a full WordPress block theme \u2014 and the founder who created BuddyPress is back to run it.",
+    tags: ["AI Agents", "WordPress", "Small Business"],
+    content: `Every small business owner who has ever stared at a blank website builder knows the same frustration. The business is real, but the website still looks like a template wearing someone else's clothes. A designer costs money; doing it yourself costs weekends. That is the gap an AI website design agent is built to close: describe the business in one sentence and the agent designs the whole theme. On 2 December 2026, WordPress made its move into that gap — Automattic, the company behind WordPress.com, acquired Miles, an AI design agent for WordPress.
+
+The founder story is the part worth knowing first. Miles was founded by Andy Peatling, who originally joined Automattic in 2008 to work on BuddyPress, the open-source project he created. He spent more than 17 years there before leaving to launch Miles. As part of the acquisition he returns to Automattic — and he keeps building Miles. The acquisition price was not disclosed.
+
+What Miles does is design a new website, redesign an existing one, and build real WordPress sites with an editable block theme. It works in the browser, inside the WordPress admin, or alongside a coding agent like Claude Code, Codex or Cursor. Give it a prompt, a website address or a document, and it turns that into a design brief — then iterates on themes, tone, imagery and layout, and exports a block theme you can still edit yourself. Secondary reporting adds numbers Automattic did not confirm: a custom block theme in under 15 minutes, a free tier of 1,500 credits in month one then 500 a month, and paid plans reported at $39, $129 and $249 a month. Treat those as reported, not confirmed. One thing Automattic did confirm: existing paid Miles customers get the next 90 days free, plus a free year of WordPress.com Business.
+
+This is acquisition news, not a product launch — there are no user numbers to quote and no public demo to review, so this is not a review of Miles. It is about the trend: design agents are entering WordPress. The closest comparison is Tulvo, covered here on 16 November, which turns one sentence into a website. Miles differs in two ways: it is design-only, and it is WordPress-native — the output is a real, editable block theme inside WordPress itself.
+
+The approval gate is the part that matters most, and the part most agent demos quietly skip. An agent that designs your website touches the first thing customers judge: how the business looks. A theme the owner never checked can ship the wrong colours, the wrong tone, or stock imagery that looks nothing like the real shop. Miles exports an editable block theme — the right safety net, but only if the owner actually looks before it goes live. The agent proposes; the owner approves. That is the difference between a design agent you trust and one you switch off after the first surprise.
+
+Here is what that looks like from your side of the counter:
+
+:::demo designdesk:::
+
+The demo above shows the flow for a family bakery: the owner types one sentence — warm, family bakery, sells sourdough, open since 1998 — and the agent returns a full theme with colours, fonts, homepage layout and product imagery. She tweaks one colour, picks one of three directions, and approves — only then does anything export.
+
+So how does a small business build this? Start with the design job you already repeat: the unfinished homepage, the colours that never matched the shopfront, the product photos buried three clicks deep. Write the business down in one sentence — that is your prompt template. Build it with vibe-coding tools — v0, Lovable, Bolt or Replit — connect your real content and photos through APIs, and deploy on Vercel or Netlify. Put the approval step in from the start: the agent drafts, you approve, and approval is the only path to going live.
+
+Before you switch it on, check four things. One: the output is a real, editable theme — not a locked page you cannot change later. Two: the colours and fonts match the real business, not a generic template. Three: the imagery shows your actual products and shop, not stock photos. Four: nothing goes live without your approval — ever. If all four are true, you describe the business once, tap yes, and the website finally looks like the shop.
+
+WordPress buying Miles settles nothing yet — the tool is young, the numbers are unproven, and the real test is what owners do with it in the first year. But the direction is clear: plain words are becoming a real way to design a website. What is the one sentence you would type to describe your business — and would you trust an agent to design from it?`,
+  },
 ];

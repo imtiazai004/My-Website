@@ -224,6 +224,9 @@ export const DEMO_APPS: DemoApp[] = [
   { slug: 'marketcrew', name: 'MarketCrew', industry: 'Sales & admin', post: 'ai-marketing-team-15-specialists-hike',
     problem: 'Marketing is the second job nobody has time for — and a generic chatbot guesses what to post instead of reading your numbers.',
     description: 'A team of 15 AI marketing specialists that plans the week from your own Analytics, Search Console and Business Profile numbers — with your approval before anything goes out.' },
+  { slug: 'designdesk', name: 'DesignDesk', industry: 'Sales & admin', post: 'wordpress-ai-design-agent-miles',
+    problem: 'The website looks five years old, a redesign costs money, and doing it yourself costs weekends.',
+    description: 'Describe the business in one sentence and an AI design agent returns a full WordPress theme — colours, fonts, layout and imagery — ready for your approval before anything goes live.' },
 ];
 
 /** Display order on /demos — our core customers first. */

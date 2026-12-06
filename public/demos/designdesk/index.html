@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DesignDesk — Describe It, Get the Whole Theme</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Nunito',system-ui,sans-serif}
+body{background:#fff7ed;min-height:100vh;padding:26px}body.embed{background:transparent!important;padding:0!important;min-height:0!important}body.embed .phone{box-shadow:none!important;border-radius:0!important;padding-top:46px!important}
+.wrap{max-width:560px;margin:0 auto}
+.top{display:flex;align-items:center;margin-bottom:14px}
+.top h1{font-size:24px;font-weight:900;color:#7c2d12}.top h1 span{color:#c2410c}
+.alert{background:#7c2d12;color:#fff;border-radius:16px;padding:14px 18px;margin-bottom:14px;display:flex;gap:12px;align-items:center;box-shadow:0 6px 18px rgba(124,45,18,.3)}
+.alert .big{font-size:26px;font-weight:900}.alert .txt{font-size:13px;font-weight:700;line-height:1.35}
+.stats{display:flex;gap:10px;margin-bottom:14px}
+.stat{flex:1;background:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 2px 8px rgba(124,45,18,.08);border-top:3px solid #7c2d12}
+.stat .sv{font-size:20px;font-weight:900;color:#7c2d12}.stat .sl{font-size:10.5px;color:#7c2d12;font-weight:700}
+.tabs{display:flex;background:#fff;border-radius:14px;padding:4px;margin-bottom:12px;box-shadow:0 2px 8px rgba(124,45,18,.08)}
+.tab{flex:1;text-align:center;padding:10px 4px;font-size:12px;font-weight:800;color:#7c2d12;border-radius:10px;cursor:pointer;white-space:nowrap}
+.tab.on{background:#7c2d12;color:#fff}
+.panel{background:#fff;border-radius:14px;padding:16px 14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(124,45,18,.08)}
+.panel b{font-size:15px;color:#7c2d12;display:block}
+.panel .q{font-size:12.5px;color:#475569;font-weight:600;margin:4px 0 8px;line-height:1.5}
+.panel .src{font-size:11px;color:#94a3b8;font-weight:700;margin-top:2px}
+.prompt{background:#fff7ed;border:2px solid #fdba74;border-radius:12px;padding:12px;font-size:13.5px;color:#7c2d12;font-weight:700;line-height:1.5;margin-bottom:10px}
+.card{background:#fff;border-radius:14px;padding:13px 14px;margin-bottom:10px;box-shadow:0 2px 8px rgba(124,45,18,.08)}
+.card b{font-size:14px;color:#7c2d12;display:block}
+.card .q{font-size:12.5px;color:#475569;font-weight:600;margin:3px 0 8px;line-height:1.5}
+.card .draft{background:#fff7ed;border-left:3px solid #c2410c;border-radius:8px;padding:8px 10px;font-size:12.5px;color:#7c2d12;font-weight:600;margin-bottom:9px;line-height:1.5}
+.card .act{font-size:12px;color:#c2410c;font-weight:800;margin-bottom:9px}
+.card .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.kv{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:#334155;padding:4px 0;border-bottom:1px dashed #e2e8f0}
+.kv:last-child{border-bottom:none}
+.kv span:last-child{color:#7c2d12;font-weight:900}
+.flag{font-size:10px;font-weight:900;padding:4px 10px;border-radius:12px;white-space:nowrap}
+.flag.wait{background:#fef3c7;color:#7c2d12}.flag.ok{background:#dcfce7;color:#15803d}.flag.run{background:#ffedd5;color:#7c2d12}
+.abtn{border:none;font-size:11.5px;font-weight:800;padding:8px 13px;border-radius:10px;cursor:pointer}
+.abtn.run{background:#7c2d12;color:#fff}.abtn.ok{background:#dcfce7;color:#15803d}.abtn.no{background:#fee2e2;color:#b91c1c}
+.swatch{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.25);cursor:pointer}
+.swatch.on{outline:3px solid #7c2d12;outline-offset:2px}
+.next{width:100%;border:none;background:#7c2d12;color:#fff;font-size:13.5px;font-weight:900;padding:13px;border-radius:14px;cursor:pointer;box-shadow:0 4px 14px rgba(124,45,18,.35)}
+.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(20px);background:#7c2d12;color:#fff;padding:12px 22px;border-radius:30px;font-size:13px;font-weight:800;opacity:0;transition:all .3s;z-index:40;pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.foot{text-align:center;font-size:11px;color:#7c2d12;font-weight:700;margin-top:14px}
+.themebar{height:10px;border-radius:6px;margin:8px 0;background:linear-gradient(90deg,#7c2d12 0 33%,#c2410c 33% 66%,#fbbf24 66% 100%)}
+</style>
+</head>
+<body>
+<script>try{if(new URLSearchParams(location.search).get("embed")==="phone")document.body.classList.add("embed")}catch(e){}</script>
+<div class="wrap">
+  <div class="top"><h1>🍞 Design<span>Desk</span></h1></div>
+  <div class="alert"><div class="big">✍️</div><div class="txt">One sentence in, a whole theme out. Rose &amp; Rye Bakery described itself once — colours, fonts, homepage, product photos — and the agent drafted the lot. Nothing goes live until Emily says yes.</div></div>
+  <div class="stats">
+    <div class="stat"><div class="sv" id="stW">1</div><div class="sl">Waiting for your yes</div></div>
+    <div class="stat"><div class="sv" id="stA">0</div><div class="sl">Themes approved</div></div>
+    <div class="stat"><div class="sv" id="stT">0</div><div class="sl">Colour tweaks</div></div>
+    <div class="stat"><div class="sv" id="stS">6</div><div class="sl">Theme sections</div></div>
+  </div>
+  <div class="tabs">
+    <div class="tab on" id="briefTab" onclick="setTab('brief')">✍️ Your brief</div>
+    <div class="tab" id="optionsTab" onclick="setTab('options')">🎨 Theme options</div>
+    <div class="tab" id="approvedTab" onclick="setTab('approved')">✅ Approved theme</div>
+  </div>
+  <div id="panel"></div>
+  <div id="gate"></div>
+  <button class="next" id="nextBtn" onclick="nextStep()">Next step → See the theme options</button>
+  <div class="foot">DesignDesk — describe it, get the whole theme. Rose &amp; Rye Bakery · Emily Carter.</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+let TAB='brief';
+const ORDER=['brief','options','approved'];
+const LABEL={brief:'See the theme options',options:'See the approved theme',approved:'Back to your brief'};
+let generated=false, tweaks=0, approved=null;
+let accent='Terracotta';
+const VARIANTS=[
+ {id:'hearth',name:'Warm Hearth',desc:'Deep brown headers, terracotta buttons, cream background. Serif headings, friendly and warm — the bakery at 7am.',fonts:'Fraunces headings · Nunito body',colours:'Brown · Terracotta · Cream'},
+ {id:'morning',name:'Country Morning',desc:'Sage green accents, soft wheat tones, generous white space. Calm and fresh — the farmhouse table on a Sunday.',fonts:'Libre Baskerville headings · Inter body',colours:'Sage · Wheat · White'},
+ {id:'crust',name:'Modern Crust',desc:'Charcoal type, amber highlights, bold product photos up front. Clean and modern — the bakery that also sells online.',fonts:'Sora headings · Inter body',colours:'Charcoal · Amber · White'}
+];
+function toast(m){const e=document.getElementById('toast');e.textContent=m;e.classList.add('show');clearTimeout(e._x);e._x=setTimeout(()=>e.classList.remove('show'),2800)}
+function setTab(t){TAB=t;['brief','options','approved'].forEach(x=>document.getElementById(x+'Tab').classList.toggle('on',x===t));document.getElementById('nextBtn').textContent='Next step → '+LABEL[t];render()}
+function nextStep(){const i=ORDER.indexOf(TAB);setTab(ORDER[(i+1)%ORDER.length])}
+function generate(){
+ if(generated){toast('Theme already drafted — see the Theme options tab');setTab('options');return}
+ generated=true;
+ document.getElementById('stW').textContent='1';
+ toast('🎨 Theme drafted — 6 sections, 3 colour options');
+ setTab('options');
+}
+function tweak(colour,el){
+ if(!generated){toast('Generate the theme first');return}
+ accent=colour; tweaks++;
+ document.getElementById('stT').textContent=tweaks;
+ document.querySelectorAll('.swatch').forEach(s=>s.classList.remove('on'));
+ if(el)el.classList.add('on');
+ toast('🎨 Accent colour changed to '+colour+' — preview updated');
+ render();
+}
+function approve(id){
+ const v=VARIANTS.find(x=>x.id===id);
+ if(!v||approved)return;
+ approved=v;
+ document.getElementById('stW').textContent='0';
+ document.getElementById('stA').textContent='1';
+ toast('✅ Theme approved by Emily Carter — ready to export to WordPress');
+ render();
+}
+function variantCard(v){
+ const done=approved&&approved.id===v.id;
+ const btn=done
+  ?'<span class="flag ok">✅ APPROVED</span>'
+  :'<button class="abtn ok" onclick="approve(\''+v.id+'\')">✅ Approve this theme</button><button class="abtn no" onclick="toast(\'✏️ Ask the agent to change it first, then approve\')">Edit</button>';
+ return '<div class="card"><b>🎨 '+v.name+'</b><div class="q">'+v.desc+'</div><div class="draft">'+v.fonts+'<br>'+v.colours+'</div><div class="row">'+btn+'</div></div>';
+}
+function render_gate(){
+ const gate=document.getElementById('gate');
+ if(!gate)return;
+ if(TAB==='brief'){
+  gate.innerHTML=generated
+  ?'<div class="card"><b>✅ Brief turned into a theme</b><div class="q">One sentence became a full design brief: colours, fonts, homepage layout and product imagery. See the options in the next tab.</div><div class="row"><span class="flag run">🎨 3 THEME OPTIONS READY</span></div></div>'
+  :'<div class="card"><b>✍️ Start with one sentence</b><div class="q">No wireframes, no mood boards. Describe the business in plain words and the agent turns it into a design brief.</div><div class="row"><span class="flag wait">⏸️ WAITING FOR YOUR BRIEF</span></div></div>';
+ }else if(TAB==='options'){
+  gate.innerHTML=approved
+  ?'<div class="card"><b>✅ Theme approved — “'+approved.name+'”</b><div class="q">Emily picked one theme and tweaked the accent colour. The theme exports as an editable WordPress block theme — she can still change every block herself.</div><div class="row"><span class="flag ok">✅ 1 APPROVED</span><span class="flag run">🎨 '+tweaks+' COLOUR TWEAK'+(tweaks===1?'':'S')+'</span></div></div>'
+  :'<div class="card"><b>🛡️ Approval gate — nothing goes live on its own</b><div class="q">Three themes, one pick. The agent proposes; Emily approves. The theme only exports to WordPress after her yes.</div><div class="row"><span class="flag wait">⏸️ 1 WAITING FOR YOUR YES</span></div></div>';
+ }else{
+  gate.innerHTML=approved
+  ?'<div class="card"><b>✅ Live on your word — “'+approved.name+'”</b><div class="q">Approved by Emily Carter, with the accent colour set to '+accent+'. Exported as an editable WordPress block theme for Rose &amp; Rye Bakery.</div><div class="row"><span class="flag ok">✅ APPROVED &amp; EXPORTED</span></div></div>'
+  :'<div class="card"><b>⏸️ Nothing approved yet</b><div class="q">No theme has been approved. Go to the Theme options tab, pick a theme and tap approve — only then does anything export.</div><div class="row"><span class="flag wait">⏸️ WAITING FOR YOUR YES</span></div></div>';
+ }
+}
+function render(){
+ const panel=document.getElementById('panel');
+ if(TAB==='brief'){
+  panel.innerHTML='<div class="panel"><b>✍️ Your brief — one sentence</b><div class="q">Emily Carter, Rose &amp; Rye Bakery. She typed one sentence and the agent did the rest.</div>'
+  +'<div class="prompt">“Warm, family bakery, sells sourdough, open since 1998.”</div>'
+  +'<button class="next" onclick="generate()">'+(generated?'Theme drafted — see the options →':'Generate my theme →')+'</button>'
+  +(generated?'<div class="q" style="margin-top:10px">✅ Drafted in moments: 6 sections — hero, about, sourdough range, daily specials, reviews, visit us. Colours, fonts and layout included.</div><div class="themebar"></div><div class="src">Brief: Rose &amp; Rye Bakery · Emily Carter · family bakery since 1998</div>':'')
+  +'</div>';
+ }else if(TAB==='options'){
+  if(!generated){
+   panel.innerHTML='<div class="panel"><b>🎨 No theme yet</b><div class="q">Generate the theme from your brief first — go back to the Your brief tab and tap “Generate my theme”.</div></div>';
+  }else{
+   panel.innerHTML='<div class="panel"><b>🎨 Three themes from one sentence</b><div class="q">Same bakery, three directions. Pick one, tweak the accent colour, then approve.</div>'
+   +'<div class="q">Accent colour — tap to tweak:</div><div class="row" style="display:flex;gap:10px;margin-bottom:6px">'
+   +'<div class="swatch'+(accent==='Terracotta'?' on':'')+'" style="background:#c2410c" onclick="tweak(\'Terracotta\',this)" title="Terracotta"></div>'
+   +'<div class="swatch'+(accent==='Sage'?' on':'')+'" style="background:#84a98c" onclick="tweak(\'Sage\',this)" title="Sage"></div>'
+   +'<div class="swatch'+(accent==='Amber'?' on':'')+'" style="background:#f59e0b" onclick="tweak(\'Amber\',this)" title="Amber"></div>'
+   +'<div class="swatch'+(accent==='Plum'?' on':'')+'" style="background:#7e5773" onclick="tweak(\'Plum\',this)" title="Plum"></div>'
+   +'</div><div class="q">Current accent: <b style="display:inline;color:#7c2d12">'+accent+'</b> · '+tweaks+' tweak'+(tweaks===1?'':'s')+' so far</div></div>'
+   +VARIANTS.map(variantCard).join('');
+  }
+ }else{
+  panel.innerHTML='<div class="panel"><b>✅ Approved theme</b><div class="q">This is the theme that exports to WordPress — as an editable block theme, so Emily can change any block herself later.</div></div>'
+  +(approved
+   ?'<div class="card"><b>🎨 '+approved.name+' — Rose &amp; Rye Bakery</b><div class="q">'+approved.desc+'</div><div class="draft">'+approved.fonts+'<br>Accent colour: '+accent+'<br>6 sections · editable WordPress block theme</div><div class="kv"><span>Homepage hero</span><span>Sourdough, fresh at 7am</span></div><div class="kv"><span>About</span><span>Family bakery since 1998</span></div><div class="kv"><span>Product range</span><span>Sourdough · seeded bloomer · buns</span></div><div class="kv"><span>Approved by</span><span>Emily Carter</span></div><div class="row" style="margin-top:8px"><span class="flag ok">✅ APPROVED &amp; EXPORTED</span></div></div>'
+   :'<div class="card"><b>⏸️ Empty so far</b><div class="q">Approve a theme in the Theme options tab and it appears here.</div></div>');
+ }
+ render_gate();
+}
+render();
+</script>
+</body>
+</html>
