@@ -129,7 +129,9 @@ select,input[type=text],input[type=search],input[type=number],input[type=date],t
 .snav{position:sticky;top:88px;display:grid;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px}
 .snav a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:500;min-height:42px}
 .snav a:hover{background:var(--soft)}
-.snav a[aria-current=page]{background:var(--navy);color:#fff}
+.snav a[aria-current=page],.snav button[aria-pressed=true]{background:var(--navy);color:#fff}
+.snav button{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;color:var(--ink);background:none;border:0;font:inherit;font-size:14px;font-weight:500;min-height:42px;text-align:start;width:100%;cursor:pointer}
+.snav button:hover:not([aria-pressed=true]){background:var(--soft)}
 .snav a .cnt{margin-left:auto;font-size:12px;font-weight:600;background:var(--red);color:#fff;border-radius:999px;padding:1px 8px}
 .snav .who{font-size:12.5px;color:var(--mute);padding:4px 10px 8px;border-bottom:1px solid var(--line);margin-bottom:4px}
 .snav .who b{display:block;color:var(--ink);font-size:14px}
@@ -209,7 +211,7 @@ select,input[type=text],input[type=search],input[type=number],input[type=date],t
 .modal.on{display:grid}
 .mbox{background:var(--panel);border-radius:16px;padding:18px;width:min(620px,100%);max-height:90vh;overflow:auto}
 .mbox pre{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:12.5px;overflow-x:auto;max-height:320px}
-@media(max-width:980px){.portal{grid-template-columns:minmax(0,1fr)}.snav{position:static;display:flex;overflow-x:auto;padding:6px;gap:4px}.snav a{flex:none}.snav .who{display:none}.fbar .note{margin-left:0}}
+@media(max-width:980px){.portal{grid-template-columns:minmax(0,1fr)}.snav{position:static;display:flex;overflow-x:auto;padding:6px;gap:4px}.snav a,.snav button{flex:none;width:auto;white-space:nowrap}.snav .who{display:none}.fbar .note{margin-left:0}}
 @media(max-width:560px){.tr2{grid-template-columns:minmax(0,1fr)}.brk .row{grid-template-columns:110px minmax(0,1fr) 44px}}
 </style>
 <section class="view" id="v-portal">
@@ -622,16 +624,19 @@ select,input[type=text],input[type=search],input[type=number],input[type=date],t
 .ledger td,.ledger th{font-size:13px}
 </style>
 <section class="view" id="v-principal">
+<div class="portal">
+  <nav class="snav pnav" aria-label="Principal sections">
+    <div class="who"><b>Principal</b>GPS Halimzai No. 1</div>
+    <button data-ps="today" aria-pressed="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Today</button>
+    <button data-ps="ptc" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg>PTC fund</button>
+    <button data-ps="students" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14.8c1.9.7 3.1 2.4 3.5 5.2"/></svg>Students and iEMIS</button>
+    <button data-ps="results" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Results (DMC)</button>
+    <button data-ps="track" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Student tracking</button>
+    <button data-ps="wa" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.5 11.6a8.5 8.5 0 01-12.6 7.4L3.5 20.5l1.6-4.3A8.5 8.5 0 1120.5 11.6z"/></svg>WhatsApp</button>
+  </nav>
+  <div class="pmain">
   <h1>GPS Halimzai No. 1</h1>
   <p class="sub">Principal view · EMIS 734001 · Halimzai tehsil · <span id="p-date"></span></p>
-  <div class="seg" role="group" aria-label="Principal sections">
-    <button data-ps="today" aria-pressed="true">Today</button>
-    <button data-ps="ptc" aria-pressed="false">PTC fund</button>
-    <button data-ps="students" aria-pressed="false">Students and iEMIS</button>
-    <button data-ps="results" aria-pressed="false">Results (DMC)</button>
-    <button data-ps="track" aria-pressed="false">Student tracking</button>
-    <button data-ps="wa" aria-pressed="false">WhatsApp</button>
-  </div>
 
   <div class="psub on" id="ps-today">
     <div class="row2">
@@ -800,6 +805,8 @@ select,input[type=text],input[type=search],input[type=number],input[type=date],t
       <div class="dmc" id="r-dmc"></div>
     </div>
   </div>
+  </div>
+</div>
 </section>
 
 <!-- ============ PHONES ============ -->
@@ -867,9 +874,34 @@ select,input[type=text],input[type=search],input[type=number],input[type=date],t
 .hw{font-size:13px;padding:8px 0;border-top:1px solid var(--line)}
 .hw:first-of-type{border-top:0}
 @media(max-width:760px){.pview{grid-template-columns:minmax(0,1fr)}.phone{margin:0 auto;height:700px}}
+.vtog{display:none;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px;width:fit-content;margin-bottom:14px}
+.vtog button{display:flex;align-items:center;gap:8px;border:0;background:none;border-radius:9px;padding:7px 14px;min-height:38px;font:inherit;font-size:13.5px;font-weight:500;color:var(--ink);cursor:pointer}
+.vtog button[aria-pressed=true]{background:var(--navy);color:#fff}
+@media(min-width:761px){
+.vtog{display:flex}
+.pview.lap{grid-template-columns:minmax(0,1fr) 300px;gap:20px}
+.pview.lap .phone{width:100%;height:calc(100vh - 170px);min-height:600px;border-radius:16px;background:none;padding:0;box-shadow:none}
+.pview.lap .screen{display:grid;grid-template-columns:220px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"head head" "nav body" "nav foot";border-radius:16px;border:1px solid var(--line)}
+.pview.lap .sbar{display:none}
+.pview.lap .ahead{grid-area:head;padding:14px 20px}
+.pview.lap .abody{grid-area:body;padding:18px 24px 24px}
+.pview.lap .afoot{grid-area:foot;padding:12px 24px}
+.pview.lap .afoot .btn{width:auto;min-width:280px}
+.pview.lap .bnav{grid-area:nav;display:flex;flex-direction:column;gap:4px;border-top:0;border-inline-end:1px solid var(--line);padding:10px;overflow:auto}
+.pview.lap .bnav button{display:flex;align-items:center;gap:10px;justify-items:start;padding:9px 12px;border-radius:10px;min-height:44px;font-size:14px!important;font-weight:500;color:var(--ink);text-align:start;cursor:pointer}
+.pview.lap .bnav button:hover:not(.on){background:var(--soft)}
+.pview.lap .bnav button.on{background:var(--navy);color:#fff}
+.pview.lap .bnav button svg{flex:none}
+.pview.lap .sheet:not(.on){visibility:hidden}
+.pview.lap .sheet{inset:auto 20px 0 auto;width:min(420px,90%);border-radius:18px 18px 0 0;box-shadow:0 -6px 30px rgba(0,0,0,.2)}
+.pview.lap .side .steps{gap:8px;font-size:13.5px}
+}
+@media(min-width:761px) and (max-width:1180px){.pview.lap{grid-template-columns:minmax(0,1fr)}.pview.lap .side{order:2}}
+
 </style>
 <section class="view" id="v-teacher">
-  <div class="pview">
+  <div class="vtog" role="group" aria-label="View"><button data-vw="lap" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>Laptop view</button><button data-vw="phone" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/></svg>Phone view</button></div>
+  <div class="pview lap">
     <div class="phone"><div class="screen" id="t-screen"></div></div>
     <div class="side">
       <h1>Teacher app</h1>
@@ -894,7 +926,8 @@ select,input[type=text],input[type=search],input[type=number],input[type=date],t
 </section>
 
 <section class="view" id="v-parent">
-  <div class="pview">
+  <div class="vtog" role="group" aria-label="View"><button data-vw="lap" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>Laptop view</button><button data-vw="phone" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/></svg>Phone view</button></div>
+  <div class="pview lap">
     <div class="phone"><div class="screen" id="pa-screen"></div></div>
     <div class="side">
       <h1>Parent app</h1>
@@ -1382,8 +1415,8 @@ $('#pk-risk').addEventListener('change',e=>{const s2=e.target.closest('[data-pr]
 /* ---------- Principal ---------- */
 $('#p-date').textContent=dayStr;
 let PS='today';
-document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('[data-ps]');if(!b)return;PS=b.dataset.ps;
-  document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.psub').forEach(x=>x.classList.toggle('on',x.id==='ps-'+PS));renderPrincipal()});
+document.querySelector('.pnav').addEventListener('click',e=>{const b=e.target.closest('[data-ps]');if(!b)return;PS=b.dataset.ps;
+  document.querySelectorAll('.pnav button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.psub').forEach(x=>x.classList.toggle('on',x.id==='ps-'+PS));renderPrincipal()});
 const STAFF=[['Head Teacher','07:52'],['PST Sajid',''],['PST Noor Wali','07:58'],['PST Irfan','08:04'],['CT Hamid','07:55'],['AT Rahim Gul','08:10'],['PST Jamil','']];
 const manual=STAFF.map(s=>!!s[1]);
 const renderToday=()=>{
@@ -1741,6 +1774,8 @@ const route=()=>{let h=location.hash.slice(1);if(h==='dc')h='overview';$('#drawe
   [['portal',!isApp],...APPS.map(a=>[a,a===h])].forEach(([k,on])=>{const t=$('#t-'+k);on?t.setAttribute('aria-current','page'):t.removeAttribute('aria-current')});
   if(!isApp){MOD=mod;document.querySelectorAll('.mod').forEach(m=>m.classList.toggle('on',m.id==='m-'+mod));document.querySelectorAll('.snav a').forEach(a=>a.dataset.m===mod?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));renderPortal()}
   if(h==='principal')renderPrincipal();if(h==='teacher')drawT();if(h==='parent')drawPa();window.scrollTo(0,0)};
+document.querySelectorAll('.vtog').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('[data-vw]');if(!b)return;const lap=b.dataset.vw==='lap';
+  document.querySelectorAll('.pview').forEach(v=>v.classList.toggle('lap',lap));document.querySelectorAll('.vtog button').forEach(x=>x.setAttribute('aria-pressed',(x.dataset.vw==='lap')===lap))}));
 window.addEventListener('hashchange',route);
 compute();syncFilters();renderPrincipal();drawT();drawPa();route();
 }
