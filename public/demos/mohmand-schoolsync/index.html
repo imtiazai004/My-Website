@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mohmand SchoolSync Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a shipped government product, calm and exact
+   IDEA the DC's own portal: one home screen of cards, each opening its department with the same filters
+   PICTURE overview cards with live numbers; drill-down from district to tehsil to school to person
+   COLOUR Soft Tech brand: navy band, blue #1A7FE6, status green/amber/red, boys blue and girls pink
+   TYPE Poppins; Noto Naskh Arabic for Urdu
+   LAYOUT navy top bar; portal = left menu + filter bar + page; other users' apps kept separate */
+:root{color-scheme:light dark;--bg:light-dark(#F1F5F9,#0A1020);--panel:light-dark(#FFFFFF,#111A2E);--ink:light-dark(#0F172A,#E2E8F0);--mute:light-dark(#475569,#94A3B8);--line:light-dark(#E2E8F0,#22304A);--soft:light-dark(#F8FAFC,#0E1628);--blue:#1A7FE6;--tint:light-dark(#E8F2FD,#132845);--navy:#0F172A;--boy:#1A7FE6;--girl:#DB2777;--green:#16A34A;--amber:#D97706;--red:#DC2626;--grey:#94A3B8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Poppins,ui-sans-serif,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.ur{font-family:"Noto Naskh Arabic",serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--navy);color:#fff;padding:10px max(3vw,16px);display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;white-space:nowrap}
+.brand b{color:#7DB8F3;font-weight:700}
+.logo{width:30px;height:30px;border-radius:8px;background:var(--blue);display:grid;place-items:center}
+.tabs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-inline-start:auto}
+.tabs a{color:#CBD5E1;text-decoration:none;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:500;min-height:40px;display:flex;align-items:center}
+.tabs a:hover{color:#fff;background:#1E293B}
+.tabs a[aria-current=page]{background:var(--blue);color:#fff}
+.tabs .sep{color:#64748B;font-size:12.5px;padding:0 4px 0 10px}
+.demo{font-size:12.5px;color:#94A3B8;width:100%}
+.wrap{max-width:1360px;margin:0 auto;padding:20px max(3vw,16px) 48px}
+.view{display:none}.view.on{display:block}
+h1{font-size:clamp(24px,3vw,32px);line-height:1.12;letter-spacing:-.02em;margin:0 0 4px;font-weight:600;text-wrap:balance}
+.sub{color:var(--mute);margin:0 0 14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h2{font-size:16px;margin:0 0 2px;font-weight:600}
+.hint{font-size:13px;color:var(--mute);margin:0 0 12px}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 14px;min-height:40px;font-weight:500;font-size:14px}
+.btn:hover{border-color:var(--blue)}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.dark{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.sm{min-height:34px;padding:5px 10px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}
+.g{background:var(--green)}.y{background:var(--amber)}.r{background:var(--red)}.n{background:var(--grey)}
+.nw{white-space:nowrap}
+.num{font-variant-numeric:tabular-nums;text-align:right}
+.row2{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px;align-items:start}
+.stackg{display:grid;gap:16px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:12.5px;font-weight:500;color:var(--mute);text-align:left;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 8px;border-bottom:1px solid var(--line)}
+.click tbody tr{cursor:pointer}
+.click tbody tr:hover td{background:var(--soft)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;white-space:nowrap}
+.chip{font-size:12.5px;padding:5px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line);white-space:nowrap}
+.chip.ok{border-color:color-mix(in srgb,var(--green) 40%,transparent)}
+.chip.no{border-color:color-mix(in srgb,var(--red) 50%,transparent);color:var(--red)}
+.chip.warn{border-color:color-mix(in srgb,var(--amber) 50%,transparent);color:var(--amber)}
+.amb{color:var(--amber)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:14px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px 15px}
+.kpi .l{font-size:13px;color:var(--mute)}
+.kpi .v{font-size:clamp(21px,2.1vw,26px);font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.kpi .v small{font-size:14px;color:var(--mute);font-weight:500}
+.kpi .c{font-size:12.5px;color:var(--mute)}
+.kpi.hi{background:var(--navy);border-color:var(--navy);color:#fff}
+.kpi.hi .l,.kpi.hi .c,.kpi.hi .v small{color:#CBD5E1}
+select,input[type=text],input[type=search],input[type=number],input[type=date],textarea{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:7px 10px;min-height:40px;font-size:16px}
+.track{height:10px;background:var(--soft);border-radius:5px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--blue);border-radius:5px}
+.list{display:grid;gap:6px}
+.st{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;padding:9px 10px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.st .n1{font-weight:500;font-size:14px}
+.st .n2{font-size:12.5px;color:var(--mute)}
+.st .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.st.vis{grid-template-columns:minmax(0,1fr)}
+.st.vis .acts{justify-content:flex-start}
+.miss{color:var(--red)}
+.okc{color:var(--green)}
+.err{color:var(--red);font-size:13px;margin-top:4px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.filters input{flex:1 1 160px}
+.more{margin-top:10px}
+.ncsel{min-height:36px;font-size:14px;padding:4px 8px;max-width:210px}
+.hbars{display:grid;gap:10px}
+.hb{display:grid;grid-template-columns:170px minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:14px}
+.hb .track{height:16px;border-radius:6px}
+.hb .track i{border-radius:6px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--mute);margin-top:10px}
+.legend span{display:flex;align-items:center;gap:6px}
+.tag{font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--tint);color:var(--blue);margin-left:6px;vertical-align:1px}
+@media(min-width:901px){.row2.eq{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:900px){.row2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.hide-s{display:none}.hb{grid-template-columns:110px minmax(0,1fr) 78px;font-size:13px}}
+</style>
+
+<header class="top">
+  <div class="brand"><span class="logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M3 10l9-5 9 5-9 5-9-5z"/><path d="M7 12.5v4c3 2 7 2 10 0v-4"/></svg></span><span>Mohmand <b>SchoolSync</b></span></div>
+  <nav class="tabs" aria-label="Main">
+    <a href="#overview" id="t-portal">DC portal</a>
+    <span class="sep">Other users' apps:</span>
+    <a href="#principal" id="t-principal">Principal</a>
+    <a href="#teacher" id="t-teacher">Teacher</a>
+    <a href="#parent" id="t-parent">Parent</a>
+  </nav>
+  <div class="demo">Demo with invented schools, names and amounts. Tehsil names are real.</div>
+</header>
+
+<main class="wrap">
+
+<!-- ============ PORTAL ============ -->
+<style>
+.portal{display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px;align-items:start}
+.snav{position:sticky;top:88px;display:grid;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px}
+.snav a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:500;min-height:42px}
+.snav a:hover{background:var(--soft)}
+.snav a[aria-current=page]{background:var(--navy);color:#fff}
+.snav a .cnt{margin-left:auto;font-size:12px;font-weight:600;background:var(--red);color:#fff;border-radius:999px;padding:1px 8px}
+.snav .who{font-size:12.5px;color:var(--mute);padding:4px 10px 8px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.snav .who b{display:block;color:var(--ink);font-size:14px}
+.fbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:16px}
+.fbar label{font-size:12.5px;color:var(--mute)}
+.fbar .f{display:flex;align-items:center;gap:6px}
+.fbar .note{font-size:12.5px;color:var(--mute);margin-left:auto}
+.mod{display:none}.mod.on{display:block}
+.ocards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;margin-bottom:16px}
+.oc{display:flex;flex-direction:column;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+.oc:hover{border-color:var(--blue);transform:translateY(-2px)}
+.oc .oh{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px}
+.oc .ic{width:34px;height:34px;border-radius:10px;background:var(--tint);color:var(--blue);display:grid;place-items:center;flex:none}
+.oc .big{font-size:30px;font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.oc .big small{font-size:15px;color:var(--mute);font-weight:500}
+.oc .ln{font-size:13px;color:var(--mute)}
+.oc .go{margin-top:auto;font-size:13px;font-weight:600;color:var(--blue)}
+.oc .sbar2{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--soft)}
+.oc .sbar2 span{display:block;height:100%}
+.srcs{display:flex;flex-wrap:wrap;gap:8px}
+.src{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:7px 12px;font-size:12.5px}
+.zones{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.zone{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--soft)}
+.zone .zh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 8px;padding:0 0 8px}
+.zone .zh b{font-weight:600;font-size:14px}
+.zone .zh span{font-size:12.5px;color:var(--mute);white-space:nowrap}
+.dots{display:flex;flex-wrap:wrap;gap:6px}
+.sd{width:22px;height:22px;border-radius:50%;border:2px solid var(--panel);padding:0;box-shadow:0 0 0 1px var(--line)}
+.sd:hover{transform:scale(1.2)}
+.afil{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.afil button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:4px 12px;font-size:13px;min-height:34px}
+.afil button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.alerts{display:grid;gap:8px}
+.al{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.al .dot{margin-top:6px}
+.al .w{font-weight:600;font-size:14px}
+.al .s{font-size:13px;color:var(--mute)}
+.al .act{grid-column:2;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.al .sent{font-size:12.5px;color:var(--green);font-weight:500}
+.tr2{display:grid;grid-template-columns:130px minmax(0,1fr);gap:6px 12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.tr2:last-child{border-bottom:0}
+.tr2 .nm{font-weight:500;font-size:14px}
+.pair{display:grid;gap:4px}
+.pb{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:8px;align-items:center;font-size:12.5px}
+.pb .track{height:14px;border-radius:5px}
+.pb .track i{border-radius:5px}
+.pb.b .track i{background:var(--boy)}
+.pb.gl .track i{background:var(--girl)}
+.fun{display:grid;gap:10px}
+.fr{display:grid;grid-template-columns:minmax(0,1fr) 70px;gap:4px 10px;align-items:center;font-size:14px}
+.fr .track{grid-column:1/-1;height:18px;border-radius:6px}
+.fr .track i{border-radius:6px}
+.fr.risk .track i{background:var(--amber)}
+.fr.left .track i{background:var(--red)}
+.split{display:flex;height:100%}
+.split span{display:block;height:100%}
+.lims{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:10px 12px;align-items:center;margin:12px 0}
+.lims label{font-size:14px}
+.form{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;margin-top:10px}
+.form > *{flex:1 1 150px}
+.form .btn{flex:0 0 auto}
+.drawer{position:fixed;inset:0;background:rgba(15,23,42,.45);display:none;z-index:40}
+.drawer.on{display:block}
+.dpanel{position:absolute;right:0;top:0;bottom:0;width:min(460px,100%);background:var(--panel);padding:20px;overflow:auto;box-shadow:-8px 0 30px rgba(0,0,0,.2)}
+.dpanel h3{margin:0;font-size:20px;line-height:1.25}
+.dpanel h4{margin:16px 0 6px;font-size:14px}
+.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.meta div{background:var(--soft);border-radius:10px;padding:8px 10px;font-size:12.5px;color:var(--mute)}
+.meta b{display:block;color:var(--ink);font-size:16px}
+.brk{display:grid;gap:8px}
+.brk .row{display:grid;grid-template-columns:150px minmax(0,1fr) 54px;gap:10px;align-items:center;font-size:13px}
+.spark{display:flex;align-items:flex-end;gap:4px;height:64px;margin:6px 0 4px}
+.spark i{flex:1;background:var(--blue);border-radius:3px 3px 0 0;opacity:.85}
+.spark i.miss{background:var(--grey);opacity:.4}
+.x{float:right;border:0;background:var(--soft);border-radius:50%;width:40px;height:40px;font-size:20px}
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.5);display:none;place-items:center;z-index:50;padding:16px}
+.modal.on{display:grid}
+.mbox{background:var(--panel);border-radius:16px;padding:18px;width:min(620px,100%);max-height:90vh;overflow:auto}
+.mbox pre{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:12.5px;overflow-x:auto;max-height:320px}
+@media(max-width:980px){.portal{grid-template-columns:minmax(0,1fr)}.snav{position:static;display:flex;overflow-x:auto;padding:6px;gap:4px}.snav a{flex:none}.snav .who{display:none}.fbar .note{margin-left:0}}
+@media(max-width:560px){.tr2{grid-template-columns:minmax(0,1fr)}.brk .row{grid-template-columns:110px minmax(0,1fr) 44px}}
+</style>
+<section class="view" id="v-portal">
+  <div class="portal">
+    <nav class="snav" aria-label="DC portal">
+      <div class="who" id="who"></div>
+      <a href="#overview" data-m="overview"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Overview</a>
+      <a href="#schools" data-m="schools"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V9l7-5 7 5v12M10 21v-5h4v5"/></svg>Schools</a>
+      <a href="#staff" data-m="staff"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14.8c1.9.7 3.1 2.4 3.5 5.2"/></svg>Teachers and principals</a>
+      <a href="#tracking" data-m="tracking"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Student tracking</a>
+      <a href="#results" data-m="results"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Results</a>
+      <a href="#ptc" data-m="ptc"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="6" width="19" height="13" rx="2"/><path d="M2.5 10h19M7 15h4"/></svg>PTC funds</a>
+      <a href="#alerts" data-m="alerts"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0112 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 004 0"/></svg>Alerts and visits<span class="cnt" id="nav-al"></span></a>
+      <a href="#whatsapp" data-m="whatsapp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.5 11.6a8.5 8.5 0 01-12.6 7.4L3.5 20.5l1.6-4.3A8.5 8.5 0 1120.5 11.6z"/><path d="M8.8 8.6c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c.6 1.1 1.5 2 2.6 2.6l.6-.5c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3 0 .6-.5.8-.6.3-1.7.4-3.3-.4a8 8 0 01-3.6-3.6c-.8-1.6-.7-2.7-.3-3.2z"/></svg>WhatsApp</a>
+      <a href="#setup" data-m="setup"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>Users and limits</a>
+    </nav>
+    <div>
+      <div class="fbar" role="group" aria-label="Filters">
+        <div class="f"><label for="f-role">Signed in as</label><select id="f-role"></select></div>
+        <div class="f"><label for="f-teh">Tehsil</label><select id="f-teh"></select></div>
+        <div class="f"><label for="f-lvl">Level</label><select id="f-lvl"><option value="">All</option><option>Primary</option><option>Middle</option><option>High</option></select></div>
+        <div class="f"><label for="f-gen">Schools</label><select id="f-gen"><option value="">Boys and girls</option><option value="Boys">Boys</option><option value="Girls">Girls</option></select></div>
+        <button class="btn sm" id="f-reset">Clear filters</button>
+        <span class="note">Filters apply on every page</span>
+      </div>
+
+      <!-- OVERVIEW -->
+      <div class="mod" id="m-overview">
+        <h1 id="ov-title"></h1>
+        <p class="sub" id="ov-sub"></p>
+        <div class="ocards" id="ov-cards"></div>
+        <div class="row2">
+          <div class="card">
+            <h2>Most urgent today</h2>
+            <p class="hint">The red alerts. All alerts are on the Alerts and visits page.</p>
+            <div class="alerts" id="ov-alerts"></div>
+          </div>
+          <div class="card">
+            <h2>Where the data comes from</h2>
+            <p class="hint">The system works on its own. Department systems are optional links.</p>
+            <div class="srcs" id="ov-srcs" style="display:grid"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCHOOLS -->
+      <div class="mod" id="m-schools">
+        <h1 id="sc-title"></h1>
+        <p class="sub" id="sc-sub"></p>
+        <div class="kpis" id="sc-kpis"></div>
+        <div class="stackg">
+          <div class="card">
+            <h2>School map by tehsil</h2>
+            <p class="hint">Each dot is one school, coloured by today's status. Tap a dot to open the school, or a tehsil name to choose it in the filter. Schematic for the demo; the real app places each school by its GPS point.</p>
+            <div class="zones" id="zones"></div>
+            <div class="legend"><span><i class="dot g"></i><span id="lg-g">Good</span></span><span><i class="dot y"></i><span id="lg-y">Watch</span></span><span><i class="dot r"></i><span id="lg-r">Act now</span></span><span><i class="dot n"></i>No data sent</span></div>
+          </div>
+          <div class="card">
+            <h2>School ranking</h2>
+            <p class="hint">Score out of 100: daily reporting 20, student attendance 25, teacher attendance 25, results 20, PTC 10. Use the Level and Schools filters above to compare like with like.</p>
+            <div class="filters"><input id="sc-q" type="search" placeholder="Search school or EMIS code" aria-label="Search schools"></div>
+            <div class="scroll"><table class="click">
+              <thead><tr><th class="num">#</th><th>School</th><th class="hide-s">Tehsil</th><th class="num">Students</th><th class="num">Teachers</th><th class="hide-s">Principal</th><th class="num">Score</th></tr></thead>
+              <tbody id="rank"></tbody>
+            </table></div>
+            <button class="btn more" id="sc-more">Show all</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAFF -->
+      <div class="mod" id="m-staff">
+        <h1 id="sf-title"></h1>
+        <p class="sub" id="sf-sub"></p>
+        <div class="kpis" id="sf-kpis"></div>
+        <div class="row2 eq">
+          <div class="card">
+            <h2>Principals today</h2>
+            <p class="hint">Principals check in from their phone at school. Leave is approved in the app, and an acting principal is named.</p>
+            <div class="afil" id="pr-fil"></div>
+            <div class="scroll"><table class="click">
+              <thead><tr><th>School</th><th>Principal</th><th>Today</th></tr></thead>
+              <tbody id="pr-list"></tbody>
+            </table></div>
+            <button class="btn more" id="pr-more">Show all</button>
+          </div>
+          <div class="stackg">
+            <div class="card">
+              <h2>Teachers today</h2>
+              <p class="hint">Check-in from teachers' phones; BAS record added where a school has a machine. Most absent first.</p>
+              <div class="scroll"><table class="click">
+                <thead><tr><th>School</th><th class="num">Teachers</th><th class="num">Absent</th><th class="hide-s">Check-in</th></tr></thead>
+                <tbody id="tt-list"></tbody>
+              </table></div>
+              <button class="btn more" id="tt-more">Show all</button>
+            </div>
+            <div class="card">
+              <h2>Absent several days in a row</h2>
+              <div class="list" id="tt-long" style="margin-top:8px"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TRACKING -->
+      <div class="mod" id="m-tracking">
+        <h1 id="tr-title"></h1>
+        <p class="sub" id="tr-sub"></p>
+        <div class="kpis" id="tr-kpis"></div>
+        <div class="row2">
+          <div class="stackg">
+            <div class="card">
+              <h2>After Class 5: who went on to Class 6</h2>
+              <p class="hint">Children who passed Class 5 last year, found this year in Class 6 of any school in the district by their B-Form. Each tehsil shows boys and girls.</p>
+              <div id="tr-trans"></div>
+              <div class="legend"><span><i class="dot" style="background:var(--boy)"></i>Boys</span><span><i class="dot" style="background:var(--girl)"></i>Girls</span><span>Middle schools track Class 8 to 9 the same way.</span></div>
+            </div>
+            <div class="card">
+              <h2>Children who did not go on: follow-up list</h2>
+              <p class="hint">The Class 5 teacher or principal calls or visits each family and records what they found. "Back in school" counts as continued.</p>
+              <div class="filters">
+                <select id="nc-gen" aria-label="Boys or girls"><option value="Girls">Girls</option><option value="Boys">Boys</option><option value="">Boys and girls</option></select>
+                <select id="nc-st" aria-label="Follow-up status"></select>
+                <input id="nc-q" type="search" placeholder="Search child or school" aria-label="Search child or school">
+              </div>
+              <div class="scroll"><table>
+                <thead><tr><th>Child</th><th>Class 5 school</th><th class="num">Nearest middle school</th><th>Follow-up</th></tr></thead>
+                <tbody id="nc-list"></tbody>
+              </table></div>
+              <button class="btn more" id="nc-more">Show all</button>
+            </div>
+          </div>
+          <div class="stackg">
+            <div class="card">
+              <h2>Children who left school this year</h2>
+              <p class="hint">From daily attendance: absent 30 school days in a row, or marked "Left" by the principal.</p>
+              <div class="fun" id="tr-funnel"></div>
+            </div>
+            <div class="card">
+              <h2>Why they left</h2>
+              <p class="hint">Reason recorded by the teacher after talking to the family.</p>
+              <div class="hbars" id="tr-reasons"></div>
+            </div>
+            <div class="card">
+              <h2>Class they left from</h2>
+              <div class="hbars" id="tr-class"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RESULTS -->
+      <div class="mod" id="m-results">
+        <h1 id="rs-title"></h1>
+        <p class="sub" id="rs-sub"></p>
+        <div class="toolbar" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px"><label for="rs-exam" style="font-size:13px;color:var(--mute)">Exam</label><select id="rs-exam"><option value="t1">Term 1 (school exams)</option><option value="an">Annual 2025-26</option></select></div>
+        <div class="kpis" id="rs-kpis"></div>
+        <div class="row2">
+          <div class="stackg">
+            <div class="card">
+              <h2>Pass rate by tehsil</h2>
+              <p class="hint">Share of students who passed, boys and girls. A student passes with 33% or more in every subject.</p>
+              <div id="rs-teh"></div>
+              <div class="legend"><span><i class="dot" style="background:var(--boy)"></i>Boys</span><span><i class="dot" style="background:var(--girl)"></i>Girls</span></div>
+            </div>
+            <div class="card">
+              <h2>Schools by result</h2>
+              <p class="hint">Results come from the marks teachers enter in the app, published by the principal. Tap a school to open it.</p>
+              <div class="filters">
+                <select id="rs-sort" aria-label="Sort"><option value="low">Lowest pass rate first</option><option value="high">Highest pass rate first</option><option value="pub">Not published first</option></select>
+                <input id="rs-q" type="search" placeholder="Search school or EMIS code" aria-label="Search schools">
+              </div>
+              <div class="scroll"><table class="click">
+                <thead><tr><th>School</th><th class="num">Passed</th><th class="num">Average</th><th class="hide-s">Weakest subject</th><th>Published</th></tr></thead>
+                <tbody id="rs-list"></tbody>
+              </table></div>
+              <button class="btn more" id="rs-more">Show all</button>
+            </div>
+          </div>
+          <div class="stackg">
+            <div class="card">
+              <h2>Average marks by subject</h2>
+              <p class="hint">Where students are weakest across these schools.</p>
+              <div class="hbars" id="rs-subj"></div>
+            </div>
+            <div class="card">
+              <h2>Pass rate by class</h2>
+              <div class="hbars" id="rs-class"></div>
+            </div>
+            <div class="card">
+              <h2>Results not published yet</h2>
+              <div class="list" id="rs-pend" style="margin-top:8px;max-height:520px;overflow:auto"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PTC -->
+      <div class="mod" id="m-ptc">
+        <h1 id="ptc-title"></h1>
+        <p class="sub" id="ptc-sub"></p>
+        <div class="kpis" id="ptc-kpis"></div>
+        <div class="row2">
+          <div class="stackg">
+            <div class="card">
+              <h2>Where the money went this year</h2>
+              <p class="hint">Spending by head, from every school's PTC ledger.</p>
+              <div class="hbars" id="ptc-heads"></div>
+            </div>
+            <div class="card">
+              <h2>By tehsil</h2>
+              <div class="scroll"><table>
+                <thead><tr><th>Tehsil</th><th class="num">Received</th><th class="num">Spent</th><th class="num">Reports on time</th><th class="num">Receipts</th></tr></thead>
+                <tbody id="ptc-teh"></tbody>
+              </table></div>
+            </div>
+            <div class="card">
+              <h2>Every school's PTC account</h2>
+              <div class="filters">
+                <select id="pf-sort" aria-label="Sort"><option value="unspent">Most unspent first</option><option value="rcpt">Missing receipts first</option><option value="late">Late reports first</option><option value="meet">Oldest PTC meeting first</option></select>
+                <input id="pf-q" type="search" placeholder="Search school or EMIS code" aria-label="Search schools">
+              </div>
+              <div class="scroll"><table class="click">
+                <thead><tr><th>School</th><th class="num">Received</th><th class="num">Spent</th><th class="num">Receipts</th><th>Report</th><th class="num hide-s">Last meeting</th></tr></thead>
+                <tbody id="ptc-list"></tbody>
+              </table></div>
+              <button class="btn more" id="pmore">Show all</button>
+            </div>
+          </div>
+          <div class="card">
+            <h2>PTC accounts that need attention</h2>
+            <p class="hint">Late reports, expenses without a receipt, no PTC meeting within the limit, or most of the money still unspent.</p>
+            <div class="alerts" id="ptc-alerts"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ALERTS & VISITS -->
+      <div class="mod" id="m-alerts">
+        <h1 id="al-title"></h1>
+        <p class="sub" id="al-sub"></p>
+        <div class="row2">
+          <div class="card">
+            <h2>All alerts</h2>
+            <p class="hint">Raised by the system itself from today's data, using the limits on the Users and limits page.</p>
+            <div class="afil" id="afil"></div>
+            <div class="alerts" id="alerts" style="max-height:1100px;overflow:auto;padding-right:2px"></div>
+          </div>
+          <div class="stackg">
+            <div class="card">
+              <h2>Schools to visit</h2>
+              <p class="hint">Picked by the system: red status, no report, principal or teacher absent, or children at dropout risk. Assign each visit.</p>
+              <div class="list" id="vis-list"></div>
+            </div>
+            <div class="card">
+              <h2>Waiting from schools</h2>
+              <div class="list" id="wait-list" style="margin-top:8px"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WHATSAPP -->
+      <style>
+      .wa-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+      .rule{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+      .rule .rt{font-weight:600;font-size:14px}
+      .rule .rd{font-size:12.5px;color:var(--mute)}
+      .rule .rs{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+      .rule.off{opacity:.55}
+      .wchat{background:#EFE7DE;border-radius:16px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;height:560px;color:#111}
+      .wch{background:#075E54;color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px}
+      .wch .av{width:34px;height:34px;border-radius:50%;background:#25D366;display:grid;place-items:center;font-weight:700}
+      .wch b{display:block;font-size:14px}.wch span{font-size:12px;color:#d1f2e8}
+      .wcb{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:6px}
+      .wb,.wu{max-width:86%;padding:7px 10px;border-radius:10px;font-size:14px;line-height:1.55;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+      .wb{background:#fff;align-self:flex-start;border-top-left-radius:2px}
+      .wu{background:#DCF8C6;align-self:flex-end;border-top-right-radius:2px}
+      .wb small,.wu small{display:block;text-align:right;font-size:11px;color:#667781;margin-top:2px}
+      .wqr{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;background:#f7f3ee;border-top:1px solid #e0d8cc}
+      .wqr button{border:1px solid #c9e9d9;background:#fff;color:#075E54;border-radius:999px;padding:5px 12px;font-size:13px;min-height:34px;font-weight:600}
+      .wcin{display:flex;gap:6px;padding:8px 10px;background:#f0ebe3}
+      .wcin input{flex:1;border-radius:999px;border:0;background:#fff;color:#111}
+      .wcin button{border:0;background:#075E54;color:#fff;border-radius:50%;width:42px;height:42px;flex:none}
+      .wbub{background:#DCF8C6;border-radius:10px;padding:8px 10px;font-size:15px;line-height:1.8;direction:rtl;color:#111}
+      .ticks{color:#34B7F1;font-weight:700}
+      @media(max-width:1100px){.wa-grid{grid-template-columns:minmax(0,1fr)}}
+      </style>
+      <div class="mod" id="m-whatsapp">
+        <h1 id="wa-title"></h1>
+        <p class="sub" id="wa-sub"></p>
+        <div class="kpis" id="wa-kpis"></div>
+        <div class="wa-grid">
+          <div class="stackg">
+            <div class="card">
+              <h2>Automatic messages</h2>
+              <p class="hint">Each one goes out by itself when its event happens, in Urdu, from the verified Mohmand SchoolSync WhatsApp account. Switch any of them on or off.</p>
+              <div class="list" id="wa-rules"></div>
+            </div>
+            <div class="card">
+              <h2>Send a message</h2>
+              <p class="hint">For notices from the DC office: choose who gets it, write once, and it reaches every phone.</p>
+              <form class="form" id="wa-bc" style="margin-top:0">
+                <select id="wa-to" aria-label="Send to"><option value="pr">All principals</option><option value="te">All teachers</option><option value="pa">All parents</option><option value="pg">Parents in girls' schools</option></select>
+                <input type="text" id="wa-txt" aria-label="Message" value="کل شدید سردی کی وجہ سے اسکول 9 بجے کھلیں گے۔ — ڈپٹی کمشنر آفس مہمند" dir="rtl" class="ur" style="flex:1 1 100%">
+                <button class="btn pri" type="submit">Send on WhatsApp</button>
+              </form>
+              <div id="wa-bcs" style="margin-top:10px"></div>
+            </div>
+            <div class="card">
+              <h2>Message log, today</h2>
+              <div class="scroll"><table>
+                <thead><tr><th>Time</th><th>To</th><th>Message</th><th>Status</th></tr></thead>
+                <tbody id="wa-log"></tbody>
+              </table></div>
+            </div>
+          </div>
+          <div class="stackg">
+            <div class="card">
+              <h2>Parents can also ask</h2>
+              <p class="hint">Try it as Bilal's father. Replies come from the app's own data, and a reason sent here is saved against the absence for the teacher and principal.</p>
+              <div class="wchat">
+                <div class="wch"><span class="av">S</span><div><b>Mohmand SchoolSync ✓</b><span>Official account</span></div></div>
+                <div class="wcb" id="wa-chat"></div>
+                <div class="wqr" id="wa-qr"></div>
+                <form class="wcin" id="wa-in"><input type="text" id="wa-msg" placeholder="Type a message" aria-label="Type a message"><button type="submit" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M3 20l18-8L3 4v6l12 2-12 2z"/></svg></button></form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SETUP -->
+      <div class="mod" id="m-setup">
+        <h1>Users and limits</h1>
+        <p class="sub">The DC office decides who can see what, and when the system raises an alert.</p>
+        <div class="row2">
+          <div class="card">
+            <h2>Users</h2>
+            <p class="hint">Each user sees only their own area: AC their tehsil, DEO their schools, principal their school, parent their own children.</p>
+            <div class="scroll"><table>
+              <thead><tr><th>Role</th><th>Sees</th><th class="num">Users</th></tr></thead>
+              <tbody id="users"></tbody>
+            </table></div>
+            <form class="form" id="u-add">
+              <input type="text" id="u-name" placeholder="Name" aria-label="Name" required>
+              <select id="u-role" aria-label="Role"><option>AC</option><option>DEO</option><option>SDEO</option><option>ADEO</option><option>Principal</option></select>
+              <select id="u-area" aria-label="Area"></select>
+              <button class="btn pri" type="submit">Add user</button>
+            </form>
+            <div id="u-new" class="list" style="margin-top:10px"></div>
+          </div>
+          <div class="card">
+            <h2>Alert limits</h2>
+            <p class="hint">Changing a limit updates every alert, colour and score at once.</p>
+            <form id="lim-form">
+              <div class="lims">
+                <label for="l-stu">Student attendance below (%) is red</label><input type="number" id="l-stu" min="30" max="95">
+                <label for="l-rep">School days without a report before red</label><input type="number" id="l-rep" min="1" max="10">
+                <label for="l-tea">Teacher absent days in a row before alert</label><input type="number" id="l-tea" min="1" max="10">
+                <label for="l-drop">Child absent days in a row: dropout risk</label><input type="number" id="l-drop" min="2" max="15">
+                <label for="l-g">Score for green (good)</label><input type="number" id="l-g" min="40" max="95">
+                <label for="l-y">Score for yellow (watch)</label><input type="number" id="l-y" min="20" max="90">
+                <label for="l-meet">Days without a PTC meeting before alert</label><input type="number" id="l-meet" min="15" max="120">
+              </div>
+              <button class="btn pri" type="submit">Save limits</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRINCIPAL ============ -->
+<style>
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.seg button{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 14px;min-height:42px;font-weight:500;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.psub{display:none}.psub.on{display:block}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.tiles div{background:var(--soft);border-radius:12px;padding:10px 12px}
+.tiles b{display:block;font-size:22px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+.tiles span{font-size:12.5px;color:var(--mute)}
+.prog{display:flex;align-items:center;gap:12px;margin:4px 0 12px}
+.prog .track{flex:1;height:12px}
+.prog b{font-size:18px;white-space:nowrap}
+.st.done{background:color-mix(in srgb,var(--green) 8%,var(--panel));border-color:color-mix(in srgb,var(--green) 35%,transparent)}
+.st.left{opacity:.55}
+.st.left .n1{text-decoration:line-through}
+.st.bad{border-color:color-mix(in srgb,var(--red) 55%,transparent)}
+.ed{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}
+.ed input{flex:1 1 170px}
+.form{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;margin-top:10px}
+.form > *{flex:1 1 150px}
+.form .btn{flex:0 0 auto}
+.banner{border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:13.5px;background:color-mix(in srgb,var(--amber) 12%,var(--panel));border:1px solid color-mix(in srgb,var(--amber) 40%,transparent)}
+.banner.ok{background:color-mix(in srgb,var(--green) 10%,var(--panel));border-color:color-mix(in srgb,var(--green) 40%,transparent)}
+.checks{display:grid;gap:4px;font-size:13px;margin:0 0 12px}
+.staffb{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12.5px;background:var(--panel);min-height:34px}
+.staffb.p{border-color:color-mix(in srgb,var(--green) 50%,transparent);color:var(--green)}
+.staffb.a{border-color:color-mix(in srgb,var(--red) 50%,transparent);color:var(--red)}
+.sw{width:46px;height:26px;border-radius:13px;background:var(--grey);border:0;position:relative;padding:0;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s}
+.sw[aria-checked=true]{background:var(--green)}
+.sw[aria-checked=true]::after{left:23px}
+.tgl{display:flex;align-items:center;gap:10px;font-size:13.5px}
+.dmc{border:2px solid var(--navy);border-radius:12px;padding:14px;background:var(--panel)}
+.dmc h3{margin:0;font-size:16px}
+.ledger td,.ledger th{font-size:13px}
+</style>
+<section class="view" id="v-principal">
+  <h1>GPS Halimzai No. 1</h1>
+  <p class="sub">Principal view · EMIS 734001 · Halimzai tehsil · <span id="p-date"></span></p>
+  <div class="seg" role="group" aria-label="Principal sections">
+    <button data-ps="today" aria-pressed="true">Today</button>
+    <button data-ps="ptc" aria-pressed="false">PTC fund</button>
+    <button data-ps="students" aria-pressed="false">Students and iEMIS</button>
+    <button data-ps="results" aria-pressed="false">Results (DMC)</button>
+    <button data-ps="track" aria-pressed="false">Student tracking</button>
+    <button data-ps="wa" aria-pressed="false">WhatsApp</button>
+  </div>
+
+  <div class="psub on" id="ps-today">
+    <div class="row2">
+      <div class="stackg">
+        <div class="card">
+          <h2>Today at school</h2>
+          <p class="hint">Student and staff attendance come from the app itself. Tap a staff member to correct, for example leave.</p>
+          <div class="tiles" id="p-today"></div>
+          <div class="hint" style="margin:0 0 6px">Classes that sent attendance</div>
+          <div class="chips" id="p-classes" style="margin-bottom:12px"></div>
+          <div class="hint" style="margin:0 0 6px" id="staff-l">Staff check-in from their phones (BAS record added where the school has a machine)</div>
+          <div class="chips" id="p-staff"></div>
+        </div>
+        <div class="card">
+          <h2>Absent today</h2>
+          <p class="hint">Filled in by itself as each teacher saves attendance. The WhatsApp status shows whether the parent has been told.</p>
+          <div class="list" id="p-abs" style="margin-bottom:16px"></div>
+          <h2>Dropout risk</h2>
+          <p class="hint">Children absent 5 school days in a row. Same alert goes to the DEO dashboard.</p>
+          <div class="list" id="p-drop"></div>
+        </div>
+      </div>
+      <div class="stackg">
+        <div class="card"><h2>Notices from DC office</h2><div class="list" id="p-notices" style="margin-top:8px"></div></div>
+        <div class="card"><h2>Parent access requests</h2><div class="list" id="p-req" style="margin-top:8px"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="psub" id="ps-ptc">
+    <div class="tiles" id="pt-tiles"></div>
+    <div class="row2">
+      <div class="stackg">
+        <div class="card">
+          <h2>Expenses this month</h2>
+          <p class="hint">Every expense needs a receipt photo. Missing receipts block the monthly report.</p>
+          <div class="scroll"><table class="ledger">
+            <thead><tr><th>Date</th><th>Head</th><th>Item</th><th class="num">PKR</th><th>Receipt</th></tr></thead>
+            <tbody id="pt-ledger"></tbody>
+          </table></div>
+          <form class="form" id="pt-add">
+            <select id="pt-head" aria-label="Head"></select>
+            <input type="text" id="pt-item" placeholder="What was bought or paid for" aria-label="Item" required>
+            <input type="number" id="pt-amt" placeholder="Amount PKR" aria-label="Amount in PKR" min="1" required>
+            <label class="btn" style="display:flex;align-items:center;gap:6px;flex:0 0 auto">Receipt photo<input type="file" id="pt-file" accept="image/*" hidden></label>
+            <button class="btn pri" type="submit">Add expense</button>
+          </form>
+          <div class="err" id="pt-err"></div>
+        </div>
+        <div class="card">
+          <h2>Balance by head</h2>
+          <p class="hint">Heads and their limits can be set by the DEO office to match the department's PTC rules.</p>
+          <div class="scroll"><table class="ledger">
+            <thead><tr><th>Head</th><th class="num">Opening</th><th class="num">Received</th><th class="num">Spent</th><th class="num">Closing</th></tr></thead>
+            <tbody id="pt-heads"></tbody>
+          </table></div>
+        </div>
+      </div>
+      <div class="stackg">
+        <div class="card">
+          <h2>Monthly PTC report</h2>
+          <div id="pt-report"></div>
+        </div>
+        <div class="card">
+          <h2>PTC meetings</h2>
+          <div class="list" id="pt-meet" style="margin-top:8px"></div>
+          <form class="form" id="pt-mform">
+            <input type="date" id="pt-mdate" aria-label="Meeting date" required>
+            <input type="number" id="pt-mpres" min="1" max="7" placeholder="Present (of 7)" aria-label="Members present out of 7" required>
+            <input type="text" id="pt-mdec" placeholder="Decision taken" aria-label="Decision taken" required>
+            <button class="btn" type="submit">Record meeting</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="psub" id="ps-students">
+    <div class="row2">
+      <div class="card">
+        <h2>Class 5 register</h2>
+        <p class="hint">The register lives in the app. To save typing it started from the old iEMIS list (optional import, last updated 2022). Confirm each child, mark who left, add who is missing, then add B-Form and a parent's number.</p>
+        <div id="p-count"></div>
+        <div class="prog"><div class="track"><i id="p-bar"></i></div><b id="p-pct"></b></div>
+        <div class="list" id="p-list"></div>
+        <form class="form" id="p-add">
+          <input type="text" id="p-name" placeholder="New student name" aria-label="New student name" required>
+          <input type="text" id="p-father" placeholder="Father's name" aria-label="Father's name" required>
+          <button class="btn" type="submit">Add student</button>
+        </form>
+      </div>
+      <div class="stackg">
+        <div class="card">
+          <h2>Checks the app runs</h2>
+          <div class="checks" id="p-checks" style="margin-top:8px"></div>
+          <button class="btn dark" id="p-file">Make iEMIS file</button>
+          <p class="hint" style="margin:8px 0 0">Optional: one button makes an update file for iEMIS, so the department's record improves too. The exact columns follow the format the department gives.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="psub" id="ps-track">
+    <div class="row2">
+      <div class="stackg">
+        <div class="card">
+          <h2>Last year's Class 5: where are they now</h2>
+          <p class="hint">Found in Class 6 of any school in the district by B-Form. Follow up the ones not found.</p>
+          <div class="tiles" id="pk-tiles"></div>
+          <div class="list" id="pk-list"></div>
+        </div>
+      </div>
+      <div class="stackg">
+        <div class="card">
+          <h2>At dropout risk now</h2>
+          <p class="hint">Absent 5 school days in a row. Record each contact with the family.</p>
+          <div class="list" id="pk-risk"></div>
+        </div>
+        <div class="card">
+          <h2>Left school this year</h2>
+          <div class="list" id="pk-left" style="margin-top:8px"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="psub" id="ps-wa">
+    <div class="row2">
+      <div class="stackg">
+        <div class="card">
+          <h2>Automatic messages for this school</h2>
+          <p class="hint">They go out by themselves from the school's account. The principal decides which ones run.</p>
+          <div class="list" id="pw-rules"></div>
+        </div>
+        <div class="card">
+          <h2>Send a message</h2>
+          <form class="form" id="pw-form" style="margin-top:0">
+            <select id="pw-to" aria-label="Send to"><option value="tea">All teachers (7)</option><option value="one">One teacher</option><option value="par">All parents of the school</option><option value="c5">Parents of Class 5</option></select>
+            <select id="pw-one" aria-label="Teacher"></select>
+            <input type="text" id="pw-txt" class="ur" dir="rtl" aria-label="Message" value="آج دوپہر 1 بجے تمام اساتذہ کی میٹنگ ہے۔" style="flex:1 1 100%">
+            <button class="btn pri" type="submit">Send on WhatsApp</button>
+          </form>
+          <div class="chips" id="pw-tpl" style="margin-top:8px"></div>
+        </div>
+      </div>
+      <div class="stackg">
+        <div class="card">
+          <h2>Messages today</h2>
+          <div class="list" id="pw-log" style="margin-top:8px"></div>
+        </div>
+        <div class="card">
+          <h2>Replies from parents</h2>
+          <div class="list" id="pw-in" style="margin-top:8px"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="psub" id="ps-results">
+    <div class="row2">
+      <div class="card">
+        <h2>Results by class</h2>
+        <p class="hint">Teachers enter marks in their app. The principal checks and publishes; parents see it the same day.</p>
+        <div class="list" id="r-list"></div>
+      </div>
+      <div class="dmc" id="r-dmc"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PHONES ============ -->
+<style>
+.pview{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:start}
+.phone{width:370px;max-width:100%;height:740px;border-radius:44px;background:#0B0F1A;padding:12px;box-shadow:0 20px 50px rgba(15,23,42,.25)}
+.screen{height:100%;border-radius:34px;background:var(--panel);overflow:hidden;display:flex;flex-direction:column;position:relative}
+.sbar{display:flex;justify-content:space-between;align-items:center;padding:10px 22px 6px;font-size:12.5px;font-weight:600}
+.sbar .net{display:flex;gap:6px;align-items:center}
+.ahead{background:var(--navy);color:#fff;padding:12px 16px 14px}
+.ahead .r1{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ahead .t{font-size:17px;font-weight:600}
+.ahead .s{font-size:12.5px;color:#CBD5E1}
+.lang{display:flex;background:#1E293B;border-radius:999px;padding:3px;flex:none}
+.lang button{border:0;background:none;color:#CBD5E1;border-radius:999px;padding:4px 10px;font-size:12.5px;min-height:30px}
+.lang button.on{background:var(--blue);color:#fff}
+.abody{flex:1;overflow:auto;padding:12px 14px 16px;background:var(--soft)}
+.sync{display:flex;align-items:center;gap:8px;font-size:12.5px;padding:7px 10px;border-radius:10px;margin-bottom:10px;background:color-mix(in srgb,var(--green) 12%,var(--panel));color:var(--green);font-weight:500}
+.sync.off{background:color-mix(in srgb,var(--amber) 14%,var(--panel));color:var(--amber)}
+.kid{display:flex;justify-content:space-between;align-items:center;width:100%;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:10px 12px;margin-bottom:6px;min-height:48px;text-align:start}
+.kid .nm{font-weight:500;font-size:14px}
+.kid .tg{font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--green) 14%,transparent);color:var(--green)}
+.kid.ab{border-color:color-mix(in srgb,var(--red) 45%,transparent);background:color-mix(in srgb,var(--red) 6%,var(--panel))}
+.kid.ab .tg{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
+.kid:disabled{cursor:default}
+.afoot{padding:10px 14px;border-top:1px solid var(--line);background:var(--panel)}
+.afoot .btn{width:100%;min-height:46px;font-size:15px}
+.bnav{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);background:var(--panel)}
+.bnav button{border:0;background:none;padding:8px 0 10px;font-size:12.5px;color:var(--mute);min-height:52px;display:grid;justify-items:center;gap:2px}
+.bnav button.on{color:var(--blue);font-weight:600}
+.lock{border-radius:12px;padding:10px 12px;margin-bottom:10px;background:var(--tint);font-size:13px}
+.lock b{display:block;font-size:14px}
+.msg{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);margin-bottom:6px}
+.wa{background:#25D366;border:0;color:#fff;border-radius:10px;padding:7px 12px;font-size:13px;font-weight:600;min-height:38px;white-space:nowrap}
+.wa.done{background:var(--soft);color:var(--green)}
+.sheet{position:absolute;inset:auto 0 0 0;background:#EFE7DE;border-radius:24px 24px 0 0;padding:14px;transform:translateY(105%);transition:transform .3s;max-height:80%;overflow:auto;color:#111;z-index:3}
+.sheet.on{transform:none}
+.sheet .who{font-size:13px;font-weight:600;margin-bottom:10px;color:#075E54}
+.bub{background:#DCF8C6;border-radius:12px 12px 2px 12px;padding:10px 12px;font-size:16px;line-height:1.9;margin-inline-start:auto;max-width:92%;direction:rtl}
+.voice{display:flex;align-items:center;gap:10px;background:#DCF8C6;border-radius:12px;padding:8px 12px;margin:6px 0 0 auto;max-width:92%;font-size:13px}
+.voice .pl{width:32px;height:32px;border-radius:50%;background:#075E54;display:grid;place-items:center;border:0;flex:none}
+.wave{flex:1;display:flex;gap:2px;align-items:center;height:24px}
+.wave i{flex:1;background:#4A7C59;border-radius:2px;opacity:.6}
+.wave.play i{animation:w .9s ease-in-out infinite alternate}
+@keyframes w{to{transform:scaleY(.35)}}
+.pcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.pcard h4{margin:0 0 8px;font-size:14px}
+.pform{display:grid;gap:8px}
+.pform select,.pform input{width:100%}
+.mk{display:grid;grid-template-columns:minmax(0,1fr) 76px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.mk input{text-align:center;padding:6px;min-height:38px}
+.side h2{font-size:18px;margin:0 0 6px}
+.steps{margin:0;padding-inline-start:20px;display:grid;gap:10px}
+.steps li::marker{color:var(--blue);font-weight:700}
+.steps b{font-weight:600}
+.alertp{background:var(--red);color:#fff;border-radius:14px;padding:12px;margin-bottom:10px}
+.alertp b{display:block;font-size:15px}
+.cal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.cal span{aspect-ratio:1;border-radius:8px;display:grid;place-items:center;font-size:12px;font-weight:500;background:color-mix(in srgb,var(--green) 16%,transparent);color:var(--green)}
+.cal span.a{background:var(--red);color:#fff}
+.cal span.f{background:var(--soft);color:var(--mute)}
+.big{font-size:28px;font-weight:600;letter-spacing:-.02em}
+.marks{display:grid;gap:6px}
+.marks div{display:grid;grid-template-columns:90px minmax(0,1fr) 34px;gap:8px;align-items:center;font-size:13px}
+.hw{font-size:13px;padding:8px 0;border-top:1px solid var(--line)}
+.hw:first-of-type{border-top:0}
+@media(max-width:760px){.pview{grid-template-columns:minmax(0,1fr)}.phone{margin:0 auto;height:700px}}
+</style>
+<section class="view" id="v-teacher">
+  <div class="pview">
+    <div class="phone"><div class="screen" id="t-screen"></div></div>
+    <div class="side">
+      <h1>Teacher app</h1>
+      <p class="sub">PST Sajid, Class 5 teacher at GPS Halimzai No. 1.</p>
+      <ol class="steps">
+        <li><b>Teacher's own check-in.</b> On the Home screen the teacher taps Check in. The app checks the phone is at the school; from home it refuses. No machine needed. Leave is requested in the app and goes to the principal.</li>
+        <li><b>Student attendance, two ways.</b> Tap the absent names, or keep the paper register as before and take a photo of today's page. The app reads the column, and any mark it cannot read is shown for the teacher to set.</li>
+        <li><b>Save locks it.</b> A time receipt is made, with the register photo kept as proof. Only the principal can change it later.</li>
+        <li><b>No network? It still works.</b> Check-in and attendance are kept on the phone and send themselves when the network returns.</li>
+        <li><b>Parents informed automatically.</b> The moment attendance is saved, the parent of every absent child gets a WhatsApp in Urdu with a Pashto voice note; ticks show sent, delivered and read. A parent without WhatsApp gets an SMS.</li>
+        <li><b>WhatsApp tab.</b> The teacher can turn the automatic absent message on or off, send a ready message to all parents of the class or to one parent, and read parents' replies.</li>
+        <li><b>Homework and marks</b> from the bottom tabs; Urdu or English from the top switch.</li>
+      </ol>
+      <p class="hint" style="margin:12px 0 0">In this demo the register reading is simulated: try "Use sample register photo", or upload any photo.</p>
+      <div style="display:grid;gap:8px;margin:12px 0">
+        <div class="tgl" style="padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);width:fit-content"><button class="sw" id="net" role="switch" aria-checked="true" aria-label="Phone network"></button><span id="net-l">Phone network on</span></div>
+        <div class="tgl" style="padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);width:fit-content"><button class="sw" id="loc" role="switch" aria-checked="true" aria-label="Teacher's phone location"></button><span id="loc-l">Teacher's phone is at school</span></div>
+      </div>
+      <button class="btn" id="t-reset">Reset this demo</button>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-parent">
+  <div class="pview">
+    <div class="phone"><div class="screen" id="pa-screen"></div></div>
+    <div class="side">
+      <h1>Parent app</h1>
+      <p class="sub">Sher Ali, father of Bilal (Class 5) and Ayesha (Class 3). Both children in one app.</p>
+      <ol class="steps">
+        <li><b>Today first.</b> A red alert the morning the child is absent, with a button to tell the school the reason. Green when the child is at school.</li>
+        <li><b>Attendance.</b> The month as a calendar, every absent day with its reason, and month-by-month attendance.</li>
+        <li><b>Results.</b> Marks by subject beside the class average, grade, teacher's remark, the weakest subject, and progress from one exam to the next.</li>
+        <li><b>Homework</b> as soon as the teacher sends it; the parent can tick it done.</li>
+        <li><b>WhatsApp settings.</b> The parent chooses which alerts come on WhatsApp, and can chat with the school's WhatsApp to ask for attendance, results or homework.</li>
+        <li><b>Two children?</b> Switch at the top of the phone. Urdu or English from the top switch.</li>
+        <li><b>Pashto voice note</b> for parents who cannot read; <b>SMS</b> for parents without a smartphone.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+
+</main>
+
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="d-name"><div class="dpanel" id="dpanel"></div></div>
+<div class="modal" id="m-file" role="dialog" aria-modal="true" aria-labelledby="m-file-t"><div class="mbox">
+  <h2 id="m-file-t" style="margin:0 0 4px">iEMIS update file · Class 5</h2>
+  <p class="hint">Optional. Saved as a file in the real app. Here you can copy it.</p>
+  <pre id="m-csv"></pre>
+  <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" id="m-copy">Copy</button><button class="btn pri" data-close>Close</button></div>
+</div></div>
+<div id="toast" role="status" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;display:none;z-index:60;max-width:90vw"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let seed=20261207;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const ri=(a,b)=>Math.floor(a+rnd()*(b-a+1));
+const now=new Date();
+const pad=n=>String(n).padStart(2,'0');
+const hhmm=d=>pad(d.getHours())+':'+pad(d.getMinutes());
+const dayStr=now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const shortDate=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+const daysAgo=n=>{const d=new Date(now);d.setDate(d.getDate()-n);return d};
+const fmt=v=>Math.round(v).toLocaleString('en-PK');
+const lakh=v=>v>=1e7?(v/1e7).toFixed(2)+' crore':v>=1e5?(v/1e5).toFixed(1)+' lakh':fmt(v);
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+const avg=(arr,f)=>arr.length?Math.round(arr.reduce((t,x)=>t+f(x),0)/arr.length):0;
+const toast=t=>{const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display='none',2800)};
+
+/* ---------- district data ---------- */
+const TEH=['Halimzai','Upper Mohmand','Ambar Utmankhel','Pindiali','Prang Ghar','Safi','Yakaghund'];
+const TYPES=[['GPS','Primary','Boys'],['GGPS','Primary','Girls'],['GMS','Middle','Boys'],['GGMS','Middle','Girls'],['GHS','High','Boys'],['GGHS','High','Girls']];
+const HEADS=['Classroom consumables','Minor repair','Washroom and water','Furniture','Electricity and gas'];
+const bias={Halimzai:8,'Upper Mohmand':-6,'Ambar Utmankhel':0,Pindiali:2,'Prang Ghar':-2,Safi:-10,Yakaghund:4};
+const schools=[];
+TEH.forEach((t,ti)=>{for(let i=0;i<12;i++){
+  const ty=TYPES[i%6],b=bias[t];
+  const recv=(ty[1]==='Primary'?ri(60,140):ty[1]==='Middle'?ri(120,220):ri(200,400))*1000;
+  const sp=ri(30,78)/100;
+  const w=HEADS.map(()=>.4+rnd());const ws=w.reduce((a,x)=>a+x,0);
+  schools.push({id:schools.length,name:`${ty[0]} ${t} No. ${Math.floor(i/6)+1}`,teh:t,lvl:ty[1],gen:ty[2],emis:734000+ti*100+i+1,
+    enrol:ty[1]==='Primary'?ri(60,190):ty[1]==='Middle'?ri(120,320):ri(220,520),teachers:ty[1]==='Primary'?ri(2,6):ty[1]==='Middle'?ri(6,10):ri(10,18),
+    last:rnd()<.92?0:ri(2,4),stu:Math.min(97,ri(62,94)+b),tea:Math.min(100,ri(74,98)+Math.round(b/2)),res:Math.min(92,ri(44,82)+b),data:ri(35,100),
+    teaAbs:rnd()<.035?ri(3,5):0,streaks:rnd()<.1?[ri(5,8)]:[],noBAS:rnd()<.15,noData:false,
+    ptc:rnd()<.93,rcpt:rnd()<.92?100:ri(55,90),meet:rnd()<.95?ri(6,45):ri(62,95),recv,spent:Math.round(recv*sp/100)*100,split:w.map(x=>x/ws)});
+}});
+const S0=schools[0];Object.assign(S0,{last:0,stu:88,tea:86,ptc:true,teaAbs:0,rcpt:100,meet:9,streaks:[6,5],noBAS:false});
+schools[15].noData=true;schools[63].noData=true;
+schools[66].stu=51;schools[67].last=3;schools[70].tea=58;schools[30].stu=56;
+schools[40].spent=Math.round(schools[40].recv*.08/100)*100;schools[52].spent=Math.round(schools[52].recv*.1/100)*100;
+schools[45].rcpt=60;schools[22].ptc=false;schools[58].meet=88;
+
+/* principals */
+let sd3=4242;const p3=()=>(sd3=sd3*16807%2147483647)/2147483647;
+const PNM={Boys:['Gul Muhammad','Fazal Rabi','Abdul Qadir','Sher Zaman','Noor Rahman','Muhammad Ayaz','Hazrat Wali','Said Akbar','Zahid Khan','Rahmat Ali'],Girls:['Shaheen Akhtar','Nasreen Bibi','Rubina Kausar','Farida Begum','Sajida Parveen','Kalsoom Bibi','Tahira Bano','Gulnaz','Shamim Akhtar','Zubaida Bibi']};
+schools.forEach(s=>{const r=p3(),nm=PNM[s.gen][Math.floor(p3()*10)];
+  s.prin={n:nm,st:s.noData?'nc':r<.86?'p':r<.93?'leave':r<.96?'abs':'nc',t:'07:'+pad(40+Math.floor(p3()*20))};});
+S0.prin={n:'Gul Muhammad',st:'p',t:'07:52'};
+const PST={p:['Present','okc'],leave:['On leave · acting: senior teacher','amb'],abs:['Absent, no leave','miss'],nc:['Not checked in by 9:00','miss']};
+
+const CFG={stu:60,rep:2,tea:3,drop:5,g:70,y:50,meet:60};
+let alerts=[];
+const ptcPts=s=>(s.ptc?4:0)+(s.rcpt===100?3:s.rcpt>=80?1:0)+(s.meet<=CFG.meet?3:0);
+const repPts=s=>s.last===0?20:s.last===1?14:s.last<CFG.rep?10:s.last<=3?6:0;
+const compute=()=>{
+  schools.forEach(s=>{
+    if(s.noData){s.score=null;s.st='n';return}
+    s.score=Math.round(repPts(s)+s.stu*.25+s.tea*.25+s.res*.2+ptcPts(s));
+    s.st=s.score>=CFG.g?'g':s.score>=CFG.y?'y':'r';
+    if(s.last>=CFG.rep||s.stu<CFG.stu)s.st='r';
+    else if(s.st==='g'&&(s.teaAbs>=CFG.tea||s.prin.st==='abs'))s.st='y';
+  });
+  const old=new Map(alerts.map(a=>[a.key,a.sent]));
+  alerts=[];
+  const add=(s,k,c,w,d)=>{const key=s.id+'|'+c+'|'+w;alerts.push({s,k,c,w,d,key,sent:old.get(key)||null})};
+  schools.forEach(s=>{
+    if(s.noData){add(s,'r','att','No data received yet','School has never sent attendance. Principal may need training or a phone.');return}
+    if(s.last>=CFG.rep)add(s,'r','att',`No attendance for ${s.last} days`,`Last report ${s.last} school days ago.`);
+    if(s.stu<CFG.stu)add(s,'r','att',`Student attendance ${s.stu}%`,`Below the ${CFG.stu}% limit set by the DC office.`);
+    if(s.prin.st==='abs')add(s,'r','prin','Principal absent without leave',`${s.prin.n} has not checked in and has no approved leave.`);
+    if(s.prin.st==='nc')add(s,'y','prin','Principal not checked in by 9:00',`${s.prin.n}. School may be running without its head.`);
+    if(s.teaAbs>=CFG.tea)add(s,'r','tea',`Teacher absent ${s.teaAbs} days in a row`,'No check-in since '+shortDate(daysAgo(s.teaAbs))+'.');
+    const dr=s.streaks.filter(x=>x>=CFG.drop);
+    if(dr.length)add(s,'y','drop',`${dr.length} ${dr.length>1?'children':'child'} absent ${Math.min(...dr)}+ days in a row`,'Dropout risk. Principal and DEO informed.');
+    if(!s.ptc)add(s,'y','ptc','PTC report not received','Monthly PTC report is due on the 10th.');
+    if(s.rcpt<100)add(s,'y','ptc',`PTC: ${Math.max(1,Math.round((100-s.rcpt)/10))} expenses without a receipt`,`${s.rcpt}% of this year's expenses have a receipt photo.`);
+    if(s.meet>CFG.meet)add(s,'y','ptc',`No PTC meeting for ${s.meet} days`,`Limit is ${CFG.meet} days.`);
+    if(s.spent/s.recv<.15)add(s,'y','ptc',`PTC: ${100-pct(s.spent,s.recv)}% of funds unspent`,`PKR ${fmt(s.recv-s.spent)} lying unused this year.`);
+  });
+  alerts.sort((a,b)=>a.k===b.k?TEH.indexOf(a.s.teh)-TEH.indexOf(b.s.teh):a.k==='r'?-1:1);
+};
+
+/* ---------- student tracking data ---------- */
+let sd2=777;const q=()=>(sd2=sd2*16807%2147483647)/2147483647;const qi=(a,b)=>Math.floor(a+q()*(b-a+1));
+const GN=['Ayesha','Fatima','Zainab','Maryam','Khadija','Hafsa','Sana','Rabia','Amina','Shazia','Nadia','Gul Bano','Rukhsana','Saima','Naila','Bushra','Farzana','Shabana','Laiba','Iqra'];
+const BN=['Hamid','Sohail','Asif','Fahad','Imran','Kashif','Naveed','Shoaib','Waheed','Adil','Arif','Faisal','Haroon','Javed'];
+const FN=['Gul Rahman','Sher Ali','Shah Wali','Fazal Haq','Abdul Wahid','Noor Muhammad','Muhammad Jan','Zar Wali','Haji Akbar','Amir Khan','Taj Muhammad','Said Rahman','Malak Din','Habib Khan','Wali Khan','Sardar Ali'];
+const tb={Halimzai:10,'Upper Mohmand':-12,'Ambar Utmankhel':-4,Pindiali:0,'Prang Ghar':-6,Safi:-14,Yakaghund:2};
+const NCS=[['none','Not contacted yet'],['visit','Home visit planned'],['back','Back in school'],['priv','Private school or other district'],['stop','Not continuing']];
+const REASONS=['Married or engaged','Household duties','School too far','Working','Family moved','Illness','Not known'];
+const RW={Girls:[5,5,4,0,2,1,2],Boys:[0,1,2,5,3,1,2]};
+const pickW=w=>{let t=w.reduce((a,b)=>a+b,0)*q();for(let i=0;i<w.length;i++){t-=w[i];if(t<0)return i}return w.length-1};
+const NC=[],LEFT=[];
+schools.forEach(s=>{
+  const g=s.gen==='Girls',names=g?GN:BN;
+  const nl=s===S0?0:qi(0,g?5:3);
+  for(let k=0;k<nl;k++){const cl=s.lvl==='Primary'?[1,2,3,4,5][pickW([1,1,2,3,4])]:s.lvl==='Middle'?[6,7,8][pickW([2,3,3])]:[9,10][pickW([3,2])];LEFT.push({s,g:s.gen,cl,r:pickW(RW[s.gen]),n:names[qi(0,names.length-1)]})}
+  if(s.lvl==='Primary'){s.p5=s===S0?16:qi(12,28);const rate=s===S0?81:Math.min(95,Math.max(15,(g?46:80)+tb[s.teh]+qi(-6,6)));s.c6=Math.round(s.p5*rate/100);
+    for(let k=0;k<s.p5-s.c6;k++)NC.push({id:NC.length,n:names[qi(0,names.length-1)],f:FN[qi(0,FN.length-1)],s,g:s.gen,km:g?qi(4,16):qi(2,9),st:s===S0?'none':['none','none','none','visit','visit','back','priv','stop'][qi(0,7)]})}
+  else{s.p5=0;s.c6=0}
+});
+LEFT.push({s:S0,g:'Boys',cl:4,r:4,n:'Rahim',f:'Wali Khan',fu:'Enrolled in Peshawar, told by family'},{s:S0,g:'Boys',cl:5,r:3,n:'Usman Gul',f:'Sardar Ali',fu:'Home visit done; works in a shop'});
+
+/* ---------- who is signed in + filters ---------- */
+const ROLES=[['dc','DC Mohmand'],...TEH.map(t=>['ac:'+t,'AC '+t]),['deof','DEO Female'],['deom','DEO Male']];
+const F={role:'dc',teh:'',lvl:'',gen:''};
+const roleTeh=()=>F.role.startsWith('ac:')?F.role.slice(3):'';
+const roleGen=()=>F.role==='deof'?'Girls':F.role==='deom'?'Boys':'';
+const inScope=s=>{const rt=roleTeh(),rg=roleGen();return (!rt||s.teh===rt)&&(!rg||s.gen===rg)&&(!F.teh||s.teh===F.teh)&&(!F.lvl||s.lvl===F.lvl)&&(!F.gen||s.gen===F.gen)};
+const roleName=()=>ROLES.find(r=>r[0]===F.role)[1];
+const scopeName=()=>{const p=[roleName()];const t=F.teh||roleTeh();if(t&&!roleTeh())p.push(t);if(F.lvl)p.push(F.lvl);if(F.gen&&!roleGen())p.push(F.gen.toLowerCase()+"' schools");return p.join(' · ')};
+$('#f-role').innerHTML=ROLES.map(r=>`<option value="${esc(r[0])}">${esc(r[1])}</option>`).join('');
+const syncFilters=()=>{const rt=roleTeh(),rg=roleGen();
+  $('#f-teh').innerHTML='<option value="">All tehsils</option>'+TEH.map(t=>`<option${(rt||F.teh)===t?' selected':''}>${esc(t)}</option>`).join('');
+  $('#f-teh').disabled=!!rt;$('#f-gen').value=rg||F.gen;$('#f-gen').disabled=!!rg;$('#f-lvl').value=F.lvl;$('#f-role').value=F.role;
+  $('#who').innerHTML=`Signed in as<b>${esc(roleName())}</b>`;};
+$('#f-role').addEventListener('change',e=>{F.role=e.target.value;F.teh='';F.gen='';syncFilters();renderPortal();toast('Signed in as '+roleName()+': only their schools are shown')});
+$('#f-teh').addEventListener('change',e=>{F.teh=e.target.value;renderPortal()});
+$('#f-lvl').addEventListener('change',e=>{F.lvl=e.target.value;renderPortal()});
+$('#f-gen').addEventListener('change',e=>{F.gen=e.target.value;renderPortal()});
+$('#f-reset').addEventListener('click',()=>{F.teh='';F.lvl='';F.gen='';syncFilters();renderPortal()});
+
+/* ---------- shared helpers ---------- */
+const col={g:'var(--green)',y:'var(--amber)',r:'var(--red)',n:'var(--grey)'};
+const absToday=s=>s.noData?0:Math.min(s.teachers,Math.round(s.teachers*(1-s.tea/100))+(s.teaAbs>=CFG.tea?1:0));
+const trRate=(sc,gen)=>{const ps=sc.filter(s=>s.gen===gen&&s.lvl==='Primary');const p=ps.reduce((t,s)=>t+s.p5,0);const c=ps.reduce((t,s)=>t+s.c6,0)+NC.filter(n=>n.g===gen&&n.st==='back'&&ps.includes(n.s)).length;return p?pct(c,p):null};
+const risks=sc=>sc.reduce((t,s)=>t+s.streaks.filter(x=>x>=CFG.drop).length,0);
+const kpiHTML=(K,hi)=>K.map((k,i)=>`<div class="kpi${i===hi?' hi':''}"><div class="l">${k[0]}</div><div class="v">${k[1]}</div><div class="c">${k[2]}</div></div>`).join('');
+const alertHTML=list=>list.length?list.map(a=>`<div class="al"><i class="dot ${a.k}"></i><div><div class="w">${esc(a.w)}${a.c==='ptc'?'<span class="tag">PTC</span>':a.c==='prin'?'<span class="tag">Principal</span>':''}</div><div class="s">${esc(a.s.name)} · ${esc(a.s.teh)}</div><div class="s">${esc(a.d)}</div></div><div class="act">${a.sent?`<span class="sent">Notice sent ${a.sent}</span>`:`<button class="btn sm" data-notice="${esc(a.key)}">Send notice</button>`}<button class="btn sm" data-open="${a.s.id}">Open school</button></div></div>`).join(''):'<p class="hint" style="margin:0">Nothing needs action here.</p>';
+const VIS={},REM={};
+const nextDay=k=>{const d=new Date(now);let n=0;while(n<k){d.setDate(d.getDate()+1);if(d.getDay()!==0)n++}return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})};
+const needVisit=sc=>sc.filter(s=>s.noData||s.st==='r'||s.teaAbs>=CFG.tea||s.prin.st==='abs'||s.streaks.some(x=>x>=CFG.drop));
+const passOf2=ss=>{const l=ss.filter(s=>s.ex.t1.pub);const n=l.reduce((t,s)=>t+s.ex.t1.n,0);return n?Math.round(l.reduce((t,s)=>t+s.ex.t1.pass*s.ex.t1.n,0)/n):null};
+const ic={wa:'<path d="M20.5 11.6a8.5 8.5 0 01-12.6 7.4L3.5 20.5l1.6-4.3A8.5 8.5 0 1120.5 11.6z"/>',res:'<path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',sch:'<path d="M3 21h18M5 21V9l7-5 7 5v12M10 21v-5h4v5"/>',tea:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/>',pri:'<circle cx="12" cy="7" r="3.5"/><path d="M5 21c.8-4 3.6-6 7-6s6.2 2 7 6"/><path d="M9 3.5l3-1.5 3 1.5"/>',tr:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',ptc:'<rect x="2.5" y="6" width="19" height="13" rx="2"/><path d="M2.5 10h19M7 15h4"/>',al:'<path d="M6 8a6 6 0 0112 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 004 0"/>'};
+const icon=k=>`<span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${ic[k]}</svg></span>`;
+
+/* ---------- OVERVIEW ---------- */
+const renderOverview=()=>{
+  const sc=schools.filter(inScope),live=sc.filter(s=>!s.noData),al=alerts.filter(a=>inScope(a.s));
+  const rep=live.filter(s=>s.last===0).length,act=sc.filter(s=>s.st==='r'||s.st==='n').length;
+  $('#ov-title').textContent=`${rep} of ${sc.length} schools reported today · ${act} need action`;
+  $('#ov-sub').textContent=`${scopeName()} · ${dayStr} · last sync ${hhmm(now)}`;
+  const c={g:0,y:0,r:0,n:0};sc.forEach(s=>c[s.st]++);
+  const T=live.reduce((t,s)=>t+s.teachers,0),A=live.reduce((t,s)=>t+absToday(s),0),long=live.filter(s=>s.teaAbs>=CFG.tea).length;
+  const pp=sc.filter(s=>s.prin.st==='p').length,pl=sc.filter(s=>s.prin.st==='leave').length,pa=sc.length-pp-pl;
+  const gR=trRate(sc,'Girls'),bR=trRate(sc,'Boys');
+  const R=sc.reduce((t,s)=>t+s.recv,0),Sp=sc.reduce((t,s)=>t+s.spent,0),late=sc.filter(s=>!s.ptc||s.noData).length,pn=new Set(al.filter(a=>a.c==='ptc').map(a=>a.s.id)).size;
+  const open=al.filter(a=>!a.sent).length,planned=Object.keys(VIS).filter(id=>inScope(schools[id])).length;
+  const card=(h,k,t,big,lines,extra='')=>`<a class="oc" href="#${h}">${''}<div class="oh">${icon(k)}${t}</div><div class="big">${big}</div>${extra}${lines.map(l=>`<div class="ln">${l}</div>`).join('')}<span class="go">Open ${t.toLowerCase()} →</span></a>`;
+  $('#ov-cards').innerHTML=[
+    card('schools','sch','Schools',`${rep}<small> / ${sc.length} reported today</small>`,[`${c.g} good · ${c.y} watch · ${c.r} act now${c.n?` · ${c.n} no data`:''}`],`<div class="sbar2">${['g','y','r','n'].map(k=>c[k]?`<span style="width:${c[k]/sc.length*100}%;background:${col[k]}"></span>`:'').join('')}</div>`),
+    card('staff','tea','Teachers',`${pct(T-A,T)}%<small> present today</small>`,[`${fmt(T-A)} of ${fmt(T)} checked in · ${A} absent`,`${long} ${long===1?'school has':'schools have'} a teacher absent ${CFG.tea}+ days`]),
+    card('staff','pri','Principals',`${pp}<small> / ${sc.length} at school</small>`,[`${pl} on leave with acting principal`,`<span class="${pa?'miss':''}">${pa} not at school, no leave</span>`]),
+    card('tracking','tr','Student tracking',gR!=null&&bR!=null?`${gR}%<small> girls · ${bR}% boys</small>`:`${gR??bR}%<small> went on</small>`,['went on from Class 5 to Class 6',`${risks(sc)} at dropout risk now · ${LEFT.filter(l=>inScope(l.s)).length} left this year`]),
+    (()=>{const pub=sc.filter(s=>s.ex.t1.pub),P=passOf2(sc);const ws=SUBS.map((n,i)=>[n,avg(pub,s=>s.ex.t1.sub[i])]).sort((a,b)=>a[1]-b[1])[0];return card('results','res','Results',P==null?'–':`${P}%<small> passed Term 1</small>`,[`${pub.length} of ${sc.length} schools published`,pub.length?`Weakest subject: ${ws[0]} (${ws[1]}%)`:'No results published yet'])})(),
+    card('ptc','ptc','PTC funds',`${pct(Sp,R)}%<small> of PKR ${lakh(R)} spent</small>`,[`${late} ${late===1?'report':'reports'} late this month`,`${pn} ${pn===1?'school needs':'schools need'} attention`]),
+    (()=>{const c=waCounts(),tot=Object.keys(c).reduce((t,k)=>t+(WA.on[k]?c[k]:0),0)+WA.bc.reduce((t,b)=>t+b.n,0);return card('whatsapp','wa','WhatsApp',`${fmt(tot)}<small> messages today</small>`,['Sent automatically · 81% read',`${fmt(Math.round(c.absent*.19))} replies from parents`])})(),
+    card('alerts','al','Alerts and visits',`${open}<small> open alerts</small>`,[`${al.filter(a=>a.k==='r'&&!a.sent).length} red · ${needVisit(sc).length} schools to visit`,`${planned} ${planned===1?'visit':'visits'} planned`]),
+  ].join('');
+  $('#ov-alerts').innerHTML=alertHTML(al.filter(a=>a.k==='r'&&!a.sent).slice(0,5));
+  const nb=sc.filter(s=>!s.noBAS).length;
+  $('#ov-srcs').innerHTML=`<div class="src"><i class="dot g"></i><span><b>In the app:</b> student register, student attendance, teacher and principal check-in, PTC ledger, results.</span></div><div class="src"><i class="dot n"></i><span><b>Optional link, iEMIS:</b> old lists imported once (1 Dec); app makes an update file for iEMIS.</span></div><div class="src"><i class="dot n"></i><span><b>Optional link, BAS:</b> machine records added for ${nb} schools as a cross-check.</span></div>`;
+};
+
+/* ---------- SCHOOLS ---------- */
+let scAll=false;
+const renderSchools=()=>{
+  const sc=schools.filter(inScope),live=sc.filter(s=>!s.noData);
+  const rep=live.filter(s=>s.last===0).length;
+  $('#sc-title').textContent=`Schools: ${rep} of ${sc.length} reported today`;
+  $('#sc-sub').textContent=`${scopeName()} · ${dayStr}`;
+  $('#lg-g').textContent=`Good (${CFG.g}+)`;$('#lg-y').textContent=`Watch (${CFG.y} to ${CFG.g-1})`;$('#lg-r').textContent=`Act now (below ${CFG.y})`;
+  $('#sc-kpis').innerHTML=kpiHTML([['Reported today',`${rep}<small> / ${sc.length}</small>`,'Student attendance received'],['Student attendance',avg(live,s=>s.stu)+'%','Today'],['Average score',avg(live,s=>s.score),'Out of 100'],['Student register complete',avg(sc,s=>s.data)+'%','B-Form and parent numbers']]);
+  const tehs=TEH.filter(t=>sc.some(s=>s.teh===t));
+  $('#zones').innerHTML=tehs.map(t=>{const ss=sc.filter(s=>s.teh===t),lv=ss.filter(s=>!s.noData);
+    return `<div class="zone"><div class="zh"><button class="btn sm" data-t="${esc(t)}" style="font-weight:600">${esc(t)}</button><span>avg ${avg(lv,s=>s.score)} · ${ss.length} schools</span></div><div class="dots">${ss.map(s=>`<button class="sd" style="background:${col[s.st]}" data-open="${s.id}" title="${esc(s.name)}: ${s.score??'no data'}" aria-label="${esc(s.name)}"></button>`).join('')}</div></div>`}).join('');
+  const qv=$('#sc-q').value.trim().toLowerCase();
+  let ss=sc.filter(s=>!qv||s.name.toLowerCase().includes(qv)||String(s.emis).includes(qv));ss.sort((a,b)=>(b.score??-1)-(a.score??-1));
+  const tot=ss.length;if(!scAll)ss=ss.slice(0,12);let n=0;
+  $('#rank').innerHTML=ss.length?ss.map(s=>`<tr data-open="${s.id}"><td class="num">${s.score==null?'–':++n}</td><td><span class="pill"><i class="dot ${s.st}"></i>${esc(s.name)}</span></td><td class="hide-s">${esc(s.teh)}</td><td class="num">${s.noData?'–':s.stu+'%'}</td><td class="num">${s.noData?'–':s.tea+'%'}</td><td class="hide-s"><span class="${PST[s.prin.st][1]}">${s.prin.st==='p'?'Present':s.prin.st==='leave'?'On leave':'Not at school'}</span></td><td class="num"><b>${s.score??'No data'}</b></td></tr>`).join(''):'<tr><td colspan="7" style="color:var(--mute)">No school matches these filters.</td></tr>';
+  $('#sc-more').textContent=scAll?'Show top 12':`Show all ${tot} schools`;$('#sc-more').style.display=tot>12?'':'none';
+};
+$('#zones').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b||roleTeh())return;F.teh=F.teh===b.dataset.t?'':b.dataset.t;syncFilters();renderPortal()});
+$('#sc-q').addEventListener('input',renderSchools);
+$('#sc-more').addEventListener('click',()=>{scAll=!scAll;renderSchools()});
+
+/* ---------- TEACHERS AND PRINCIPALS ---------- */
+let prFil='all',prAll=false,ttAll=false;
+const renderStaff=()=>{
+  const sc=schools.filter(inScope),live=sc.filter(s=>!s.noData);
+  const T=live.reduce((t,s)=>t+s.teachers,0),A=live.reduce((t,s)=>t+absToday(s),0);
+  const pp=sc.filter(s=>s.prin.st==='p').length,pl=sc.filter(s=>s.prin.st==='leave').length,pa=sc.filter(s=>s.prin.st==='abs').length,pn=sc.filter(s=>s.prin.st==='nc').length;
+  $('#sf-title').textContent=`${pp} of ${sc.length} principals and ${pct(T-A,T)}% of teachers at school today`;
+  $('#sf-sub').textContent=`${scopeName()} · ${dayStr}`;
+  $('#sf-kpis').innerHTML=kpiHTML([['Principals at school',`${pp}<small> / ${sc.length}</small>`,`${pl} on leave with acting principal`],['Principals not at school',pa+pn,`${pa} absent without leave, ${pn} not checked in`],['Teachers present',`${fmt(T-A)}<small> / ${fmt(T)}</small>`,pct(T-A,T)+'% checked in'],['Teachers absent today',A,'Check-in missing or marked absent'],[`Absent ${CFG.tea}+ days in a row`,live.filter(s=>s.teaAbs>=CFG.tea).length,'Teachers, see list']],1);
+  const FL=[['all','All'],['out','Not at school'],['leave','On leave'],['p','Present']];
+  $('#pr-fil').innerHTML=FL.map(f=>`<button data-pf="${f[0]}" aria-pressed="${prFil===f[0]}">${f[1]}</button>`).join('');
+  const ord={abs:0,nc:1,leave:2,p:3};
+  let L=sc.filter(s=>prFil==='all'||(prFil==='out'?['abs','nc'].includes(s.prin.st):s.prin.st===prFil)).sort((a,b)=>ord[a.prin.st]-ord[b.prin.st]);
+  const tot=L.length;if(!prAll)L=L.slice(0,12);
+  $('#pr-list').innerHTML=L.length?L.map(s=>`<tr data-open="${s.id}"><td>${esc(s.name)}<div style="font-size:12.5px;color:var(--mute)">${esc(s.teh)}</div></td><td>${esc(s.prin.n)}</td><td><span class="${PST[s.prin.st][1]}">${s.prin.st==='p'?'Present · in '+s.prin.t:PST[s.prin.st][0]}</span></td></tr>`).join(''):'<tr><td colspan="3" style="color:var(--mute)">No principal in this group.</td></tr>';
+  $('#pr-more').textContent=prAll?'Show first 12':`Show all ${tot}`;$('#pr-more').style.display=tot>12?'':'none';
+  let ts=[...sc].sort((a,b)=>absToday(b)-absToday(a)||(a.noData?1:0)-(b.noData?1:0));const t2=ts.length;if(!ttAll)ts=ts.slice(0,10);
+  $('#tt-list').innerHTML=ts.map(s=>`<tr data-open="${s.id}"><td><span class="pill"><i class="dot ${s.st}"></i>${esc(s.name)}</span></td><td class="num">${s.teachers}</td><td class="num${absToday(s)?' miss':''}">${s.noData?'–':absToday(s)}</td><td class="hide-s">${s.noData?'No data':s.noBAS?'App':'App + BAS'}</td></tr>`).join('');
+  $('#tt-more').textContent=ttAll?'Show first 10':`Show all ${t2}`;$('#tt-more').style.display=t2>10?'':'none';
+  const lg=live.filter(s=>s.teaAbs>=CFG.tea);
+  $('#tt-long').innerHTML=lg.length?lg.map((s,i)=>`<div class="st"><div><div class="n1">${['PST Fazal Wahid','CT Rahila','SST Noor Ali','PST Gul Rukh','AT Sami Ullah'][i%5]} <span class="n2">· ${esc(s.name)}</span></div><div class="n2 miss">Absent ${s.teaAbs} school days in a row, no leave</div></div><div class="acts"><button class="btn sm" data-open="${s.id}">Open school</button></div></div>`).join(''):`<p class="hint" style="margin:0">No teacher absent ${CFG.tea} days in a row.</p>`;
+};
+$('#pr-fil').addEventListener('click',e=>{const b=e.target.closest('[data-pf]');if(b){prFil=b.dataset.pf;prAll=false;renderStaff()}});
+$('#pr-more').addEventListener('click',()=>{prAll=!prAll;renderStaff()});
+$('#tt-more').addEventListener('click',()=>{ttAll=!ttAll;renderStaff()});
+
+/* ---------- STUDENT TRACKING ---------- */
+let ncAll=false;
+$('#nc-st').innerHTML='<option value="">Any follow-up</option>'+NCS.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('');
+const twin=(b,p,c)=>`<div class="pb ${b}"><span class="track"><i style="width:${p}%"></i></span><span class="nw">${p}% · ${c}</span></div>`;
+const stackBar=(gv,bv,mx)=>`<span class="track" style="height:16px;border-radius:6px"><span class="split" style="width:${(gv+bv)/mx*100}%"><span style="width:${gv+bv?gv/(gv+bv)*100:0}%;background:var(--girl)"></span><span style="flex:1;background:var(--boy)"></span></span></span>`;
+const renderTracking=()=>{
+  const sc=schools.filter(inScope),prim=sc.filter(s=>s.lvl==='Primary');
+  const P5=g=>prim.filter(s=>s.gen===g).reduce((t,s)=>t+s.p5,0),C6=g=>prim.filter(s=>s.gen===g).reduce((t,s)=>t+s.c6,0)+NC.filter(n=>n.g===g&&n.st==='back'&&inScope(n.s)).length;
+  const hasG=P5('Girls')>0,hasB=P5('Boys')>0,gR=trRate(sc,'Girls'),bR=trRate(sc,'Boys');
+  $('#tr-title').textContent=!prim.length?'Student tracking: choose primary schools to see Class 5 to 6':hasG&&hasB?`Only ${gR}% of girls who passed Class 5 went on to Class 6, against ${bR}% of boys`:hasG?`${gR}% of girls who passed Class 5 went on to Class 6`:`${bR}% of boys who passed Class 5 went on to Class 6`;
+  $('#tr-sub').textContent=`${scopeName()} · session 2026-27 · ${dayStr}`;
+  const lf=LEFT.filter(l=>inScope(l.s)),rk=risks(sc),start=sc.reduce((t,s)=>t+s.enrol,0)+lf.length;
+  const K=[['Passed Class 5 last year',fmt(P5('Girls')+P5('Boys')),'In these schools'],['Went on to Class 6',fmt(C6('Girls')+C6('Boys')),pct(C6('Girls')+C6('Boys'),P5('Girls')+P5('Boys'))+'% of them']];
+  if(hasG)K.push(['Girls who went on',gR+'%',`${fmt(P5('Girls')-C6('Girls'))} girls not in Class 6`]);
+  if(hasB)K.push(['Boys who went on',bR+'%',`${fmt(P5('Boys')-C6('Boys'))} boys not in Class 6`]);
+  K.push(['Left school this year',fmt(lf.length),`${lf.filter(l=>l.g==='Girls').length} girls, ${lf.filter(l=>l.g==='Boys').length} boys`],['At dropout risk now',rk,`Absent ${CFG.drop}+ school days in a row`]);
+  $('#tr-kpis').innerHTML=kpiHTML(K,K.length-1);
+  $('#tr-trans').innerHTML=prim.length?TEH.filter(t=>prim.some(s=>s.teh===t)).map(t=>{const ps=prim.filter(s=>s.teh===t);const row=g=>{const pp=ps.filter(s=>s.gen===g);if(!pp.length)return '';const p=pp.reduce((a,s)=>a+s.p5,0),c=pp.reduce((a,s)=>a+s.c6,0)+NC.filter(n=>n.g===g&&n.st==='back'&&pp.includes(n.s)).length;return twin(g==='Boys'?'b':'gl',pct(c,p),`${c} of ${p}`)};
+    return `<div class="tr2"><span class="nm">${esc(t)}</span><div class="pair">${row('Boys')}${row('Girls')}</div></div>`}).join(''):'<p class="hint" style="margin:0">No primary schools in this filter. Set Level to All or Primary.</p>';
+  const gsel=$('#nc-gen');if(!hasG&&gsel.value==='Girls')gsel.value='Boys';if(!hasB&&gsel.value==='Boys')gsel.value='Girls';
+  const gv=gsel.value,sv=$('#nc-st').value,qq=$('#nc-q').value.trim().toLowerCase();
+  let L=NC.filter(n=>inScope(n.s)&&(!gv||n.g===gv)&&(!sv||n.st===sv)&&(!qq||n.n.toLowerCase().includes(qq)||n.s.name.toLowerCase().includes(qq)));
+  L.sort((a,b)=>(a.st==='none'?0:1)-(b.st==='none'?0:1)||b.km-a.km);const tot=L.length;if(!ncAll)L=L.slice(0,12);
+  $('#nc-list').innerHTML=L.length?L.map(n=>`<tr><td><b style="font-weight:500">${esc(n.n)}</b><div style="font-size:12.5px;color:var(--mute)">${n.g==='Girls'?'d/o':'s/o'} ${esc(n.f)}</div></td><td>${esc(n.s.name)}</td><td class="num nw">${n.km} km</td><td><select class="ncsel" data-nc="${n.id}" aria-label="Follow-up for ${esc(n.n)}">${NCS.map(x=>`<option value="${x[0]}"${x[0]===n.st?' selected':''}>${x[1]}</option>`).join('')}</select></td></tr>`).join(''):'<tr><td colspan="4" style="color:var(--mute)">No child matches these filters.</td></tr>';
+  $('#nc-more').textContent=ncAll?'Show first 12':`Show all ${tot}`;$('#nc-more').style.display=tot>12?'':'none';
+  const fr=(c,l,v,w)=>`<div class="fr ${c}"><span>${l}</span><span class="num"><b>${fmt(v)}</b></span><span class="track"><i style="width:${Math.max(.6,w)}%"></i></span></div>`;
+  $('#tr-funnel').innerHTML=fr('','Enrolled at start of the year',start,100)+fr('','Attending now',start-lf.length-rk,pct(start-lf.length-rk,start))+fr('risk',`At dropout risk now (absent ${CFG.drop}+ days)`,rk,start?rk/start*100:0)+fr('left','Left school this year',lf.length,start?lf.length/start*100:0)+`<div style="font-size:12.5px;color:var(--mute)">${start?(lf.length/start*100).toFixed(1):0}% of children left; ${pct(lf.filter(l=>l.g==='Girls').length,lf.length)}% of them girls.</div>`;
+  const rc=REASONS.map((r,i)=>[r,lf.filter(l=>l.r===i&&l.g==='Girls').length,lf.filter(l=>l.r===i&&l.g==='Boys').length]).sort((a,b)=>b[1]+b[2]-a[1]-a[2]);const mr=Math.max(1,...rc.map(x=>x[1]+x[2]));
+  $('#tr-reasons').innerHTML=rc.map(x=>`<div class="hb"><span>${x[0]}</span>${stackBar(x[1],x[2],mr)}<span class="num nw">${x[1]+x[2]}</span></div>`).join('')+'<div class="legend" style="margin-top:4px"><span><i class="dot" style="background:var(--girl)"></i>Girls</span><span><i class="dot" style="background:var(--boy)"></i>Boys</span></div>';
+  const cc=[1,2,3,4,5,6,7,8,9,10].map(c=>['Class '+c,lf.filter(l=>l.cl===c&&l.g==='Girls').length,lf.filter(l=>l.cl===c&&l.g==='Boys').length]).filter(x=>x[1]+x[2]>0);const mc=Math.max(1,...cc.map(x=>x[1]+x[2]));
+  $('#tr-class').innerHTML=cc.length?cc.map(x=>`<div class="hb"><span>${x[0]}</span>${stackBar(x[1],x[2],mc)}<span class="num nw">${x[1]+x[2]}</span></div>`).join(''):'<p class="hint" style="margin:0">No child left school in this filter.</p>';
+};
+document.addEventListener('change',e=>{const sel=e.target.closest('[data-nc]');if(sel){NC[+sel.dataset.nc].st=sel.value;renderPortal();if(typeof renderPTrack==='function')renderPTrack();toast('Follow-up saved: '+NCS.find(x=>x[0]===sel.value)[1])}});
+['#nc-gen','#nc-st'].forEach(id=>$(id).addEventListener('change',renderTracking));
+$('#nc-q').addEventListener('input',renderTracking);
+$('#nc-more').addEventListener('click',()=>{ncAll=!ncAll;renderTracking()});
+
+/* ---------- RESULTS ---------- */
+let sd4=999;const p4=()=>(sd4=sd4*16807%2147483647)/2147483647;const p4i=(a,b)=>Math.floor(a+p4()*(b-a+1));
+const SUBS=['English','Urdu','Maths','Science','Islamiat','Pashto'],SOFF=[-8,4,-11,-4,8,5];
+schools.forEach(s=>{const ex={};
+  ['t1','an'].forEach(k=>{const base=k==='an'?s.res+p4i(-2,6):s.res;const pass=Math.max(20,Math.min(98,base+p4i(2,14)));
+    const cls=(s.lvl==='Primary'?[1,2,3,4,5]:s.lvl==='Middle'?[6,7,8]:[9,10]).map(c=>[c,Math.max(15,Math.min(99,pass+p4i(-10,8)-(c===5||c===8?4:0)))]);
+    ex[k]={pass,avg:Math.max(25,Math.min(90,base)),sub:SOFF.map(o=>Math.max(20,Math.min(95,base+o+p4i(-5,5)))),cls,pub:s.noData?false:k==='an'?true:p4()<.86,pubD:p4i(1,6),n:s.enrol}});
+  s.ex=ex;});
+S0.ex.t1.pub=true;S0.ex.t1.pubD=2;
+let rsExam='t1',rsSort='low',rsAll=false;const RREM={};
+const passOf=(ss,gen)=>{const l=ss.filter(s=>(!gen||s.gen===gen)&&s.ex[rsExam].pub);const n=l.reduce((t,s)=>t+s.ex[rsExam].n,0);return n?Math.round(l.reduce((t,s)=>t+s.ex[rsExam].pass*s.ex[rsExam].n,0)/n):null};
+const renderDResults=()=>{
+  const sc=schools.filter(inScope),pub=sc.filter(s=>s.ex[rsExam].pub),E=s=>s.ex[rsExam];
+  const P=passOf(sc),G=passOf(sc,'Girls'),B=passOf(sc,'Boys');
+  const tw=TEH.filter(t=>sc.some(s=>s.teh===t)).map(t=>[t,passOf(sc.filter(s=>s.teh===t))]).filter(x=>x[1]!=null).sort((a,b)=>a[1]-b[1]);
+  const sub=SUBS.map((n,i)=>[n,avg(pub,s=>E(s).sub[i])]).sort((a,b)=>a[1]-b[1]);
+  $('#rs-title').textContent=P==null?'Results: none published yet in these schools':`${$('#rs-exam').selectedOptions[0].text}: ${P}% of students passed${tw.length>1?` · lowest in ${tw[0][0]} (${tw[0][1]}%)`:''}`;
+  $('#rs-sub').textContent=`${scopeName()} · ${dayStr}`;
+  const K=[['Results published',`${pub.length}<small> / ${sc.length}</small>`,'Schools'],['Students passed',P==null?'–':P+'%','All published schools'],['Average marks',pub.length?avg(pub,s=>E(s).avg)+'%':'–','Across all subjects']];
+  if(G!=null&&B!=null)K.push(['Girls passed',G+'%',`Boys ${B}%`]);
+  K.push(['Weakest subject',sub.length&&pub.length?sub[0][0]:'–',pub.length?`Average ${sub[0][1]}%`:''],['Schools below 50% pass',pub.filter(s=>E(s).pass<50).length,'Need academic support']);
+  $('#rs-kpis').innerHTML=kpiHTML(K,K.length-1);
+  $('#rs-teh').innerHTML=TEH.filter(t=>sc.some(s=>s.teh===t)).map(t=>{const ts=sc.filter(s=>s.teh===t);const row=g=>{const v=passOf(ts,g);if(v==null)return '';const n=ts.filter(s=>s.gen===g&&E(s).pub).reduce((a,s)=>a+E(s).n,0);return twin(g==='Boys'?'b':'gl',v,fmt(n)+' students')};
+    return `<div class="tr2"><span class="nm">${esc(t)}</span><div class="pair">${row('Boys')}${row('Girls')}</div></div>`}).join('');
+  $('#rs-subj').innerHTML=pub.length?sub.map(x=>`<div class="hb"><span>${x[0]}</span><span class="track"><i style="width:${x[1]}%;${x[1]<50?'background:var(--red)':''}"></i></span><span class="num">${x[1]}%</span></div>`).join(''):'<p class="hint" style="margin:0">No results published yet.</p>';
+  const cl=[1,2,3,4,5,6,7,8,9,10].map(c=>{const l=pub.map(s=>[E(s).cls.find(x=>x[0]===c),E(s).n]).filter(x=>x[0]);const n=l.reduce((t,x)=>t+x[1],0);return ['Class '+c,n?Math.round(l.reduce((t,x)=>t+x[0][1]*x[1],0)/n):null]}).filter(x=>x[1]!=null);
+  $('#rs-class').innerHTML=cl.map(x=>`<div class="hb"><span>${x[0]}</span><span class="track"><i style="width:${x[1]}%"></i></span><span class="num">${x[1]}%</span></div>`).join('')||'<p class="hint" style="margin:0">No results published yet.</p>';
+  const qv=$('#rs-q').value.trim().toLowerCase();
+  let L=sc.filter(s=>!qv||s.name.toLowerCase().includes(qv)||String(s.emis).includes(qv));
+  const key={low:s=>E(s).pub?E(s).pass:999,high:s=>E(s).pub?-E(s).pass:999,pub:s=>E(s).pub?1:0}[rsSort];
+  L.sort((a,b)=>key(a)-key(b));const tot=L.length;if(!rsAll)L=L.slice(0,12);
+  const ws=s=>SUBS[E(s).sub.indexOf(Math.min(...E(s).sub))];
+  $('#rs-list').innerHTML=L.map(s=>E(s).pub?`<tr data-open="${s.id}"><td><span class="pill"><i class="dot ${E(s).pass>=70?'g':E(s).pass>=50?'y':'r'}"></i>${esc(s.name)}</span></td><td class="num">${E(s).pass}%</td><td class="num">${E(s).avg}%</td><td class="hide-s">${ws(s)}</td><td class="okc nw">${rsExam==='an'?'Mar 2026':E(s).pubD+' Dec'}</td></tr>`:`<tr data-open="${s.id}"><td><span class="pill"><i class="dot n"></i>${esc(s.name)}</span></td><td class="num">–</td><td class="num">–</td><td class="hide-s">–</td><td class="miss nw">Not yet</td></tr>`).join('');
+  $('#rs-more').textContent=rsAll?'Show first 12':`Show all ${tot} schools`;$('#rs-more').style.display=tot>12?'':'none';
+  const pend=sc.filter(s=>!E(s).pub);
+  $('#rs-pend').innerHTML=pend.length?pend.map(s=>`<div class="st"><div><div class="n1">${esc(s.name)}</div><div class="n2">${esc(s.teh)} · principal ${esc(s.prin.n)}</div></div><div class="acts">${RREM[s.id]?`<span class="chip ok">Reminded ${RREM[s.id]}</span>`:`<button class="btn sm" data-rrem="${s.id}">Remind</button>`}</div></div>`).join(''):'<p class="hint" style="margin:0">Every school has published.</p>';
+};
+$('#rs-exam').addEventListener('change',e=>{rsExam=e.target.value;renderDResults()});
+$('#rs-sort').addEventListener('change',e=>{rsSort=e.target.value;renderDResults()});
+$('#rs-q').addEventListener('input',renderDResults);
+$('#rs-more').addEventListener('click',()=>{rsAll=!rsAll;renderDResults()});
+$('#rs-pend').addEventListener('click',e=>{const b=e.target.closest('[data-rrem]');if(b){RREM[b.dataset.rrem]=hhmm(new Date());renderDResults();toast('Reminder sent to the principal')}});
+
+/* ---------- PTC ---------- */
+let pSort='unspent',pAll=false;
+const renderPTC=()=>{
+  const sc=schools.filter(inScope);const R=sc.reduce((t,s)=>t+s.recv,0),Sp=sc.reduce((t,s)=>t+s.spent,0);
+  const pal=alerts.filter(a=>a.c==='ptc'&&inScope(a.s));const need=new Set(pal.map(a=>a.s.id)).size;
+  $('#ptc-title').textContent=`PTC funds: ${pct(Sp,R)}% of PKR ${lakh(R)} spent this year · ${need} ${need===1?'school needs':'schools need'} attention`;
+  $('#ptc-sub').textContent=`${scopeName()} · financial year from July · ${dayStr}`;
+  $('#ptc-kpis').innerHTML=kpiHTML([['Received this year','<small>PKR</small> '+lakh(R),sc.length+' schools'],['Spent','<small>PKR</small> '+lakh(Sp),pct(Sp,R)+'% of received'],['Balance in school accounts','<small>PKR</small> '+lakh(R-Sp),'Not yet spent'],['Reports on time',pct(sc.filter(s=>s.ptc&&!s.noData).length,sc.length)+'%','This month'],['Expenses with receipt',avg(sc,s=>s.rcpt)+'%','Receipt photo attached'],['PTC meeting in limit',pct(sc.filter(s=>s.meet<=CFG.meet).length,sc.length)+'%',`Met in last ${CFG.meet} days`]],0);
+  const hs=HEADS.map((h,i)=>[h,sc.reduce((t,s)=>t+s.spent*s.split[i],0)]).sort((a,b)=>b[1]-a[1]);const mx=hs[0][1]||1;
+  $('#ptc-heads').innerHTML=hs.map(h=>`<div class="hb"><span>${h[0]}</span><span class="track"><i style="width:${h[1]/mx*100}%"></i></span><span class="num nw">${lakh(h[1])}</span></div>`).join('');
+  $('#ptc-teh').innerHTML=TEH.filter(t=>sc.some(s=>s.teh===t)).map(t=>{const ss=sc.filter(s=>s.teh===t);const r=ss.reduce((a,s)=>a+s.recv,0),p=ss.reduce((a,s)=>a+s.spent,0);
+    return `<tr><td>${esc(t)}</td><td class="num nw">${lakh(r)}</td><td class="num">${pct(p,r)}%</td><td class="num">${pct(ss.filter(s=>s.ptc&&!s.noData).length,ss.length)}%</td><td class="num">${avg(ss,s=>s.rcpt)}%</td></tr>`}).join('');
+  const qv=$('#pf-q').value.trim().toLowerCase();
+  let ss=sc.filter(s=>!qv||s.name.toLowerCase().includes(qv)||String(s.emis).includes(qv));
+  const key={unspent:s=>s.spent/s.recv,rcpt:s=>s.rcpt,late:s=>s.ptc?1:0,meet:s=>-s.meet}[pSort];
+  ss.sort((a,b)=>key(a)-key(b));const tot=ss.length;if(!pAll)ss=ss.slice(0,12);
+  $('#ptc-list').innerHTML=ss.map(s=>`<tr data-open="${s.id}"><td>${esc(s.name)}</td><td class="num nw">${fmt(s.recv)}</td><td class="num">${pct(s.spent,s.recv)}%</td><td class="num${s.rcpt<100?' miss':''}">${s.rcpt}%</td><td>${s.ptc&&!s.noData?'<span class="okc">On time</span>':'<span class="miss">Not received</span>'}</td><td class="num hide-s${s.meet>CFG.meet?' miss':''}">${s.meet} days</td></tr>`).join('');
+  $('#pmore').textContent=pAll?'Show first 12':`Show all ${tot} schools`;$('#pmore').style.display=tot>12?'':'none';
+  $('#ptc-alerts').innerHTML=alertHTML(pal);
+};
+$('#pf-sort').addEventListener('change',e=>{pSort=e.target.value;renderPTC()});
+$('#pf-q').addEventListener('input',renderPTC);
+$('#pmore').addEventListener('click',()=>{pAll=!pAll;renderPTC()});
+
+/* ---------- ALERTS AND VISITS ---------- */
+let aFil='all';
+const FIL=[['all','All'],['att','Attendance'],['prin','Principals'],['tea','Teachers'],['drop','Dropout'],['ptc','PTC']];
+const renderAlerts=()=>{
+  const sc=schools.filter(inScope),al=alerts.filter(a=>inScope(a.s)),vis=needVisit(sc);
+  $('#al-title').textContent=`${al.filter(a=>!a.sent).length} open alerts · ${vis.length} schools to visit`;
+  $('#al-sub').textContent=`${scopeName()} · ${dayStr}`;
+  $('#afil').innerHTML=FIL.map(f=>`<button data-f="${f[0]}" aria-pressed="${aFil===f[0]}">${f[1]} ${f[0]==='all'?al.length:al.filter(a=>a.c===f[0]).length}</button>`).join('');
+  $('#alerts').innerHTML=alertHTML(al.filter(a=>aFil==='all'||a.c===aFil));
+  const why=s=>[s.noData?'No data sent':null,s.last>=CFG.rep?`No attendance ${s.last} days`:null,s.stu<CFG.stu?`Students ${s.stu}%`:null,s.prin.st==='abs'?'Principal absent':null,s.teaAbs>=CFG.tea?`Teacher absent ${s.teaAbs} days`:null,s.streaks.some(x=>x>=CFG.drop)?'Child at dropout risk':null,!s.ptc?'PTC report late':null].filter(Boolean);
+  $('#vis-list').innerHTML=vis.length?vis.map(s=>{const v=VIS[s.id];return `<div class="st vis"><div><div class="n1">${esc(s.name)} <span class="n2">· ${esc(s.teh)}</span></div><div class="chips" style="margin-top:4px">${why(s).map(w=>`<span class="chip no">${esc(w)}</span>`).join('')}</div>${v?`<div class="n2 okc" style="margin-top:4px">Visit planned ${v.d} · ${esc(v.w)}</div>`:''}</div><div class="acts">${v?`<button class="btn sm" data-open="${s.id}">Open school</button>`:`<select class="ncsel" id="vw-${s.id}" aria-label="Who visits"><option>AC ${esc(s.teh)}</option><option>SDEO ${esc(s.teh)}</option><option>ADEO</option></select><button class="btn sm pri" data-plan="${s.id}">Plan visit</button>`}</div></div>`}).join(''):'<p class="hint" style="margin:0">No school needs a visit right now.</p>';
+  const live=sc.filter(s=>!s.noData);
+  const W=[['ptc',`${sc.filter(s=>!s.ptc).length} schools have not sent the PTC report`],['reg',`${sc.filter(s=>s.data<60).length} schools have student registers under 60% complete`],['fu',`${NC.filter(n=>inScope(n.s)&&n.st==='none').length} children after Class 5 not yet contacted`],['ci',`${live.filter(s=>absToday(s)>0).length} schools have a teacher not checked in today`]];
+  $('#wait-list').innerHTML=W.map(w=>`<div class="st"><div class="n1">${w[1]}</div><div class="acts">${REM[w[0]]?`<span class="chip ok">Reminder sent ${REM[w[0]]}</span>`:`<button class="btn sm" data-rem="${w[0]}">Remind all</button>`}</div></div>`).join('');
+};
+$('#afil').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){aFil=b.dataset.f;renderAlerts()}});
+$('#vis-list').addEventListener('click',e=>{const b=e.target.closest('[data-plan]');if(!b)return;const id=+b.dataset.plan;VIS[id]={w:$('#vw-'+id).value,d:nextDay(2)};renderPortal();toast('Visit planned and sent to '+VIS[id].w)});
+$('#wait-list').addEventListener('click',e=>{const b=e.target.closest('[data-rem]');if(!b)return;REM[b.dataset.rem]=hhmm(new Date());renderAlerts();toast('Reminder sent to those principals')});
+
+/* ---------- WHATSAPP ---------- */
+const WA={on:{absent:true,drop:true,result:true,hw:true,tchk:true,prin:true,ptc:true},log:[],bc:[],chat:[],
+  addLog(x){this.log.unshift({t:hhmm(new Date()),at:x.st==='sent'?Date.now():null,...x});if(MOD==='whatsapp')renderWA()}};
+const WRULES=[
+  ['absent','Child absent today','When a teacher saves attendance','Parent of each absent child',()=>waText(1)],
+  ['drop','Absent several days in a row',()=>`When a child is absent ${CFG.drop} school days in a row`,'Parent and principal',()=>`السلام علیکم۔ آپ کا بچہ وقاص ${CFG.drop} دن سے اسکول نہیں آیا۔ براہ کرم اسکول آئیں یا اس پیغام کا جواب دیں۔ — گورنمنٹ پرائمری اسکول حلیم زئی نمبر 1`],
+  ['result','Result published','When the principal publishes results','Parents of that class',()=>'بلال کا پہلی ٹرم کا نتیجہ جاری ہو گیا ہے: 76 فیصد، گریڈ A۔ تفصیل کے لیے 2 لکھ کر بھیجیں۔'],
+  ['hw','Homework given','When a teacher sends homework','Parents of that class',()=>'آج کا ہوم ورک (جماعت پنجم): ریاضی صفحہ 42، سوال 1 سے 5۔ کل تک۔'],
+  ['tchk','Teacher not checked in','At 8:30 if a teacher has not checked in','Principal',()=>'پی ایس ٹی جمیل نے صبح 8:30 تک حاضری نہیں لگائی اور کوئی چھٹی منظور نہیں۔'],
+  ['prin','Principal not at school','At 9:00 if a principal has not checked in','SDEO and AC of the tehsil',()=>'جی جی ایم ایس حلیم زئی نمبر 2 کی پرنسپل آج اسکول میں موجود نہیں، کوئی منظور شدہ چھٹی نہیں۔'],
+  ['ptc','PTC report due','On the 7th, to schools that have not sent it','Principal',()=>'دسمبر کی پی ٹی سی رپورٹ 10 تاریخ تک بھیجنا ضروری ہے۔ 2 اخراجات کی رسید باقی ہے۔']];
+const waCounts=()=>{const sc=schools.filter(inScope),live=sc.filter(s=>!s.noData);
+  const abs=live.reduce((t,s)=>t+Math.round(s.enrol*(1-s.stu/100)),0),drop=risks(sc)+sc.length,res=Math.round(sc.reduce((t,s)=>t+s.enrol,0)*.08),hw=Math.round(sc.reduce((t,s)=>t+s.enrol,0)*.15),tchk=live.filter(s=>absToday(s)>0).length,prin=sc.filter(s=>['abs','nc'].includes(s.prin.st)).length,ptc=sc.filter(s=>!s.ptc).length;
+  return {absent:abs,drop,result:res,hw,tchk,prin,ptc}};
+let waPrev=null;
+const renderWA=()=>{
+  const c=waCounts(),tot=Object.keys(c).reduce((t,k)=>t+(WA.on[k]?c[k]:0),0)+WA.bc.reduce((t,b)=>t+b.n,0);
+  const rep=Math.round(c.absent*.19),rsn=Math.round(rep*.82);
+  $('#wa-title').textContent=`WhatsApp: ${fmt(tot)} messages sent today · 96% delivered · 81% read`;
+  $('#wa-sub').textContent=`${scopeName()} · ${dayStr}`;
+  $('#wa-kpis').innerHTML=kpiHTML([['Sent today',fmt(tot),'All automatic messages'],['Delivered','96%','Reached the phone'],['Read','81%','Blue ticks'],['Replies from parents',fmt(rep),'Today'],['Reasons saved automatically',fmt(rsn),'From parents\' replies']],0);
+  $('#wa-rules').innerHTML=WRULES.map(r=>{const on=WA.on[r[0]],d=typeof r[2]==='function'?r[2]():r[2];return `<div class="rule${on?'':' off'}"><div><div class="rt">${r[1]}</div><div class="rd">${d} · to ${r[3]}</div></div><div class="tgl"><button class="sw" role="switch" aria-checked="${on}" aria-label="${r[1]}" data-rule="${r[0]}"></button></div>
+    <div class="rs"><span class="chip ${on?'ok':''}">${on?fmt(c[r[0]])+' sent today':'Off'}</span>${on?'<span class="chip"><span class="ticks">✓✓</span> 81% read</span>':''}<button class="btn sm" data-prev="${r[0]}">${waPrev===r[0]?'Hide message':'See message'}</button></div>
+    ${waPrev===r[0]?`<div class="wbub ur" style="grid-column:1/-1">${esc(r[4]())}${r[0]==='absent'||r[0]==='drop'?'<div style="direction:ltr;font-size:12px;color:#4A7C59;margin-top:4px">+ Pashto voice note 0:12</div>':''}</div>`:''}</div>`}).join('');
+  $('#wa-bcs').innerHTML=WA.bc.map(b=>`<div class="st"><div><div class="n1 ur" dir="rtl">${esc(b.txt)}</div><div class="n2">To ${b.who} · ${fmt(b.n)} phones · ${b.t}</div></div><span class="chip ${b.st==='read'?'ok':''}">${b.st==='sending'?'Sending…':b.st==='delivered'?'<span style="color:var(--mute)">✓✓</span> Delivered':'<span class="ticks">✓✓</span> Read by '+b.rd+'%'}</span></div>`).join('');
+  const base=[['07:46','Principal, GGMS Halimzai No. 2','Principal not at school','read'],['08:21','Father of Waqas · GPS Halimzai No. 1','Absent 6 days in a row','read'],['08:30','Principal, GPS Halimzai No. 1','PST Jamil not checked in','read'],['08:34','312 parents · Safi','Absent alert','delivered'],['09:02','Father of Ayesha · GGPS Prang Ghar No. 2','Result published','read'],['09:15','Mother of Hafsa → school','Reply: "Bimar hai" saved as reason','read']];
+  const rows=[...WA.log.map(l=>[l.t,l.to,l.type,l.at?stOf(l.at):l.st]),...base];
+  $('#wa-log').innerHTML=rows.slice(0,10).map(r=>`<tr><td class="nw">${r[0]}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td class="nw">${r[3]==='sent'?'<span style="color:var(--mute)">✓ Sent</span>':r[3]==='delivered'?'<span style="color:var(--mute)">✓✓ Delivered</span>':'<span class="ticks">✓✓</span> Read'}</td></tr>`).join('');
+  drawChat();
+};
+$('#wa-rules').addEventListener('click',e=>{const sw=e.target.closest('[data-rule]');if(sw){const k=sw.dataset.rule;WA.on[k]=!WA.on[k];renderWA();toast(WRULES.find(r=>r[0]===k)[1]+(WA.on[k]?': on':': off'));return}
+  const pv=e.target.closest('[data-prev]');if(pv){waPrev=waPrev===pv.dataset.prev?null:pv.dataset.prev;renderWA()}});
+$('#wa-bc').addEventListener('submit',e=>{e.preventDefault();const sc=schools.filter(inScope);const v=$('#wa-to').value;
+  const who={pr:'all principals',te:'all teachers',pa:'all parents',pg:'parents in girls\' schools'}[v];
+  const n=v==='pr'?sc.length:v==='te'?sc.reduce((t,s)=>t+s.teachers,0):v==='pa'?Math.round(sc.reduce((t,s)=>t+s.enrol,0)*.82):Math.round(sc.filter(s=>s.gen==='Girls').reduce((t,s)=>t+s.enrol,0)*.82);
+  const b={txt:$('#wa-txt').value.trim(),who,n,t:hhmm(new Date()),st:'sending',rd:0};WA.bc.unshift(b);WA.addLog({to:who[0].toUpperCase()+who.slice(1)+' ('+fmt(n)+')',type:'DC notice',st:'sent'});renderWA();toast(`Sending to ${fmt(n)} phones`);
+  setTimeout(()=>{b.st='delivered';WA.log[0].st='delivered';if(MOD==='whatsapp')renderWA()},1500);setTimeout(()=>{b.st='read';b.rd=64;WA.log[0].st='read';if(MOD==='whatsapp')renderWA()},4000)});
+/* parent chatbot */
+const QR=[['1','Attendance'],['2','Result'],['3','Homework'],['4','Talk to teacher']];
+const chatTime=()=>hhmm(new Date());
+const botSay=t=>WA.chat.push({b:1,t,at:chatTime()});
+const botReply=q=>{const x=q.trim().toLowerCase();const k=KIDS[0];
+  if(/^1|attend|حاضری|haazri|hazri/.test(x)){const d=now.getDate(),sd=schoolDays(now.getFullYear(),now.getMonth()).filter(v=>v<=d),ab=k.absDec.length+(kidAbsentToday(k)?1:0);botSay(`بلال کی اس مہینے کی حاضری:\n${sd.length-ab} دن حاضر، ${ab} دن غیر حاضر (${pct(sd.length-ab,sd.length)}%)\nآج: ${kidAbsentToday(k)?'غیر حاضر':'حاضر'}`)}
+  else if(/^2|result|نتیجہ|natija/.test(x)){const m=k.ex[0].m;botSay(`بلال · پہلی ٹرم\n${Object.entries(m).map(([s,v])=>`${SUBUR[s]}: ${v}`).join('\n')}\nکل: 76 فیصد · گریڈ A`)}
+  else if(/^3|home|ہوم/.test(x)){botSay('ہوم ورک (جماعت پنجم):\n'+HW.map(h=>`${SUBJ[h.s][1]}: ${h.ur} (${h.due?'اس ہفتے':'کل تک'})`).join('\n'))}
+  else if(/^4|teacher|استاد/.test(x)){botSay('آپ کا پیغام کلاس ٹیچر ساجد صاحب کو بھیج دیا گیا ہے۔ وہ اسکول کے وقت میں جواب دیں گے۔')}
+  else if(/bimar|beemar|بیمار|ill|sick|bukhar|بخار/.test(x)){P.reason='Ill (told on WhatsApp)';botSay('شکریہ۔ بلال کی آج کی غیر حاضری کی وجہ "بیمار" درج کر لی گئی ہے۔ اللہ صحت دے۔');toast('Reason saved: Ill. Teacher, principal and parent app updated.');WA.addLog({to:'Father of Bilal → school',type:'Reply: "bimar" saved as reason',st:'read'})}
+  else if(/shadi|wedding|شادی|travel|safar|سفر/.test(x)){P.reason='Family event (told on WhatsApp)';botSay('شکریہ۔ وجہ درج کر لی گئی ہے۔ براہ کرم کل بچے کو اسکول بھیجیں۔');toast('Reason saved. Teacher and principal can see it.')}
+  else botSay('معاف کیجیے، سمجھ نہیں آیا۔ یہ لکھیں:\n1 حاضری  2 نتیجہ  3 ہوم ورک  4 استاد سے بات\nیا غیر حاضری کی وجہ لکھیں، جیسے "بیمار ہے"');};
+const drawChat=()=>{const c=$('#wa-chat');if(!c)return;if(!WA.chat.length)WA.chat.push({b:1,at:'08:16',t:waText(1)+'\n\nجواب میں وجہ لکھیں، یا:\n1 حاضری  2 نتیجہ  3 ہوم ورک  4 استاد سے بات'});c.innerHTML=WA.chat.map(m=>`<div class="${m.b?'wb':'wu'}"><span class="${/[؀-ۿ]/.test(m.t)?'ur':''}" ${/[؀-ۿ]/.test(m.t)?'dir="rtl" style="display:block"':''}>${esc(m.t)}</span><small>${m.at}${m.b?'':' <span class="ticks">✓✓</span>'}</small></div>`).join('');c.scrollTop=c.scrollHeight;
+  $('#wa-qr').innerHTML=QR.map(q=>`<button data-q="${q[0]}">${q[0]} · ${q[1]}</button>`).join('')+'<button data-q="بیمار ہے">"Bimar hai"</button>'};
+const ask=q=>{WA.chat.push({b:0,t:q,at:chatTime()});drawChat();setTimeout(()=>{botReply(q);drawChat()},600)};
+$('#wa-qr').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b)ask(b.dataset.q)});
+$('#wa-in').addEventListener('submit',e=>{e.preventDefault();const v=$('#wa-msg').value.trim();if(v){$('#wa-msg').value='';ask(v)}});
+
+/* ---------- USERS AND LIMITS ---------- */
+const LIM=[['l-stu','stu'],['l-rep','rep'],['l-tea','tea'],['l-drop','drop'],['l-g','g'],['l-y','y'],['l-meet','meet']];
+const NEWU=[];
+const renderSetup=()=>{
+  LIM.forEach(([id,k])=>$('#'+id).value=CFG[k]);
+  const T=schools.reduce((t,s)=>t+s.teachers,0);
+  $('#users').innerHTML=[['DC and ADC','Whole district, every page',2],['AC','Own tehsil',7],['DEO Female and DEO Male','Girls\' or boys\' schools',2],['SDEO and ADEO','Schools in their area',14],['Principal','Own school, and the principal app',schools.length],['Teacher','Own classes, in the teacher app',T],['Parent','Own children only, after the principal approves',4210]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="num">${fmt(r[2])}</td></tr>`).join('');
+  $('#u-area').innerHTML=['Whole district',...TEH].map(t=>`<option>${esc(t)}</option>`).join('');
+  $('#u-new').innerHTML=NEWU.map(u=>`<div class="st"><div><div class="n1">${esc(u.n)}</div><div class="n2">${esc(u.r)} · ${esc(u.a)} · login sent by SMS</div></div><span class="chip ok">Added ${u.t}</span></div>`).join('');
+};
+$('#u-add').addEventListener('submit',e=>{e.preventDefault();NEWU.unshift({n:$('#u-name').value.trim(),r:$('#u-role').value,a:$('#u-area').value,t:hhmm(new Date())});$('#u-name').value='';renderSetup();toast('User added. They see only their own area.')});
+$('#lim-form').addEventListener('submit',e=>{e.preventDefault();const v={};LIM.forEach(([id,k])=>v[k]=Math.round(+$('#'+id).value));
+  if(v.y>=v.g){toast('Yellow score must be lower than green');return}
+  Object.assign(CFG,v);compute();renderPortal();if(typeof renderPrincipal==='function')renderPrincipal();toast('Limits saved. Alerts, colours and scores updated.')});
+
+/* ---------- school drawer ---------- */
+const openSchool=id=>{
+  const s=schools[id];let sd=id*31+7;const r2=()=>(sd=sd*16807%2147483647)/2147483647;
+  const days=Array.from({length:14},()=>s.noData?0:Math.max(30,Math.min(100,Math.round(s.stu-12+r2()*22))));
+  if(!s.noData)for(let i=0;i<s.last;i++)days[13-i]=0;
+  const parts=s.noData?[]:[['Daily reporting',repPts(s),20],['Student attendance',Math.round(s.stu*.25),25],['Teacher attendance',Math.round(s.tea*.25),25],['Results',Math.round(s.res*.2),20],['PTC',ptcPts(s),10]];
+  const mine=alerts.filter(a=>a.s===s);
+  const kids=s.id===0?[['Waqas',6],['Zubair',5]]:s.streaks.map((d,i)=>[['Gul Zada','Ayesha','Hamid'][i%3],d]);
+  const nc=NC.filter(n=>n.s===s);
+  $('#dpanel').innerHTML=`<button class="x" data-x aria-label="Close">×</button><div class="pill" style="margin-bottom:6px"><i class="dot ${s.st}"></i>${s.score==null?'No data':'Score '+s.score+' / 100'}</div><h3 id="d-name">${esc(s.name)}</h3><div style="font-size:13px;color:var(--mute)">EMIS ${s.emis} · ${esc(s.teh)} · ${s.lvl}, ${s.gen.toLowerCase()}</div>
+  <div class="meta"><div><b>${s.enrol}</b>students</div><div><b>${s.noData?'–':s.teachers-absToday(s)+' / '+s.teachers}</b>teachers today</div><div><b>${s.data}%</b>register complete</div></div>
+  <div class="chips"><span class="chip ${s.prin.st==='p'?'ok':s.prin.st==='leave'?'warn':'no'}">Principal ${esc(s.prin.n)}: ${s.prin.st==='p'?'present, in '+s.prin.t:PST[s.prin.st][0].toLowerCase()}</span></div>
+  ${parts.length?`<h4>How the score is made</h4><div class="brk">${parts.map(p=>`<div class="row"><span>${p[0]}</span><span class="track"><i style="width:${p[1]/p[2]*100}%"></i></span><span class="num nw">${p[1]} / ${p[2]}</span></div>`).join('')}</div>
+  <h4>Student attendance, last 14 school days</h4><div class="spark">${days.map(d=>`<i class="${d?'':'miss'}" style="height:${d||100}%" title="${d?d+'%':'not reported'}"></i>`).join('')}</div><div style="font-size:12.5px;color:var(--mute)">Grey: no report that day.</div>`:'<p>No data has been received from this school.</p>'}
+  <h4>Student tracking</h4><div class="chips">${s.lvl==='Primary'?`<span class="chip">${s.c6+nc.filter(n=>n.st==='back').length} of ${s.p5} went on to Class 6</span><span class="chip ${nc.some(n=>n.st==='none')?'no':'ok'}">${nc.filter(n=>n.st==='none').length} not yet contacted</span>`:''}<span class="chip">${LEFT.filter(l=>l.s===s).length} left this year</span>${kids.filter(k=>k[1]>=CFG.drop).map(k=>`<span class="chip no">${k[0]} absent ${k[1]} days</span>`).join('')}</div>
+  <h4>Results, Term 1</h4>${s.ex.t1.pub?`<div class="meta" style="margin-top:0"><div><b>${s.ex.t1.pass}%</b>passed</div><div><b>${s.ex.t1.avg}%</b>average</div><div><b>${SUBS[s.ex.t1.sub.indexOf(Math.min(...s.ex.t1.sub))]}</b>weakest</div></div>`:'<div class="chips"><span class="chip no">Not published yet</span></div>'}
+  <h4>PTC account this year</h4><div class="meta" style="margin-top:0"><div><b>${lakh(s.recv)}</b>received</div><div><b>${pct(s.spent,s.recv)}%</b>spent</div><div><b>${s.rcpt}%</b>with receipt</div></div>
+  <div class="chips"><span class="chip ${s.ptc?'ok':'no'}">Report: ${s.ptc?'on time':'not received'}</span><span class="chip ${s.meet<=CFG.meet?'ok':'no'}">Last PTC meeting ${s.meet} days ago</span></div>
+  ${mine.length?`<h4>Alerts</h4>${mine.map(a=>`<div class="pill" style="display:flex;margin-bottom:6px"><i class="dot ${a.k}"></i>${esc(a.w)}</div>`).join('')}`:''}
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><button class="btn pri" data-seek="${s.id}">Ask for written report</button><button class="btn" data-x>Close</button></div>`;
+  $('#drawer').classList.add('on');$('#dpanel .x').focus();
+};
+document.addEventListener('click',e=>{
+  if(e.target.closest('#drawer'))return;
+  const o=e.target.closest('[data-open]');if(o){openSchool(+o.dataset.open);return}
+  const nb=e.target.closest('[data-notice]');if(nb){const a=alerts.find(x=>x.key===nb.dataset.notice);if(a){a.sent=hhmm(new Date());renderPortal();toast('Notice sent to the principal of '+a.s.name)}}
+});
+$('#drawer').addEventListener('click',e=>{if(e.target.id==='drawer'||e.target.closest('[data-x]'))$('#drawer').classList.remove('on');const sk=e.target.closest('[data-seek]');if(sk){toast('Written report requested from '+schools[+sk.dataset.seek].name);$('#drawer').classList.remove('on')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#drawer').classList.remove('on');document.querySelectorAll('.modal.on').forEach(m=>m.classList.remove('on'))}});
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-close]'))m.classList.remove('on')}));
+
+/* ---------- portal render ---------- */
+const MODS={overview:renderOverview,schools:renderSchools,staff:renderStaff,tracking:renderTracking,results:renderDResults,ptc:renderPTC,alerts:renderAlerts,whatsapp:renderWA,setup:renderSetup};
+let MOD='overview';
+const renderPortal=()=>{MODS[MOD]();const n=alerts.filter(a=>inScope(a.s)&&a.k==='r'&&!a.sent).length;$('#nav-al').textContent=n||'';$('#nav-al').style.display=n?'':'none'};
+
+/* ---------- principal: student tracking ---------- */
+const RISKST=['Not contacted yet','Parent called','Home visit done','Back in school'];
+const PR=[{n:'Waqas',f:'Habib Khan',d:6,st:0},{n:'Zubair',f:'Said Rahman',d:5,st:1}];
+const renderPTrack=()=>{
+  const mine=NC.filter(n=>n.s===S0),back=mine.filter(n=>n.st==='back').length;
+  $('#pk-tiles').innerHTML=`<div><b>${S0.p5}</b><span>passed Class 5 last year</span></div><div><b>${S0.c6+back}</b><span>found in Class 6</span></div><div><b class="${mine.length-back?'miss':'okc'}">${mine.length-back}</b><span>not in Class 6</span></div>`;
+  const taken=new Set(mine.map(n=>n.n));const found=['Hamid','Sohail','Asif','Fahad','Imran','Kashif','Naveed','Shoaib','Waheed','Adil','Arif','Faisal','Haroon','Javed','Tariq','Yasir'].filter(n=>!taken.has(n)).slice(0,S0.c6);
+  $('#pk-list').innerHTML=mine.map(n=>`<div class="st${n.st==='none'?' bad':''}"><div><div class="n1">${esc(n.n)} <span class="n2">s/o ${esc(n.f)}</span></div><div class="n2">Not found in any Class 6 · nearest middle school ${n.km} km</div></div><div class="acts"><select class="ncsel" data-nc="${n.id}" aria-label="Follow-up for ${esc(n.n)}">${NCS.map(x=>`<option value="${x[0]}"${x[0]===n.st?' selected':''}>${x[1]}</option>`).join('')}</select></div></div>`).join('')+
+    found.slice(0,4).map((n,i)=>`<div class="st done"><div><div class="n1">${n}</div><div class="n2">GMS Halimzai No. ${i%2+1} · Class 6 ✓</div></div></div>`).join('')+`<p class="hint" style="margin:4px 0 0">and ${found.length-4} more found in Class 6.</p>`;
+  const pr=PR.filter(k=>k.d>=CFG.drop);
+  $('#pk-risk').innerHTML=pr.length?pr.map((k,i)=>`<div class="st"><div><div class="n1">${k.n} <span class="n2">s/o ${k.f} · Class 5</span></div><div class="n2 miss">Absent ${k.d} school days in a row</div></div><div class="acts"><select class="ncsel" data-pr="${i}" aria-label="Follow-up for ${k.n}">${RISKST.map((x,j)=>`<option value="${j}"${j===k.st?' selected':''}>${x}</option>`).join('')}</select></div></div>`).join(''):`<p class="hint" style="margin:0">No child is absent ${CFG.drop} days in a row.</p>`;
+  $('#pk-left').innerHTML=LEFT.filter(l=>l.s===S0).map(l=>`<div class="st"><div><div class="n1">${esc(l.n)} <span class="n2">s/o ${esc(l.f)} · Class ${l.cl}</span></div><div class="n2">Reason: ${REASONS[l.r]} · ${esc(l.fu)}</div></div></div>`).join('');
+};
+$('#pk-risk').addEventListener('change',e=>{const s2=e.target.closest('[data-pr]');if(s2){PR[+s2.dataset.pr].st=+s2.value;toast('Follow-up saved');renderPTrack()}});
+
+/* ---------- Principal ---------- */
+$('#p-date').textContent=dayStr;
+let PS='today';
+document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('[data-ps]');if(!b)return;PS=b.dataset.ps;
+  document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.psub').forEach(x=>x.classList.toggle('on',x.id==='ps-'+PS));renderPrincipal()});
+const STAFF=[['Head Teacher','07:52'],['PST Sajid',''],['PST Noor Wali','07:58'],['PST Irfan','08:04'],['CT Hamid','07:55'],['AT Rahim Gul','08:10'],['PST Jamil','']];
+const manual=STAFF.map(s=>!!s[1]);
+const renderToday=()=>{
+  $('#p-today').innerHTML=`<div><b>88%</b><span>students present</span></div><div><b>5 / 6</b><span>classes reported</span></div><div><b>${manual.filter(Boolean).length} / 7</b><span>staff present</span></div>`;
+  $('#p-classes').innerHTML=['Nursery','Class 1','Class 2','Class 3','Class 4','Class 5'].map((c,i)=>`<span class="chip ${i===3?'no':'ok'}">${c}${i===3?' · waiting':' ✓'}</span>`).join('');
+  $('#p-staff').innerHTML=STAFF.map((t,i)=>`<button class="staffb ${manual[i]?'p':'a'}" data-sf="${i}">${t[0]} · ${manual[i]?(t[1]?'in '+t[1]:'marked present'):(t[1]?'marked absent':'not checked in')}</button>`).join('');
+  const drop=[['Waqas','Habib Khan',6],['Zubair','Said Rahman',5]].filter(k=>k[2]>=CFG.drop);
+  $('#p-drop').innerHTML=drop.length?drop.map((k,i)=>`<div class="st"><div><div class="n1">${k[0]} <span class="n2">s/o ${k[1]} · Class 5</span></div><div class="n2 miss">Absent ${k[2]} school days in a row</div></div><div class="acts"><button class="btn sm" data-call="${i}">Message parent</button></div></div>`).join(''):`<p class="hint" style="margin:0">No child is absent ${CFG.drop} days in a row.</p>`;
+};
+$('#p-staff').addEventListener('click',e=>{const b=e.target.closest('[data-sf]');if(b){const k=+b.dataset.sf;manual[k]=!manual[k];if(!manual[k]&&typeof PW!=='undefined'&&PW.on.tchk){PW.sent.unshift({to:STAFF[k][0],text:'آپ آج اسکول میں حاضر نہیں۔ اگر چھٹی پر ہیں تو ایپ میں درخواست دیں۔',t:hhmm(new Date()),at:Date.now()});WA.addLog({to:STAFF[k][0]+' · GPS Halimzai No. 1',type:'Teacher absent (reminder)',st:'sent'});toast('Marked absent. WhatsApp reminder sent to '+STAFF[k][0])}renderToday()}});
+$('#p-drop').addEventListener('click',e=>{if(e.target.closest('[data-call]'))toast('WhatsApp opens on the school phone with the message ready')});
+$('#p-notices').innerHTML=`<div class="st"><div><div class="n1">Complete student lists by 20 December</div><div class="n2">DC office · 2 Dec · all schools</div></div><span class="chip ok">Read</span></div><div class="st"><div><div class="n1">Send November PTC report with receipts</div><div class="n2">DEO (Male) · 1 Dec</div></div><span class="chip ok">Read</span></div>`;
+let reqs=[['Gul Rahman','father of Ahmad'],['Shah Wali','father of Hamza']];
+const drawReq=()=>{$('#p-req').innerHTML=reqs.length?reqs.map((r,i)=>`<div class="st"><div><div class="n1">${esc(r[0])}</div><div class="n2">${esc(r[1])} · Class 5</div></div><div class="acts"><button class="btn sm pri" data-ap="${i}">Approve</button></div></div>`).join(''):'<p class="hint" style="margin:0">No requests waiting.</p>'};
+$('#p-req').addEventListener('click',e=>{const b=e.target.closest('[data-ap]');if(b){toast('Access approved for '+reqs[+b.dataset.ap][0]);reqs.splice(+b.dataset.ap,1);drawReq()}});
+
+/* principal PTC */
+const PH=[['Classroom consumables',4200,6000],['Minor repair',12500,0],['Washroom and water',3100,2500],['Furniture',8000,0],['Electricity and gas',1800,3000]];
+const thisMonth=now.toLocaleDateString('en-GB',{month:'long'});
+const LED=[{d:daysAgo(6),h:0,i:'Chalk, markers, registers',a:1850,r:'receipt_chalk.jpg'},{d:daysAgo(5),h:2,i:'Water tank cleaning',a:1500,r:'receipt_tank.jpg'},{d:daysAgo(4),h:1,i:'Door lock, Class 3',a:950,r:''},{d:daysAgo(2),h:4,i:'Electricity bill, November',a:3400,r:'bill_nov.jpg'},{d:daysAgo(1),h:0,i:'Exam papers photocopy',a:2000,r:''}];
+const MEET=[{d:daysAgo(9),p:5,x:'Repair Class 3 door; buy chalk and registers'},{d:daysAgo(40),p:6,x:'Clean water tank before winter'}];
+let ptcSent=null;
+const spentBy=h=>LED.filter(l=>l.h===h).reduce((t,l)=>t+l.a,0);
+const renderPPTC=()=>{
+  const tot=PH.reduce((t,h,i)=>t+h[1]+h[2]-spentBy(i),0),mon=LED.reduce((t,l)=>t+l.a,0),withR=LED.filter(l=>l.r).length;
+  $('#pt-tiles').innerHTML=`<div><b>PKR ${fmt(tot)}</b><span>balance in PTC account</span></div><div><b>PKR 118,000</b><span>received this year</span></div><div><b>PKR ${fmt(mon)}</b><span>spent in ${thisMonth}</span></div><div><b class="${withR<LED.length?'miss':'okc'}">${withR} / ${LED.length}</b><span>expenses with receipt</span></div><div><b>${shortDate(MEET[0].d)}</b><span>last PTC meeting, ${MEET[0].p} of 7 members</span></div>`;
+  $('#pt-ledger').innerHTML=LED.map((l,i)=>`<tr><td class="nw">${shortDate(l.d)}</td><td>${PH[l.h][0]}</td><td>${esc(l.i)}</td><td class="num">${fmt(l.a)}</td><td>${l.r?`<span class="okc nw">✓ ${esc(l.r)}</span>`:`<label class="btn sm" style="display:inline-flex;align-items:center;color:var(--red)">Attach<input type="file" accept="image/*" hidden data-rc="${i}"></label>`}</td></tr>`).join('');
+  $('#pt-heads').innerHTML=PH.map((h,i)=>`<tr><td>${h[0]}</td><td class="num">${fmt(h[1])}</td><td class="num">${fmt(h[2])}</td><td class="num">${fmt(spentBy(i))}</td><td class="num"><b>${fmt(h[1]+h[2]-spentBy(i))}</b></td></tr>`).join('')+`<tr><td><b>Total</b></td><td class="num">${fmt(PH.reduce((t,h)=>t+h[1],0))}</td><td class="num">${fmt(PH.reduce((t,h)=>t+h[2],0))}</td><td class="num">${fmt(mon)}</td><td class="num"><b>${fmt(tot)}</b></td></tr>`;
+  $('#pt-head').innerHTML=PH.map((h,i)=>`<option value="${i}">${h[0]}</option>`).join('');
+  const miss=LED.length-withR;
+  $('#pt-report').innerHTML=ptcSent?`<div class="banner ok"><b>${thisMonth} report sent at ${ptcSent}</b><br>DEO and DC office now see it on the PTC funds page. ${LED.length} expenses, PKR ${fmt(mon)}, all with receipts.</div>`:
+    `<p class="hint">${thisMonth} · ${LED.length} expenses · PKR ${fmt(mon)} · due on the 10th</p>${miss?`<div class="banner">${miss} ${miss>1?'expenses have':'expense has'} no receipt photo. Attach ${miss>1?'them':'it'} in the table to send the report.</div>`:'<div class="banner ok">All expenses have a receipt. Ready to send.</div>'}<button class="btn pri" id="pt-send" ${miss?'disabled':''}>Send report to DEO and DC office</button>`;
+  $('#pt-meet').innerHTML=MEET.map(m=>`<div class="st"><div><div class="n1">${shortDate(m.d)} · ${m.p} of 7 members</div><div class="n2">${esc(m.x)}</div></div></div>`).join('');
+};
+$('#pt-ledger').addEventListener('change',e=>{const f=e.target.closest('[data-rc]');if(f&&f.files[0]){LED[+f.dataset.rc].r=f.files[0].name;renderPPTC();toast('Receipt attached')}});
+$('#pt-add').addEventListener('submit',e=>{e.preventDefault();const h=+$('#pt-head').value,a=Math.round(+$('#pt-amt').value),left=PH[h][1]+PH[h][2]-spentBy(h);
+  if(a>left){$('#pt-err').textContent=`Only PKR ${fmt(left)} left in "${PH[h][0]}". The app stops spending above the head's balance.`;return}
+  $('#pt-err').textContent='';const f=$('#pt-file').files[0];LED.push({d:new Date(),h,i:$('#pt-item').value.trim(),a,r:f?f.name:''});ptcSent=null;e.target.reset();renderPPTC();toast(f?'Expense added with receipt':'Expense added. Attach the receipt before sending the report.')});
+$('#pt-report').addEventListener('click',e=>{if(e.target.closest('#pt-send')){ptcSent=hhmm(new Date());S0.ptc=true;renderPPTC();toast('PTC report sent to DEO and DC office')}});
+$('#pt-mdate').value=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+$('#pt-mform').addEventListener('submit',e=>{e.preventDefault();const [y,m,d]=$('#pt-mdate').value.split('-').map(Number);MEET.unshift({d:new Date(y,m-1,d),p:Math.min(7,+$('#pt-mpres').value),x:$('#pt-mdec').value.trim()});S0.meet=0;compute();$('#pt-mpres').value='';$('#pt-mdec').value='';renderPPTC();toast('PTC meeting recorded')});
+
+/* principal students */
+const kidsEN=['Ahmad','Bilal','Hamza','Ibrahim','Junaid','Khalid','Luqman','Muhammad Ali','Noman','Omar','Qasim','Rizwan','Sajid','Tariq','Usman','Waqas','Yasir','Zubair'];
+const fath=['Gul Rahman','Sher Ali','Shah Wali','Fazal Haq','Abdul Wahid','Noor Muhammad','Muhammad Jan','Zar Wali','Haji Akbar','Amir Khan','Taj Muhammad','Said Rahman'];
+let plist=kidsEN.slice(0,12).map((n,i)=>({n,f:fath[i],bf:'',ph:'',st:i<5?'ok':''}));
+const seedBF=['15301-4421907-1','15301-5512304-3','15301-4478210-5','','15301-6620915-7'];
+seedBF.forEach((b,i)=>plist[i].bf=b);plist[0].ph='0333-9123456';plist[4].ph='0345-7781203';plist[9].bf='15301-4478210-5';
+plist.push({n:'Asad',f:'Malak Din',bf:'',ph:'',st:''});
+const DEPT=15;let editing=-1;
+const vBF=v=>/^\d{5}-\d{7}-\d$/.test(v),vPH=v=>/^03\d{2}-?\d{7}$/.test(v);
+const dupOf=i=>{const b=plist[i].bf;if(!b)return -1;return plist.findIndex((p,j)=>j!==i&&p.st!=='left'&&p.bf===b)};
+const pPct=()=>{const act=plist.filter(p=>p.st!=='left');return Math.round(act.reduce((t,p)=>t+(p.st==='ok'?2:0)+(p.bf&&vBF(p.bf)?1:0)+(p.ph?1:0),0)/(act.length*4)*100)};
+const renderStudents=()=>{
+  const act=plist.filter(p=>p.st!=='left').length;
+  $('#p-count').innerHTML=act===DEPT?`<div class="banner ok">This list has ${act} children, same as the department's record.</div>`:`<div class="banner">Department record says ${DEPT} children in Class 5; this list has ${act}. ${act<DEPT?'Add the missing children.':'Check for children who left.'}</div>`;
+  $('#p-list').innerHTML=plist.map((p,i)=>{const d=dupOf(i);const bad=d>-1;
+    const info=`${p.st==='ok'?(p.new?'New, added today':'Class 5 confirmed'):p.st==='left'?'Left school':'Imported from iEMIS, says Class 2 (2022)'} · ${p.bf?(bad?`<span class="miss">Same B-Form as ${esc(plist[d].n)}</span>`:'B-Form ✓'):'<span class="miss">B-Form missing</span>'} · ${p.ph?'Parent number ✓':'<span class="miss">Parent number missing</span>'}`;
+    const acts=p.st===''?`<button class="btn sm" data-ok="${i}">✓ Studying</button><button class="btn sm" data-left="${i}">Left</button>`:p.st==='ok'?`<button class="btn sm${(!p.bf||!p.ph||bad)?' pri':''}" data-ed="${i}">${(!p.bf||!p.ph||bad)?'Add details':'Edit'}</button><button class="btn sm" data-u="${i}">Undo</button>`:`<button class="btn sm" data-u="${i}">Undo</button>`;
+    const ed=editing===i?`<div class="ed"><input type="text" id="e-bf" placeholder="B-Form 15301-1234567-1" value="${esc(p.bf)}" aria-label="B-Form number"><input type="text" id="e-ph" placeholder="Parent mobile 03XX-XXXXXXX" value="${esc(p.ph)}" aria-label="Parent mobile number"><button class="btn sm pri" data-sv="${i}">Save</button><div class="err" id="e-err" style="width:100%"></div></div>`:'';
+    return `<div class="st ${p.st==='ok'?'done':p.st==='left'?'left':''}${bad?' bad':''}"><div><div class="n1">${esc(p.n)} <span class="n2">s/o ${esc(p.f)}</span></div><div class="n2">${info}</div></div><div class="acts">${acts}</div>${ed}</div>`}).join('');
+  const v=pPct();$('#p-pct').textContent=v+'% complete';$('#p-bar').style.width=v+'%';
+  const l=plist.filter(p=>p.st!=='left');const dups=l.filter((p,i)=>dupOf(plist.indexOf(p))>-1).length;
+  const ck=[[l.filter(p=>p.bf).every(p=>vBF(p.bf)),'Every B-Form has 13 digits in the right format'],[dups===0,dups?`${dups} children share the same B-Form`:'No B-Form used twice (checked across the district)'],[l.filter(p=>p.ph).every(p=>vPH(p.ph)),'Parent numbers are valid mobile numbers'],[l.length===DEPT,`Count matches the department (${l.length} of ${DEPT})`],[l.every(p=>p.st==='ok'),`Every child confirmed (${l.filter(p=>p.st==='ok').length} of ${l.length})`]];
+  $('#p-checks').innerHTML=ck.map(c=>`<div class="${c[0]?'okc':'miss'}">${c[0]?'✓':'✗'} ${c[1]}</div>`).join('');
+};
+$('#p-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.ok){plist[+d.ok].st='ok';editing=+d.ok}if(d.left){plist[+d.left].st='left'}if(d.u){plist[+d.u].st='';editing=-1}if(d.ed){editing=editing===+d.ed?-1:+d.ed}
+  if(d.sv){const i=+d.sv,bf=$('#e-bf').value.trim(),ph=$('#e-ph').value.trim();
+    if(bf&&!vBF(bf)){$('#e-err').textContent='B-Form must look like 15301-1234567-1 (13 digits).';return}
+    if(ph&&!vPH(ph)){$('#e-err').textContent='Mobile must look like 0333-1234567.';return}
+    const j=plist.findIndex((p,k)=>k!==i&&p.st!=='left'&&bf&&p.bf===bf);if(j>-1){$('#e-err').textContent=`This B-Form is already used for ${plist[j].n}. Check the B-Form.`;return}
+    plist[i].bf=bf;plist[i].ph=ph;editing=-1;toast('Details saved')}
+  renderStudents()});
+$('#p-add').addEventListener('submit',e=>{e.preventDefault();plist.push({n:$('#p-name').value.trim(),f:$('#p-father').value.trim(),bf:'',ph:'',st:'ok',new:true});editing=plist.length-1;e.target.reset();renderStudents();toast('Student added. Now add B-Form and parent number.')});
+$('#p-file').addEventListener('click',()=>{const rows=plist.filter(p=>p.st!=='left').map((p,i)=>[734001,'Class 5',i+1,p.n,p.f,p.bf,p.ph,p.new?'New':'Existing'].join(','));
+  $('#m-csv').textContent=['EMIS,Class,Roll,Name,Father,BForm,ParentMobile,Status',...rows].join('\n');$('#m-file').classList.add('on')});
+$('#m-copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#m-csv').textContent);toast('Copied')}catch(err){toast('Copy is not allowed here')}});
+
+/* principal results */
+const TERM={English:72,Urdu:81,Maths:64,Science:70,Islamiat:88,Pashto:79};
+const R={pub:false,pubAt:null};
+const renderResults=()=>{
+  const n=Object.keys(MK).length;
+  $('#r-list').innerHTML=[['Class 5','December test · Maths',`${n} of ${kidsEN.length} marks entered by the class teacher`,n===kidsEN.length?(R.pub?'pub':'ready'):'wait'],['Class 5','Term 1 · all subjects','Published 2 Dec','done'],['Class 4','December test · Maths','Marks not entered yet','wait']]
+    .map((r,i)=>`<div class="st"><div><div class="n1">${r[0]} · ${r[1]}</div><div class="n2">${r[2]}</div></div><div class="acts">${r[3]==='ready'?`<button class="btn sm pri" data-pub>Publish to parents</button>`:r[3]==='pub'?`<span class="chip ok">Published ${R.pubAt}</span>`:r[3]==='done'?'<span class="chip ok">Published</span>':'<span class="chip">Waiting</span>'}</div></div>`).join('')+(n<kidsEN.length?'<p class="hint" style="margin:8px 0 0">Open the Teacher app, Marks tab, and save the marks to make this ready.</p>':'');
+  const tot=Object.values(TERM).reduce((a,b)=>a+b,0),pc=Math.round(tot/6);
+  $('#r-dmc').innerHTML=`<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><h3>Result card · Term 1</h3><div class="n2" style="font-size:12.5px;color:var(--mute)">GPS Halimzai No. 1 · Class 5 · Roll 2</div></div><span class="chip ok" style="align-self:start">Published 2 Dec</span></div>
+  <p style="margin:10px 0"><b>Bilal</b> s/o Sher Ali</p><div class="scroll"><table><thead><tr><th>Subject</th><th class="num">Marks</th><th class="num">Out of</th></tr></thead><tbody>${Object.entries(TERM).map(([k,v])=>`<tr><td>${k}</td><td class="num">${v}</td><td class="num">100</td></tr>`).join('')}<tr><td><b>Total</b></td><td class="num"><b>${tot}</b></td><td class="num">600</td></tr></tbody></table></div>
+  <p style="margin:10px 0 0">Percentage <b>${pc}%</b> · Grade <b>${pc>=80?'A+':pc>=70?'A':pc>=60?'B':'C'}</b> · Attendance <b>86%</b></p>`;
+};
+$('#r-list').addEventListener('click',e=>{if(e.target.closest('[data-pub]')){R.pub=true;R.pubAt=hhmm(new Date());renderResults();toast('December test published. Parents can see it now.')}});
+const renderPrincipal=()=>{renderToday();if(typeof renderPAbs==='function')renderPAbs();renderPPTC();renderStudents();renderResults();drawReq();renderPTrack();if(typeof renderPWA==='function')renderPWA()};
+
+/* ---------- absent children: one source for every panel ---------- */
+const OTHER_ABS=[['Class 3','Gul Zada','Amin Khan'],['Class 4','Sami Ullah']];
+const absNow=()=>T&&T.saved?[...T.absent]:[];
+const waLabel=i=>{const st=waSt(i);return st==='none'?'<span class="miss">Parent not told yet</span>':st==='sms'?'<span style="color:var(--mute)">No WhatsApp · SMS sent</span>':st==='read'?'<span class="ticks">✓✓</span> Read':st==='delivered'?'<span style="color:var(--mute)">✓✓ Delivered</span>':'<span style="color:var(--mute)">✓ Sent</span>'};
+const renderPAbs=()=>{const el=$('#p-abs');if(!el)return;const a=absNow();
+  el.innerHTML=(T.saved?`<div class="st"><div><div class="n1">Class 5 · ${a.length} absent</div><div class="n2">${a.map(i=>`${kidsEN[i]} · ${waLabel(i)}`).join('<br>')||'Everyone present'}</div></div><span class="n2 nw">saved ${T.saved}</span></div>`:`<div class="st"><div><div class="n1">Class 5</div><div class="n2">${T.absent.size?`${T.absent.size} marked absent, not saved yet`:'Attendance not taken yet'}</div></div></div>`)
+  +OTHER_ABS.map(c=>`<div class="st"><div><div class="n1">${c[0]} · ${c.length-1} absent</div><div class="n2">${c.slice(1).map(n=>`${n} · <span class="ticks">✓✓</span> Read`).join('<br>')}</div></div></div>`).join('');};
+
+/* ---------- Principal: WhatsApp ---------- */
+const PW={on:{tchk:true,att:true,marks:true,absent:true,drop:true},sent:[]};
+const PWR=[['tchk','Teacher not checked in by 8:30','Reminder to the teacher, copy to me','آپ نے آج صبح 8:30 تک حاضری نہیں لگائی۔ اگر چھٹی پر ہیں تو ایپ میں درخواست دیں۔',1],
+  ['att','Class attendance not sent by 10:00','To the class teacher','جماعت سوم کی آج کی حاضری ابھی تک نہیں بھیجی گئی۔ براہ کرم ابھی لگائیں۔',1],
+  ['marks','Marks not entered before results','To the subject teacher, 2 days before','دسمبر ٹیسٹ کے نمبر جماعت چہارم کے لیے باقی ہیں۔ آخری تاریخ پرسوں ہے۔',0],
+  ['absent','Child absent today','To the parent, when attendance is saved',null,12],
+  ['drop','Child absent 5 days in a row','To the parent, copy to me','السلام علیکم۔ آپ کا بچہ وقاص 6 دن سے اسکول نہیں آیا۔ براہ کرم اسکول آئیں۔',2]];
+const PTPL=['آج دوپہر 1 بجے تمام اساتذہ کی میٹنگ ہے۔','کل سے سردیوں کا وقت: اسکول 9 بجے شروع ہوگا۔','پی ٹی سی کا اجلاس ہفتے کو صبح 10 بجے ہے۔ والدین مدعو ہیں۔'];
+let pwPrev=null;
+$('#pw-one').innerHTML=STAFF.map((t,i)=>i?`<option value="${i}">${t[0]}</option>`:'').join('');
+const renderPWA=()=>{
+  $('#pw-rules').innerHTML=PWR.map(r=>{const on=PW.on[r[0]];return `<div class="rule${on?'':' off'}" style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:12px;border:1px solid var(--line);border-radius:12px;${on?'':'opacity:.55'}"><div><div style="font-weight:600;font-size:14px">${r[1]}</div><div style="font-size:12.5px;color:var(--mute)">${r[2]}</div></div><button class="sw" role="switch" aria-checked="${on}" aria-label="${r[1]}" data-pwr="${r[0]}"></button>
+    <div style="grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;align-items:center"><span class="chip ${on?'ok':''}">${on?r[4]+' sent today':'Off'}</span><button class="btn sm" data-pwp="${r[0]}">${pwPrev===r[0]?'Hide message':'See message'}</button></div>
+    ${pwPrev===r[0]?`<div class="ur" dir="rtl" style="grid-column:1/-1;background:#DCF8C6;color:#111;border-radius:10px;padding:8px 10px;font-size:15px;line-height:1.8">${esc(r[3]||waText(1))}</div>`:''}</div>`}).join('');
+  $('#pw-one').style.display=$('#pw-to').value==='one'?'':'none';
+  $('#pw-tpl').innerHTML=PTPL.map((t,i)=>`<button type="button" class="chip ur" data-ptpl="${i}" style="cursor:pointer">${t.split('۔')[0]}</button>`).join('');
+  const base=[['07:31','PST Jamil','Teacher not checked in by 8:30 (reminder)','read'],['08:21','Father of Waqas','Absent 6 days in a row','read'],['08:26','Parents of Gul Zada, Amin Khan, Sami Ullah','Absent today (Class 3, Class 4)','read']];
+  const absRows=absNow().filter(i=>waSt(i)!=='none').map(i=>[T.saved,'Father of '+kidsEN[i]+' · Class 5',waSt(i)==='sms'?'Absent today (SMS, no WhatsApp)':'Absent today',waSt(i)==='sms'?'read':waSt(i)]);
+  $('#pw-log').innerHTML=[...PW.sent.map(m=>[m.t,m.to,m.text,stOf(m.at)]),...absRows,...base].map(r=>`<div class="st"><div><div class="n1">${esc(r[1])}</div><div class="n2 ${/[؀-ۿ]/.test(r[2])?'ur':''}" ${/[؀-ۿ]/.test(r[2])?'dir="rtl"':''}>${esc(r[2])}</div></div><span class="nw" style="font-size:12.5px">${r[0]} ${r[3]==='read'?'<span class="ticks">✓✓</span>':r[3]==='delivered'?'<span style="color:var(--mute)">✓✓</span>':'<span style="color:var(--mute)">✓</span>'}</span></div>`).join('');
+  $('#pw-in').innerHTML=[...(P.reason?[['Father of Bilal','بیمار ہے',1]]:[]),['Father of Hamza','جی ٹھیک ہے، شکریہ۔',0],['Father of Waqas','بچہ پشاور گیا ہوا ہے، اگلے ہفتے آئے گا۔',1]].map(r=>`<div class="st"><div><div class="n1">${r[0]}</div><div class="n2 ur" dir="rtl">${r[1]}</div>${r[2]?'<div class="n2 okc">✓ Saved as absence reason</div>':''}</div></div>`).join('');
+};
+$('#pw-rules').addEventListener('click',e=>{const sw=e.target.closest('[data-pwr]');if(sw){PW.on[sw.dataset.pwr]=!PW.on[sw.dataset.pwr];if(sw.dataset.pwr==='absent'){T.autoWA=PW.on.absent}renderPWA();toast('Saved for this school');return}
+  const pv=e.target.closest('[data-pwp]');if(pv){pwPrev=pwPrev===pv.dataset.pwp?null:pv.dataset.pwp;renderPWA()}});
+$('#pw-to').addEventListener('change',renderPWA);
+$('#pw-tpl').addEventListener('click',e=>{const b=e.target.closest('[data-ptpl]');if(b)$('#pw-txt').value=PTPL[+b.dataset.ptpl]});
+$('#pw-form').addEventListener('submit',e=>{e.preventDefault();const v=$('#pw-to').value,txt=$('#pw-txt').value.trim();if(!txt)return;
+  const to=v==='tea'?'All teachers (7)':v==='one'?STAFF[+$('#pw-one').value][0]:v==='par'?'All parents of the school (164)':'Parents of Class 5 (18)';
+  PW.sent.unshift({to,text:txt,t:hhmm(new Date()),at:Date.now()});renderPWA();redrawSoon(()=>{if(PS==='wa')renderPWA()});WA.addLog({to:to+' · GPS Halimzai No. 1',type:'Principal message',st:'sent'});toast('Sent on WhatsApp to '+to)});
+
+/* ---------- Teacher app ---------- */
+const kidsUR=['احمد','بلال','حمزہ','ابراہیم','جنید','خالد','لقمان','محمد علی','نعمان','عمر','قاسم','رضوان','ساجد','طارق','عثمان','وقاص','یاسر','زبیر'];
+const TX={en:{hi:'Assalam-o-Alaikum, Sajid',my:'My attendance today',notin:'Not checked in yet',atsch:'Phone is at GPS Halimzai No. 1 (40 m from the gate)',away:'Phone is 6.2 km from school',ci:'Check in',cid:'Checked in',cil:'Location matched the school. No machine needed.',ciOff:'Saved on the phone with time and location. Sends when network returns.',ciErr:'Check-in works only at school. Your phone is 6.2 km away.',co:'Check out',cod:'Checked out',lv:'Apply for leave',lvT:'Type of leave',lv1:'Casual leave',lv2:'Sick leave',lv3:'Official duty',lvD:'Days',lvR:'Reason',lvS:'Send to principal',lvSent:'Leave request sent to principal',mon:'This month',monL:'school days present, 0 late',tasks:'Today',tAtt:'Class 5 attendance',tHw:'Homework sent this week',tMk:'December test marks entered',done:'Done',notyet:'Not yet',open:'Open',
+t:'Class 5',s:'GPS Halimzai No. 1',m1:'Tap names',m2:'Photo of register',tap:'Tap a name to mark absent',p:'Present',a:'Absent',save:'Save attendance',on:'Online · synced',off:'Offline · saved on phone, sends when network returns',lk:'Saved and locked',lk2:'Only the principal can change it.',lkp:'Register photo saved with today\'s attendance.',msg:'Parents informed automatically on WhatsApp',msgM:'Tell parents of absent children on WhatsApp',absT:'Absent today',notT:'Parent not told yet',allP:'Everyone present today',pend:'Marked absent. WhatsApp goes as soon as attendance is saved.',notTaken:'Attendance not taken yet today',wsend:'Send on WhatsApp',wall:'Send to all',n4:'WhatsApp',auto:'Tell parents automatically',autoD:'When I save attendance, the parent of every absent child gets a WhatsApp at once.',mp:'Message parents of Class 5',toAll:'All parents of Class 5',toOne:'Parent of',tpl:'Ready messages',sendW:'Send on WhatsApp',sentL:'Sent today',inbox:'Replies from parents',rsv:'Saved as absence reason',noRep:'No replies yet',wa:'WhatsApp',sms:'SMS',sent:'Sent',view:'View',stS:'Sent',stD:'Delivered',stR:'Read',stM:'No WhatsApp · SMS sent',pc:'present',ab:'absent',sum:'Today',
+ph1:'Take a photo of today\'s register page',ph2:'Keep the whole page in the frame, in good light. The app reads today\'s column.',take:'Take photo',sample:'Use sample register photo',reading:'Reading the register…',read:'Read',names:'names',unc:'mark unclear, tap to set',uncl:'Unclear',chk:'Check the list, correct any mark, then save.',again:'Retake photo',
+n0:'Home',n1:'Attendance',n2:'Homework',n3:'Marks',hwn:'Give homework',subj:'Subject',hwt:'What to do',due:'Due',tmr:'Tomorrow',wk:'This week',send:'Send to parents',hwl:'Sent this week',mkh:'December test · Maths · out of 100',mks:'Save marks',mkd:'Saved. The principal can now publish.'},
+ur:{hi:'السلام علیکم، ساجد',my:'آج میری حاضری',notin:'ابھی حاضری نہیں لگی',atsch:'فون گورنمنٹ پرائمری اسکول حلیم زئی نمبر 1 میں ہے (گیٹ سے 40 میٹر)',away:'فون اسکول سے 6.2 کلومیٹر دور ہے',ci:'حاضری لگائیں',cid:'حاضری لگ گئی',cil:'مقام اسکول سے میل کھا گیا۔ کسی مشین کی ضرورت نہیں۔',ciOff:'وقت اور مقام کے ساتھ فون میں محفوظ۔ نیٹ ورک آنے پر چلی جائے گی۔',ciErr:'حاضری صرف اسکول میں لگتی ہے۔ آپ کا فون 6.2 کلومیٹر دور ہے۔',co:'چھٹی کا وقت درج کریں',cod:'چھٹی',lv:'چھٹی کی درخواست',lvT:'چھٹی کی قسم',lv1:'اتفاقیہ چھٹی',lv2:'بیماری کی چھٹی',lv3:'سرکاری ڈیوٹی',lvD:'دن',lvR:'وجہ',lvS:'پرنسپل کو بھیجیں',lvSent:'درخواست پرنسپل کو بھیج دی گئی',mon:'اس مہینے',monL:'دن حاضر، کوئی تاخیر نہیں',tasks:'آج کے کام',tAtt:'جماعت پنجم کی حاضری',tHw:'اس ہفتے کا ہوم ورک',tMk:'دسمبر ٹیسٹ کے نمبر',done:'ہو گیا',notyet:'ابھی نہیں',open:'کھولیں',
+t:'جماعت پنجم',s:'گورنمنٹ پرائمری اسکول حلیم زئی نمبر 1',m1:'نام پر ٹیپ',m2:'رجسٹر کی تصویر',tap:'غیر حاضر بچے کے نام پر ٹیپ کریں',p:'حاضر',a:'غیر حاضر',save:'حاضری محفوظ کریں',on:'آن لائن · بھیج دی گئی',off:'آف لائن · فون میں محفوظ، نیٹ ورک آنے پر خود چلی جائے گی',lk:'محفوظ اور لاک',lk2:'تبدیلی صرف پرنسپل کر سکتا ہے۔',lkp:'رجسٹر کی تصویر آج کی حاضری کے ساتھ محفوظ ہے۔',msg:'والدین کو واٹس ایپ پر خودکار پیغام چلا گیا',msgM:'غیر حاضر بچوں کے والدین کو واٹس ایپ پر بتائیں',absT:'آج غیر حاضر',notT:'والدین کو ابھی نہیں بتایا گیا',allP:'آج سب حاضر ہیں',pend:'غیر حاضر نشان لگا ہے۔ حاضری محفوظ ہوتے ہی واٹس ایپ چلا جائے گا۔',notTaken:'آج کی حاضری ابھی نہیں لگی',wsend:'واٹس ایپ پر بھیجیں',wall:'سب کو بھیجیں',n4:'واٹس ایپ',auto:'والدین کو خودکار پیغام',autoD:'حاضری محفوظ کرتے ہی ہر غیر حاضر بچے کے والدین کو واٹس ایپ چلا جائے گا۔',mp:'جماعت پنجم کے والدین کو پیغام',toAll:'جماعت پنجم کے تمام والدین',toOne:'والد:',tpl:'تیار پیغامات',sendW:'واٹس ایپ پر بھیجیں',sentL:'آج بھیجے گئے',inbox:'والدین کے جوابات',rsv:'غیر حاضری کی وجہ درج ہو گئی',noRep:'ابھی کوئی جواب نہیں',wa:'واٹس ایپ',sms:'ایس ایم ایس',sent:'بھیج دیا',view:'دیکھیں',stS:'بھیج دیا',stD:'پہنچ گیا',stR:'پڑھ لیا',stM:'واٹس ایپ نہیں · ایس ایم ایس گیا',pc:'حاضر',ab:'غیر حاضر',sum:'آج',
+ph1:'آج کے رجسٹر کے صفحے کی تصویر لیں',ph2:'پورا صفحہ اچھی روشنی میں فریم میں رکھیں۔ ایپ آج کا کالم پڑھے گی۔',take:'تصویر لیں',sample:'نمونے کی تصویر استعمال کریں',reading:'رجسٹر پڑھا جا رہا ہے…',read:'پڑھے گئے',names:'نام',unc:'نشان واضح نہیں، ٹیپ کر کے درست کریں',uncl:'واضح نہیں',chk:'فہرست دیکھیں، غلطی درست کریں، پھر محفوظ کریں۔',again:'دوبارہ تصویر لیں',
+n0:'ہوم',n1:'حاضری',n2:'ہوم ورک',n3:'نمبر',hwn:'ہوم ورک دیں',subj:'مضمون',hwt:'کیا کرنا ہے',due:'کب تک',tmr:'کل',wk:'اس ہفتے',send:'والدین کو بھیجیں',hwl:'اس ہفتے بھیجا گیا',mkh:'دسمبر ٹیسٹ · ریاضی · 100 میں سے',mks:'نمبر محفوظ کریں',mkd:'محفوظ ہو گئے۔ اب پرنسپل شائع کر سکتا ہے۔'}};
+const SUBJ=[['Maths','ریاضی'],['English','انگریزی'],['Urdu','اردو'],['Science','سائنس'],['Islamiat','اسلامیات'],['Pashto','پشتو']];
+const HW=[{s:0,en:'Page 42, questions 1 to 5',ur:'صفحہ 42، سوال 1 سے 5',due:0},{s:1,en:'Learn 10 spelling words',ur:'10 الفاظ کے ہجے یاد کریں',due:1}];
+const MK={};const MKD=[58,74,81,66,90,47,72,69,85,77,63,55,92,70,68,61,79,83];
+for(let i=0;i<12;i++)MK[i]=MKD[i];
+const T0=()=>({ci:null,ciQ:false,co:null,ciErr:false,leave:null,lvOpen:false,loc:'school',lang:T&&T.lang||'en',tab:0,online:true,mode:'tap',photo:null,unc:new Set(),autoWA:true,wsAt:{},tmsg:[],absent:new Set([1,11]),saved:null,savedPhoto:false,queued:false,sent:new Set(),mkSaved:false});
+let T=null;T=T0();
+const urDate=()=>now.toLocaleDateString('ur-PK',{day:'numeric',month:'long'});
+const waText=i=>`السلام علیکم۔ آپ کا بچہ ${kidsUR[i]} آج ${urDate()} کو اسکول نہیں آیا۔ وجہ بتانے کے لیے اس پیغام کا جواب دیں۔ شکریہ، گورنمنٹ پرائمری اسکول حلیم زئی نمبر 1`;
+const svgIc=k=>k==='lock'?'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" style="vertical-align:-2px"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>':k==='on'?'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" style="vertical-align:-3px"><path d="M5 13l4 4L19 7"/></svg>':k==='pin'?'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="vertical-align:-3px"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>':'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" style="vertical-align:-3px"><path d="M12 8v5M12 16.5v.5"/><circle cx="12" cy="12" r="9"/></svg>';
+const navIc=['<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6h-6v6H4a1 1 0 01-1-1z"/></svg>','<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2h9"/></svg>','<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V3H6.5A2.5 2.5 0 004 5.5z"/></svg>','<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>'];
+const statusBar=on=>`<div class="sbar"><span>${hhmm(new Date())}</span><span class="net">${on?'<svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="4.3" y="5.5" width="3" height="6.5" rx="1"/><rect x="8.6" y="3" width="3" height="9" rx="1"/><rect x="12.9" y="0" width="3" height="12" rx="1"/></svg>':'<span style="color:var(--amber)">No service</span>'}<svg width="22" height="11" viewBox="0 0 22 11" fill="none" stroke="currentColor"><rect x=".5" y=".5" width="19" height="10" rx="2.5"/><rect x="2" y="2" width="13" height="7" rx="1.2" fill="currentColor"/></svg></span></div>`;
+const langSw=(w,l)=>`<div class="lang" role="group" aria-label="Language"><button class="${l==='en'?'on':''}" data-lang="${w}:en">EN</button><button class="ur ${l==='ur'?'on':''}" data-lang="${w}:ur">اردو</button></div>`;
+/* sample register page, drawn */
+const REG=(()=>{const W=760,rowH=34,top=118,days=[1,2,3,4,5,7,8];const today=days.length-1;
+  const mark=(i,d)=>{if(d===today)return i===1||i===11?'A':i===14?'~':'P';return (i*7+d*3)%23===0?'A':'P'};
+  let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${top+18*rowH+30}"><rect width="100%" height="100%" fill="#f7f1e1"/><text x="24" y="44" font-family="Georgia,serif" font-size="26" fill="#1f2a44">Attendance Register · Class 5</text><text x="24" y="76" font-family="Georgia,serif" font-size="18" fill="#55607a">GPS Halimzai No. 1 · December</text>`;
+  s+=`<line x1="20" y1="${top-8}" x2="${W-20}" y2="${top-8}" stroke="#c0392b" stroke-width="2"/><text x="28" y="${top-16}" font-family="Georgia,serif" font-size="15" fill="#55607a">No.</text><text x="78" y="${top-16}" font-family="Georgia,serif" font-size="15" fill="#55607a">Name</text>`;
+  days.forEach((d,j)=>{const x=330+j*58;s+=`<text x="${x+18}" y="${top-16}" font-family="Georgia,serif" font-size="15" fill="#55607a">${d}</text><line x1="${x}" y1="${top-30}" x2="${x}" y2="${top+18*rowH}" stroke="#b9c3d6" stroke-width="1"/>`;if(j===today)s+=`<rect x="${x}" y="${top-30}" width="58" height="${18*rowH+30}" fill="#1a7fe6" fill-opacity=".08"/>`});
+  kidsEN.forEach((n,i)=>{const y=top+i*rowH;s+=`<line x1="20" y1="${y+rowH}" x2="${W-20}" y2="${y+rowH}" stroke="#b9c3d6"/><text x="30" y="${y+23}" font-family="Georgia,serif" font-size="16" fill="#1f2a44">${i+1}</text><text x="78" y="${y+23}" font-family="'Comic Sans MS','Segoe Print',cursive" font-size="18" fill="#1f2a44">${n}</text>`;
+    days.forEach((d,j)=>{const m=mark(i,j),x=330+j*58+18;s+=m==='~'?`<text x="${x}" y="${y+24}" font-family="'Comic Sans MS',cursive" font-size="22" fill="#1f2a44" fill-opacity=".25">P</text><ellipse cx="${x+8}" cy="${y+17}" rx="16" ry="10" fill="#8a7f6a" fill-opacity=".35"/>`:`<text x="${x}" y="${y+24}" font-family="'Comic Sans MS','Segoe Print',cursive" font-size="20" fill="${m==='A'?'#c0392b':'#1f2a44'}">${m}</text>`})});
+  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s+'</svg>')})();
+const tick=st=>st==='sent'?'<span style="color:var(--mute)">✓</span>':st==='delivered'?'<span style="color:var(--mute)">✓✓</span>':'<span style="color:#34B7F1">✓✓</span>';
+const waSt=i=>{if(!T.wsAt[i])return 'none';if(i===11)return 'sms';if(!T.online&&T.queued)return 'sent';const e=Date.now()-T.wsAt[i];return e<1300?'sent':e<3600||i!==1?'delivered':'read'};
+const stOf=at=>{const e=Date.now()-at;return e<1300?'sent':e<3600?'delivered':'read'};
+const redrawSoon=fn=>[1400,3800].forEach(ms=>setTimeout(fn,ms));
+const startRead=src=>{T.photo={src,st:'reading'};T.unc=new Set();drawT();setTimeout(()=>{if(!T.photo)return;T.photo.st='done';T.absent=new Set([1,11]);T.unc=new Set([14]);drawT()},1800)};
+const drawT=()=>{
+  const L=TX[T.lang],ur=T.lang==='ur';let body='',foot='';
+  const sync=T.saved&&T.queued?`<div class="sync off">${svgIc('off')}${L.off}</div>`:`<div class="sync${T.online?'':' off'}">${svgIc(T.online?'on':'off')}${T.online?L.on:L.off}</div>`;
+  if(T.tab===0){
+    const loc=T.loc==='school'?`<div style="font-size:13px;color:var(--green);margin:4px 0 10px">${svgIc('pin')} ${L.atsch}</div>`:`<div style="font-size:13px;color:var(--amber);margin:4px 0 10px">${svgIc('pin')} ${L.away}</div>`;
+    const card=T.ci?`<div class="pcard" style="border-color:color-mix(in srgb,var(--green) 45%,transparent)"><h4>${L.my}</h4><div style="font-size:22px;font-weight:600;color:var(--green)">${svgIc('on')} ${L.cid} · ${T.ci}</div><div style="font-size:13px;color:var(--mute);margin:4px 0 10px">${T.ciQ?L.ciOff:L.cil}</div>${T.co?`<div style="font-size:14px">${L.cod}: ${T.co}</div>`:`<button class="btn" id="t-co" style="width:100%">${L.co}</button>`}</div>`
+      :T.leave?`<div class="pcard"><h4>${L.my}</h4><div style="font-weight:600;color:var(--amber)">${L.lvSent}</div><div style="font-size:13px;color:var(--mute)">${esc(T.leave)}</div></div>`
+      :`<div class="pcard"><h4>${L.my}</h4><div style="font-size:13px;color:var(--mute)">${L.notin}</div>${loc}<button class="btn dark" id="t-ci" style="width:100%;min-height:52px;font-size:16px">${L.ci}</button>${T.ciErr?`<div class="err" style="margin-top:8px">${L.ciErr}</div>`:''}
+        ${T.lvOpen?`<form class="pform" id="lv-form" style="margin-top:12px"><select id="lv-t" aria-label="${L.lvT}"><option>${L.lv1}</option><option>${L.lv2}</option><option>${L.lv3}</option></select><input type="number" id="lv-d" min="1" max="15" value="1" aria-label="${L.lvD}"><input type="text" id="lv-r" placeholder="${L.lvR}" aria-label="${L.lvR}" required><button class="btn pri" type="submit">${L.lvS}</button></form>`:`<button class="btn" id="t-lv" style="width:100%;margin-top:8px">${L.lv}</button>`}</div>`;
+    const mk=Object.keys(MK).length;
+    const task=(t,ok,v,tab)=>`<div class="msg"><span>${t}<div style="font-size:12.5px;color:${ok?'var(--green)':'var(--mute)'}">${v}</div></span><button class="btn sm" data-tab="${tab}">${L.open}</button></div>`;
+    body=`<div style="font-size:18px;font-weight:600;margin-bottom:8px">${L.hi}</div>${card}
+      <div class="pcard"><h4>${L.mon}</h4><span class="big">${T.ci?6:5}</span><span style="color:var(--mute)"> / 6 ${L.monL}</span></div>
+      <div style="font-weight:600;font-size:14px;margin:4px 0 8px">${L.tasks}</div>${task(L.tAtt,!!T.saved,T.saved?L.done+' · '+T.saved:L.notyet,1)}${task(L.tHw,true,HW.length,2)}${task(L.tMk,mk===kidsEN.length,mk+' / '+kidsEN.length,3)}`;
+  }else if(T.tab===1){
+    if(T.saved){body=sync+`<div class="lock"><b>${svgIc('lock')} ${L.lk} · ${T.saved}</b>${L.lk2} ${L.sum}: ${kidsEN.length-T.absent.size} ${L.pc}, ${T.absent.size} ${L.ab}${T.savedPhoto?`<br>${L.lkp}`:''}</div>${T.savedPhoto?`<img src="${T.photo.src}" alt="Register photo" style="width:100%;border-radius:10px;border:1px solid var(--line);margin-bottom:8px">`:''}<div style="font-weight:600;font-size:14px;margin:12px 0 8px">${T.autoWA?L.msg:L.msgM}</div>`+[...T.absent].map(i=>{const st=waSt(i);return `<div class="msg"><span>${ur?kidsUR[i]:kidsEN[i]}${st==='none'?'':`<div style="font-size:12.5px;color:${st==='read'?'#34B7F1':'var(--mute)'}">${st==='sms'?L.stM:`${tick(st)} ${st==='sent'?L.stS:st==='delivered'?L.stD:L.stR}`}</div>`}</span>${st==='none'?`<button class="wa" data-wsend="${i}">${L.wsend}</button>`:st==='sms'?'':`<button class="btn sm" data-wa="${i}">${L.view}</button>`}</div>`}).join('')+([...T.absent].some(i=>waSt(i)==='none')?`<button class="btn pri" id="t-wall" style="width:100%;margin-top:6px">${L.wall}</button>`:'')}
+    else{
+      const seg=`<div class="lang" style="background:var(--soft);border:1px solid var(--line);margin-bottom:10px;width:100%"><button class="${T.mode==='tap'?'on':''}" data-mode="tap" style="flex:1;color:${T.mode==='tap'?'#fff':'var(--ink)'}">${L.m1}</button><button class="${T.mode==='photo'?'on':''}" data-mode="photo" style="flex:1;color:${T.mode==='photo'?'#fff':'var(--ink)'}">${L.m2}</button></div>`;
+      const list=(note)=>kidsEN.map((n,i)=>{const ab=T.absent.has(i),u=T.unc.has(i);return `<button class="kid${ab?' ab':''}" data-k="${i}" ${u?'style="border-color:var(--amber);background:color-mix(in srgb,var(--amber) 10%,var(--panel))"':''}><span class="nm">${i+1}. ${ur?kidsUR[i]:n}${u?`<div style="font-size:12px;color:var(--amber);font-weight:500">${L.unc}</div>`:''}</span><span class="tg" ${u?'style="background:color-mix(in srgb,var(--amber) 16%,transparent);color:var(--amber)"':''}>${u?L.uncl:ab?L.a:L.p}</span></button>`}).join('');
+      if(T.mode==='tap'){body=seg+sync+`<div style="font-size:13px;color:var(--mute);margin-bottom:8px">${L.tap}</div>`+list();foot=`<div class="afoot"><button class="btn pri ${ur?'ur':''}" id="t-save">${L.save} · ${kidsEN.length-T.absent.size}/${kidsEN.length}</button></div>`}
+      else if(!T.photo){body=seg+`<div class="pcard" style="text-align:center"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="1.6"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V9a1 1 0 011-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg><h4 style="margin:6px 0">${L.ph1}</h4><p style="font-size:13px;color:var(--mute);margin:0 0 12px">${L.ph2}</p><label class="btn dark" style="display:flex;justify-content:center;align-items:center;min-height:50px;font-size:16px">${L.take}<input type="file" accept="image/*" capture="environment" id="t-cam" hidden></label><button class="btn" id="t-sample" style="width:100%;margin-top:8px">${L.sample}</button></div>`}
+      else if(T.photo.st==='reading'){body=seg+`<img src="${T.photo.src}" alt="Register photo" style="width:100%;border-radius:10px;border:1px solid var(--line)"><div style="margin-top:10px;font-weight:600">${L.reading}</div><div class="track" style="height:8px;margin-top:6px"><i style="width:100%;animation:rd 1.8s linear"></i></div><style>@keyframes rd{from{width:0}}</style>`}
+      else{body=seg+`<img src="${T.photo.src}" alt="Register photo" style="width:100%;max-height:200px;object-fit:cover;object-position:right top;border-radius:10px;border:1px solid var(--line)"><div class="sync" style="margin:8px 0">${svgIc('on')}${L.read} ${kidsEN.length} ${L.names} · ${kidsEN.length-T.absent.size-T.unc.size} ${L.pc}, ${T.absent.size} ${L.ab}${T.unc.size?`, ${T.unc.size} ${L.uncl}`:''}</div><div style="font-size:13px;color:var(--mute);margin-bottom:8px">${L.chk} <button class="btn sm" id="t-retake" style="margin-inline-start:6px">${L.again}</button></div>`+[...T.unc].map(i=>`<div class="pcard" style="border-color:var(--amber)"><div style="font-weight:600">${i+1}. ${ur?kidsUR[i]:kidsEN[i]}</div><div style="font-size:13px;color:var(--amber);margin-bottom:8px">${L.unc}</div><div style="display:flex;gap:8px"><button class="btn sm" data-uncp="${i}" style="flex:1">${L.p}</button><button class="btn sm" data-unca="${i}" style="flex:1;color:var(--red)">${L.a}</button></div></div>`).join('')+list();
+        foot=`<div class="afoot"><button class="btn pri ${ur?'ur':''}" id="t-save" ${T.unc.size?'disabled':''}>${L.save} · ${kidsEN.length-T.absent.size-T.unc.size}/${kidsEN.length}</button></div>`}
+    }
+  }else if(T.tab===2){
+    body=`<div class="pcard"><h4>${L.hwn}</h4><form class="pform" id="hw-form"><select id="hw-s" aria-label="${L.subj}">${SUBJ.map((s,i)=>`<option value="${i}">${ur?s[1]:s[0]}</option>`).join('')}</select><input type="text" id="hw-t" placeholder="${L.hwt}" aria-label="${L.hwt}" required><select id="hw-d" aria-label="${L.due}"><option value="0">${L.due}: ${L.tmr}</option><option value="1">${L.due}: ${L.wk}</option></select><button class="btn pri" type="submit">${L.send}</button></form></div>
+    <div class="pcard"><h4>${L.hwl}</h4>${HW.map(h=>`<div class="hw"><b style="font-weight:500">${ur?SUBJ[h.s][1]:SUBJ[h.s][0]}: ${esc(ur?h.ur:h.en)}</b><div style="color:var(--mute)">${L.due}: ${h.due?L.wk:L.tmr}</div></div>`).join('')}</div>`;
+  }else if(T.tab===4){
+    const TPL=['کل ریاضی کا ٹیسٹ ہے۔ بچے کو تیاری کروائیں۔','ہفتے کو صبح 10 بجے والدین اور اساتذہ کی میٹنگ ہے۔ ضرور تشریف لائیں۔','سردی زیادہ ہے، بچوں کو گرم کپڑے پہنا کر بھیجیں۔'];
+    const inbox=[...(P.reason?[[kidsEN[1],kidsUR[1],'بیمار ہے',true]]:[]),[kidsEN[2],kidsUR[2],'جی ٹھیک ہے، شکریہ۔',false],[kidsEN[0],kidsUR[0],'کل ٹیسٹ کس سبق کا ہے؟',false]];
+    const absCard=`<div class="pcard" style="border-color:color-mix(in srgb,var(--red) 40%,transparent)"><h4>${L.absT}</h4>${T.saved?(T.absent.size?[...T.absent].map(i=>{const st=waSt(i);return `<div class="msg" style="margin-bottom:6px"><span>${ur?kidsUR[i]:kidsEN[i]}<div style="font-size:12.5px;color:${st==='read'?'#34B7F1':st==='none'?'var(--red)':'var(--mute)'}">${st==='none'?L.notT:st==='sms'?L.stM:`${tick(st)} ${st==='sent'?L.stS:st==='delivered'?L.stD:L.stR}`}</div></span>${st==='none'?`<button class="wa" data-wsend="${i}">${L.wsend}</button>`:st==='sms'?'':`<button class="btn sm" data-wa="${i}">${L.view}</button>`}</div>`}).join(''):`<div style="font-size:13px;color:var(--green)">${L.allP}</div>`):(T.absent.size?`<div style="font-size:13px;color:var(--mute);margin-bottom:6px">${L.pend}</div>`+[...T.absent].map(i=>`<div class="hw">${ur?kidsUR[i]:kidsEN[i]}</div>`).join(''):`<div style="font-size:13px;color:var(--mute)">${L.notTaken}</div>`)}</div>`;
+    body=absCard+`<div class="pcard"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><h4 style="margin:0">${L.auto}</h4><button class="sw" id="t-auto" role="switch" aria-checked="${T.autoWA}" aria-label="${L.auto}"></button></div><div style="font-size:13px;color:var(--mute);margin-top:6px">${L.autoD}</div></div>
+      <div class="pcard"><h4>${L.mp}</h4><form class="pform" id="tw-form"><select id="tw-to" aria-label="${L.mp}"><option value="all">${L.toAll}</option>${kidsEN.map((n,i)=>`<option value="${i}">${L.toOne} ${ur?kidsUR[i]:n}</option>`).join('')}</select>
+      <div style="font-size:12.5px;color:var(--mute)">${L.tpl}</div><div style="display:flex;flex-wrap:wrap;gap:6px">${TPL.map((t,i)=>`<button type="button" class="btn sm ur" data-tpl="${i}" style="direction:rtl">${t.split('۔')[0]}</button>`).join('')}</div>
+      <textarea id="tw-txt" rows="3" class="ur" dir="rtl" aria-label="Message" style="width:100%">${esc(T.draft||TPL[0])}</textarea><button class="wa" type="submit" style="min-height:44px">${L.sendW}</button></form></div>
+      ${T.tmsg.length?`<div class="pcard"><h4>${L.sentL}</h4>${T.tmsg.map(m=>{const st=stOf(m.at);return `<div class="hw"><div class="ur" dir="rtl">${esc(m.text)}</div><div style="font-size:12.5px;color:${st==='read'?'#34B7F1':'var(--mute)'}">${esc(m.to)} · ${m.t} · ${tick(st)} ${st==='sent'?L.stS:st==='delivered'?L.stD:L.stR}</div></div>`}).join('')}</div>`:''}
+      <div class="pcard"><h4>${L.inbox}</h4>${inbox.map(r=>`<div class="hw"><b style="font-weight:500">${L.toOne} ${ur?r[1]:r[0]}</b><div class="ur" dir="rtl">${r[2]}</div>${r[3]?`<div style="font-size:12.5px;color:var(--green)">✓ ${L.rsv}</div>`:''}</div>`).join('')}</div>`;
+    T.tplFn=TPL;
+  }else{
+    body=`<div style="font-weight:600;font-size:14px;margin-bottom:8px">${L.mkh}</div>`+kidsEN.map((n,i)=>`<div class="mk"><span>${i+1}. ${ur?kidsUR[i]:n}</span><input type="number" min="0" max="100" inputmode="numeric" data-mk="${i}" value="${MK[i]??''}" aria-label="Marks for ${n}"></div>`).join('')+(T.mkSaved?`<div class="sync" style="margin-top:10px">${svgIc('on')}${L.mkd}</div>`:'');
+    foot=`<div class="afoot"><button class="btn pri ${ur?'ur':''}" id="mk-save">${L.mks} · ${Object.keys(MK).length}/${kidsEN.length}</button></div>`;
+  }
+  const head=T.tab===0?L.n0:`${L.t} · ${[L.n0,L.n1,L.n2,L.n3,L.n4][T.tab]}`;
+  $('#t-screen').innerHTML=`${statusBar(T.online)}<div class="ahead"><div class="r1"><div><div class="t ${ur?'ur':''}">${head}</div><div class="s ${ur?'ur':''}">${T.tab===0?L.s+' · '+now.toLocaleDateString(ur?'ur-PK':'en-GB',{day:'numeric',month:'long'}):L.s}</div></div>${langSw('t',T.lang)}</div></div>
+  <div class="abody ${ur?'ur':''}" ${ur?'dir="rtl"':''}>${body}</div>${foot}
+  <nav class="bnav ${ur?'ur':''}" style="grid-template-columns:repeat(5,1fr)">${[L.n0,L.n1,L.n2,L.n3,L.n4].map((x,i)=>`<button class="${T.tab===i?'on':''}" data-tab="${i}" style="font-size:11.5px">${i<4?navIc[i]:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.5 11.6a8.5 8.5 0 01-12.6 7.4L3.5 20.5l1.6-4.3A8.5 8.5 0 1120.5 11.6z"/></svg>'}${x}</button>`).join('')}</nav><div class="sheet" id="sheet"></div>`;
+};
+const sheet=i=>{const sh=$('#sheet');sh.innerHTML=`<div class="who">WhatsApp · Mohmand SchoolSync ✓ · sent automatically to father of ${kidsEN[i]}</div><div class="bub ur">${esc(waText(i))}</div>
+  <div class="voice"><button class="pl" id="vplay" aria-label="Play Pashto voice note"><svg width="14" height="14" viewBox="0 0 24 24" fill="#fff"><path d="M7 4l13 8-13 8z"/></svg></button><div class="wave" id="vwave">${Array.from({length:26},(_,k)=>`<i style="height:${30+((k*37)%70)}%"></i>`).join('')}</div><span>0:12 · <span class="ur">پښتو</span></span></div>
+  <div style="display:flex;gap:8px;margin-top:12px"><button class="btn" id="sh-x" style="flex:1">Close</button></div>`;
+  sh.classList.add('on');$('#sh-x').onclick=()=>sh.classList.remove('on');
+  $('#vplay').onclick=()=>{const w=$('#vwave');w.classList.add('play');setTimeout(()=>w.classList.remove('play'),3000)};
+};
+$('#t-screen').addEventListener('click',e=>{const g=e.target.closest.bind(e.target);
+  const lg=g('[data-lang]');if(lg){T.lang=lg.dataset.lang.split(':')[1];drawT();return}
+  const tb=g('[data-tab]');if(tb){T.tab=+tb.dataset.tab;drawT();return}
+  const md=g('[data-mode]');if(md){T.mode=md.dataset.mode;if(T.mode==='tap'){T.unc=new Set()}drawT();return}
+  if(g('#t-ci')){if(T.loc!=='school'){T.ciErr=true;drawT();toast('Check-in refused: phone is not at school');return}
+    T.ci=hhmm(new Date());T.ciQ=!T.online;T.ciErr=false;STAFF[1][1]=T.ci;manual[1]=true;drawT();toast(T.online?'Checked in at school. Principal and DEO can see it.':'Check-in saved on the phone. It sends when the network returns.');return}
+  if(g('#t-co')){T.co=hhmm(new Date());drawT();toast('Check-out time saved');return}
+  if(g('#t-lv')){T.lvOpen=true;drawT();return}
+  if(g('#t-sample')){startRead(REG);return}
+  const up=g('[data-uncp]'),ua=g('[data-unca]');if(up||ua){const i=+(up||ua).dataset[up?'uncp':'unca'];T.unc.delete(i);ua?T.absent.add(i):T.absent.delete(i);drawT();return}
+  if(g('#t-retake')){T.photo=null;T.unc=new Set();drawT();return}
+  const k=g('[data-k]');if(k&&!T.saved&&!(T.mode==='photo'&&T.photo&&T.photo.st!=='done')){const i=+k.dataset.k;if(T.unc.has(i)){T.unc.delete(i);T.absent.delete(i)}else T.absent.has(i)?T.absent.delete(i):T.absent.add(i);drawT();return}
+  if(g('#t-save')){T.saved=hhmm(new Date());T.savedPhoto=T.mode==='photo'&&!!T.photo;T.queued=!T.online;if(T.autoWA){const t=Date.now();T.absent.forEach(i=>T.wsAt[i]=t);WA.addLog({to:'Fathers of '+[...T.absent].map(i=>kidsEN[i]).join(', '),type:'Absent alert',st:'sent'})}drawT();redrawSoon(()=>{if((T.tab===1||T.tab===4)&&T.saved)drawT()});toast(!T.online?'Saved on the phone. It sends when the network returns.':T.autoWA?'Attendance saved. Parents informed on WhatsApp automatically.':'Attendance saved. Send WhatsApp to parents when you are ready.');return}
+  const ws=g('[data-wsend]');if(ws){const i=+ws.dataset.wsend;T.wsAt[i]=Date.now();WA.addLog({to:'Father of '+kidsEN[i]+' · GPS Halimzai No. 1',type:'Absent alert',st:'sent'});drawT();redrawSoon(()=>{if(T.tab===1||T.tab===4)drawT()});toast('WhatsApp sent to the parent');return}
+  if(g('#t-wall')){const t=Date.now();T.absent.forEach(i=>{if(!T.wsAt[i])T.wsAt[i]=t});WA.addLog({to:'Fathers of '+[...T.absent].map(i=>kidsEN[i]).join(', '),type:'Absent alert',st:'sent'});drawT();redrawSoon(()=>{if(T.tab===1||T.tab===4)drawT()});toast('WhatsApp sent to all parents of absent children');return}
+  if(g('#t-auto')){T.autoWA=!T.autoWA;drawT();toast(T.autoWA?'Parents will be told automatically':'You will send WhatsApp yourself after attendance');return}
+  const tp=g('[data-tpl]');if(tp){T.draft=T.tplFn[+tp.dataset.tpl];drawT();return}
+  const wa=g('[data-wa]');if(wa){sheet(+wa.dataset.wa);return}
+  const sm=g('[data-sms]');if(sm){T.sent.add(+sm.dataset.sms);drawT();toast('SMS sent from the school phone, same message in Urdu');return}
+  if(g('#mk-save')){document.querySelectorAll('[data-mk]').forEach(inp=>{const v=inp.value.trim();const i=+inp.dataset.mk;if(v!==''&&+v>=0&&+v<=100)MK[i]=Math.round(+v);else delete MK[i]});T.mkSaved=true;drawT();renderResults();toast(Object.keys(MK).length===kidsEN.length?'All marks saved. Principal can publish.':`${Object.keys(MK).length} of ${kidsEN.length} marks saved`)}});
+$('#t-screen').addEventListener('change',e=>{if(e.target.id==='t-cam'&&e.target.files[0]){startRead(URL.createObjectURL(e.target.files[0]))}});
+$('#t-screen').addEventListener('submit',e=>{e.preventDefault();
+  if(e.target.id==='hw-form'){const t=$('#hw-t').value.trim();HW.unshift({s:+$('#hw-s').value,en:t,ur:t,due:+$('#hw-d').value});drawT();drawPa();toast('Homework sent. Parents see it now.')}
+  if(e.target.id==='tw-form'){const v=$('#tw-to').value,txt=$('#tw-txt').value.trim();if(!txt)return;const to=v==='all'?'All parents of Class 5 (18)':'Father of '+kidsEN[+v];T.tmsg.unshift({to,text:txt,t:hhmm(new Date()),at:Date.now()});T.draft='';drawT();redrawSoon(()=>{if(T.tab===4)drawT()});WA.addLog({to:to+' · GPS Halimzai No. 1',type:'Teacher message',st:'sent'});toast('Sent on WhatsApp');return}
+  if(e.target.id==='lv-form'){T.leave=`${$('#lv-t').value} · ${$('#lv-d').value} · ${$('#lv-r').value.trim()}`;T.lvOpen=false;drawT();toast('Leave request sent to the principal')}});
+const setSw=(id,on,txt)=>{$(id).setAttribute('aria-checked',on);$(id+'-l').textContent=txt};
+$('#net').addEventListener('click',()=>{T.online=!T.online;setSw('#net',T.online,'Phone network '+(T.online?'on':'off'));
+  if(T.online&&(T.queued||T.ciQ)){T.queued=false;T.ciQ=false;toast('Network back: check-in and attendance sent automatically')}drawT()});
+$('#loc').addEventListener('click',()=>{T.loc=T.loc==='school'?'away':'school';T.ciErr=false;setSw('#loc',T.loc==='school',T.loc==='school'?'Teacher\'s phone is at school':'Teacher\'s phone is away from school');drawT()});
+$('#t-reset').addEventListener('click',()=>{const lang=T.lang;T=T0();T.lang=lang;STAFF[1][1]='';manual[1]=false;setSw('#net',true,'Phone network on');setSw('#loc',true,'Teacher\'s phone is at school');drawT()});
+
+/* ---------- Parent app ---------- */
+const P={wa:{absent:true,hw:true,res:true,voice:true},lang:'en',tab:0,kid:0,amon:0,exam:0,reason:null,rOpen:false,hwDone:new Set()};
+const PX={en:{hi:'Assalam-o-Alaikum, Sher Ali',kids:'Your children',today:'Today',abT:'was marked absent today',abS:'Marked by the class teacher at',prT:'is at school today',prS:'Marked present at',nm:'Attendance not marked yet today',rep:'Tell school the reason',voice:'Listen in Pashto',call:'Message class teacher',rs:'Reason sent',rsel:'Reason',r1:'Ill',r2:'Family event',r3:'Travelling',r4:'Other',send:'Send',
+att:'Attendance',mon:'This month',lmon:'Last month',days:'days present',absd:'days absent',lv:'on leave',sun:'Sundays off',trend:'Month by month',absL:'Days absent',noR:'No reason given yet',
+res:'Results',last:'Latest result',ex:'Exam',subj:'Subject',marks:'Marks',cavg:'Class avg',tot:'Total',perc:'Percentage',grade:'Grade',rem:'Teacher\'s remark',dl:'Download result card (PDF)',prog:'Progress across exams',weak:'Needs most help in',
+hw:'Homework',due:'Due',tmr:'tomorrow',wk:'this week',done:'Done',mark:'Mark as done',hwd:'due',
+not:'From the school',n1:'School closed on 25 December (Quaid-e-Azam Day).',n2:'PTC meeting on 28 December. Parents are invited.',n3:'Term 1 result cards published on 2 December.',
+h0:'Home',h1:'Attendance',h2:'Results',h3:'Homework',pend:'Not published yet',wah:'WhatsApp alerts',wan:'Sent to',wa1:'Child absent',wa2:'Homework',wa3:'Results',wa4:'Pashto voice note',wachat:'Chat with school on WhatsApp'},
+ur:{hi:'السلام علیکم، شیر علی',kids:'آپ کے بچے',today:'آج',abT:'آج غیر حاضر ہے',abS:'کلاس ٹیچر نے نشان لگایا، وقت',prT:'آج اسکول میں ہے',prS:'حاضری لگی، وقت',nm:'آج کی حاضری ابھی نہیں لگی',rep:'اسکول کو وجہ بتائیں',voice:'پشتو میں سنیں',call:'کلاس ٹیچر کو پیغام',rs:'وجہ بھیج دی گئی',rsel:'وجہ',r1:'بیمار',r2:'خاندانی تقریب',r3:'سفر',r4:'کوئی اور',send:'بھیجیں',
+att:'حاضری',mon:'اس مہینے',lmon:'پچھلے مہینے',days:'دن حاضر',absd:'دن غیر حاضر',lv:'چھٹی',sun:'اتوار کی چھٹی',trend:'مہینہ وار',absL:'غیر حاضری کے دن',noR:'ابھی وجہ نہیں بتائی گئی',
+res:'نتائج',last:'تازہ نتیجہ',ex:'امتحان',subj:'مضمون',marks:'نمبر',cavg:'کلاس اوسط',tot:'کل',perc:'فیصد',grade:'گریڈ',rem:'استاد کی رائے',dl:'رزلٹ کارڈ ڈاؤن لوڈ کریں (PDF)',prog:'امتحانوں میں ترقی',weak:'سب سے زیادہ مدد چاہیے',
+hw:'ہوم ورک',due:'کب تک',tmr:'کل',wk:'اس ہفتے',done:'ہو گیا',mark:'ہو گیا نشان لگائیں',hwd:'تک',
+not:'اسکول کی طرف سے',n1:'25 دسمبر (یوم قائد اعظم) کو اسکول بند رہے گا۔',n2:'28 دسمبر کو پی ٹی سی اجلاس۔ والدین مدعو ہیں۔',n3:'پہلی ٹرم کے رزلٹ کارڈ 2 دسمبر کو جاری ہوئے۔',
+h0:'ہوم',h1:'حاضری',h2:'نتائج',h3:'ہوم ورک',pend:'ابھی جاری نہیں ہوا',wah:'واٹس ایپ پیغامات',wan:'نمبر',wa1:'بچہ غیر حاضر',wa2:'ہوم ورک',wa3:'نتائج',wa4:'پشتو آواز میں پیغام',wachat:'واٹس ایپ پر اسکول سے بات کریں'}};
+const SUBUR={English:'انگریزی',Urdu:'اردو',Maths:'ریاضی',Science:'سائنس',Islamiat:'اسلامیات',Pashto:'پشتو',General:'معلومات عامہ'};
+const KIDS=[
+  {n:'Bilal',nu:'بلال',cls:'Class 5',clsu:'جماعت پنجم',sch:'GPS Halimzai No. 1',schu:'گورنمنٹ پرائمری اسکول حلیم زئی نمبر 1',idx:1,pres:'08:14',
+   ex:[{en:'Term 1 · Dec 2026',ur:'پہلی ٹرم · دسمبر 2026',m:{English:72,Urdu:81,Maths:64,Science:70,Islamiat:88,Pashto:79},avg:{English:66,Urdu:74,Maths:61,Science:65,Islamiat:80,Pashto:75},rem:'Good handwriting. Practise tables every day.',remu:'لکھائی اچھی ہے۔ روزانہ پہاڑے یاد کریں۔'},
+       {en:'Annual 2025-26 · Class 4',ur:'سالانہ 2025-26 · جماعت چہارم',m:{English:61,Urdu:77,Maths:55,Science:63,Islamiat:84,Pashto:72},avg:{English:62,Urdu:71,Maths:58,Science:61,Islamiat:78,Pashto:70},rem:'Promoted to Class 5. Needs more reading at home.',remu:'جماعت پنجم میں ترقی۔ گھر میں پڑھائی بڑھائیں۔'}],
+   months:[['Aug',92],['Sep',88],['Oct',90],['Nov',86]],absNov:[[6,'Ill (told by father)'],[19,'Family event']],absDec:[[3,'Ill (told by father)']]},
+  {n:'Ayesha',nu:'عائشہ',cls:'Class 3',clsu:'جماعت سوم',sch:'GGPS Halimzai No. 1',schu:'گورنمنٹ گرلز پرائمری اسکول حلیم زئی نمبر 1',idx:-1,pres:'08:05',
+   ex:[{en:'Term 1 · Dec 2026',ur:'پہلی ٹرم · دسمبر 2026',m:{English:84,Urdu:90,Maths:79,General:86,Islamiat:92,Pashto:88},avg:{English:70,Urdu:78,Maths:66,General:72,Islamiat:82,Pashto:79},rem:'Excellent. Reads fluently.',remu:'بہترین۔ روانی سے پڑھتی ہے۔'},
+       {en:'Annual 2025-26 · Class 2',ur:'سالانہ 2025-26 · جماعت دوم',m:{English:80,Urdu:86,Maths:74,General:83,Islamiat:90,Pashto:85},avg:{English:68,Urdu:75,Maths:64,General:70,Islamiat:80,Pashto:77},rem:'Promoted to Class 3 with distinction.',remu:'امتیاز کے ساتھ جماعت سوم میں ترقی۔'}],
+   months:[['Aug',96],['Sep',95],['Oct',97],['Nov',94]],absNov:[[13,'Ill (told by mother)']],absDec:[]}];
+const HW2=[{s:'English',en:'Copy lesson 7 neatly',ur:'سبق 7 صاف لکھیں',due:0},{s:'Maths',en:'Tables of 6 and 7',ur:'6 اور 7 کے پہاڑے',due:1}];
+const schoolDays=(y,m)=>{const last=new Date(y,m+1,0).getDate(),a=[];for(let i=1;i<=last;i++)if(new Date(y,m,i).getDay()!==0)a.push(i);return a};
+const kidAbsentToday=k=>k.idx<0?false:(T.saved?T.absent.has(k.idx):true);
+const drawPa=()=>{
+  const L=PX[P.lang],ur=P.lang==='ur',k=KIDS[P.kid],kn=ur?k.nu:k.n;let body='';
+  const absT=kidAbsentToday(k),marked=k.idx<0||true;
+  const pctMonth=()=>{const d=now.getDate(),sd=schoolDays(now.getFullYear(),now.getMonth()).filter(x=>x<=d);const ab=new Set([...k.absDec.map(x=>x[0]),...(absT?[d]:[])]);return [sd.length-[...ab].filter(x=>sd.includes(x)).length,sd.length]};
+  const [pr,tt]=pctMonth();
+  const subName=s=>ur?SUBUR[s]:s;
+  const E=k.ex[0],tot=Object.values(E.m).reduce((a,b)=>a+b,0),n=Object.keys(E.m).length,pc=Math.round(tot/n);
+  const grade=p=>p>=80?'A+':p>=70?'A':p>=60?'B':p>=50?'C':'D';
+  if(P.tab===0){
+    const st=absT?`<div class="alertp"><b>${kn} ${L.abT}</b><span style="font-size:13px">${L.abS} ${T.saved||k.pres}</span>${P.reason?`<div style="margin-top:8px;font-weight:600">${L.rs}: ${esc(P.reason)}</div>`:''}<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">${P.reason?'':`<button class="btn sm" style="background:#fff;color:var(--red);border:0" data-pa="reason">${L.rep}</button>`}<button class="btn sm" style="background:rgba(255,255,255,.18);color:#fff;border:0" data-pa="v">${L.voice}</button></div>
+      ${P.rOpen?`<form class="pform" id="pa-rf" style="margin-top:10px"><select id="pa-r" aria-label="${L.rsel}" style="color:var(--ink)"><option>${L.r1}</option><option>${L.r2}</option><option>${L.r3}</option><option>${L.r4}</option></select><button class="btn sm" type="submit" style="background:#fff;color:var(--red);border:0">${L.send}</button></form>`:''}</div>`
+      :`<div class="pcard" style="border-color:color-mix(in srgb,var(--green) 45%,transparent)"><div style="font-weight:600;color:var(--green);font-size:16px">${svgIc('on')} ${kn} ${L.prT}</div><div style="font-size:13px;color:var(--mute)">${L.prS} ${k.pres}</div></div>`;
+    const tile=(v,l,tab)=>`<button class="pcard" data-tab="${tab}" style="text-align:inherit;width:100%;margin:0"><div class="big" style="font-size:24px">${v}</div><div style="font-size:12.5px;color:var(--mute)">${l}</div></button>`;
+    const due=(P.kid===0?HW:HW2).length;
+    body=`<div style="font-size:18px;font-weight:600;margin-bottom:8px">${L.hi}</div>${st}
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px">${tile(pct(pr,tt)+'%',L.att+' · '+L.mon,1)}${tile(pc+'%',L.last,2)}${tile(due,L.hw,3)}</div>
+      ${P.kid===0&&R.pub?`<div class="pcard"><h4>${ur?'دسمبر ٹیسٹ · ریاضی':'December test · Maths'}</h4><span class="big">${MK[1]}</span><span style="color:var(--mute)"> / 100</span></div>`:''}
+      <div class="pcard"><h4>${L.not}</h4>${[L.n2,L.n1,L.n3].map(x=>`<div class="hw">${x}</div>`).join('')}</div>
+      <div class="pcard"><h4>${L.wah}</h4><div style="font-size:12.5px;color:var(--mute);margin-bottom:6px">${L.wan} 0333-9123456</div>${[['absent',L.wa1],['hw',L.wa2],['res',L.wa3],['voice',L.wa4]].map(w=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:14px"><span>${w[1]}</span><button class="sw" role="switch" aria-checked="${P.wa[w[0]]}" aria-label="${w[1]}" data-pwa="${w[0]}"></button></div>`).join('')}</div>
+      <button class="wa" data-pa="chat" style="width:100%;min-height:46px">${L.wachat}</button>
+      <button class="btn" data-pa="call" style="width:100%;margin-top:8px">${L.call}</button>`;
+  }else if(P.tab===1){
+    const y=now.getFullYear(),mo=now.getMonth(),d=now.getDate();
+    const isLast=P.amon===1,ym=isLast?(mo===0?[y-1,11]:[y,mo-1]):[y,mo];
+    const sd=schoolDays(ym[0],ym[1]);const absList=isLast?k.absNov:[...k.absDec,...(absT?[[d,P.reason?P.reason:null]]:[])];const ab=new Map(absList.map(x=>[x[0],x[1]]));
+    const upto=isLast?sd:sd.filter(x=>x<=d),prs=upto.length-upto.filter(x=>ab.has(x)).length;
+    const cal=sd.map(x=>`<span class="${!isLast&&x>d?'f':ab.has(x)?'a':''}">${x}</span>`).join('');
+    const mnames=ur?['اگست','ستمبر','اکتوبر','نومبر','دسمبر']:['Aug','Sep','Oct','Nov','Dec'];
+    const tr=[...k.months.map(m=>m[1]),pct(pr,tt)];
+    body=`<div class="lang" style="background:var(--soft);border:1px solid var(--line);margin-bottom:10px;width:100%"><button class="${P.amon===0?'on':''}" data-amon="0" style="flex:1;color:${P.amon===0?'#fff':'var(--ink)'}">${L.mon}</button><button class="${P.amon===1?'on':''}" data-amon="1" style="flex:1;color:${P.amon===1?'#fff':'var(--ink)'}">${L.lmon}</button></div>
+      <div class="pcard"><div style="display:flex;align-items:baseline;gap:8px;margin-bottom:8px;flex-wrap:wrap"><span class="big">${pct(prs,upto.length)}%</span><span style="font-size:13px;color:var(--mute)">${prs} / ${upto.length} ${L.days} · ${upto.length-prs} ${L.absd}</span></div>
+      <div class="cal" dir="ltr">${cal}</div><div style="font-size:12px;color:var(--mute);margin-top:6px">${L.sun}</div></div>
+      <div class="pcard"><h4>${L.absL}</h4>${absList.length?absList.map(x=>`<div class="hw"><b style="font-weight:500">${x[0]} ${new Date(ym[0],ym[1],1).toLocaleDateString(ur?'ur-PK':'en-GB',{month:'long'})}</b><div style="color:${x[1]?'var(--mute)':'var(--red)'}">${x[1]?esc(x[1]):L.noR}</div></div>`).join(''):`<div class="hw">–</div>`}</div>
+      <div class="pcard"><h4>${L.trend}</h4><div class="marks">${tr.map((v,i)=>`<div><span>${mnames[i]}</span><span class="track"><i style="width:${v}%;${v<80?'background:var(--amber)':''}"></i></span><span class="num">${v}%</span></div>`).join('')}</div></div>`;
+  }else if(P.tab===2){
+    const ex=k.ex[P.exam],t2=Object.values(ex.m).reduce((a,b)=>a+b,0),p2=Math.round(t2/n);
+    const weak=Object.entries(ex.m).sort((a,b)=>a[1]-b[1])[0][0];
+    const prog=[...k.ex].reverse().map(e=>[ur?e.ur:e.en,Math.round(Object.values(e.m).reduce((a,b)=>a+b,0)/n)]);
+    body=`<select id="pa-ex" aria-label="${L.ex}" style="width:100%;margin-bottom:10px">${k.ex.map((e,i)=>`<option value="${i}"${i===P.exam?' selected':''}>${ur?e.ur:e.en}</option>`).join('')}</select>
+      <div class="pcard"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span class="big">${p2}%</span><span style="font-weight:600">${L.grade} ${grade(p2)}</span></div><div style="font-size:13px;color:var(--mute);margin-bottom:10px">${L.tot} ${t2} / ${n*100}</div>
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) 44px 60px;gap:6px 8px;font-size:12.5px;color:var(--mute);margin-bottom:4px"><span>${L.subj}</span><span class="num">${L.marks}</span><span class="num">${L.cavg}</span></div>
+      ${Object.entries(ex.m).map(([s,v])=>`<div style="display:grid;grid-template-columns:minmax(0,1fr) 44px 60px;gap:6px 8px;align-items:center;font-size:13.5px;padding:5px 0;border-top:1px solid var(--line)"><span>${subName(s)}<span class="track" style="display:block;height:6px;margin-top:3px"><i style="width:${v}%;${v<ex.avg[s]?'background:var(--amber)':''}"></i></span></span><b class="num" style="font-weight:600">${v}</b><span class="num" style="color:var(--mute)">${ex.avg[s]}</span></div>`).join('')}
+      <div style="font-size:13px;margin-top:10px"><b style="font-weight:600">${L.rem}:</b> ${ur?ex.remu:ex.rem}</div><div style="font-size:13px;color:var(--amber);margin-top:4px">${L.weak}: ${subName(weak)}</div>
+      <button class="btn sm" data-pa="dl" style="width:100%;margin-top:10px">${L.dl}</button></div>
+      <div class="pcard"><h4>${L.prog}</h4><div class="marks" style="grid-template-columns:none">${prog.map(x=>`<div style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 40px"><span style="font-size:12px">${x[0]}</span><span class="track"><i style="width:${x[1]}%"></i></span><span class="num">${x[1]}%</span></div>`).join('')}</div></div>`;
+  }else{
+    const list=P.kid===0?HW.map(h=>({s:SUBJ[h.s][0],en:h.en,ur:h.ur,due:h.due})):HW2;
+    body=list.map((h,i)=>{const id=P.kid+'-'+i,dn=P.hwDone.has(id);return `<div class="pcard"><div style="display:flex;justify-content:space-between;gap:8px;align-items:start"><div><b style="font-weight:600">${subName(h.s)}</b><div style="font-size:14px">${esc(ur?h.ur:h.en)}</div><div style="font-size:12.5px;color:var(--mute)">${L.due}: ${h.due?L.wk:L.tmr}</div></div><button class="btn sm" data-hw="${id}" style="${dn?'color:var(--green);border-color:var(--green)':''}">${dn?'✓ '+L.done:L.mark}</button></div></div>`}).join('');
+  }
+  const kidSw=`<div style="display:flex;gap:6px;margin-top:10px">${KIDS.map((c,i)=>`<button data-kid="${i}" style="border:0;border-radius:999px;padding:5px 12px;font-size:13px;min-height:32px;background:${P.kid===i?'#fff':'#1E293B'};color:${P.kid===i?'var(--navy)':'#CBD5E1'};font-weight:600">${ur?c.nu:c.n} · ${ur?c.clsu:c.cls}</button>`).join('')}</div>`;
+  $('#pa-screen').innerHTML=`${statusBar(true)}<div class="ahead"><div class="r1"><div><div class="t ${ur?'ur':''}">${[L.h0,L.h1,L.h2,L.h3][P.tab]} · ${kn}</div><div class="s ${ur?'ur':''}">${ur?k.schu:k.sch}</div></div>${langSw('p',P.lang)}</div>${kidSw}</div>
+  <div class="abody ${ur?'ur':''}" ${ur?'dir="rtl"':''}>${body}</div>
+  <nav class="bnav ${ur?'ur':''}" style="grid-template-columns:repeat(4,1fr)">${[L.h0,L.h1,L.h2,L.h3].map((x,i)=>`<button class="${P.tab===i?'on':''}" data-tab="${i}">${[navIc[0],navIc[1],'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>',navIc[2]][i]}${x}</button>`).join('')}</nav>`;
+};
+$('#pa-screen').addEventListener('click',e=>{const g=e.target.closest.bind(e.target);
+  const lg=g('[data-lang]');if(lg){P.lang=lg.dataset.lang.split(':')[1];drawPa();return}
+  const tb=g('[data-tab]');if(tb){P.tab=+tb.dataset.tab;drawPa();return}
+  const kd=g('[data-kid]');if(kd){P.kid=+kd.dataset.kid;P.exam=0;drawPa();return}
+  const am=g('[data-amon]');if(am){P.amon=+am.dataset.amon;drawPa();return}
+  const pw=g('[data-pwa]');if(pw){P.wa[pw.dataset.pwa]=!P.wa[pw.dataset.pwa];drawPa();toast('WhatsApp setting saved');return}
+  const hw=g('[data-hw]');if(hw){const id=hw.dataset.hw;P.hwDone.has(id)?P.hwDone.delete(id):P.hwDone.add(id);drawPa();return}
+  const b=g('[data-pa]');if(!b)return;const a=b.dataset.pa;
+  if(a==='reason'){P.rOpen=true;drawPa()}
+  else if(a==='v')toast('Playing Pashto voice note (0:12)');
+  else if(a==='call')toast('Opens WhatsApp to the class teacher');
+  else if(a==='chat'){location.hash='whatsapp';toast('This is the school\'s WhatsApp: try 1, 2, 3 or "bimar hai"')}
+  else if(a==='dl')toast('Result card PDF opens in the real app')});
+$('#pa-screen').addEventListener('change',e=>{if(e.target.id==='pa-ex'){P.exam=+e.target.value;drawPa()}});
+$('#pa-screen').addEventListener('submit',e=>{if(e.target.id!=='pa-rf')return;e.preventDefault();P.reason=$('#pa-r').value;P.rOpen=false;drawPa();toast('Reason sent. The class teacher and principal can see it.')});
+
+/* ---------- routing ---------- */
+const APPS=['principal','teacher','parent'];
+const route=()=>{let h=location.hash.slice(1);if(h==='dc')h='overview';$('#drawer').classList.remove('on');
+  const isApp=APPS.includes(h);const mod=MODS[h]?h:'overview';
+  $('#v-portal').classList.toggle('on',!isApp);APPS.forEach(a=>$('#v-'+a).classList.toggle('on',a===h));
+  [['portal',!isApp],...APPS.map(a=>[a,a===h])].forEach(([k,on])=>{const t=$('#t-'+k);on?t.setAttribute('aria-current','page'):t.removeAttribute('aria-current')});
+  if(!isApp){MOD=mod;document.querySelectorAll('.mod').forEach(m=>m.classList.toggle('on',m.id==='m-'+mod));document.querySelectorAll('.snav a').forEach(a=>a.dataset.m===mod?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));renderPortal()}
+  if(h==='principal')renderPrincipal();if(h==='teacher')drawT();if(h==='parent')drawPa();window.scrollTo(0,0)};
+window.addEventListener('hashchange',route);
+compute();syncFilters();renderPrincipal();drawT();drawPa();route();
+}
+</script>
+</body>
+</html>
