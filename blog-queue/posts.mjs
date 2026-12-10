@@ -1159,4 +1159,30 @@ Before you switch it on, check four things. One: the output is a real, editable 
 
 WordPress buying Miles settles nothing yet — the tool is young, the numbers are unproven, and the real test is what owners do with it in the first year. But the direction is clear: plain words are becoming a real way to design a website. What is the one sentence you would type to describe your business — and would you trust an agent to design from it?`,
   },
+  {
+    slug: 'ai-agents-get-their-own-phone-number',
+    title: "Your AI Agent Just Got Its Own Phone Number — Here's the Booking System a Small Business Should Build Behind It",
+    excerpt:
+      `AgentPhone raised $4.5M to give AI agents their own phone numbers — more than a million calls and texts a day, live in the US, Canada and the UK. The number is the news. The approval gate and the system behind it are what a small business actually needs.`,
+    tags: ['AI Agents', 'Small Business', 'Automation'],
+    content: `Every small business owner knows the call that never got answered. The phone rings while you are with a customer, the voicemail fills up, and by the time you call back the booking has gone to the shop down the road. Now the AI agent that used to wait for your customers to message first has its own phone number — and it can call and text them itself, on the channels they already use.
+
+That is what AgentPhone raised $4.5 million in seed funding to do. The round, announced on 9 December 2026, was backed by Y Combinator and Robinhood Ventures. The company launched only in April, and agents on its service already make more than a million calls and texts a day. Revenue has at least doubled every month for the past six months. It has 7,500 customers, a quarter of them paying, and the service is live in the US, Canada and the UK. Setting it up takes one step: a developer copies a prompt, hands it to the agent, and the agent signs itself up for its own number. No forms, no call to a carrier, no human in the loop.
+
+The number works across the channels customers actually answer: SMS, RCS, iMessage and WhatsApp, plus plain phone calls. That matters because the old telecom setup was built for one-way blasts — a sale alert, a promo code — while agents do two-way conversations: confirm a booking, move it, answer the follow-up question, chase the no-show. The founders spent more than half a year getting carrier approvals and building a new stack from scratch, because the legacy providers were never built for agents.
+
+The approval gate is the part that matters most, and the part most agent demos quietly skip. An agent with its own phone number can call your customers and text them while you sleep. That touches two things no owner hands over lightly: the shop's reputation and its money. A wrong reminder is a lost customer; a rebooking offer sent without a check is a diary full of appointments you cannot keep. AgentPhone charges per message and per minute, so every call the agent makes is also a small spend. The agent proposes; the owner approves. That is the difference between an agent you trust and one you switch off after the first surprise.
+
+Here is what that looks like from your side of the counter:
+
+:::demo callagent:::
+
+The demo above shows the flow for Maple Dental Studio: the clinic's agent has its own number and spends the morning on the calls nobody has time for. It rings Emma Wilson to confirm her 10:00 cleaning, texts James Miller his reminder for tomorrow, and moves Sophia Turner's booking to Thursday when she asks. Every call and text lands in one conversation log the owner can read. And when the agent spots a gap — a cancelled slot on Friday morning — it drafts a rebooking offer for the next patient on the waiting list and waits. Nothing goes out until the owner taps yes.
+
+So how does a small business build this? Start with the calls you already repeat every day: the reminder the day before, the confirmation on the morning, the rebooking when someone cancels. Write each one down in one sentence — that is your prompt template. Build it with vibe-coding tools — v0, Lovable, Bolt or Replit — connect your booking diary and your customer list through APIs, and deploy on Vercel or Netlify. Put the approval step in from the start: the agent drafts, you approve, and approval is the only path to a message or a call.
+
+Before you switch it on, check four things. One: the agent calls from your real diary, not a sample list. Two: every draft shows the exact message and who it goes to, before you approve it. Three: every call shows the cost — per message, per minute — before you approve the next batch. Four: nothing is sent or dialled without your approval — ever. If all four are true, the phone stops being the job you never finish: reminders go out, the diary fills itself, and you only step in for the yes.
+
+AgentPhone is young — launched in April, funded this week, and the numbers are months old, not years. But the direction is clear: the agent that used to wait for your customers to message first can now reach out on its own number. The question is not whether the agent can call. It is who checks the call before it goes out. What is the first call you would hand to an agent — the reminder, the rebooking, or the text that wins back the customer who never came back?`,
+  },
 ];

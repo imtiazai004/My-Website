@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CallAgent — Give Your AI a Number</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Nunito',system-ui,sans-serif}
+body{background:#f0f9ff;min-height:100vh;padding:26px}body.embed{background:transparent!important;padding:0!important;min-height:0!important}body.embed .phone{box-shadow:none!important;border-radius:0!important;padding-top:46px!important}
+.wrap{max-width:560px;margin:0 auto}
+.top{display:flex;align-items:center;margin-bottom:14px}
+.top h1{font-size:24px;font-weight:900;color:#155e75}.top h1 span{color:#0891b2}
+.alert{background:#155e75;color:#fff;border-radius:16px;padding:14px 18px;margin-bottom:14px;display:flex;gap:12px;align-items:center;box-shadow:0 6px 18px rgba(21,94,117,.3)}
+.alert .big{font-size:26px;font-weight:900}.alert .txt{font-size:13px;font-weight:700;line-height:1.35}
+.stats{display:flex;gap:10px;margin-bottom:14px}
+.stat{flex:1;background:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 2px 8px rgba(21,94,117,.08);border-top:3px solid #155e75}
+.stat .sv{font-size:20px;font-weight:900;color:#155e75}.stat .sl{font-size:10.5px;color:#155e75;font-weight:700}
+.tabs{display:flex;background:#fff;border-radius:14px;padding:4px;margin-bottom:12px;box-shadow:0 2px 8px rgba(21,94,117,.08)}
+.tab{flex:1;text-align:center;padding:10px 4px;font-size:12px;font-weight:800;color:#155e75;border-radius:10px;cursor:pointer;white-space:nowrap}
+.tab.on{background:#155e75;color:#fff}
+.panel{background:#fff;border-radius:14px;padding:16px 14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(21,94,117,.08)}
+.panel b{font-size:15px;color:#155e75;display:block}
+.panel .q{font-size:12.5px;color:#475569;font-weight:600;margin:4px 0 8px;line-height:1.5}
+.panel .src{font-size:11px;color:#94a3b8;font-weight:700;margin-top:2px}
+.prompt{background:#f0f9ff;border:2px solid #67e8f9;border-radius:12px;padding:12px;font-size:13.5px;color:#155e75;font-weight:700;line-height:1.5;margin-bottom:10px}
+.card{background:#fff;border-radius:14px;padding:13px 14px;margin-bottom:10px;box-shadow:0 2px 8px rgba(21,94,117,.08)}
+.card b{font-size:14px;color:#155e75;display:block}
+.card .q{font-size:12.5px;color:#475569;font-weight:600;margin:3px 0 8px;line-height:1.5}
+.card .draft{background:#f0f9ff;border-left:3px solid #0891b2;border-radius:8px;padding:8px 10px;font-size:12.5px;color:#155e75;font-weight:600;margin-bottom:9px;line-height:1.5}
+.card .act{font-size:12px;color:#0891b2;font-weight:800;margin-bottom:9px}
+.card .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.kv{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:#334155;padding:4px 0;border-bottom:1px dashed #e2e8f0}
+.kv:last-child{border-bottom:none}
+.kv span:last-child{color:#155e75;font-weight:900}
+.flag{font-size:10px;font-weight:900;padding:4px 10px;border-radius:12px;white-space:nowrap}
+.flag.wait{background:#fef3c7;color:#92400e}.flag.ok{background:#dcfce7;color:#15803d}.flag.run{background:#cffafe;color:#155e75}
+.abtn{border:none;font-size:11.5px;font-weight:800;padding:8px 13px;border-radius:10px;cursor:pointer}
+.abtn.run{background:#155e75;color:#fff}.abtn.ok{background:#dcfce7;color:#15803d}.abtn.no{background:#fee2e2;color:#b91c1c}
+.chip{font-size:11px;font-weight:800;padding:5px 10px;border-radius:12px;background:#cffafe;color:#155e75}
+.next{width:100%;border:none;background:#155e75;color:#fff;font-size:13.5px;font-weight:900;padding:13px;border-radius:14px;cursor:pointer;box-shadow:0 4px 14px rgba(21,94,117,.35)}
+.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(20px);background:#155e75;color:#fff;padding:12px 22px;border-radius:30px;font-size:13px;font-weight:800;opacity:0;transition:all .3s;z-index:40;pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.foot{text-align:center;font-size:11px;color:#155e75;font-weight:700;margin-top:14px}
+.numbar{background:#155e75;color:#fff;border-radius:12px;padding:12px 14px;margin-bottom:10px;text-align:center}
+.numbar .n{font-size:22px;font-weight:900;letter-spacing:1px}
+.numbar .l{font-size:11px;font-weight:700;opacity:.85;margin-top:2px}
+</style>
+</head>
+<body>
+<script>try{if(new URLSearchParams(location.search).get("embed")==="phone")document.body.classList.add("embed")}catch(e){}</script>
+<div class="wrap">
+  <div class="top"><h1>📞 Call<span>Agent</span></h1></div>
+  <div class="alert"><div class="big">📱</div><div class="txt">Your AI agent has its own phone number. It calls and texts your customers itself — and every call lands in one log you can read. Nothing goes out until you say yes.</div></div>
+  <div class="stats">
+    <div class="stat"><div class="sv" id="stC">14</div><div class="sl">Calls made today</div></div>
+    <div class="stat"><div class="sv" id="stT">23</div><div class="sl">Texts sent today</div></div>
+    <div class="stat"><div class="sv" id="stA">11</div><div class="sl">Appointments confirmed</div></div>
+    <div class="stat"><div class="sv" id="stW">1</div><div class="sl">Waiting for your yes</div></div>
+  </div>
+  <div class="tabs">
+    <div class="tab on" id="numberTab" onclick="setTab('number')">📞 Agent's number</div>
+    <div class="tab" id="logTab" onclick="setTab('log')">💬 Conversation log</div>
+    <div class="tab" id="queueTab" onclick="setTab('queue')">✅ Approval queue</div>
+  </div>
+  <div id="panel"></div>
+  <div id="gate"></div>
+  <button class="next" id="nextBtn" onclick="nextStep()">Next step → See the conversation log</button>
+  <div class="foot">CallAgent — give your AI a number. Maple Dental Studio · Dr. Laura Bennett.</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+let TAB='number';
+const ORDER=['number','log','queue'];
+const LABEL={number:'See the conversation log',log:'See the approval queue',queue:'Back to the agent\u2019s number'};
+let approved=false;
+const LOG=[
+ {time:'09:02',ch:'📞 Call',who:'Emma Wilson',what:'Confirmed her 10:00 cleaning — “Yes, see you at ten.”',flag:'ok',label:'✅ CONFIRMED'},
+ {time:'09:14',ch:'💬 WhatsApp',who:'James Miller',what:'Reminder sent: check-up tomorrow 11:30, reply YES to confirm.',flag:'ok',label:'✅ DELIVERED'},
+ {time:'09:31',ch:'📞 Call',who:'Sophia Turner',what:'Asked to move her booking — moved to Thursday 14:00, diary updated.',flag:'run',label:'🔁 RESCHEDULED'},
+ {time:'09:47',ch:'💬 SMS',who:'Daniel Brown',what:'No answer on the reminder call — retry scheduled for 12:00.',flag:'wait',label:'⏸️ RETRY AT 12:00'}
+];
+function toast(m){const e=document.getElementById('toast');e.textContent=m;e.classList.add('show');clearTimeout(e._x);e._x=setTimeout(()=>e.classList.remove('show'),2800)}
+function setTab(t){TAB=t;['number','log','queue'].forEach(x=>document.getElementById(x+'Tab').classList.toggle('on',x===t));document.getElementById('nextBtn').textContent='Next step → '+LABEL[t];render()}
+function nextStep(){const i=ORDER.indexOf(TAB);setTab(ORDER[(i+1)%ORDER.length])}
+function approve(){
+ if(approved)return;
+ approved=true;
+ document.getElementById('stA').textContent='12';
+ document.getElementById('stW').textContent='0';
+ toast('✅ Rebooking offer approved — Olivia Harris texted for Friday 09:30');
+ render();
+}
+function logCard(e){
+ return '<div class="card"><b>'+e.ch+' · '+e.who+' · '+e.time+'</b><div class="q">'+e.what+'</div><div class="row"><span class="flag '+e.flag+'">'+e.label+'</span></div></div>';
+}
+function render_gate(){
+ const gate=document.getElementById('gate');
+ if(!gate)return;
+ if(TAB==='number'){
+  gate.innerHTML='<div class="card"><b>🛡️ One number, every channel</b><div class="q">SMS, WhatsApp, RCS, iMessage and plain calls — all from the agent\u2019s own number, so patients save one contact and answer it.</div><div class="row"><span class="flag run">📞 5 CHANNELS LIVE</span></div></div>';
+ }else if(TAB==='log'){
+  gate.innerHTML='<div class="card"><b>💬 Every call in one log</b><div class="q">Four patients, four conversations, zero missed. The owner reads the log instead of chasing the phone — and the no-answer gets a retry, not a shrug.</div><div class="row"><span class="flag ok">✅ 11 CONFIRMED TODAY</span><span class="flag wait">⏸️ 1 RETRY QUEUED</span></div></div>';
+ }else{
+  gate.innerHTML=approved
+  ?'<div class="card"><b>✅ Offer sent — Olivia Harris, Friday 09:30</b><div class="q">Dr. Laura Bennett approved the rebooking offer and the agent texted it straight away. The Friday gap is now offered, not empty.</div><div class="row"><span class="flag ok">✅ APPROVED &amp; SENT</span></div></div>'
+  :'<div class="card"><b>🛡️ Approval gate — nothing goes out on its own</b><div class="q">The agent found the gap and drafted the offer. It waits here until the owner taps yes — the agent never texts a patient on its own say-so.</div><div class="row"><span class="flag wait">⏸️ 1 WAITING FOR YOUR YES</span></div></div>';
+ }
+}
+function render(){
+ const panel=document.getElementById('panel');
+ if(TAB==='number'){
+  panel.innerHTML='<div class="panel"><b>📞 Your agent\u2019s number</b><div class="q">Maple Dental Studio\u2019s AI agent answers as the clinic — patients save one number and it picks up every time.</div>'
+  +'<div class="numbar"><div class="n">+44 20 7946 0958</div><div class="l">AGENT NUMBER · MAPLE DENTAL STUDIO</div></div>'
+  +'<div class="row" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px"><span class="chip">📞 Calls</span><span class="chip">💬 WhatsApp</span><span class="chip">✉️ SMS</span><span class="chip">📱 RCS</span><span class="chip">💙 iMessage</span></div>'
+  +'<div class="kv"><span>Calls made today</span><span>14</span></div><div class="kv"><span>Texts sent today</span><span>23</span></div><div class="kv"><span>Appointments confirmed</span><span>'+(approved?'12':'11')+'</span></div><div class="kv"><span>Cost today (per message + per minute)</span><span>£3.40</span></div>'
+  +'<div class="src" style="margin-top:8px">Number: +44 20 7946 0958 · Maple Dental Studio · Dr. Laura Bennett</div></div>';
+ }else if(TAB==='log'){
+  panel.innerHTML='<div class="panel"><b>💬 This morning\u2019s conversation log</b><div class="q">Every call and text the agent made, in one place — who, when, and what happened next.</div></div>'
+  +LOG.map(logCard).join('');
+ }else{
+  panel.innerHTML='<div class="panel"><b>✅ Approval queue</b><div class="q">Anything that spends money or messages a patient waits here for the owner\u2019s yes.</div></div>'
+  +(approved
+   ?'<div class="card"><b>📩 Rebooking offer — Friday 09:30 → Olivia Harris</b><div class="q">“Hi Olivia, a slot opened Friday 09:30 for your check-up. Reply YES and it\u2019s yours — Maple Dental Studio.”</div><div class="draft">Sent 10:05 · Waiting list · Gap filled</div><div class="row"><span class="flag ok">✅ APPROVED &amp; SENT</span></div></div>'
+   :'<div class="card"><b>📩 Rebooking offer — Friday 09:30 → Olivia Harris</b><div class="q">A patient cancelled Friday 09:30. The agent drafted this offer for Olivia Harris, next on the waiting list — and is holding it for approval.</div><div class="draft">“Hi Olivia, a slot opened Friday 09:30 for your check-up. Reply YES and it\u2019s yours — Maple Dental Studio.”</div><div class="row"><button class="abtn ok" onclick="approve()">✅ Approve &amp; send</button><button class="abtn no" onclick="toast(\'✏️ Ask the agent to change it first, then approve\')">Edit</button></div></div>');
+ }
+ render_gate();
+}
+render();
+</script>
+</body>
+</html>

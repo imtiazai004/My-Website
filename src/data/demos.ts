@@ -227,6 +227,9 @@ export const DEMO_APPS: DemoApp[] = [
   { slug: 'designdesk', name: 'DesignDesk', industry: 'Sales & admin', post: 'wordpress-ai-design-agent-miles',
     problem: 'The website looks five years old, a redesign costs money, and doing it yourself costs weekends.',
     description: 'Describe the business in one sentence and an AI design agent returns a full WordPress theme — colours, fonts, layout and imagery — ready for your approval before anything goes live.' },
+  { slug: 'callagent', name: 'CallAgent', industry: 'Sales & admin', post: 'ai-agents-get-their-own-phone-number',
+    problem: 'The phone rings while you are with a customer — and by the time you call back, the booking has gone elsewhere.',
+    description: 'Give your AI agent its own phone number: it calls and texts customers for reminders and rebookings, and every conversation lands in one log — with your approval before anything goes out.' },
 ];
 
 /** Display order on /demos — our core customers first. */

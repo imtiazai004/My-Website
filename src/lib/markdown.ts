@@ -13,7 +13,7 @@ const DEMO_NAMES = new Set([
   'hallbook', 'scriptrefill', 'hirepipe', 'carcare', 'leasemind',
   'clawdesk', 'shopagent', 'voicefront', 'profilebot', 'dotdesk',
   'shopshield', 'memocare', 'flowdesk', 'winback', 'reviewdesk',
-  'showonce', 'approvaldesk', 'aftercall', 'agentcheckout', 'adpilot', 'sourcepilot', 'textpilot', 'giftpilot', 'shopsense', 'marketpilot', 'marketcrew', 'designdesk',
+  'showonce', 'approvaldesk', 'aftercall', 'agentcheckout', 'adpilot', 'sourcepilot', 'textpilot', 'giftpilot', 'shopsense', 'marketpilot', 'marketcrew', 'designdesk', 'callagent',
 ]);
 
 function escapeHtml(s: string): string {
