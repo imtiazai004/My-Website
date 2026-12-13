@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FallbackDesk — One Agent, Every Channel</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Nunito',system-ui,sans-serif}
+body{background:#fdf2f8;min-height:100vh;padding:26px}body.embed{background:transparent!important;padding:0!important;min-height:0!important}body.embed .phone{box-shadow:none!important;border-radius:0!important;padding-top:46px!important}
+.wrap{max-width:560px;margin:0 auto}
+.top{display:flex;align-items:center;margin-bottom:14px}
+.top h1{font-size:24px;font-weight:900;color:#831843}.top h1 span{color:#db2777}
+.alert{background:#831843;color:#fff;border-radius:16px;padding:14px 18px;margin-bottom:14px;display:flex;gap:12px;align-items:center;box-shadow:0 6px 18px rgba(131,24,67,.3)}
+.alert .big{font-size:26px;font-weight:900}.alert .txt{font-size:13px;font-weight:700;line-height:1.35}
+.stats{display:flex;gap:10px;margin-bottom:14px}
+.stat{flex:1;background:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 2px 8px rgba(131,24,67,.08);border-top:3px solid #831843}
+.stat .sv{font-size:20px;font-weight:900;color:#831843}.stat .sl{font-size:10.5px;color:#831843;font-weight:700}
+.tabs{display:flex;background:#fff;border-radius:14px;padding:4px;margin-bottom:12px;box-shadow:0 2px 8px rgba(131,24,67,.08)}
+.tab{flex:1;text-align:center;padding:10px 4px;font-size:12px;font-weight:800;color:#831843;border-radius:10px;cursor:pointer;white-space:nowrap}
+.tab.on{background:#831843;color:#fff}
+.panel{background:#fff;border-radius:14px;padding:16px 14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(131,24,67,.08)}
+.panel b{font-size:15px;color:#831843;display:block}
+.panel .q{font-size:12.5px;color:#475569;font-weight:600;margin:4px 0 8px;line-height:1.5}
+.panel .src{font-size:11px;color:#94a3b8;font-weight:700;margin-top:2px}
+.card{background:#fff;border-radius:14px;padding:13px 14px;margin-bottom:10px;box-shadow:0 2px 8px rgba(131,24,67,.08)}
+.card b{font-size:14px;color:#831843;display:block}
+.card .q{font-size:12.5px;color:#475569;font-weight:600;margin:3px 0 8px;line-height:1.5}
+.card .draft{background:#fdf2f8;border-left:3px solid #db2777;border-radius:8px;padding:8px 10px;font-size:12.5px;color:#831843;font-weight:600;margin-bottom:9px;line-height:1.5}
+.card .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.kv{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:#334155;padding:4px 0;border-bottom:1px dashed #e2e8f0}
+.kv:last-child{border-bottom:none}
+.kv span:last-child{color:#831843;font-weight:900}
+.flag{font-size:10px;font-weight:900;padding:4px 10px;border-radius:12px;white-space:nowrap}
+.flag.wait{background:#fef3c7;color:#92400e}.flag.ok{background:#dcfce7;color:#15803d}.flag.run{background:#fce7f3;color:#831843}.flag.down{background:#fee2e2;color:#b91c1c}
+.abtn{border:none;font-size:11.5px;font-weight:800;padding:8px 13px;border-radius:10px;cursor:pointer}
+.abtn.run{background:#831843;color:#fff}.abtn.ok{background:#dcfce7;color:#15803d}.abtn.no{background:#fee2e2;color:#b91c1c}
+.chip{font-size:11px;font-weight:800;padding:5px 10px;border-radius:12px;background:#fce7f3;color:#831843}
+.next{width:100%;border:none;background:#831843;color:#fff;font-size:13.5px;font-weight:900;padding:13px;border-radius:14px;cursor:pointer;box-shadow:0 4px 14px rgba(131,24,67,.35)}
+.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(20px);background:#831843;color:#fff;padding:12px 22px;border-radius:30px;font-size:13px;font-weight:800;opacity:0;transition:all .3s;z-index:40;pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.foot{text-align:center;font-size:11px;color:#831843;font-weight:700;margin-top:14px}
+.chan{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px dashed #e2e8f0;font-size:13px;font-weight:800;color:#334155}
+.chan:last-child{border-bottom:none}
+</style>
+</head>
+<body>
+<script>try{if(new URLSearchParams(location.search).get("embed")==="phone")document.body.classList.add("embed")}catch(e){}</script>
+<div class="wrap">
+  <div class="top"><h1>🛟 Fallback<span>Desk</span></h1></div>
+  <div class="alert"><div class="big">🚪</div><div class="txt">One booking agent, three doors: WhatsApp, website chat and SMS. If one channel goes dark, the same agent keeps booking through the others — diary and conversations intact.</div></div>
+  <div class="stats">
+    <div class="stat"><div class="sv" id="stB">9</div><div class="sl">Bookings today</div></div>
+    <div class="stat"><div class="sv" id="stC">3</div><div class="sl">Channels live</div></div>
+    <div class="stat"><div class="sv" id="stL">0</div><div class="sl">Bookings lost</div></div>
+    <div class="stat"><div class="sv" id="stW">1</div><div class="sl">Waiting for your yes</div></div>
+  </div>
+  <div class="tabs">
+    <div class="tab on" id="channelsTab" onclick="setTab('channels')">🚪 Channels</div>
+    <div class="tab" id="logTab" onclick="setTab('log')">💬 One log</div>
+    <div class="tab" id="testTab" onclick="setTab('test')">🛡️ Fallback test</div>
+  </div>
+  <div id="panel"></div>
+  <div id="gate"></div>
+  <button class="next" id="nextBtn" onclick="nextStep()">Next step → See the one log</button>
+  <div class="foot">FallbackDesk — one agent, every channel. Glow &amp; Co. Salon · Sarah Mitchell.</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+let TAB='channels';
+const ORDER=['channels','log','test'];
+const LABEL={channels:'See the one log',log:'Run the fallback test',test:'Back to channels'};
+let dropped=false;
+const LOG_BASE=[
+ {time:'09:04',ch:'💬 WhatsApp',who:'Emily Carter',what:'Booked balayage, Saturday 11:00 — confirmation sent on WhatsApp.',flag:'ok',label:'✅ BOOKED'},
+ {time:'09:22',ch:'💬 WhatsApp',who:'James Walker',what:'Moved his cut to Thursday 16:30 — diary updated.',flag:'run',label:'🔁 RESCHEDULED'}
+];
+const LOG_AFTER=[
+ {time:'10:15',ch:'✉️ SMS',who:'Emily Carter',what:'WhatsApp went dark — Saturday confirmation re-sent by SMS. Same booking, new door.',flag:'ok',label:'✅ CONFIRMED BY SMS'},
+ {time:'10:31',ch:'🌐 Website chat',who:'Olivia Harris',what:'Booked gel nails, Friday 14:00 through the website chat — same diary.',flag:'ok',label:'✅ BOOKED'},
+ {time:'10:47',ch:'✉️ SMS',who:'Daniel Brown',what:'Reminder for tomorrow sent by SMS while WhatsApp is down.',flag:'run',label:'📩 REMINDER SENT'}
+];
+function toast(m){const e=document.getElementById('toast');e.textContent=m;e.classList.add('show');clearTimeout(e._x);e._x=setTimeout(()=>e.classList.remove('show'),2800)}
+function setTab(t){TAB=t;['channels','log','test'].forEach(x=>document.getElementById(x+'Tab').classList.toggle('on',x===t));document.getElementById('nextBtn').textContent='Next step → '+LABEL[t];render()}
+function nextStep(){const i=ORDER.indexOf(TAB);setTab(ORDER[(i+1)%ORDER.length])}
+function dropChannel(){
+ if(dropped)return;
+ dropped=true;
+ document.getElementById('stC').textContent='2';
+ document.getElementById('stB').textContent='10';
+ document.getElementById('stW').textContent='0';
+ toast('🛟 WhatsApp is dark — agent rerouted to SMS + website chat');
+ render();
+}
+function logCard(e){
+ return '<div class="card"><b>'+e.ch+' · '+e.who+' · '+e.time+'</b><div class="q">'+e.what+'</div><div class="row"><span class="flag '+e.flag+'">'+e.label+'</span></div></div>';
+}
+function chanRow(name,desc,live){
+ return '<div class="chan"><span>'+name+'<div style="font-size:11px;color:#94a3b8;font-weight:700">'+desc+'</div></span><span class="flag '+(live?'ok':'down')+'">'+(live?'✅ LIVE':'🔴 DARK')+'</span></div>';
+}
+function render_gate(){
+ const gate=document.getElementById('gate');
+ if(!gate)return;
+ if(TAB==='channels'){
+  gate.innerHTML=dropped
+  ?'<div class="card"><b>🛟 One door closed, two still open</b><div class="q">WhatsApp went dark at 10:12. The diary never lived inside WhatsApp, so bookings kept landing through SMS and the website chat.</div><div class="row"><span class="flag ok">✅ 0 BOOKINGS LOST</span></div></div>'
+  :'<div class="card"><b>🚪 Three doors, one diary</b><div class="q">Customers reach the same agent on WhatsApp, the website chat or SMS. The bookings live in the salon\u2019s own system — no channel owns them.</div><div class="row"><span class="flag run">🚪 3 CHANNELS LIVE</span></div></div>';
+ }else if(TAB==='log'){
+  gate.innerHTML='<div class="card"><b>💬 Every channel, one log</b><div class="q">WhatsApp, SMS and website conversations in a single list — the owner sees everything, and nothing falls between two inboxes.</div><div class="row"><span class="flag ok">✅ '+(dropped?'10':'9')+' BOOKINGS TODAY</span><span class="flag wait">⏸️ '+(dropped?'0':'1')+' WAITING</span></div></div>';
+ }else{
+  gate.innerHTML=dropped
+  ?'<div class="card"><b>✅ Fallback held — zero bookings lost</b><div class="q">Sarah Mitchell approved the reroute notice, confirmations went out by SMS, and the website chat took the next booking. When WhatsApp returns, nothing needs rebuilding.</div><div class="row"><span class="flag ok">✅ APPROVED &amp; REROUTED</span></div></div>'
+  :'<div class="card"><b>🛡️ The Monday-morning test</b><div class="q">Policy change, outage or a flagged number — the reason matters less than the response. Run the test: kill WhatsApp and watch the agent reroute.</div><div class="row"><span class="flag wait">⏸️ READY TO TEST</span></div></div>';
+ }
+}
+function render(){
+ const panel=document.getElementById('panel');
+ if(TAB==='channels'){
+  panel.innerHTML='<div class="panel"><b>🚪 Glow &amp; Co. Salon — booking channels</b><div class="q">One agent answers everywhere. Customers use whichever door they like; the diary stays the salon\u2019s own.</div>'
+  +chanRow('💬 WhatsApp','Main door · most bookings start here',!dropped)
+  +chanRow('🌐 Website chat','glowandco.example · open 24/7',true)
+  +chanRow('✉️ SMS','Confirmations + reminders fallback',true)
+  +'<div class="kv" style="margin-top:8px"><span>Bookings today</span><span>'+(dropped?'10':'9')+'</span></div><div class="kv"><span>Bookings lost to channel failures</span><span>0</span></div><div class="kv"><span>Diary + customer list</span><span>Salon-owned</span></div>'
+  +'<div class="src" style="margin-top:8px">Glow &amp; Co. Salon · Sarah Mitchell · one agent, every channel</div></div>';
+ }else if(TAB==='log'){
+  const rows=dropped?LOG_BASE.concat(LOG_AFTER):LOG_BASE;
+  panel.innerHTML='<div class="panel"><b>💬 Today\u2019s conversation log</b><div class="q">Every booking conversation, whichever door it came through — who, when, and what happened next.</div></div>'
+  +rows.map(logCard).join('')
+  +(dropped?'':'<div class="card"><b>🛡️ Reroute notice — drafted, waiting</b><div class="q">If WhatsApp goes dark, this SMS is ready for regulars: “Glow &amp; Co. here — WhatsApp is down today, book by replying to this text or on our website. Your appointments are safe.”</div><div class="row"><span class="flag wait">⏸️ WAITING FOR YOUR YES</span></div></div>');
+ }else{
+  panel.innerHTML='<div class="panel"><b>🛡️ Fallback test</b><div class="q">Simulate the channel failure every owner fears — then watch what the system does without anyone touching it.</div></div>'
+  +(dropped
+   ?'<div class="card"><b>🔴 WhatsApp dark since 10:12</b><div class="draft">Emily Carter confirmed by SMS · Olivia Harris booked on website chat · Daniel Brown reminded by SMS. Diary intact, log complete.</div><div class="row"><span class="flag ok">✅ 0 BOOKINGS LOST</span><span class="flag run">🚪 2 DOORS OPEN</span></div></div>'
+   :'<div class="card"><b>💬 WhatsApp is the main door today</b><div class="q">9 bookings so far, most starting on WhatsApp. Press the button and that door closes — policy, outage, flagged number, take your pick.</div><div class="row"><button class="abtn no" onclick="dropChannel()">🔴 Simulate WhatsApp drop</button></div></div>');
+ }
+ render_gate();
+}
+render();
+</script>
+</body>
+</html>

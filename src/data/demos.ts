@@ -230,6 +230,9 @@ export const DEMO_APPS: DemoApp[] = [
   { slug: 'callagent', name: 'CallAgent', industry: 'Sales & admin', post: 'ai-agents-get-their-own-phone-number',
     problem: 'The phone rings while you are with a customer — and by the time you call back, the booking has gone elsewhere.',
     description: 'Give your AI agent its own phone number: it calls and texts customers for reminders and rebookings, and every conversation lands in one log — with your approval before anything goes out.' },
+  { slug: 'fallbackdesk', name: 'FallbackDesk', industry: 'Sales & admin', post: 'whatsapp-evicts-ai-agents-december-14',
+    problem: 'Your booking agent lives on WhatsApp — and one policy change or outage can silence it mid-conversation.',
+    description: 'One booking agent on WhatsApp, website chat and SMS: if a channel goes dark, the same agent keeps booking through the others, with the diary and every conversation intact in one log.' },
 ];
 
 /** Display order on /demos — our core customers first. */
