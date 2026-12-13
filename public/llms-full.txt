@@ -156,7 +156,7 @@ AI SOFT TECH SOLUTION is our payment statement descriptor. Payments for Soft Tec
 
 # Full content (llms-full.txt)
 
-Generated 2026-12-11 from the live site. Each section below is the full text of one page, in the same order as the site's prerendered snapshots (what AI crawlers receive). Blog posts follow the pages.
+Generated 2026-12-13 from the live site. Each section below is the full text of one page, in the same order as the site's prerendered snapshots (what AI crawlers receive). Blog posts follow the pages.
 
 
 ## Page: https://aisofttechsolution.com/
@@ -674,6 +674,12 @@ Free library
 # Free Guides
 Step-by-step playbooks from Soft Tech Solution — build real tools for your business yourself, with AI doing the heavy lifting. Read them here or download the PDFs free.
 New
+## It Works 24 Hours Without Stopping. Who Checks Its Work?
+OpenAI's GPT-6.3 Astra can work on one problem for more than 24 hours without stopping, at $8 and $40 per million tokens. The night-shift system that uses it safely: answers messages, confirms orders, chases follow-ups, a receipt for every action, and human approval before money or customer messages go out — plus the cost maths and the checklist.
+PDF · 4 pages · English (/guides/gpt-63-astra-approval-gate)
+## 90 Days’ Notice. Renewed for 24 Months Anyway.
+Briars Inn gave 90 days' notice to cancel SevenRooms — and got auto-renewed for 24 months anyway. The £370-a-month fee, the customer data the restaurant cannot reach, the tables that unassign into double bookings, and the £4,440-a-year bill. The own booking system that keeps the diary and the customer list with the restaurant, plus the checklist to read before signing any booking platform.
+PDF · 4 pages · English (/guides/sevenrooms-auto-renewal-trap)
 ## The Ecommerce AI Tools Guide
 The repo that helps ecommerce sellers — five AI product-video workflows (Image to Video, URL to Video, Avatar Video, Video Clone, Bulk Video), a marketplace data directory for Amazon, TikTok, 1688, Shopify, Shopee and Walmart, and a free Product Gallery page built for search and AI discovery — plus the dashboard I will build out of it and the full build roadmap.
 PDF · 5 pages · English (/guides/ecommerce-ai-tools)
@@ -802,6 +808,119 @@ The directories and guides are free to browse. Video generation uses credits, so
 This guide is the blueprint on which the app is being worked from: write the prompt as the spec, build the front end and dashboard with a vibe-coding platform (v0, Lovable, Bolt or Replit), build the video queue first and the keyword watch second, connect the real data through the ecommerce Data APIs and the Product Gallery, test the queue against three real listings at different stages, deploy on Vercel or Netlify, then run the app for one month beside the old method and compare the listings with video, keywords fixed, and products live in the gallery against the month before. Download the guide above and try it on one listing first.
 Download the code (/source/ecommerce-ai-tools.zip)
 Download the Guide (/guides/ecommerce-ai-tools.pdf)
+
+
+## Page: https://aisofttechsolution.com/guides/gpt-63-astra-approval-gate
+
+It Works 24 Hours Without Stopping. Who Checks Its Work? (Free Guide)
+# It Works 24 Hours Without Stopping. Who Checks Its Work?
+OpenAI’s new model can work on one problem for more than 24 hours without stopping. GPT-6.3 Astra launched on 11 Dec with persistent mode, native audio and video, and the price unchanged at $8 and $40 per million tokens. A model that can run for a day can also spend for a day — the approval gate is what makes the night shift safe.
+PDF · 4 pages · English
+Download PDF (/guides/gpt-63-astra-approval-gate.pdf)
+Open in new tab (/guides/gpt-63-astra-approval-gate.pdf)
+## The full breakdown
+OpenAI's new model can work on one problem for more than 24 hours without stopping.
+GPT-6.3 Astra launched on 11 Dec. Its persistent mode, in Codex and the API, lets it keep going for hours — sometimes more than a day — questioning its own assumptions as it goes. It also hears audio and watches video natively now, and the price didn't move: $8 per million input tokens, $40 per million output.
+A worker that never sleeps sounds like free labour. It isn't. A model that can run for a day can also spend for a day, send for a day, and be wrong for a day — at 3 a.m., while nobody is watching.
+The businesses that win with this won't be the ones with the longest-running agent. They'll be the ones with the gate: the agent answers messages, confirms orders and chases follow-ups all night, every action leaves a receipt, and nothing involving money or a customer message goes out until a human taps approve.
+Would you let an AI work your night shift if every action needed your tap first — or does the tap defeat the point?
+### 1. The gap: an agent that never sleeps, and nobody checking
+On 11 Dec 2026 OpenAI launched GPT-6.3 Astra , its new flagship model. Two changes matter for a business. First, it hears audio and watches video natively — sound and motion go in directly, not as transcripts or still frames. Second, persistent mode , available in Codex and through the API, lets the model work on a single request for hours, sometimes more than a full day , revisiting its assumptions and learning from each attempt. The price held steady: $8 per million input tokens and $40 per million output tokens , with usage limits tripled for Plus, Pro and Business subscribers.
+That is a real capability jump. It is also a new failure shape. Every previous agent stopped quickly, so a mistake stopped quickly too. A persistent agent does not stop. Pointed at real work without limits, it can spend for a day, message customers for a day, and repeat the same wrong decision for a day — at 3 a.m., while the owner sleeps. The question the launch raises is not "how long can it work?" It is "who checks its work, and when?"
+The rule of thumb: runtime is not the product. The gate around the runtime is. An agent that works all night inside clear limits beats an agent that works all night on trust.
+### 2. The night-shift system, piece by piece
+The useful version of a never-sleeping agent for a small business is a night shift with a supervisor. Five pieces, each one closing a way the night can go wrong:
+Answers messages — the agent reads what comes in overnight on WhatsApp and the website, answers the questions it is allowed to answer (hours, prices, availability), and drafts replies to everything else instead of sending them.
+Confirms orders — new orders and bookings get checked against the diary and stock, confirmed back to the customer, and written into the system of record. No order lives only in a chat thread.
+Chases follow-ups — unpaid invoices, unconfirmed bookings and quiet customers get a drafted chase message, queued for the morning rather than sent at midnight.
+A receipt for every action — every answer, confirmation and draft is logged with the time, the customer, and what the agent decided. The morning starts with a one-page brief: what came in, what was handled, what is waiting.
+Human approval before money or messages go out — refunds, discounts, payments and any message the agent is unsure about stop at the gate. The owner taps approve, edit, or reject. Nothing involving money moves on the agent's say-so.
+Notice what the gate does to the maths of trust. The owner does not need the agent to be right every time; the owner needs the agent to be stopped every time it might be wrong about something that costs money or reputation. Routine work flows. Risky work waits. That is the whole design.
+### 3. Why this matters now
+Three things changed at once. The model got persistent, so overnight work is genuinely possible instead of a demo. It got ears and eyes, so a voice note from a customer or a photo of a damaged delivery is input it can actually use. And the price stayed flat while limits tripled, so the cost of a night shift is now a budgeting question, not a luxury. Businesses that set the gate up early get the night shift. Businesses that skip the gate get the 3 a.m. surprise — and then switch the whole thing off, losing the benefit with the risk.
+### 4. The business impact, with maths
+Run the numbers on one ordinary night. These are illustrative figures at the published $8 / $40 token prices — your volume will differ, the shape will not:
+Night-shift item Amount
+Overnight enquiries answered (40 messages, ~200k input + 50k output tokens) about $3.60 in model cost
+Bookings confirmed before morning (say 6, at £60 average) £360 of work secured, not left to chance
+Follow-ups drafted and queued (invoices, no-shows, quiet customers) owner time saved: the first hour of the day
+Hard budget cap per night (the kill switch) e.g. $10 — the agent stops, it does not overspend
+The comparison that matters is not agent versus staff. It is answered versus unanswered. A customer who messages at 11 p.m. and gets a confirmation books with you. A customer who messages at 11 p.m. and gets silence books with whoever answers first in the morning — and that is often not you. At roughly $3.60 of model cost for a night of answers, one saved booking pays for weeks of night shifts. The budget cap is what makes that maths safe: the worst night costs the cap, never more.
+The expensive version is the ungated one. One wrong refund, one discount promised to the wrong customer, one confident wrong answer sent to fifty people — each costs more than a month of gated nights. The gate is not overhead. The gate is what makes the cheap night possible.
+### 5. Step-by-step roadmap
+Write the rules before the prompt. List what the agent may do alone (answer hours and prices, confirm a booking), what it may only draft (chases, apologies, anything emotional), and what it may never touch (refunds, discounts, payments). This list is the gate.
+Set the budget cap and the checkpoints. A maximum spend per night, a maximum number of messages, and a hard stop time. Decide these before the first run, not after the first bill.
+Build the night shift as a custom app. A vibe-coding platform (v0, Lovable, Bolt or Replit) can produce the dashboard: inbox, diary, receipts log, approval queue. The model does the reading and drafting; the app enforces the rules.
+Connect the channels. WhatsApp Business and the website chat feed one inbox. Orders and bookings write into the diary or order system the business already uses.
+Test with the bad nights, not the good ones. An angry customer, a double booking, a request for a refund, a message in another language, a voice note. The gate should catch every one.
+Run it gated for two weeks, then loosen one rule at a time. Read the morning brief daily. Only promote an action from "draft" to "send" after it has been right every time.
+Night-shift agent for [business name]. Answer hours, prices and availability from this list: [list]. Confirm bookings into the diary. Draft — never send — replies about refunds, discounts or complaints; queue them for owner approval. Log every action. Stop at [budget] spend. Morning brief at 7 a.m.
+### 6. Checklist: before your agent works a night shift
+Approval list — is it written down what needs a human tap? Money and customer messages at minimum.
+Budget cap — is there a hard maximum spend per night, enforced by the system, not by hope?
+Receipts — can you see every action the agent took, with the time and the customer, in one morning brief?
+Kill switch — can you stop the agent in one tap, from your phone, at 3 a.m.?
+Draft queue — do uncertain replies wait for you instead of going out?
+Bad-night test — has it survived an angry customer, a refund request and a double booking in testing?
+Loosening plan — do rules relax one at a time, based on the receipts, never all at once?
+Every "not yet" on that list is a 3 a.m. surprise waiting for its first night. Fix the list first; the model is already good enough.
+### 7. The question to ask before the first night
+Would you let an AI work your night shift if every action needed your tap first — or does the tap defeat the point? The honest answer is that the tap is the point. GPT-6.3 Astra can work for more than 24 hours without stopping, at $8 and $40 per million tokens. What it cannot do is know which of its decisions would embarrass you in the morning. That judgement stays with the owner. The businesses that get this right will not have the longest-running agent. They will have the agent whose every night ends with a clean brief, a capped bill, and nothing sent that the owner did not approve.
+Download the Guide (/guides/gpt-63-astra-approval-gate.pdf)All free guides
+(https://aisofttechsolution.com/guides)
+
+
+## Page: https://aisofttechsolution.com/guides/sevenrooms-auto-renewal-trap
+
+90 Days' Notice. Renewed for 24 Months Anyway. (Free Guide)
+# 90 Days’ Notice. Renewed for 24 Months Anyway.
+A restaurant gave 90 days’ notice to cancel. SevenRooms renewed it for 24 months anyway. Briars Inn, 23 Nov 2026, on Trustpilot (1.6/5 from 90 reviews): “We gave 90 days notice only to be told we automatically renewed for 24 months. It’s extortion.” The £370-a-month fee, the customer data the restaurant cannot reach, and the tables that unassign into double bookings.
+Download PDF (/guides/sevenrooms-auto-renewal-trap.pdf)
+Open in new tab (/guides/sevenrooms-auto-renewal-trap.pdf)
+## The full breakdown
+A restaurant gave 90 days’ notice to cancel. SevenRooms renewed it for 24 months anyway.
+Briars Inn, 23 Nov 2026, on Trustpilot (1.6/5 from 90 reviews): “We gave 90 days notice only to be told we automatically renewed for 24 months. It’s extortion.”
+Same review: £370 a month, no access to their own customer data, tables unassigning so double bookings happen, and support that replies days later from another continent. Other restaurants are already looking for the exit — one thread last month just asks for “SevenRooms competitors with good guest management but fewer expensive extras.”
+The maths for one year: £4,440 in fees, plus a renewal nobody agreed to in plain language, plus Saturday tables lost to double bookings.
+The fix isn’t a cheaper platform. It’s owning the booking book: bookings straight into your own diary, your customer list stays yours, no auto-renewal trap, and WhatsApp confirmation chasing no-shows automatically.
+### 1. The gap: the review quotes, verbatim
+SevenRooms sits at 1.6 out of 5 on Trustpilot, from 90 reviews . The pattern in those reviews is the same complaint told ninety different ways: the contract, the data, the bookings and the support.
+“We gave 90 days notice only to be told we automatically renewed for 24 months. It’s extortion & really bad business practice.” — Briars Inn, Burradoo, Australia, 23 Nov 2026
+The same review lists the rest of the bill:
+£370 a month — the fee that keeps coming whether the system helps or not.
+“You don’t have access to” your own customer data — the restaurant’s regulars, locked inside someone else’s system.
+“Tables unassign with their ridiculous auto-assign software so double bookings often occur” — two parties, one table, on a Saturday night.
+Support is a chat system, and “someone in the US replies days later” — while the double-booked table is standing at the door tonight.
+Other reviews add more of the same: an £80 cancellation fee charged inside the permitted window , booking forms that don’t load, and reservations that don’t exist when the guest arrives at the venue. And on 6 Nov 2026, a thread on r/CRMSoftware was restaurants actively asking for SevenRooms competitors “with good guest management but fewer expensive extras” — they are already looking for the exit. The complaints repeat across 90 reviews, from restaurants already paying £245–£370 a month. This is not one angry customer. It is the product working as sold.
+### 2. The real cost of one year
+The monthly fee is the smallest part of the bill. Add it up:
+Amount
+Monthly fee (£370 12) £4,440 a year
+Auto-renewal (24 months, no plain-language agreement) £8,880 locked in
+Double-booked Saturday tables lost covers, lost regulars, bad reviews
+Customer data the restaurant cannot reach every repeat booking costs full price to win back
+£4,440 a year buys a booking system the restaurant does not control, data it cannot export, and a renewal clause it never agreed to in plain language. The renewal is the expensive part: 90 days’ notice given, and the contract still rolled on for two more years — £8,880 committed before the restaurant could walk away. A Saturday table lost to a double booking costs more than the cover price: it costs the regular who booked it, and the review they leave afterwards.
+### 3. The own booking system
+The fix isn’t a cheaper platform. It’s owning the booking book. The system has four pieces, each one closing a gap the reviews above exposed:
+Bookings straight into the restaurant’s own diary — the customer books on the restaurant’s own website. No auto-assign software moving tables around, no reservation that doesn’t exist when the guest arrives.
+The customer list stays the restaurant’s property — every booking adds a name and number to the restaurant’s own list. The next booking from the same regular costs nothing extra to win back.
+No auto-renewal trap — the restaurant owns the system. There is no contract that renews itself for 24 months, no cancellation fee inside a permitted window, no exit that needs 90 days’ notice.
+WhatsApp confirmation chasing no-shows automatically — the booking is confirmed on WhatsApp, a reminder goes out before the table time, and a quiet customer gets chased automatically. Empty tables are the other way a restaurant’s night disappears — the system fights both.
+Building it follows the same steps as any custom app: write the prompt as the spec, build the booking page and diary with a vibe-coding platform (v0, Lovable, Bolt or Replit), connect WhatsApp Business so confirmations and reminders arrive where the restaurant already talks to customers, test with real scenarios (double booking, no-show, late cancellation, a table that needs moving), deploy on Vercel or Netlify, then run it beside the old system for one month and compare.
+Build a restaurant booking page for [restaurant name]. Show the tables and time slots, let the customer pick a date, time and party size, and send the booking to WhatsApp at [number]. The customer list belongs to the restaurant — every booking saves the name and phone number. No auto-renewal, no per-booking fee. Keep the design clean, the text large, and make the booking button visible on every screen. No login required.
+### 4. Checklist: before you sign any booking platform
+Renewal clause — does the contract auto-renew? For how long? How much notice, in writing, ends it — and what happens if you miss the window by a day?
+Data export — can you download your full customer list, with names and numbers, at any time, in a usable file? If not, your regulars are not yours.
+Per-cover fees — is there a fee per booking or per cover on top of the monthly price? What does a busy Saturday actually cost?
+Support hours — when the system double-books a table on Saturday night, who answers, how fast, and in your timezone?
+Cancellation fees — is there a fee for cancelling inside the permitted window? What counts as “permitted”?
+Table control — can you assign and lock tables yourself, or does auto-assign move them without asking?
+Exit cost — what does leaving cost in money and in lost data, on day one and on day ninety?
+Every “I don’t know” on that list is a clause waiting to surprise you. Ask for the answers in writing before you sign — a platform that won’t put them in writing has already answered.
+### 5. The question to ask before you sign
+Would you sign a contract where the renewal terms arrive after you’ve signed? Briars Inn gave 90 days’ notice and still got 24 more months. The £4,440 a year was the visible part. The renewal, the locked-in customer data and the double-booked Saturdays were the rest of the bill.
+The restaurants already looking for the exit have the right instinct. The way out is not another platform with a friendlier sales call — it is a booking book the restaurant owns, a customer list it can download, and a confirmation on WhatsApp that chases the no-show before the table sits empty.
+Download the Guide (/guides/sevenrooms-auto-renewal-trap.pdf)All free guides
 
 
 ## Page: https://aisofttechsolution.com/guides/competitor-price-watch
