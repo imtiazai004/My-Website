@@ -49,6 +49,8 @@ const STATIC_SNAPSHOTS: Record<string, string> = {
   '/source': '/prerendered/source.html',
   '/guides/amazon-return-rule': '/prerendered/guides-amazon-return-rule.html',
   '/guides/ecommerce-ai-tools': '/prerendered/guides-ecommerce-ai-tools.html',
+  '/guides/gpt-63-astra-approval-gate': '/prerendered/guides-gpt-63-astra-approval-gate.html',
+  '/guides/sevenrooms-auto-renewal-trap': '/prerendered/guides-sevenrooms-auto-renewal-trap.html',
   '/guides/competitor-price-watch': '/prerendered/guides-competitor-price-watch.html',
   '/guides/account-health': '/prerendered/guides-account-health.html',
   '/guides/show-once-automation-repetitive-tasks': '/prerendered/guides-show-once-automation-repetitive-tasks.html',

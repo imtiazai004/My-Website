@@ -24,6 +24,8 @@ const routes = {
   '/source': 'source.html',
   '/guides/amazon-return-rule': 'guides-amazon-return-rule.html',
   '/guides/ecommerce-ai-tools': 'guides-ecommerce-ai-tools.html',
+  '/guides/gpt-63-astra-approval-gate': 'guides-gpt-63-astra-approval-gate.html',
+  '/guides/sevenrooms-auto-renewal-trap': 'guides-sevenrooms-auto-renewal-trap.html',
   '/guides/agent-hardening-guide': 'guides-agent-hardening-guide.html',
   '/guides/fee-stack-calculator': 'guides-fee-stack-calculator.html',
   '/guides/competitor-price-watch': 'guides-competitor-price-watch.html',

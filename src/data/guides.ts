@@ -11,6 +11,24 @@ export interface Guide {
 
 export const GUIDES: Guide[] = [
   {
+    slug: 'gpt-63-astra-approval-gate',
+    updated: '2026-12-12',
+    badge: 'New',
+    title: 'It Works 24 Hours Without Stopping. Who Checks Its Work?',
+    description:
+      'OpenAI\'s GPT-6.3 Astra can work on one problem for more than 24 hours without stopping, at $8 and $40 per million tokens. The night-shift system that uses it safely: answers messages, confirms orders, chases follow-ups, a receipt for every action, and human approval before money or customer messages go out — plus the cost maths and the checklist.',
+    meta: 'PDF · 4 pages · English',
+  },
+  {
+    slug: 'sevenrooms-auto-renewal-trap',
+    updated: '2026-12-11',
+    badge: 'New',
+    title: '90 Days\' Notice. Renewed for 24 Months Anyway.',
+    description:
+      'Briars Inn gave 90 days\' notice to cancel SevenRooms — and got auto-renewed for 24 months anyway. The £370-a-month fee, the customer data the restaurant cannot reach, the tables that unassign into double bookings, and the £4,440-a-year bill. The own booking system that keeps the diary and the customer list with the restaurant, plus the checklist to read before signing any booking platform.',
+    meta: 'PDF · 4 pages · English',
+  },
+  {
     slug: 'ecommerce-ai-tools',
     updated: '2026-11-05',
     badge: 'New',

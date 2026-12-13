@@ -31,6 +31,8 @@ const ROUTES = [
   ['/source', 'source.html'],
   ['/guides/amazon-return-rule', 'guides-amazon-return-rule.html'],
   ['/guides/ecommerce-ai-tools', 'guides-ecommerce-ai-tools.html'],
+  ['/guides/gpt-63-astra-approval-gate', 'guides-gpt-63-astra-approval-gate.html'],
+  ['/guides/sevenrooms-auto-renewal-trap', 'guides-sevenrooms-auto-renewal-trap.html'],
   ['/guides/competitor-price-watch', 'guides-competitor-price-watch.html'],
   ['/guides/account-health', 'guides-account-health.html'],
   ['/guides/show-once-automation-repetitive-tasks', 'guides-show-once-automation-repetitive-tasks.html'],

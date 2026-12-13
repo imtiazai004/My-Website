@@ -36,7 +36,7 @@ export default function BlogPostPage() {
     return unsub;
   }, []);
 
-  const post = useMemo(() => (posts ?? []).find(p => p.slug === slug) || null, [posts, slug]);
+  const post = useMemo(() => (posts ?? []).find(p => p.slug === slug || p.id === slug) || null, [posts, slug]);
   const loading = posts === null;
   const canonical = `${BUSINESS.websiteUrl}/blog/${slug}`;
 
@@ -72,7 +72,7 @@ export default function BlogPostPage() {
   // Related links (SEO audit F4): posts were internal-linking islands — each
   // one linked only to its demo. Posts arrive newest-first (createdAt desc),
   // so the previous item is newer and the next one is older.
-  const postIndex = useMemo(() => (posts ?? []).findIndex((p) => p.slug === slug), [posts, slug]);
+  const postIndex = useMemo(() => (posts ?? []).findIndex((p) => p.slug === slug || p.id === slug), [posts, slug]);
   const newerPost = postIndex > 0 ? (posts ?? [])[postIndex - 1] : null;
   const olderPost = postIndex >= 0 && postIndex < (posts ?? []).length - 1 ? (posts ?? [])[postIndex + 1] : null;
   const guideTwin = useMemo(

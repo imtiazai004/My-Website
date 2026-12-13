@@ -218,11 +218,44 @@ export const saveSectionSettings = async (settings: SectionSettings) => {
 // ---------- Blog posts ----------
 
 export const subscribeToPosts = (callback: (posts: BlogPost[]) => void) => {
-  const q = query(collection(db, 'posts'), orderBy('createdAt', 'desc'));
-  return onSnapshot(q, (snapshot) => {
-    const posts = snapshot.docs.map(d => ({ id: d.id, ...d.data() } as BlogPost));
-    callback(posts);
-  }, (error) => { logFirestoreError(error, 'list', 'posts'); callback([]); });
+  // Card links (/blog) and article lookup (/blog/:slug) both key off
+  // post.slug, so normalize it once here: trim whitespace and fall back to
+  // the document ID (the daily publisher uses the slug as the doc ID).
+  // Dedupe by slug so a duplicate doc can never shadow the real article.
+  // On a listener error, retry a few times instead of reporting an empty
+  // list — an empty list renders as "Article not found" / "No articles"
+  // even when every slug is correct.
+  let cancelled = false;
+  let attempt = 0;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  let unsub = () => {};
+  const start = () => {
+    const q = query(collection(db, 'posts'), orderBy('createdAt', 'desc'));
+    unsub = onSnapshot(q, (snapshot) => {
+      attempt = 0;
+      const seen = new Set<string>();
+      const posts: BlogPost[] = [];
+      for (const d of snapshot.docs) {
+        const data = d.data() as BlogPost;
+        const slug = (typeof data.slug === 'string' && data.slug.trim()) ? data.slug.trim() : d.id;
+        if (seen.has(slug)) continue;
+        seen.add(slug);
+        posts.push({ ...data, id: d.id, slug });
+      }
+      callback(posts);
+    }, (error) => {
+      logFirestoreError(error, 'list', 'posts');
+      if (cancelled) return;
+      if (attempt < 3) {
+        attempt += 1;
+        timer = setTimeout(start, 1000 * attempt);
+      } else {
+        callback([]);
+      }
+    });
+  };
+  start();
+  return () => { cancelled = true; if (timer) clearTimeout(timer); unsub(); };
 };
 
 export const subscribeToPublishedPosts = (callback: (posts: BlogPost[]) => void) => {

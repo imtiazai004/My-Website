@@ -60,6 +60,14 @@
   ],
   "rewrites": [
     {
+      "source": "/guides/sevenrooms-auto-renewal-trap.pdf",
+      "destination": "/api/guide-pdf?slug=sevenrooms-auto-renewal-trap"
+    },
+    {
+      "source": "/guides/gpt-63-astra-approval-gate.pdf",
+      "destination": "/api/guide-pdf?slug=gpt-63-astra-approval-gate"
+    },
+    {
       "source": "/demos/family-dental/",
       "destination": "https://family-dental-clinic-3d-website-wit.vercel.app/"
     },

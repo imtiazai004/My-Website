@@ -21,6 +21,8 @@ const STATIC_PAGES: Entry[] = [
   { loc: '/source', lastmod: '2026-11-04', changefreq: 'weekly', priority: '0.7' },
   { loc: '/guides/amazon-return-rule', lastmod: '2026-11-03', changefreq: 'monthly', priority: '0.7' },
   { loc: '/guides/ecommerce-ai-tools', lastmod: '2026-11-05', changefreq: 'monthly', priority: '0.7' },
+  { loc: '/guides/gpt-63-astra-approval-gate', lastmod: '2026-12-12', changefreq: 'monthly', priority: '0.7' },
+  { loc: '/guides/sevenrooms-auto-renewal-trap', lastmod: '2026-12-11', changefreq: 'monthly', priority: '0.7' },
   { loc: '/guides/account-health', lastmod: '2026-10-29', changefreq: 'monthly', priority: '0.7' },
   { loc: '/guides/show-once-automation-repetitive-tasks', lastmod: '2026-11-02', changefreq: 'monthly', priority: '0.7' },
   { loc: '/guides/competitor-price-watch', lastmod: '2026-10-27', changefreq: 'monthly', priority: '0.7' },
