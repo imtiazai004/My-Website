@@ -60,6 +60,9 @@ const BLOG_DEMO_SLUGS = [
   'memocare', 'flowdesk', 'winback', 'reviewdesk', 'showonce', 'approvaldesk', 'aftercall', 'agentcheckout', 'adpilot', 'sourcepilot', 'textpilot', 'giftpilot', 'shopsense', 'marketpilot', 'marketcrew', 'designdesk', 'callagent', 'fallbackdesk',
 ];
 
+// Added 2026-12-17.
+const NEW_DEMO_SLUGS = ['channelprofit'];
+
 function esc(s: string): string {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
@@ -85,6 +88,10 @@ export default async function handler(_req: any, res: any) {
     entries.push({ loc: `/demos/${slug}`, lastmod: '2026-11-13', changefreq: 'monthly', priority: '0.5' });
   }
 
+  for (const slug of NEW_DEMO_SLUGS) {
+    entries.push({ loc: `/demos/${slug}`, lastmod: '2026-12-17', changefreq: 'monthly', priority: '0.5' });
+  }
+
   // Firestore content: a failure here must not take the whole sitemap down.
   const [posts, blueprints] = await Promise.allSettled([fetchPublishedPosts(), fetchBlueprints()]);
   if (posts.status === 'fulfilled') {
@@ -105,7 +112,7 @@ export default async function handler(_req: any, res: any) {
       .pop();
     if (newestPost) setLastmod('/blog', newestPost);
     setLastmod('/', today);
-    setLastmod('/demos', '2026-11-13');
+    setLastmod('/demos', '2026-12-17');
     const newestGuide = STATIC_PAGES.filter((x) => x.loc.startsWith('/guides/'))
       .map((x) => x.lastmod)
       .sort()
