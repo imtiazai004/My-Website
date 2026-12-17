@@ -145,7 +145,7 @@ export const DEMO_APPS: DemoApp[] = [
     description: 'Automatic TikTok Shop fulfilment: orders pulled in, labels printed and dispatch tracked against the deadline.' },
   { slug: 'channelprofit', name: 'ChannelProfit', industry: 'E-commerce',
     problem: 'Shopify, Amazon, eBay and TikTok Shop each report fees and refunds differently, so nobody knows the real profit.',
-    description: 'One profit and loss dashboard for every sales channel: revenue, fees, refunds, ad spend and product costs in a single P&L, by channel and by month.' },
+    description: 'Real profit for every order, product and channel across Shopify, Amazon, eBay and TikTok Shop, with CAC, LTV and break-even ROAS, payout tracking, a profit forecast and alerts when margins slip.' },
   { slug: 'shopconsole', name: 'ShopConsole', industry: 'E-commerce', post: 'multiple-tiktok-shops-one-dashboard',
     problem: 'Five TikTok shops, five logins, no idea where the money is.',
     description: 'One dashboard for every TikTok shop: orders, revenue and stock side by side.' },
