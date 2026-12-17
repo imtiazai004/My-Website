@@ -138,6 +138,7 @@ dialog::backdrop{background:rgba(2,6,23,.55)}
 @media(max-width:860px){.app{grid-template-columns:1fr}aside{position:sticky;top:0;z-index:20;height:auto;padding:10px 10px 8px;flex-direction:column}nav{flex-direction:row;overflow-x:auto;margin-top:8px;gap:4px;scrollbar-width:none}nav .sec{display:none}nav a{white-space:nowrap;padding:7px 10px;flex:none}.brand{width:100%}.strip{flex-wrap:wrap}.side-foot{display:none}.g11{grid-template-columns:1fr}h1{font-size:22px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi .val{font-size:20px}.brand .tt{display:none}.mtheme{display:block!important}}
 @media(max-width:600px){table{font-size:12px}td,th{padding:7px 10px}.hb{grid-template-columns:90px 1fr 70px}}
 .mtheme{display:none;margin-left:auto}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1.5px dashed var(--line);border-radius:12px;padding:18px;cursor:pointer;text-align:center;background:var(--panel2);transition:.15s}.drop:hover,.drop.over{border-color:var(--acc);background:var(--acc2)}.drop small{color:var(--mute);font-size:12px}
 </style>
 </head>
 <body>
@@ -163,10 +164,10 @@ const CATS=["gross_sales","shipping_income","discounts","refunds","marketplace_f
 const ROWS=[["gross_sales","Gross sales"],["shipping_income","Shipping charged"],["discounts","Discounts"],["refunds","Refunds & returns"],["net_revenue","Net revenue","subt"],["cogs","Cost of goods sold (COGS)"],["gross_profit","Gross profit","subt"],["marketplace_fees","Marketplace / referral fees"],["payment_fees","Payment fees"],["fulfillment_fees","Fulfillment fees"],["other_fees","Other channel fees"],["shipping_cost","Shipping & postage"],["ad_spend","Ad spend"],["other_income","Reimbursements & other income"],["contribution_margin","Contribution margin","subt"],["fixed_expenses","Fixed expenses"],["net_profit","Net profit","total"]];
 const MANUAL=[["ad_spend","Ad spend",-1],["gross_sales","Gross sales",1],["marketplace_fees","Marketplace / referral fees",-1],["shipping_cost","Shipping & postage",-1],["other_fees","Other channel fees",-1],["other_income","Reimbursements & other income",1],["refunds","Refunds",-1]];
 const PRESETS=[["mtd","MTD"],["last_month","Last month"],["30d","30 days"],["90d","90 days"],["ytd","YTD"]];
-const ICONS={overview:'<path d="M3 13h8V3H3zm10 8h8V11h-8zM3 21h8v-6H3zm10-18v6h8V3z"/>',pnl:'<path d="M4 4h16v16H4zM4 9h16M4 14h16M10 4v16"/>',orders:'<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/>',products:'<path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7zM3.3 7 12 12l8.7-5M12 22V12"/>',cash:'<path d="M2 6h20v12H2zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 12h.01M18 12h.01"/>',forecast:'<path d="M3 3v18h18M7 14l4-4 4 4 5-6"/>',alerts:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',costs:'<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8zM7 7h.01"/>',expenses:'<path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',connections:'<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>'};
-const NAV=[["Analyse"],["overview","Overview"],["pnl","P&L statement"],["orders","Order profit"],["products","Products"],["Plan"],["cash","Cash flow & payouts"],["forecast","Forecast"],["alerts","Alerts"],["Set up"],["costs","Product costs"],["expenses","Expenses & ads"],["connections","Connections"]];
+const ICONS={overview:'<path d="M3 13h8V3H3zm10 8h8V11h-8zM3 21h8v-6H3zm10-18v6h8V3z"/>',pnl:'<path d="M4 4h16v16H4zM4 9h16M4 14h16M10 4v16"/>',orders:'<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/>',products:'<path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7zM3.3 7 12 12l8.7-5M12 22V12"/>',cash:'<path d="M2 6h20v12H2zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 12h.01M18 12h.01"/>',forecast:'<path d="M3 3v18h18M7 14l4-4 4 4 5-6"/>',alerts:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',costs:'<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8zM7 7h.01"/>',expenses:'<path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',imports:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>',connections:'<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>'};
+const NAV=[["Analyse"],["overview","Overview"],["pnl","P&L statement"],["orders","Order profit"],["products","Products"],["Plan"],["cash","Cash flow & payouts"],["forecast","Forecast"],["alerts","Alerts"],["Set up"],["costs","Product costs"],["expenses","Expenses & ads"],["connections","Connections"],["imports","Report upload"]];
 
-let D,START,LAST,N,state={preset:"30d",from:null,to:null,channel:"",compare:true,costs:{},expenses:[],manual:[],oq:"",oloss:false,osort:"d",olim:50,sku:null,thr:{margin:2,refund:8,cover:21,roas:0}};
+let D,START,LAST,N,state={preset:"30d",from:null,to:null,channel:"",compare:true,costs:{},expenses:[],manual:[],oq:"",oloss:false,osort:"d",olim:50,sku:null,thr:{margin:2,refund:8,cover:21,roas:0},imp:null,src:["api","api","report","api"],hist:[{at:"15 Dec 2026",c:2,label:"eBay transaction report",period:"1 Dec 2026 – 14 Dec 2026",rows:212},{at:"1 Dec 2026",c:2,label:"eBay transaction report",period:"17 Nov 2026 – 30 Nov 2026",rows:268},{at:"17 Nov 2026",c:2,label:"eBay transaction report",period:"3 Nov 2026 – 16 Nov 2026",rows:241}]};
 let CD,OC,NC,ORD,STOCK={},afters=[];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -517,9 +518,10 @@ function alertsView(){
 function connections(){
   const acc=[["shopify","Glow Lab US","glowlab.myshopify.com"],["amazon","Amazon NA (A2SAMPLE7)","Seller Central · US"],["ebay","glowlab_official","eBay US"],["tiktok","Glow Lab Shop","TikTok Shop US"]];
   return header("Connections","Each seller account the brand connects. Syncs run every few hours and re-read the last 14 days for late refunds and fees.")+
-  `<div class="card scroll" style="margin-top:16px"><table><thead><tr><th>Channel</th><th class="l">Account</th><th>Last sync</th><th>Status</th><th></th></tr></thead><tbody>${
-    acc.map(([c,n,id],i)=>`<tr><td><span class="chd" style="background:${CC(i)}"></span>${CHL[c]}</td><td class="l">${n}<div class="m" style="font-size:12px">${id}</div></td><td>${LAST} 09:12</td><td><span class="pill green">connected</span></td><td><button class="btn ghost sm" data-demo="Sync now pulls new orders, refunds and fees from ${CHL[c]}.">Sync now</button></td></tr>`).join("")
+  `<div class="card scroll" style="margin-top:16px"><table><thead><tr><th>Channel</th><th class="l">Account</th><th>Last update</th><th>Status</th><th></th></tr></thead><tbody>${
+    acc.map(([c,n,id],i)=>`<tr><td><span class="chd" style="background:${CC(i)}"></span>${CHL[c]}</td><td class="l">${n}<div class="m" style="font-size:12px">${id}</div></td><td>${state.src[i]==="report"?state.hist.find(h=>h.c===i)?.at||"–":LAST+" 09:12"}</td><td>${state.src[i]==="report"?'<span class="pill amber">report upload</span>':'<span class="pill green">API connected</span>'}</td><td>${state.src[i]==="report"?'<a class="btn ghost sm" style="text-decoration:none;display:inline-flex;align-items:center" href="#imports">Upload report</a>':`<button class="btn ghost sm" data-demo="Sync now pulls new orders, refunds and fees from ${CHL[c]}.">Sync now</button>`}</td></tr>`).join("")
   }</tbody></table></div>
+  <a href="#imports" class="strip" style="margin:16px 0 0;background:var(--acc2);color:var(--accInk);text-decoration:none"><b>No API access yet?</b> Upload the marketplace's own reports instead. Every page works the same way. <span style="margin-left:auto;font-weight:600">Report upload →</span></a>
   <h2 style="margin:24px 0 10px">Connect another account</h2>
   <div class="grid g11" style="margin-top:0">
     <section class="card pad pane"><h3>Shopify</h3><p>Orders, discounts, refunds, Shopify Payments fees and product costs.</p><form data-demo="The real app sends you to Shopify to approve read access to orders and products."><input placeholder="your-store.myshopify.com" aria-label="Shop domain"><button class="btn">Connect</button></form></section>
@@ -562,8 +564,115 @@ function expenses(){
   }</tbody></table></div>`;
 }
 
+/* ---------- report upload (no-API mode) ---------- */
+const REPORTS=[
+  {c:0,name:"Orders export + Payouts export",path:"Shopify admin → Orders → Export (all orders, CSV). Payouts: Finance → Payouts → Export.",freq:"Weekly",types:["shopify_orders","shopify_payouts"]},
+  {c:1,name:"Date Range Transaction report",path:"Seller Central → Payments → Reports Repository → Transaction → Date Range Report (CSV). The flat-file settlement report also works.",freq:"After each settlement (every 14 days)",types:["amazon_daterange","amazon_settlement"]},
+  {c:2,name:"Transaction report",path:"Seller Hub → Payments → Reports → Transaction report (CSV).",freq:"Weekly",types:["ebay_tx"]},
+  {c:3,name:"Settlement / statement export",path:"Seller Center → Finance → Statements (or Transactions) → Export (CSV).",freq:"Weekly",types:["tiktok_settle"]}
+];
+const RTYPES={
+  amazon_daterange:{c:1,label:"Amazon Date Range Transaction report",need:["settlement id","product sales","selling fees"],date:"date/time",order:"order id",sku:"sku",sales:["product sales","shipping credits"],disc:["promotional rebates"],fees:["selling fees","fba fees","other transaction fees"],net:"total",type:"type"},
+  amazon_settlement:{c:1,label:"Amazon flat-file settlement report (V2)",need:["settlement-id","amount-type","amount-description"],date:"posted-date",order:"order-id",sku:"sku",settle:true},
+  shopify_orders:{c:0,label:"Shopify orders export",need:["financial status","lineitem sku"],date:"created at",order:"name",sku:"lineitem sku",sales:["subtotal","shipping"],disc:["discount amount"],refund:"refunded amount",firstOnly:"subtotal"},
+  shopify_payouts:{c:0,label:"Shopify payouts export",need:["payout date","charges","fees"],date:"payout date",sales:["charges"],refundNeg:"refunds",feesNeg:"fees",net:"total"},
+  ebay_tx:{c:2,label:"eBay transaction report",need:["transaction creation date","net amount"],date:"transaction creation date",order:"order number",sku:"custom label",sales:["item subtotal","shipping and handling"],feesAny:"fee",net:"net amount",type:"type"},
+  tiktok_settle:{c:3,label:"TikTok Shop settlement export",need:["total settlement amount"],date:"order settled time",date2:"order created time",order:"order/adjustment id",sku:"seller sku",sales:["total revenue"],feesTotal:"total fees",net:"total settlement amount",type:"type"}
+};
+const csvSplit=(line,d)=>{const out=[];let cur="",q=false;for(let i=0;i<line.length;i++){const ch=line[i];if(q){if(ch==='"'){if(line[i+1]==='"'){cur+='"';i++}else q=false}else cur+=ch}else if(ch==='"')q=true;else if(ch===d){out.push(cur);cur=""}else cur+=ch}out.push(cur);return out.map(s=>s.trim())};
+const num=s=>{if(s==null)return 0;s=String(s).replace(/[$£€,\s]/g,"").replace(/^\((.*)\)$/,"-$1");if(s===""||s==="--")return 0;const n=parseFloat(s);return isFinite(n)?n:0};
+function parseReport(text,fname){
+  const lines=text.replace(/^\uFEFF/,"").split(/\r?\n/);let hi=-1,type=null,d=",";
+  for(let i=0;i<Math.min(lines.length,25)&&hi<0;i++){const L=lines[i];const dl=(L.split("\t").length>L.split(",").length)?"\t":",";const h=csvSplit(L,dl).map(x=>x.toLowerCase());
+    for(const [k,t] of Object.entries(RTYPES))if(t.need.every(n=>h.includes(n))){hi=i;type=k;d=dl;break}}
+  if(hi<0)return{error:`We could not recognise "${fname}". Upload one of the reports listed on the cards, as CSV or TXT, without changing its columns.`};
+  const t=RTYPES[type],H=csvSplit(lines[hi],d),hl=H.map(x=>x.toLowerCase()),ix=n=>hl.indexOf(n);
+  const rows=lines.slice(hi+1).filter(l=>l.trim()).map(l=>csvSplit(l,d));
+  const get=(r,n)=>{const i=ix(n);return i<0?"":r[i]};
+  let sales=0,disc=0,fees=0,ref=0,net=0;const orders=new Set(),skus=new Set(),dates=[];const used=new Set();
+  const useCols=a=>(a||[]).forEach(c=>{if(ix(c)>=0)used.add(H[ix(c)])});
+  [t.date,t.date2,t.order,t.sku,t.net,t.type,t.refund,t.refundNeg,t.feesNeg,t.feesTotal].forEach(c=>c&&ix(c)>=0&&used.add(H[ix(c)]));useCols(t.sales);useCols(t.disc);useCols(t.fees);
+  const feeCols=t.feesAny?hl.map((h,i)=>h.includes(t.feesAny)?i:-1).filter(i=>i>=0):[];feeCols.forEach(i=>used.add(H[i]));
+  for(const r of rows){
+    if(t.firstOnly&&get(r,t.firstOnly)===""){const s=get(r,t.sku);if(s)skus.add(s);continue}
+    const dt=get(r,t.date)||(t.date2?get(r,t.date2):"");const p=Date.parse(dt.replace(/ UTC| PST| PDT/,""));if(isFinite(p))dates.push(p);
+    const o=t.order?get(r,t.order):"";if(o)orders.add(o);const s=t.sku?get(r,t.sku):"";if(s)skus.add(s);
+    const ty=(t.type?get(r,t.type):"").toLowerCase();
+    if(t.settle){const at=get(r,"amount-type").toLowerCase(),ad=get(r,"amount-description").toLowerCase(),a=num(get(r,"amount")),tt=get(r,"transaction-type").toLowerCase();
+      used.add("amount");used.add("amount-type");used.add("transaction-type");
+      if(tt.includes("refund")&&at.includes("itemprice"))ref+=a;else if(at.includes("itemprice"))sales+=a;else if(at.includes("promotion"))disc+=a;else if(at.includes("fee")||ad.includes("fee")||ad.includes("commission"))fees+=a;net+=a;continue}
+    let sv=(t.sales||[]).reduce((x,c)=>x+num(get(r,c)),0),dv=(t.disc||[]).reduce((x,c)=>x+num(get(r,c)),0),fv=(t.fees||[]).reduce((x,c)=>x+num(get(r,c)),0)+feeCols.reduce((x,i)=>x+num(r[i]),0);
+    if(t.feesNeg)fv-=num(get(r,t.feesNeg));if(t.feesTotal)fv+=num(get(r,t.feesTotal));
+    if(ty.includes("refund")){ref+=sv;sv=0}
+    if(t.refund)ref-=num(get(r,t.refund));if(t.refundNeg)ref-=num(get(r,t.refundNeg));
+    if(type==="shopify_orders")dv=-Math.abs(dv);
+    sales+=sv;disc+=dv;fees+=fv;net+=t.net?num(get(r,t.net)):sv+dv+fv;
+  }
+  if(type==="shopify_orders")net=sales+disc+ref;
+  const mn=dates.length?Math.min(...dates):null,mx=dates.length?Math.max(...dates):null;
+  const missing=[...skus].filter(s=>state.costs[s]==null||state.costs[s]==="");
+  return{type,label:t.label,c:t.c,fname,rows:rows.length,orders:orders.size,skus:skus.size,from:mn,to:mx,sales,disc,fees,ref,net,cols:[...used],allCols:H.length,missing};
+}
+const fd=p=>p==null?"–":new Date(p).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
+function sampleReport(c){
+  const a=N-14,q=v=>{v=String(v);return /[",]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v},row=a=>a.map(q).join(","),f2=v=>(Math.round(v*100)/100).toFixed(2);
+  const os=ORD.filter(o=>o.c===c&&o.d>=a),out=[];const dtime=(d,i)=>iso(d)+"T"+String(9+i%12).padStart(2,"0")+":"+String((i*7)%60).padStart(2,"0")+":00Z";
+  if(c===1){out.push(row(["date/time","settlement id","type","order id","sku","description","quantity","marketplace","fulfillment","product sales","shipping credits","promotional rebates","selling fees","fba fees","other transaction fees","other","total"]));
+    os.forEach((o,i)=>{const s=o.L[0];const fee=o.fe;out.push(row([dtime(o.d,i),"2026"+String(12000+Math.floor(o.d/14)),"Order",o.id,D.skus[s[0]],"Glow Lab "+D.skus[s[0]],o.L.reduce((x,l)=>x+l[1],0),"amazon.com","Amazon",f2(o.g),f2(o.sh),f2(o.di),f2(fee*.55),f2(fee*.45),"0.00","0.00",f2(o.g+o.sh+o.di+fee)]));
+      if(o.rf<-0.5)out.push(row([dtime(o.d,i+3),"2026"+String(12000+Math.floor(o.d/14)),"Refund",o.id,D.skus[s[0]],"Glow Lab "+D.skus[s[0]],1,"amazon.com","Amazon",f2(o.rf),"0.00","0.00","1.20","0.00","0.00","0.00",f2(o.rf+1.2)]))});
+    return{name:"amazon-date-range-report.csv",csv:out.join("\n")}}
+  if(c===0){out.push(row(["Name","Email","Financial Status","Paid at","Fulfillment Status","Currency","Subtotal","Shipping","Taxes","Total","Discount Code","Discount Amount","Created at","Lineitem quantity","Lineitem name","Lineitem price","Lineitem sku","Refunded Amount","Payment Method"]));
+    os.forEach((o,i)=>o.L.forEach((l,j)=>{const first=j===0,sku=D.skus[l[0]];out.push(row([o.id,first?"customer"+o.cid+"@example.com":"",first?(o.rf<-0.5?"partially_refunded":"paid"):"",first?dtime(o.d,i):"",first?"fulfilled":"",first?"USD":"",first?f2(o.g):"",first?f2(o.sh):"",first?"0.00":"",first?f2(o.g+o.sh+o.di):"",first&&o.di<-0.5?"GLOW10":"",first?f2(-o.di):"",first?dtime(o.d,i):"",l[1],"Glow Lab "+sku,f2(o.g/o.L.reduce((x,k)=>x+k[1],0)),sku,first?f2(-o.rf):"",first?"Shopify Payments":""]))}));
+    return{name:"shopify-orders-export.csv",csv:out.join("\n")}}
+  if(c===2){out.push("Transaction report","Glow Lab sample · "+iso(a)+" to "+LAST,"");out.push(row(["Transaction creation date","Type","Order number","Buyer username","Custom label","Item title","Quantity","Item subtotal","Shipping and handling","Final Value Fee - fixed","Final Value Fee - variable","International fee","Net amount","Payout currency"]));
+    os.forEach((o,i)=>{const s=o.L[0];out.push(row([new Date(START+o.d*864e5).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"}),"Order",o.id,"buyer_"+o.cid,D.skus[s[0]],"Glow Lab "+D.skus[s[0]],o.L.reduce((x,l)=>x+l[1],0),f2(o.g+o.di),f2(o.sh),"-0.30",f2(o.fe+.3),"0.00",f2(o.g+o.di+o.sh+o.fe),"USD"]));
+      if(o.rf<-0.5)out.push(row([new Date(START+(o.d+2)*864e5).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"}),"Refund",o.id,"buyer_"+o.cid,D.skus[s[0]],"Glow Lab "+D.skus[s[0]],1,f2(o.rf),"0.00","0.00","0.00","0.00",f2(o.rf),"USD"]))});
+    return{name:"ebay-transaction-report.csv",csv:out.join("\n")}}
+  out.push(row(["Order/adjustment ID","Type","Seller SKU","Order created time","Order settled time","Currency","Total settlement amount","Total revenue","Subtotal after seller discounts","Seller discounts","Total fees","Transaction fee","TikTok Shop commission fee","Affiliate commission","Shipping fee"]));
+  os.forEach((o,i)=>{const rev=o.g+o.di;out.push(row([o.id,"Order",D.skus[o.L[0][0]],dtime(o.d,i),dtime(Math.min(N-1,o.d+8),i),"USD",f2(rev+o.fe+o.sc),f2(rev),f2(rev),f2(o.di),f2(o.fe+o.sc),f2(o.fe*.2),f2(o.fe*.5),f2(o.fe*.3),f2(o.sc)]))});
+  return{name:"tiktok-shop-settlement.csv",csv:out.join("\n")};
+}
+function downloadSample(c){const s=sampleReport(c),b=new Blob([s.csv],{type:"text/csv"}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=s.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}
+function trySample(c){const s=sampleReport(c);state.imp=parseReport(s.csv,s.name);render();setTimeout(()=>{const e=$("impResult");if(e)e.scrollIntoView({behavior:"smooth",block:"start"})},50)}
+function readFile(file){
+  if(!file)return;if(/\.xlsx?$/i.test(file.name)){state.imp={error:`"${file.name}" is an Excel file. The full app reads Excel too; in this demo please save it as CSV and upload again.`};render();return}
+  if(file.size>25e6){state.imp={error:"That file is larger than 25 MB. Split it by date range and upload the parts."};render();return}
+  const r=new FileReader();r.onload=()=>{state.imp=parseReport(String(r.result),file.name);render();setTimeout(()=>{const e=$("impResult");if(e)e.scrollIntoView({behavior:"smooth",block:"start"})},50)};r.readAsText(file);
+}
+function imports(){
+  const im=state.imp,src=state.src;
+  const res=!im?"":im.error?`<div class="alert high" id="impResult" style="margin-top:16px"><div class="ic">!</div><div><b>File not recognised</b><p>${esc(im.error)}</p></div></div>`:
+  `<div class="card pad" id="impResult" style="margin-top:16px"><div class="ctitle"><h2><span class="chd" style="background:${CC(im.c)}"></span>${esc(im.label)} recognised</h2><span class="pill green">ready to import</span></div>
+   <p class="sub" style="margin:0 0 12px">${esc(im.fname)} · ${im.rows.toLocaleString()} rows · ${fd(im.from)} – ${fd(im.to)}</p>
+   <div class="mini"><div><span>Orders found</span><b>${im.orders.toLocaleString()}</b></div><div><span>Sales</span><b>${money(im.sales)}</b></div><div><span>Discounts</span><b class="${cls(im.disc)}">${money(im.disc)}</b></div><div><span>Refunds</span><b class="${cls(im.ref)}">${money(im.ref)}</b></div><div><span>Channel fees</span><b class="${cls(im.fees)}">${money(im.fees)}</b></div><div><span>Net payout</span><b>${money(im.net)}</b></div></div>
+   <p class="note" style="margin:0 0 10px"><b style="color:var(--ink)">${im.cols.length} of ${im.allCols} columns mapped automatically:</b> ${im.cols.map(esc).join(" · ")}</p>
+   ${im.missing.length?`<div class="strip" style="margin-bottom:10px">${im.missing.length} SKU(s) in this file have no product cost: ${im.missing.slice(0,6).map(esc).join(", ")}. <a href="#costs">Add costs</a></div>`:`<p class="note" style="margin:0 0 10px">All ${im.skus} SKUs in this file have a product cost, so COGS will be complete.</p>`}${im.type==="shopify_orders"?`<p class="note" style="margin:0 0 10px">The orders export has no payment fees. Upload the payouts export too and Shopify Payments fees are added.</p>`:""}
+   <p class="note" style="margin:0 0 12px">Rows already imported from an earlier file are skipped, so overlapping date ranges never double-count.</p>
+   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="impGo">Import into P&amp;L</button><button class="btn ghost" id="impX">Cancel</button></div></div>`;
+  return header("Report upload","No API access? Upload the reports each marketplace already lets you download. ChannelProfit reads them and builds the same P&amp;L, order profit and payouts.")+
+  `<div class="grid g111" style="margin-top:16px">${[["1","Download","Export the report from the marketplace, as shown on each card."],["2","Upload","Drop the file here. The report type and columns are recognised automatically."],["3","Done","Orders, fees, refunds and payouts flow into every page, the same as with an API."]].map(([n,t,p])=>`<div class="card pad" style="display:flex;gap:12px"><div class="logo" style="width:30px;height:30px;font-size:13px">${n}</div><div><b>${t}</b><p class="sub" style="margin:2px 0 0">${p}</p></div></div>`).join("")}</div>
+  <div class="grid g11">${REPORTS.map(r=>`<section class="card pad pane"><div class="ctitle" style="margin-bottom:6px"><h3 style="margin:0"><span class="chd" style="background:${CC(r.c)}"></span>${CHL[CH[r.c]]}</h3><span class="pill ${src[r.c]==="report"?"amber":"green"}">${src[r.c]==="report"?"using reports":"connected by API"}</span></div>
+    <p style="margin:0 0 4px"><b style="color:var(--ink)">${r.name}</b></p><p>${r.path}<br>Suggested: ${r.freq}.</p>
+    <label class="drop" data-drop="${r.c}"><input type="file" accept=".csv,.txt,.tsv,.xlsx,.xls" data-file="${r.c}" hidden><span><b>Choose a file</b> or drag it here</span><small>CSV, TXT or Excel</small></label>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:13px"><a href="javascript:void 0" data-try="${r.c}">Try with a sample report</a><a href="javascript:void 0" data-dl="${r.c}">Download sample file</a></div></section>`).join("")}</div>
+  ${res}
+  <div class="grid g11"><div><h2 style="margin:8px 0">Data source per channel</h2><div class="card scroll"><table><thead><tr><th>Channel</th><th class="l">Source</th><th class="l">What it means</th></tr></thead><tbody>${CH.map((c,i)=>`<tr><td><span class="chd" style="background:${CC(i)}"></span>${CHL[c]}</td><td class="l"><select data-src="${i}" aria-label="Source for ${CHL[c]}"><option value="api" ${src[i]==="api"?"selected":""}>API (automatic)</option><option value="report" ${src[i]==="report"?"selected":""}>Report upload</option></select></td><td class="l m" style="white-space:normal;min-width:200px">${src[i]==="api"?"Syncs every few hours.":"Numbers update when you upload a new report."}</td></tr>`).join("")}</tbody></table></div></div>
+  <div><h2 style="margin:8px 0">Upload history</h2><div class="card scroll"><table><thead><tr><th>Uploaded</th><th class="l">Report</th><th class="l">Period</th><th>Rows</th></tr></thead><tbody>${state.hist.map(h=>`<tr><td>${esc(h.at)}</td><td class="l"><span class="chd" style="background:${CC(h.c)}"></span>${esc(h.label.replace(/ (report|export)$/,""))}</td><td class="l m">${esc(h.period.replace(/ 2026/g,""))}</td><td>${h.rows.toLocaleString()}</td></tr>`).join("")}</tbody></table></div></div></div>
+  <p class="note">In this demo the file is read inside your browser and is not sent anywhere. Imported files are shown in the history, but the sample numbers on the other pages stay the same.</p>`;
+}
+function bindImports(){
+  document.querySelectorAll("[data-file]").forEach(i=>i.onchange=()=>readFile(i.files[0]));
+  document.querySelectorAll("[data-drop]").forEach(z=>{z.ondragover=e=>{e.preventDefault();z.classList.add("over")};z.ondragleave=()=>z.classList.remove("over");z.ondrop=e=>{e.preventDefault();z.classList.remove("over");readFile(e.dataTransfer.files[0])}});
+  document.querySelectorAll("[data-try]").forEach(a=>a.onclick=e=>{e.preventDefault();trySample(+a.dataset.try)});
+  document.querySelectorAll("[data-dl]").forEach(a=>a.onclick=e=>{e.preventDefault();downloadSample(+a.dataset.dl)});
+  document.querySelectorAll("[data-src]").forEach(s=>s.onchange=()=>{state.src[+s.dataset.src]=s.value;render()});
+  if($("impX"))$("impX").onclick=()=>{state.imp=null;render()};
+  if($("impGo"))$("impGo").onclick=()=>{const im=state.imp;state.hist.unshift({at:"Just now",c:im.c,label:im.label,period:fd(im.from)+" – "+fd(im.to),rows:im.rows});state.src[im.c]="report";state.imp=null;render();
+    $("dlgT").textContent="Report imported";$("dlgB").innerHTML=`<p style="margin:0 0 10px">${esc(im.label)}: ${im.orders.toLocaleString()} orders and ${money(im.net)} in payouts were read and added to the upload history. ${esc(CHL[CH[im.c]])} is now set to use report uploads.</p><p class="note" style="margin:0 0 14px">In the real app these numbers go straight into the P&amp;L, order profit and payout pages.</p><button class="btn" onclick="this.closest('dialog').close()">OK</button>`;$("dlg").showModal()};
+}
+
 /* ---------- router ---------- */
-const VIEWS={overview,pnl,orders,products,cash,forecast,alerts:alertsView,costs,expenses,connections};
+const VIEWS={overview,pnl,orders,products,cash,forecast,alerts:alertsView,costs,expenses,connections,imports};
 let lastAlerts=[];
 function nav(){const v=cur();lastAlerts=computeAlerts();$("nav").innerHTML=NAV.map(x=>x.length===1?`<div class="sec">${x[0]}</div>`:`<a href="#${x[0]}" class="${v===x[0]?"on":""}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[x[0]]}</svg>${x[1]}${x[0]==="alerts"&&lastAlerts.length?`<span class="badge">${lastAlerts.length}</span>`:""}</a>`).join("");const on=document.querySelector("#nav a.on"),nv=$("nav");if(on&&nv.scrollWidth>nv.clientWidth)nv.scrollLeft=on.offsetLeft-nv.offsetLeft-12}
 const cur=()=>{const v=location.hash.slice(1);return VIEWS[v]?v:"overview"};
@@ -588,6 +697,7 @@ function render(){
   if($("oloss"))$("oloss").onchange=e=>{state.oloss=e.target.checked;state.olim=50;render()};
   if($("omore"))$("omore").onclick=()=>{state.olim+=50;render()};
   document.querySelectorAll("[data-th]").forEach(i=>i.onchange=()=>{state.thr[i.dataset.th]=Math.max(0,+i.value||0);render()});
+  bindImports();
   document.querySelectorAll("[data-al]").forEach(a=>a.onclick=()=>{const x=lastAlerts[+a.dataset.al];if(x&&x.sku)state.sku=x.sku;if(x&&x.loss)state.oloss=true;if(location.hash==="#"+x.go)setTimeout(render)});
 }
 function theme(){const d=document.documentElement,dark=d.dataset.theme==="dark";$("themeTx").textContent=dark?"Light mode":"Dark mode"}
@@ -617,10 +727,10 @@ try{
 <h2 id="sts-about-title">ChannelProfit: real profit for brands on every sales channel</h2>
 <p>ChannelProfit is for brands that sell on Shopify, Amazon, eBay and TikTok Shop and can&#x27;t see their real profit because every channel reports sales, fees and refunds in its own way. It puts every order, fee, refund, ad cost and product cost into one place and shows the profit of each order, product and channel.</p>
 <h3>What this demo shows</h3>
-<ul><li>Net profit, contribution margin, MER, CAC, LTV, break-even ROAS and refund rate, compared with the previous period</li><li>Profit on every single order, with loss-making orders flagged</li><li>Profit per product and per channel, with stock cover</li><li>Upcoming payouts from each channel and monthly cash flow</li><li>A month-end projection and a three-month forecast</li><li>Alerts for falling margins, ads below break-even, high refunds and low stock</li><li>The full P&amp;L by month and by channel, with CSV export, in light or dark mode</li></ul>
+<ul><li>Net profit, contribution margin, MER, CAC, LTV, break-even ROAS and refund rate, compared with the previous period</li><li>Profit on every single order, with loss-making orders flagged</li><li>Profit per product and per channel, with stock cover</li><li>Upcoming payouts from each channel and monthly cash flow</li><li>A month-end projection and a three-month forecast</li><li>Alerts for falling margins, ads below break-even, high refunds and low stock</li><li>Works without API access too: upload the Amazon, Shopify, eBay or TikTok Shop reports and the same numbers appear</li><li>The full P&amp;L by month and by channel, with CSV export, in light or dark mode</li></ul>
 <p class="sts-note">The demo runs on sample data for a made-up skincare brand, so you can click through it freely.</p>
 <h3>What we build for your business</h3>
-<p>We connect your own Shopify, Amazon, eBay and TikTok Shop accounts, plus your ad accounts, so orders, refunds, fees and payouts sync automatically every few hours. You get a fixed-price proposal after a free 30-minute call, and you own the code.</p>
+<p>We connect your own Shopify, Amazon, eBay and TikTok Shop accounts, plus your ad accounts, so orders, refunds, fees and payouts sync automatically every few hours. Where API access isn't available yet, the same numbers come from the reports you already download. You get a fixed-price proposal after a free 30-minute call, and you own the code.</p>
 <p><a href="/demos">See all demos</a> · <a href="https://wa.me/447462086661">WhatsApp UK</a> · <a href="https://wa.me/923005863032">WhatsApp Pakistan</a></p>
 <p class="sts-meta">Built by <a href="/">Soft Tech Solution</a> · Last updated: <time datetime="2026-12-17">17 December 2026</time></p>
 </section>
