@@ -239,6 +239,9 @@ export const DEMO_APPS: DemoApp[] = [
   { slug: 'shopyear', name: 'ShopYear', industry: 'Retail & shops', post: 'two-ai-agents-ran-business-year-5550-to-73596-vending-bench',
     problem: 'An agent running your shop for a year sounds great — until it spends, refunds or messages customers with no visible log.',
     description: 'A simulated shop year run by two agents: price tests, supplier renegotiation and expansion decisions, each logged, with owner approval gates before money moves.' },
+  { slug: 'costperjob', name: 'CostPerJob', industry: 'Sales & admin', post: 'dont-pay-claude-api-rates-821-points-cost-per-task',
+    problem: 'Two models at the same token price can produce bills four times apart — and the quote never shows it.',
+    description: 'The same support inbox run on two models at one token price, with live token counters and cost per resolved ticket kept in plain sight.' },
 ];
 
 /** Display order on /demos — our core customers first. */

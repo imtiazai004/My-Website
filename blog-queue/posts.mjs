@@ -1237,4 +1237,30 @@ Translated to a real small business, the checklist from this experiment is short
 
 A simulation is not a shop, and $73,596 of simulated vending value will not pay anyone's rent. But a year-long test where the winner's edge came from margin discipline, price testing, supplier negotiation and written-down roles — not from one clever trick — says something real about where agents earn their keep. If an agent ran the boring loop of your business for a year, which decision would you still refuse to hand over?`,
   },
+  {
+    slug: 'dont-pay-claude-api-rates-821-points-cost-per-task',
+    title: "Claude API Cost Per Task: Same Token Price, 4.3x the Bill",
+    excerpt:
+      "A post titled \"Don't Pay Claude API Rates\" hit 821 Hacker News points. The lesson is not about one lab \u2014 it is that cost per task, not cost per token, is the number that lands on your bill.",
+    tags: ['AI Agents', 'Business Automation', 'API Costs'],
+    content: `Claude API cost per task is the number that matters, and this week a developer put a price on ignoring it. Lukas Schwab's post ["Don't Pay Claude API Rates"](https://aifeed.cc/article/20261219/don-t-pay-claude-api-rates) reached 821 points and 384 comments on Hacker News, and its central claim is simple enough to fit on an invoice: two flagship models can charge exactly the same price per token and still produce bills that differ by more than four times.
+
+The comparison at the top of the chart is the one that travelled. Claude Fable 5.2 and GPT-6.3 Astra both charge the same per-token rates — $40 per million input tokens and $8 per million output tokens in the post's figures. On Artificial Analysis's Intelligence Index, Fable scores just 0.74 points higher than Astra. For that sliver of extra score, it costs 4.3 times as much per task. The token price is identical. The bill is not, because the models do not use the same number of tokens to finish the same job. Claude models, in Schwab's words, use "many, many more tokens to complete the same work."
+
+That gap is not only at the flagship end. Replotting the index on a linear cost-per-task scale, Schwab found that for any budget between $0.25 and $25 per task, OpenAI's models offered the most intelligence per dollar, and Fable 5.2 was the only Anthropic model sitting on the cost-intelligence frontier at all — and only because it holds the highest score. Every other Claude model was beaten on both cost and intelligence by something else. His table of swaps makes it concrete: instead of Sonnet 5.5 on high effort through the API, GPT-6.3 Sol on max effort scored 20 points higher and cost 38% less per task.
+
+Now the honest limits, because the post itself insists on them. These are benchmark tasks from an aggregated index, not your real multi-turn agent work, and commenters pushed back on exactly that point. A different index can rank Claude more competitively — Schwab names the Vals Index himself. Benchmarks can be gamed, saturated, or simply unlike the job you actually run. And none of this touches subscription plans: chat subscriptions are far cheaper than API rates and may well be loss leaders, so this argument is aimed at people paying API bills to power a product, not at anyone with a monthly plan. Model pricing also changes whenever a lab decides it should. Today's frontier is a snapshot, not a law.
+
+So why did 821 points' worth of developers care? Because the mistake underneath the argument is one almost every business automation quote still makes. Teams compare models by price per million tokens, the way you might compare two taxis by price per litre of fuel, without asking how far each one drives to reach the same address. A model that thinks longer, retries more, and writes more before answering can be the more expensive employee even at the same hourly rate. The unit your customer pays for is never a token. It is a booking handled, a ticket resolved, an invoice chased, an order confirmed. Cost per finished job is the only version of the number that survives contact with a real bill.
+
+Here is that difference as a dashboard an owner could actually watch — the same support inbox run on two models, with the counter that matters kept in plain sight:
+
+:::demo costperjob:::
+
+The demo above runs one queue of customer tickets through two models at the same token price. The token counters climb at very different speeds, and the cost-per-resolved-ticket figure — the one that decides whether the automation makes money — separates long before the quality scores do. That is the table every automation proposal should carry: not the model's price list, but the measured cost of one completed job on your own work, with your own prompts, your own retries and your own failure rate included.
+
+Translated into practice, the checklist is short. Measure cost per completed task on a sample of real work before choosing a model, and re-measure quarterly, because pricing and token behaviour both move. Log tokens per task in production, the same way you would log hours, so a model update that quietly doubles its thinking shows up in the same week. Keep a model-swap path in the system — one configuration change, not a rebuild — so switching is a business decision instead of a hostage negotiation. Route by difficulty: a cheap fast model for classification, reminders and routine replies, the expensive flagship only where its extra quality demonstrably pays. And when someone quotes you an AI feature, ask for the per-job number and the sample it was measured on. If they cannot produce it, the quote is a guess wearing a price tag.
+
+None of this says Claude is a bad model; on this index its flagship is literally the highest scorer, and plenty of teams will happily pay for that edge where it counts. It says the price list is the wrong place to look. Two models, one token price, a 4.3x difference in what a finished task costs — if your automation budget is built on tokens, which of your jobs is quietly costing four times what you quoted?`,
+  },
 ];

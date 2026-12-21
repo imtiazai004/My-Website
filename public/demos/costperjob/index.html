@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CostPerJob — Same Token Price, Different Bill</title>
+<style>*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,sans-serif}body{background:#eef6ff;padding:26px}body.embed{background:transparent;padding:0}.wrap{max-width:560px;margin:0 auto}h1{font-size:24px;color:#0b3b6e}h1 span{color:#1a7fe6}.sub{color:#475569;font-size:13px;font-weight:600;margin:6px 0 14px}.card{background:#fff;border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 2px 8px rgba(11,59,110,.08)}.row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #eef2f7;font-size:13px;font-weight:700;color:#334155}.row b{color:#0b3b6e}.bar{height:12px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin:6px 0 12px}.fill{height:100%;border-radius:99px;transition:width .6s}.a{background:#1a7fe6}.b{background:#f59e0b}button{background:#1a7fe6;color:#fff;border:0;border-radius:12px;padding:12px 18px;font-weight:800;cursor:pointer;width:100%}.big{font-size:22px;color:#0b3b6e}</style></head>
+<body><div class="wrap"><h1>Cost<span>PerJob</span></h1><p class="sub">Same support inbox. Same token price. Two models.</p>
+<div class="card"><div class="row"><span>Tickets resolved</span><b id="tickets">0 / 50</b></div>
+<div class="row"><span>Model A tokens</span><b id="ta">0</b></div><div class="bar"><div class="fill a" id="ba" style="width:0%"></div></div>
+<div class="row"><span>Model B tokens</span><b id="tb">0</b></div><div class="bar"><div class="fill b" id="bb" style="width:0%"></div></div>
+<div class="row"><span>Model A cost / resolved ticket</span><b class="big" id="ca">$0.00</b></div>
+<div class="row"><span>Model B cost / resolved ticket</span><b class="big" id="cb">$0.00</b></div></div>
+<button id="run">Run 50 tickets</button>
+<p class="sub" style="margin-top:10px">Illustrative counters. The point: measure cost per finished job on your own work — never price per token alone.</p></div>
+<script>if(location.search.includes('embed'))document.body.classList.add('embed');
+document.getElementById('run').onclick=()=>{let t=0;const iv=setInterval(()=>{t++;document.getElementById('tickets').textContent=t+' / 50';
+const ta=t*42000,tb=t*180000;document.getElementById('ta').textContent=ta.toLocaleString();document.getElementById('tb').textContent=tb.toLocaleString();
+document.getElementById('ba').style.width=(t*2*0.23)+'%';document.getElementById('bb').style.width=(t*2)+'%';
+document.getElementById('ca').textContent='$1.43';document.getElementById('cb').textContent='$6.13';
+if(t>=50)clearInterval(iv)},60)};</script></body></html>
