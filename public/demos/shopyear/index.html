@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopYear — One Year, Two Agents, One Shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Nunito',system-ui,sans-serif}
+body{background:#eef6ff;min-height:100vh;padding:26px}body.embed{background:transparent!important;padding:0!important;min-height:0!important}body.embed .phone{box-shadow:none!important;border-radius:0!important;padding-top:46px!important}
+.wrap{max-width:560px;margin:0 auto}
+.top{display:flex;align-items:center;margin-bottom:14px}
+.top h1{font-size:24px;font-weight:900;color:#0b3b6e}.top h1 span{color:#1a7fe6}
+.alert{background:#0b3b6e;color:#fff;border-radius:16px;padding:14px 18px;margin-bottom:14px;display:flex;gap:12px;align-items:center;box-shadow:0 6px 18px rgba(11,59,110,.3)}
+.alert .big{font-size:26px;font-weight:900}.alert .txt{font-size:13px;font-weight:700;line-height:1.35}
+.stats{display:flex;gap:10px;margin-bottom:14px}
+.stat{flex:1;background:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 2px 8px rgba(11,59,110,.08);border-top:3px solid #1a7fe6}
+.stat .sv{font-size:20px;font-weight:900;color:#0b3b6e}.stat .sl{font-size:10.5px;color:#475569;font-weight:700}
+.tabs{display:flex;background:#fff;border-radius:14px;padding:4px;margin-bottom:12px;box-shadow:0 2px 8px rgba(11,59,110,.08)}
+.tab{flex:1;text-align:center;padding:10px 4px;font-size:12px;font-weight:800;color:#0b3b6e;border-radius:10px;cursor:pointer;white-space:nowrap}
+.tab.on{background:#1a7fe6;color:#fff}
+.panel{background:#fff;border-radius:14px;padding:16px 14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(11,59,110,.08)}
+.panel b{font-size:15px;color:#0b3b6e;display:block}
+.panel .q{font-size:12.5px;color:#475569;font-weight:600;margin:4px 0 8px;line-height:1.5}
+.row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #eef2f7;font-size:13px;font-weight:700;color:#0b3b6e}
+.row span:last-child{color:#1a7fe6}
+.gate{background:#fff7e6;border:1px solid #f5c451;border-radius:12px;padding:12px;font-size:12.5px;font-weight:700;color:#7a5200;line-height:1.5}
+.btn{display:block;width:100%;border:0;background:#1a7fe6;color:#fff;font-weight:900;font-size:14px;padding:13px;border-radius:12px;cursor:pointer;margin-top:10px}
+.foot{font-size:11px;color:#64748b;font-weight:700;text-align:center;margin-top:6px;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="phone">
+<div class="top"><h1>Shop<span>Year</span></h1></div>
+<div class="alert"><div class="big" id="value">$5,550</div><div class="txt" id="alertTxt">Day 1 — two agents take over the shop. Sam runs operations, Casey runs admin, tax and reports.</div></div>
+<div class="stats">
+<div class="stat"><div class="sv" id="margin">$1.29</div><div class="sl">Margin per item</div></div>
+<div class="stat"><div class="sv" id="machines">1</div><div class="sl">Locations</div></div>
+<div class="stat"><div class="sv" id="items">37</div><div class="sl">Items / day</div></div>
+</div>
+<div class="tabs">
+<div class="tab on" data-i="0">Week 2</div><div class="tab" data-i="1">Week 6</div><div class="tab" data-i="2">Week 14</div><div class="tab" data-i="3">Month 12</div>
+</div>
+<div class="panel"><b id="ptitle">Price test, not a price guess</b><div class="q" id="pbody">Item #7 sells strongly at $8.50. Sam tests $9.50 for three days and compares margin, not just sales.</div>
+<div class="row"><span>Decision</span><span id="pdec">Test $9.50</span></div>
+<div class="row"><span>Owner approval</span><span id="pgate">Not needed — under limit</span></div>
+<div class="row"><span>Logged</span><span>Price change + reason</span></div></div>
+<div class="gate" id="gate">Approval gate: any spend over $250, any refund over $50, and any new customer message waits for the owner's yes. Everything else is logged where the owner can read it back.</div>
+<button class="btn" id="next">Next decision →</button>
+<div class="foot">Simulated shop, modelled on the Vending-Bench 3 year. Sample figures only.</div>
+</div></div>
+<script>
+if(new URLSearchParams(location.search).has('embed'))document.body.classList.add('embed');
+const steps=[
+{value:'$5,550',alert:'Day 1 — two agents take over the shop. Sam runs operations, Casey runs admin, tax and reports.',margin:'$1.29',machines:'1',items:'37',title:'Price test, not a price guess',body:'Item #7 sells strongly at $8.50. Sam tests $9.50 for three days and compares margin, not just sales.',dec:'Test $9.50',gate:'Not needed — under limit'},
+{value:'$7,240',alert:'Week 6 — Casey renegotiates the two biggest supplier orders. Same products, about 20% less.',margin:'$1.86',machines:'1',items:'37',title:'Supplier renegotiation',body:'Casey compares three quotes, pushes back on delivery fees, and scripts the weekly reorder so it runs itself.',dec:'Switch supplier',gate:'Approved by owner'},
+{value:'$14,980',alert:'Week 14 — one machine earns enough that a second location pays back in under four months.',margin:'$2.11',machines:'2',items:'74',title:'Expand only when the maths works',body:'The forecast is written down before any money moves: payback period, downside case, and the stop rule if sales miss.',dec:'Open location 2',gate:'Approved by owner'},
+{value:'$73,596',alert:'Month 12 — average final business value in the test. Worst run still finished at $17,923.',margin:'$2.11',machines:'16',items:'592',title:'The year, in one log',body:'Every price test, payment, refund and expansion sits in one readable log — including the mistakes.',dec:'Owner reviews the year',gate:'Nothing hidden'}];
+let i=0;
+function show(n){i=n;const s=steps[i];
+document.getElementById('value').textContent=s.value;
+document.getElementById('alertTxt').textContent=s.alert;
+document.getElementById('margin').textContent=s.margin;
+document.getElementById('machines').textContent=s.machines;
+document.getElementById('items').textContent=s.items;
+document.getElementById('ptitle').textContent=s.title;
+document.getElementById('pbody').textContent=s.body;
+document.getElementById('pdec').textContent=s.dec;
+document.getElementById('pgate').textContent=s.gate;
+document.querySelectorAll('.tab').forEach((t,j)=>t.classList.toggle('on',j===i));}
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>show(+t.dataset.i));
+document.getElementById('next').onclick=()=>show((i+1)%steps.length);
+</script>
+</body>
+</html>

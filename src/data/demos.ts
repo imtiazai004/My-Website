@@ -236,6 +236,9 @@ export const DEMO_APPS: DemoApp[] = [
   { slug: 'fallbackdesk', name: 'FallbackDesk', industry: 'Sales & admin', post: 'whatsapp-evicts-ai-agents-december-14',
     problem: 'Your booking agent lives on WhatsApp — and one policy change or outage can silence it mid-conversation.',
     description: 'One booking agent on WhatsApp, website chat and SMS: if a channel goes dark, the same agent keeps booking through the others, with the diary and every conversation intact in one log.' },
+  { slug: 'shopyear', name: 'ShopYear', industry: 'Retail & shops', post: 'two-ai-agents-ran-business-year-5550-to-73596-vending-bench',
+    problem: 'An agent running your shop for a year sounds great — until it spends, refunds or messages customers with no visible log.',
+    description: 'A simulated shop year run by two agents: price tests, supplier renegotiation and expansion decisions, each logged, with owner approval gates before money moves.' },
 ];
 
 /** Display order on /demos — our core customers first. */

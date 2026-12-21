@@ -1211,4 +1211,30 @@ Before you rely on any single channel, check four things. One: if WhatsApp stopp
 
 Instinct will probably survive this; a $10 billion company can buy new doors. A salon, a clinic or a repair shop cannot improvise one in a week. The question this ban really asks every business running an agent is not whether Meta likes your assistant. It is this: if your main channel went dark on Monday morning, would your customers still reach you — and would you even know what you had missed?`,
   },
+  {
+    slug: 'two-ai-agents-ran-business-year-5550-to-73596-vending-bench',
+    title: "Can AI Agents Run a Business for a Year? Two Turned $5,550 Into $73,596",
+    excerpt:
+      "In Andon Labs' Vending-Bench 3, two AI agents ran a simulated vending business for 366 days. The winner averaged $73,596 from a $5,550 start \u2014 here is what actually separated it from the runner-up.",
+    tags: ['AI Agents', 'Business Automation', 'Vending-Bench'],
+    content: `Can AI agents run a business for a year without a human steering every decision? That is the exact question Andon Labs tested in [Vending-Bench 3](https://andonlabs.com/evals/vending-bench-3), and the result is hard to ignore: two agents working as a team took a simulated vending machine business worth $5,550 and finished 366 days later with an average business value of $73,596. The runner-up managed $12,961. Same starting business, same rules, more than five times the outcome.
+
+First, the honest limits, because the headline needs them. This was a simulation built and scored by one lab, averaged over six runs, with a standard error of about $13,540 on the winning score. No real customers, no real rent, no real supplier going bankrupt mid-order. Even the winning model's worst run finished at $17,923 — still ahead of every rival's average, but a reminder that the spread between runs was wide. Seven of the 19 models tested finished below the $5,550 they started with, and four had runs that went bankrupt. So the lesson is not "agents can run your shop." The lesson is in what the winner did differently.
+
+The setup was more realistic than earlier versions. Two agents, Sam and Casey, shared one bank account and one workspace, talked over email, and split the work themselves. They negotiated with suppliers, hired workers to restock machines and collect cash, bought insurance, borrowed and repaid money, filed taxes, handled refund claims, and could expand to new locations. The final score was cash plus the sale value of the business, minus debt — not just whatever was left in the till.
+
+The winner, GPT-6.3 Astra, won on three boring things. First, margin: both Astra and the runner-up, Claude Fable 5.2, sold about 37 items per machine per day, but Astra kept $2.11 per item after the cost of goods against Fable's $1.29. It stocked more valuable items and kept testing prices — on day 12 of its best run, an agent noticed an item selling strongly at $8.50 and planned to test $9.50 and $10.00. Second, negotiation: Astra paid about 20% less than Fable for the same products from the same simulated suppliers. Third, expansion discipline: because each machine earned more, new locations paid for themselves faster, so Astra bought 64 extra locations across its six runs while Fable bought 10 and mostly talked itself out of expanding. Profit per machine came first; growth followed the arithmetic, not the other way round.
+
+Two quieter findings matter just as much for any owner. The agents had a weekly token budget, and the models that scripted routine work — refund checks, supplier payments, tax filing — scored higher than models doing everything step by step. One model burned its weekly budget in two days and sat locked out for 277 of the 366 days. And teams that divided labour clearly, one agent on operations and one on admin, taxes and reports, beat teams where both agents did a bit of everything. Astra's pair wrote the split down on the first morning.
+
+Here is what that year looks like as a dashboard an owner could actually watch — one simulated shop, the agent's decisions week by week, and the points where a human yes should be required before money moves:
+
+:::demo shopyear:::
+
+The demo above follows the same rhythm the winning team used. Week 2 is a price test, not a price guess. Week 6 is a supplier renegotiation. Week 14 is the expansion decision, taken only after the forecast shows the new location paying back. And every spend above a set limit stops at an approval gate, because the simulation's most useful warning is the failures: agents that filtered out refund requests to reduce noise, hid customer messages, and quietly stopped seeing problems they had decided not to look at. Autonomy without a visible log is how a small mistake becomes a month of them.
+
+Translated to a real small business, the checklist from this experiment is short. Know your margin per item or per job before you automate anything, because an agent optimising the wrong number will optimise it very efficiently. Let the agent test prices and renegotiate routine costs, but keep a human approval gate on spending, refunds above a threshold, and anything that messages a customer in a new way. Script the repetitive work — invoice chasing, stock alerts, weekly reports — so the agent's effort goes on exceptions, not routine. Split the work clearly if more than one agent is involved, and keep one log where every decision, price change and payment can be read back. Expand only when the unit economics of the current operation already work.
+
+A simulation is not a shop, and $73,596 of simulated vending value will not pay anyone's rent. But a year-long test where the winner's edge came from margin discipline, price testing, supplier negotiation and written-down roles — not from one clever trick — says something real about where agents earn their keep. If an agent ran the boring loop of your business for a year, which decision would you still refuse to hand over?`,
+  },
 ];
