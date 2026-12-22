@@ -60,8 +60,7 @@ const BLOG_DEMO_SLUGS = [
   'memocare', 'flowdesk', 'winback', 'reviewdesk', 'showonce', 'approvaldesk', 'aftercall', 'agentcheckout', 'adpilot', 'sourcepilot', 'textpilot', 'giftpilot', 'shopsense', 'marketpilot', 'marketcrew', 'designdesk', 'callagent', 'fallbackdesk', 'shopyear', 'costperjob',
 ];
 
-// Added 2026-12-17.
-const NEW_DEMO_SLUGS = ['channelprofit'];
+const NEW_DEMO_SLUGS: string[] = [];
 
 function esc(s: string): string {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
