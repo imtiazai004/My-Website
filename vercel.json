@@ -58,6 +58,18 @@
       ]
     }
   ],
+  "redirects": [
+    {
+      "source": "/demos/channelprofit",
+      "destination": "/demos",
+      "permanent": false
+    },
+    {
+      "source": "/demos/channelprofit/(.*)",
+      "destination": "/demos",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/guides/sevenrooms-auto-renewal-trap.pdf",
