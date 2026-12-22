@@ -1,6 +1,16 @@
 {
   "redirects": [
     {
+      "source": "/demos/channelprofit",
+      "destination": "/demos",
+      "permanent": false
+    },
+    {
+      "source": "/demos/channelprofit/(.*)",
+      "destination": "/demos",
+      "permanent": false
+    },
+    {
       "source": "/(.*)",
       "destination": "https://aisofttechsolution.com/$1",
       "permanent": true,
@@ -56,18 +66,6 @@
           "value": "composer.aisofttechsolution.com"
         }
       ]
-    }
-  ],
-  "redirects": [
-    {
-      "source": "/demos/channelprofit",
-      "destination": "/demos",
-      "permanent": false
-    },
-    {
-      "source": "/demos/channelprofit/(.*)",
-      "destination": "/demos",
-      "permanent": false
     }
   ],
   "rewrites": [
