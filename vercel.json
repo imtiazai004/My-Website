@@ -1,6 +1,11 @@
 {
   "redirects": [
     {
+      "source": "/blog/claude-api-cost-per-task-same-token-price",
+      "destination": "/blog/dont-pay-claude-api-rates-821-points-cost-per-task",
+      "permanent": true
+    },
+    {
       "source": "/demos/channelprofit",
       "destination": "/demos",
       "permanent": false
