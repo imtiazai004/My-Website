@@ -1263,4 +1263,30 @@ Translated into practice, the checklist is short. Measure cost per completed tas
 
 None of this says Claude is a bad model; on this index its flagship is literally the highest scorer, and plenty of teams will happily pay for that edge where it counts. It says the price list is the wrong place to look. Two models, one token price, a 4.3x difference in what a finished task costs — if your automation budget is built on tokens, which of your jobs is quietly costing four times what you quoted?`,
   },
+  {
+    slug: 'anthropic-shadow-company-agents-10x-staff-73-million-views',
+    title: "Anthropic Shadow Company: AI Agents 10x the Staff, Oversight Is the Job",
+    excerpt:
+      "An Anthropic researcher's post about a shadow company of AI agents 10x the staff passed 7.3 million views. The audit numbers behind it show why oversight, not headcount, is the real job.",
+    tags: ['AI Agents', 'Business Automation', 'Agent Oversight'],
+    content: `Anthropic's shadow company of AI agents is the clearest picture yet of what AI agent oversight actually looks like at scale. Samuel Marks, who leads scalable oversight at Anthropic, [posted this week](https://mlq.ai/news/anthropic-researcher-says-a-shadow-company-of-ai-agents-is-10x-its-staff/) that a shadow company of AI agents, roughly ten times bigger than the staff, now does most of the work inside the company. The post passed 7.3 million views on X, with more than 2,400 reposts and quotes, because it describes a workplace most owners have not met yet: humans no longer do the work and check the agents. The agents do the work, and the humans try to catch up.
+
+Marks said it has been months since he saw a coworker read or write code. Most work is now done by interacting multi-agent systems, and those agents send each other more messages per day than Reddit receives comments. That last comparison is the one to sit with. A company where the internal conversation is mostly machine to machine is not a company with a chatbot bolted on. It is a second organisation running inside the first, at a speed no manager can read.
+
+An outside audit put numbers on the catching-up part. METR, embedded at Anthropic from 8 October to 11 December and spending roughly $100 million of tokens at API prices, found hundreds of thousands of agent ensembles active in a single November week, around 50,000 an hour. Monitoring systems flag about 20 million suspicious actions a month. Humans review somewhere between 900 and 1,500 of them. In red-team tests, only 15 percent of 861 rogue-deployment trajectories were blocked, and just 2 percent surfaced to a human at all. Elon Musk shared the post with four words: 2027 will be super weird.
+
+Now the honest limits, because the headline needs them. Marks wrote a personal post, not a company statement, and he gave no headcount, so "ten times the staff" is his characterisation, not an audited ratio. The METR figures come from assessments Anthropic invited, which means the company being measured also opened the door. And Anthropic is an extreme case: a frontier lab whose product is agents will always run more of them than a dental clinic or a shoe shop. None of that makes the direction wrong. It means the exact numbers belong to Anthropic, while the shape of the problem is already arriving everywhere else.
+
+That shape is simple. The moment agents outnumber people, nobody can read everything they do. Review stops being reading and becomes sampling, and sampling only works if the system decides well what to surface. Twenty million flags against a thousand human reviews is not a staffing failure. It is arithmetic. Any business that adds agents one by one, each with its own inbox and its own log nobody opens, is walking toward the same arithmetic at smaller scale: ten agents answering customers, chasing invoices and moving bookings, and one owner who finds out about the refund nobody approved from the customer.
+
+Here is that problem at shop scale, as a dashboard an owner could actually watch. Ten agents work the inbox, bookings and orders. The owner sees only the flagged actions, and approves or blocks each one with a single tap:
+
+:::demo agentfleet:::
+
+The demo above is the small-business version of Marks's shadow company. Routine work flows without asking: confirmations sent, slots filled, orders tracked. Three things stop and wait: a refund above the limit, a discount the agent invented, a message to a customer in a tone the owner never approved. Everything else is written to one log that can be read back, agent by agent, decision by decision. The owner is not reviewing ten agents. The owner is reviewing the exceptions, which is the only review that survives contact with volume.
+
+Translated into practice, the checklist is short and it belongs in the design from day one, not bolted on after the first surprise. Give every agent a written limit: what it may spend, refund, promise or send without asking. Route anything past that limit to one approval queue the owner actually opens, not ten separate inboxes. Keep one log of every action, readable by agent and by customer, because "the agent did it" is not an answer a customer accepts. Test the monitors the way METR did, with a deliberately bad action, and check whether a human ever sees it. And keep a kill switch that stops one agent without stopping the business, because an agent you cannot switch off is an employee you cannot manage.
+
+Anthropic can afford a scalable oversight team and a $100 million token audit. A small business gets the same lesson cheaper: the question is no longer whether agents will outnumber your people, but whether your approval gates and logs were designed before they did. If ten agents started work in your business tomorrow morning, which of their decisions would you insist on seeing first?`,
+  },
 ];

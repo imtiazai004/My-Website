@@ -239,6 +239,9 @@ export const DEMO_APPS: DemoApp[] = [
   { slug: 'costperjob', name: 'CostPerJob', industry: 'Sales & admin', post: 'dont-pay-claude-api-rates-821-points-cost-per-task',
     problem: 'Two models at the same token price can produce bills four times apart — and the quote never shows it.',
     description: 'The same support inbox run on two models at one token price, with live token counters and cost per resolved ticket kept in plain sight.' },
+  { slug: 'agentfleet', name: 'AgentFleet', industry: 'Sales & admin', post: 'anthropic-shadow-company-agents-10x-staff-73-million-views',
+    problem: 'Once agents outnumber people, nobody can read everything they do — the owner finds out about the unapproved refund from the customer.',
+    description: 'Ten agents working the inbox, bookings and orders, with only flagged actions waiting in one approval queue and a full log behind them.' },
 ];
 
 /** Display order on /demos — our core customers first. */

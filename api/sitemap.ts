@@ -57,7 +57,7 @@ const DEMO_SLUGS = [
 // /demos card). Added to the sitemap 2026-11-13 (SEO audit F2).
 const BLOG_DEMO_SLUGS = [
   'clawdesk', 'shopagent', 'voicefront', 'profilebot', 'dotdesk', 'shopshield',
-  'memocare', 'flowdesk', 'winback', 'reviewdesk', 'showonce', 'approvaldesk', 'aftercall', 'agentcheckout', 'adpilot', 'sourcepilot', 'textpilot', 'giftpilot', 'shopsense', 'marketpilot', 'marketcrew', 'designdesk', 'callagent', 'fallbackdesk', 'shopyear', 'costperjob',
+  'memocare', 'flowdesk', 'winback', 'reviewdesk', 'showonce', 'approvaldesk', 'aftercall', 'agentcheckout', 'adpilot', 'sourcepilot', 'textpilot', 'giftpilot', 'shopsense', 'marketpilot', 'marketcrew', 'designdesk', 'callagent', 'fallbackdesk', 'shopyear', 'costperjob', 'agentfleet',
 ];
 
 const NEW_DEMO_SLUGS: string[] = [];
