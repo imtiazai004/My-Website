@@ -242,6 +242,9 @@ export const DEMO_APPS: DemoApp[] = [
   { slug: 'agentfleet', name: 'AgentFleet', industry: 'Sales & admin', post: 'anthropic-shadow-company-agents-10x-staff-73-million-views',
     problem: 'Once agents outnumber people, nobody can read everything they do — the owner finds out about the unapproved refund from the customer.',
     description: 'Ten agents working the inbox, bookings and orders, with only flagged actions waiting in one approval queue and a full log behind them.' },
+  { slug: 'planrace', name: 'PlanRace', industry: 'Services & trades', post: 'software-singularity-faster-to-build-than-plan-648-points',
+    problem: 'A working booking screen now appears in minutes — but cancellation rules, refund limits and approval gates still take human time.',
+    description: 'An owner describes a booking app in plain words and two clocks race: the screen builds in seconds while the planning checklist of rules, limits and approvals is still being written.' },
 ];
 
 /** Display order on /demos — our core customers first. */
