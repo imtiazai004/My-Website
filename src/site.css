@@ -438,7 +438,7 @@ background:radial-gradient(48vw 34vw at 50% 22%,#2c74ff,#2c74ff00 72%),radial-gr
 .kh-big em{color:#a9e2ff}
 .kh-l{display:block;overflow:clip;overflow-clip-margin:.02em;padding-bottom:.14em;margin-bottom:-.14em}
 .kh-l>span{display:block}
-.hp .kh-say .answer{max-width:36em;margin:clamp(12px,2.2vh,24px) auto 0;color:#e9f1ff;font-size:clamp(17px,1.3vw,20px);line-height:1.5;text-wrap:balance}
+.hp .kh-say .answer{max-width:36em;margin:clamp(12px,2.2vh,24px) auto 0;color:#e9f1ff;font-size:clamp(17px,1.35vw,20px);line-height:1.5;text-wrap:balance}
 .kh-go{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 26px;margin-top:clamp(16px,2.6vh,28px)}
 .kh-go .lnk{text-decoration-color:#8fd3ff}
 .kh-row{position:relative;height:calc(var(--w)*.6 + 48px);margin-top:clamp(26px,4.6vh,52px);perspective:1500px;--w:clamp(230px,min(19.5vw,37vh),350px)}
