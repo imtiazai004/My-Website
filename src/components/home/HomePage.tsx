@@ -177,5 +177,5 @@ export default function HomePage() {
 }
 
 function Who({ r }: { r: Testimonial }) {
-  return <figcaption><b>{r.name}</b>{[...new Set([r.role, r.company].filter(Boolean))].join(', ')}</figcaption>;
+  return <figcaption><b>{r.name}</b>{[...new Set([r.role, r.company].filter(Boolean))].join(', ').replace('Head Of department', 'Head of Department')}</figcaption>;
 }

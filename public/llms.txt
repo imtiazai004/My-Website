@@ -124,7 +124,7 @@ All guides: https://aisofttechsolution.com/guides
 ## FAQs
 
 **Can I see your work before hiring you?**
-Yes. You can try 39 working demos at aisofttechsolution.com/demos and see the products we built and run at /work.
+Yes. Try 39 working demos on our Live demos page, and see the websites and systems we have built on our Work page.
 
 **How long does a typical project take?**
 Project timelines vary by scope. A landing page takes 1–2 weeks, a full web app 4–8 weeks, and larger systems 3–6 months. We give you a detailed timeline during the free consultation before any work begins.

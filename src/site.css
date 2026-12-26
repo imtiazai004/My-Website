@@ -532,3 +532,6 @@ body:has(.kh):not(.past) .cw-btn{opacity:0;visibility:hidden}
 @media(max-width:620px){.sure{display:grid}}
 .hp summary h2{font-size:20px;line-height:1.2;letter-spacing:-.015em;max-width:none}
 .bh-n a{text-decoration:underline}
+.hp.home #process,.hp.home #latest-articles,.hp.home #faq{padding-block:clamp(40px,4.4vw,64px)}
+.hp.home #process{padding-top:clamp(56px,6.4vw,96px)}.hp.home #faq{padding-bottom:clamp(64px,7vw,104px)}
+@media(max-width:380px){.hp .tabs{gap:2px;padding:4px}.hp .tabs button{font-size:13.5px;padding:4px 5px}}
