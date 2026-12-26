@@ -4,9 +4,9 @@ import { FEATURED_PROJECTS } from '../data/projects';
 import { DEMO_APPS } from '../data/demos';
 
 export const HOME_SEO = {
-  title: `WhatsApp AI Assistants & Custom Apps | ${BUSINESS.brandName}`,
+  title: `Websites, Booking Systems & Software | ${BUSINESS.brandName}`,
   description:
-    `Soft Tech Solution builds WhatsApp AI assistants, booking systems, seller tools and custom apps for the UK and Pakistan. Try ${DEMO_APPS.length} live demos first.`,
+    `Websites with complete booking systems, custom software, mobile apps and WhatsApp AI assistants for businesses in the UK and Pakistan. Try ${DEMO_APPS.length} live demos.`,
   canonical: `${BUSINESS.websiteUrl}/`,
 };
 

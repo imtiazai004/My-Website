@@ -13,7 +13,7 @@ const CANONICAL = `${BUSINESS.websiteUrl}/about`;
 export default function AboutPage() {
   usePageSeo({
     title: `About ${BUSINESS.brandName} and Founder ${FOUNDER.name}`,
-    description: `${BUSINESS.brandName} is a UK-registered software studio led by ${FOUNDER.name}. We build AI assistants, automation and custom apps for the UK and Pakistan.`,
+    description: `${BUSINESS.brandName} is a UK-registered software studio led by ${FOUNDER.name}. We build websites, booking systems, custom apps and AI assistants.`,
     canonical: CANONICAL,
     jsonLd: {
       '@context': 'https://schema.org',
@@ -36,7 +36,7 @@ export default function AboutPage() {
     <main id="main" className="hp">
       <PageHero
         title="A small studio that ships real products"
-        lead={`${BUSINESS.brandName} is a UK-registered software studio founded by ${FOUNDER.name}. We build AI assistants, automation systems and custom apps for online sellers, shops, clinics, schools and government offices in the UK and Pakistan.`}
+        lead={`${BUSINESS.brandName} is a UK-registered web and software studio founded by ${FOUNDER.name}. We build websites, booking systems, custom software and AI assistants for online sellers, shops, clinics, schools and government offices in the UK and Pakistan.`}
       />
       <section className="band">
         <div className="in split">

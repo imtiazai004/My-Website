@@ -11,7 +11,7 @@ const SITE = 'https://aisofttechsolution.com';
 const abs = (u: string) => (u.startsWith('http') ? u : SITE + u);
 const L: string[] = [];
 L.push('# Soft Tech Solution', '');
-L.push(`> UK-registered software studio that builds AI assistants, automation systems and custom apps for online sellers and small businesses — WhatsApp AI assistants, COD order confirmation, booking and reminder systems, TikTok Shop tools, custom web/mobile/desktop apps and government office systems. Visitors can try ${DEMO_APPS.length} working demos before they pay.`, '');
+L.push(`> UK-registered web and software studio that builds business websites with complete booking systems, custom software, mobile apps and AI assistants for businesses in the UK and Pakistan — websites, WhatsApp AI assistants, COD order confirmation, booking and reminder systems, TikTok Shop tools, custom web/mobile/desktop apps and government office systems. Visitors can try ${DEMO_APPS.length} working demos before they pay.`, '');
 L.push('This file is generated from the same data files the website uses (src/data/*.ts). Every project listed is real; statuses are stated honestly.', '');
 L.push('## Facts', '');
 L.push('- Company: Soft Tech Solution, a brand operated by Atlantic LTD STORE LIMITED, a company registered in England and Wales, company number 15025294.');

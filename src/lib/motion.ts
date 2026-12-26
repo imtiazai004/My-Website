@@ -55,7 +55,7 @@ export function startMotion(): () => void {
   });
 
   // Nodes used by the scroll loop, refreshed whenever the page content changes.
-  let shots: HTMLElement[] = [], glow: HTMLElement[] = [], steps: HTMLElement[] = [], lit: HTMLElement[] = [];
+  let shots: HTMLElement[] = [], glow: HTMLElement[] = [], steps: HTMLElement[] = [], lit: HTMLElement[] = [], stack: HTMLElement[] = [];
   let marquee: HTMLElement | null = null, art: SVGElement | null = null, heroText: HTMLElement | null = null;
   let cta: HTMLElement | null = null, big: HTMLElement | null = null;
   const scan = () => {
@@ -70,6 +70,7 @@ export function startMotion(): () => void {
     glow = [...document.querySelectorAll<HTMLElement>('.glow i')];
     steps = [...document.querySelectorAll<HTMLElement>('.steps li')];
     lit = [...document.querySelectorAll<HTMLElement>('.lit span')];
+    stack = [...document.querySelectorAll<HTMLElement>('.stack > li')];
     marquee = document.querySelector('.mq > div');
     art = document.querySelector('.art svg');
     heroText = document.querySelector('.hero .t');
@@ -112,6 +113,13 @@ export function startMotion(): () => void {
     steps.forEach((s, i) => {
       const b = s.getBoundingClientRect();
       if (b.top < H && b.bottom > 0) s.style.setProperty('--p', String(clamp((H * 0.88 - b.top) / (H * 0.3) - (window.innerWidth > 620 ? i * 0.26 : 0))));
+    });
+    // A pinned service card shrinks back as the next one slides over it.
+    stack.forEach((li, i) => {
+      const b = li.getBoundingClientRect(), next = stack[i + 1]?.getBoundingClientRect();
+      if (!next || b.top > H || next.bottom < 0) return;
+      const covered = window.innerWidth > 900 ? clamp((b.bottom - next.top) / b.height) : 0;
+      li.style.setProperty('--s', String(1 - covered * 0.07));
     });
     if (lit.length) {
       const b = lit[0].getBoundingClientRect();

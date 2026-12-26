@@ -333,7 +333,7 @@ ${jsonLd}
 <body>
 <header><a href="${SITE}"><span class="brand">Soft Tech Solution</span></a> · <a href="${SITE}/work">Work</a> · <a href="${SITE}/demos">Demos</a> · <a href="${SITE}/guides">Guides</a> · <a href="${SITE}/blog">Blog</a></header>
 ${opts.body}
-<footer>${BRAND} — AI automation and custom apps for online sellers and small businesses. Operated by Atlantic LTD STORE LIMITED (England and Wales). · <a href="${SITE}/">aisofttechsolution.com</a> · WhatsApp +44 7462 086661 / +92 300 5863032</footer>
+<footer>${BRAND} — Websites, booking systems, custom software and AI assistants for businesses. Operated by Atlantic LTD STORE LIMITED (England and Wales). · <a href="${SITE}/">aisofttechsolution.com</a> · WhatsApp +44 7462 086661 / +92 300 5863032</footer>
 </body></html>`;
 }
 

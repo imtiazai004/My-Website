@@ -15,9 +15,23 @@ import Words from '../site/Words';
 import SampleChat from './SampleChat';
 
 const WAVES = 'Order confirmed · Table booked · Fee reminder sent · Refill due · ';
-const BANDS = ['AI assistants', 'Booking systems', 'TikTok Shop tools', 'Custom apps', '3D websites', 'Office systems'];
+const BANDS = ['Websites', 'Booking systems', 'Custom software', 'AI assistants', 'Mobile apps', 'Online shop tools'];
 /** Width of each featured project in the grid, in the order of projects.ts. */
 const SPANS = ['wide', 'w7', 'w5', 'w5', 'w7', 'wide'];
+
+const SERVICE_IMAGES: Record<string, string> = {
+  automation: '/demos/thumbs/salonbook.webp',
+  ecommerce: '/demos/thumbs/codconfirm.webp',
+  'custom-apps': '/demos/thumbs/khatabook.webp',
+  websites: '/work/sinma.webp',
+};
+
+function ServiceVisual({ id }: { id: string }) {
+  if (id === 'ai-assistants') return <SampleChat />;
+  const dnc = PROJECTS.find((p) => p.slug === 'district-nerve-center');
+  if (id === 'government-systems' && dnc) return <ProjectShot project={dnc} />;
+  return <img className="s-pic" src={SERVICE_IMAGES[id]} alt="" loading="lazy" decoding="async" />;
+}
 
 /** Shown only once the owner has confirmed the review is genuine. */
 const REVIEWS_ON_HOLD = /deputy commissioner/i;
@@ -72,8 +86,8 @@ export default function HomePage() {
       <section className="hero">
         <div className="in">
           <div className="t">
-            <h1><Words>Software that replies, books and gets you paid</Words></h1>
-            <p className="answer">Soft Tech Solution is a UK-registered AI and app studio. We build WhatsApp AI assistants, booking and payment systems, and custom apps for businesses in the UK and Pakistan.</p>
+            <h1><Words>Websites and software that run your business</Words></h1>
+            <p className="answer">Soft Tech Solution is a UK-registered studio. We build websites with the complete booking system inside, plus custom software, mobile apps and WhatsApp AI assistants for businesses in the UK and Pakistan.</p>
             <div className="row">
               <a className="btn" href="#contact">Start a project</a>
               <Link className="btn alt" to="/demos">Try a live demo</Link>
@@ -106,19 +120,23 @@ export default function HomePage() {
         <section className="serv band" id="services" aria-labelledby="services-h">
           <div className="in">
             <div className="head"><h2 id="services-h"><Words>What we build for you</Words></h2><p data-up>Six services. Each one has a working demo or a finished project you can look at before you decide.</p></div>
-            <div className="two">
-              <ul className="list">
-                {SERVICES.map((s) => (
-                  <li key={s.id} data-up>
-                    <h3><Link to={`/services/${s.id}`}>{s.label}</Link></h3>
-                    <p>{s.description}</p>
-                    <Link className="lnk" to={`/services/${s.id}`}>How it works</Link>
-                    {s.examples.slice(0, 1).map((e) => <a key={e.href} className="lnk" href={e.href}>{e.label}</a>)}
-                  </li>
-                ))}
-              </ul>
-              <SampleChat />
-            </div>
+            <ul className="stack">
+              {SERVICES.map((s) => (
+                <li key={s.id}>
+                  <div className="s-card">
+                    <div>
+                      <h3><Link to={`/services/${s.id}`}>{s.label}</Link></h3>
+                      <p>{s.description}</p>
+                      <div className="row">
+                        <Link className="btn" to={`/services/${s.id}`}>How it works</Link>
+                        {s.examples.slice(0, 1).map((e) => <a key={e.href} className="btn alt" href={e.href}>{e.label}</a>)}
+                      </div>
+                    </div>
+                    <ServiceVisual id={s.id} />
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
       )}

@@ -14,8 +14,8 @@ interface SeoOptions {
 }
 
 const DEFAULTS = {
-  title: `WhatsApp AI Assistants & Custom Apps | ${BUSINESS.brandName}`,
-  description: `${BUSINESS.brandName} builds WhatsApp AI assistants, booking and payment systems, seller tools and custom apps for businesses in the UK and Pakistan.`,
+  title: `Websites, Booking Systems & Software | ${BUSINESS.brandName}`,
+  description: `Websites with complete booking systems, custom software, mobile apps and WhatsApp AI assistants for businesses in the UK and Pakistan.`,
   image: `${BUSINESS.websiteUrl}/og-image.jpg`,
 };
 

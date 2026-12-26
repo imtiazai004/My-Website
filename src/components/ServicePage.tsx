@@ -84,7 +84,7 @@ function Service({ id }: { id: string }) {
             <div className="head"><h2><Words>See it working</Words></h2><p>Open one and click around. If it fits, we set it up for your business.</p></div>
             {demos.length > 0 && <div className="cards">{demos.map((d) => <DemoCard key={d.slug} demo={d} />)}</div>}
             {work.length > 0 && (
-              <div className={work.length > 1 ? 'cards two-up' : 'split'}>
+              <div className={work.length > 1 ? 'cards two-up' : 'split'} style={demos.length ? { marginTop: 56 } : undefined}>
                 {work.map((p) => (
                   <article key={p.slug} className="work-one">
                     <ProjectShot project={p} />
