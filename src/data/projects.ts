@@ -14,7 +14,7 @@ export type ProjectStatus =
   | 'Completed'
   | 'In development'
   | 'Prototype'
-  | 'Hackathon build';
+  | 'Hackathon build' | 'Government project';
 
 export interface WorkProject {
   slug: string;
@@ -127,6 +127,17 @@ export const PROJECTS: WorkProject[] = [
     image: '/work/dnc-home.webp',
     imageAlt: 'District Nerve Center home screen for Dir Lower, with sample data',
     tags: ['TypeScript', 'Node.js', 'PostgreSQL', 'WhatsApp alerts'],
+    gradient: 'from-sky-600 to-indigo-700',
+    icon: 'shield',
+  },
+  {
+    slug: 'district-bannu',
+    title: 'District Bannu',
+    summary: 'Our work for the district administration of Bannu in Khyber Pakhtunkhwa.',
+    description: 'Our work for the district administration of Bannu in Khyber Pakhtunkhwa.',
+    category: 'Government system',
+    status: 'Government project',
+    tags: ['Government'],
     gradient: 'from-sky-600 to-indigo-700',
     icon: 'shield',
   },

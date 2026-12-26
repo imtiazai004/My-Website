@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { DEFAULT_SECTION_SETTINGS, BILLING_FAQ, FAQS } from '../../constants';
 import { DEMO_APPS } from '../../data/demos';
@@ -6,7 +6,6 @@ import { WEBSITE_PROJECTS } from '../../data/projects';
 import { SERVICES } from '../../data/services';
 import { HOME_JSONLD, HOME_SEO } from '../../lib/homeSeo';
 import { readingTime } from '../../lib/markdown';
-import { flowText, playOpening } from '../../lib/motion';
 import { usePageSeo } from '../../lib/seo';
 import type { BlogPost, SectionSettings, Testimonial } from '../../types';
 import Faqs, { faqJsonLd } from '../site/Faqs';
@@ -14,9 +13,9 @@ import BookingShowcase from '../site/BookingShowcase';
 import DncSection from '../site/DncSection';
 import ProjectShot from '../site/ProjectShot';
 import Words from '../site/Words';
+import BookingHero from './BookingHero';
 import SampleChat from './SampleChat';
 
-const WAVES = 'Order confirmed · Table booked · Fee reminder sent · Refill due · ';
 const BANDS = ['Websites', 'Booking systems', 'Custom software', 'AI assistants', 'Mobile apps', 'Online shop tools'];
 /** Services with a card on the homepage; the others are linked below them. */
 const LEAD_SERVICES = ['websites', 'custom-apps', 'ai-assistants'];
@@ -41,16 +40,9 @@ export default function HomePage() {
   const [reviews, setReviews] = useState<Testimonial[]>([]);
   const [posts, setPosts] = useState<BlogPost[]>([]);
   const [faqs, setFaqs] = useState(FAQS);
-  const root = useRef<HTMLElement>(null);
-  const flow = useRef<SVGTextPathElement>(null);
 
   const faqItems = faqs.map((f) => ({ q: f.question, a: f.answer }));
   usePageSeo({ ...HOME_SEO, jsonLd: HOME_JSONLD });
-
-  useEffect(() => {
-    playOpening(root.current!);
-    return flowText(flow.current!);
-  }, []);
 
   // Firebase is loaded after first paint, so it never blocks the hero.
   useEffect(() => {
@@ -80,37 +72,8 @@ export default function HomePage() {
   const [lead, ...others] = [...reviews].sort((a, b) => b.content.length - a.content.length);
 
   return (
-    <main id="main" className="hp" ref={root}>
-      <section className="hero">
-        <div className="in">
-          <div className="t">
-            <h1><Words>Websites and software that run your business</Words></h1>
-            <p className="answer">Soft Tech Solution builds websites with the complete booking system inside, plus custom software, mobile apps and WhatsApp AI assistants for businesses worldwide.</p>
-            <div className="row">
-              <a className="btn" href="#contact">Start a project</a>
-              <Link className="btn alt" to="/demos">Try a live demo</Link>
-            </div>
-          </div>
-          <div className="glow" aria-hidden="true"><i /><i /></div>
-          <div className="art" aria-hidden="true">
-            <svg viewBox="95 55 310 405">
-              <defs>
-                <linearGradient id="r" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stopColor="#061a8c" /><stop offset=".5" stopColor="#0a43f5" /><stop offset="1" stopColor="#19c3ff" /></linearGradient>
-                <clipPath id="c1"><circle cx="297" cy="117" r="55" /></clipPath>
-                <clipPath id="c2"><circle cx="192" cy="382" r="55" /></clipPath>
-                <path id="flow" d="M176 108C130 165 158 218 222 256C300 302 352 338 296 418" />
-                <mask id="mk" maskUnits="userSpaceOnUse" x="60" y="30" width="380" height="460"><path id="draw" d="M245 50C120 95 105 235 222 268C330 300 400 370 235 470" fill="none" stroke="#fff" strokeWidth="230" pathLength={1} strokeDasharray="1.02" /></mask>
-              </defs>
-              <g id="rib">
-                <path fill="url(#r)" d="M228 69C150 85 126 140 126 182C126 250 190 285 225 310C275 345 300 380 245 447C330 425 374 370 374 312C374 245 310 215 275 190C225 158 165 120 228 69Z" />
-                <text fill="#fff" fontSize="13.5" fontWeight="600" dominantBaseline="middle"><textPath ref={flow} href="#flow" startOffset="0">{WAVES + WAVES + WAVES}</textPath></text>
-              </g>
-              <g className="float"><image href="/work/dot-greater-heights.webp" x="242" y="62" width="110" height="110" clipPath="url(#c1)" /></g>
-              <g className="float b"><image href="/work/dot-sinma.webp" x="137" y="327" width="110" height="110" clipPath="url(#c2)" /></g>
-            </svg>
-          </div>
-        </div>
-      </section>
+    <main id="main" className="hp">
+      <BookingHero />
 
       <div className="mq" aria-hidden="true"><div>{[0, 1, 2].flatMap((n) => BANDS.map((b) => <span key={n + b}>{b}</span>))}</div></div>
 

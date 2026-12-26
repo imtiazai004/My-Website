@@ -20,7 +20,7 @@ const ABILITIES = [
   'Nightly backups',
 ];
 
-/** The District Nerve Center, shown with its real screens (sample data only) and the two districts it runs in. `short` is the homepage version. */
+/** The District Nerve Center, shown with its real screens (sample data only) and the districts we work with. `short` is the homepage version. */
 export default function DncSection({ link = true, short = false }: { link?: boolean; short?: boolean }) {
   return (
     <section className="nerve band" id="district-nerve-center" aria-labelledby="dnc-h">
@@ -40,7 +40,7 @@ export default function DncSection({ link = true, short = false }: { link?: bool
           {GOVERNMENT_PROJECTS.map((p) => (
             <article key={p.slug} id={p.slug} data-up>
               <p className="nv-status">{p.status}</p>
-              <h3>{p.title.replace('District Nerve Center ', '')}</h3>
+              <h3>{p.title.replace(/^District (Nerve Center )?/, '')}</h3>
               <p>{short ? p.summary : p.description}</p>
             </article>
           ))}

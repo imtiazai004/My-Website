@@ -55,8 +55,8 @@ export function startMotion(): () => void {
   });
 
   // Nodes used by the scroll loop, refreshed whenever the page content changes.
-  let shots: HTMLElement[] = [], glow: HTMLElement[] = [], steps: HTMLElement[] = [], lit: HTMLElement[] = [], stack: HTMLElement[] = [];
-  let marquee: HTMLElement | null = null, art: SVGElement | null = null, heroText: HTMLElement | null = null;
+  let shots: HTMLElement[] = [], steps: HTMLElement[] = [], lit: HTMLElement[] = [], stack: HTMLElement[] = [];
+  let marquee: HTMLElement | null = null;
   let cta: HTMLElement | null = null, big: HTMLElement | null = null;
   const scan = () => {
     document.querySelectorAll<HTMLElement>(TARGETS).forEach((el) => {
@@ -67,13 +67,10 @@ export function startMotion(): () => void {
       else if (top > window.innerHeight * 0.92) io.observe(el);
     });
     shots = [...document.querySelectorAll<HTMLElement>('.shot[data-drift]')];
-    glow = [...document.querySelectorAll<HTMLElement>('.glow i')];
     steps = [...document.querySelectorAll<HTMLElement>('.steps li')];
     lit = [...document.querySelectorAll<HTMLElement>('.lit span')];
     stack = [...document.querySelectorAll<HTMLElement>('.stack > li')];
     marquee = document.querySelector('.mq > div');
-    art = document.querySelector('.art svg');
-    heroText = document.querySelector('.hero .t');
     cta = document.querySelector('.cta');
     big = document.querySelector('.site-foot .big');
   };
@@ -86,19 +83,11 @@ export function startMotion(): () => void {
   });
   mo.observe(document.getElementById('root')!, { childList: true, subtree: true });
 
-  let mx = 0, my = 0, gx = 0, gy = 0, x = 0, v = 0, ly = window.scrollY, lt = 0, raf = 0;
+  let x = 0, v = 0, ly = window.scrollY, lt = 0, raf = 0;
   const loop = (t: number) => {
     const dt = Math.min(50, t - lt); lt = t;
     const y = window.scrollY, H = window.innerHeight;
     v += (y - ly - v) * 0.12; ly = y;
-    if (glow.length === 2 && y < H * 1.2) {
-      gx += (mx - gx) * 0.05; gy += (my - gy) * 0.05;
-      const s = t / 4000;
-      glow[0].style.transform = `translate(${gx * 90 + Math.sin(s) * 50}px,${gy * 70 + Math.cos(s) * 40}px)`;
-      glow[1].style.transform = `translate(${gx * -110 + Math.cos(s) * 60}px,${gy * -80 + Math.sin(s) * 50}px)`;
-      if (art) art.style.transform = `translateX(-50%) translate(${gx * -14}px,${y * 0.14 + gy * -10}px) rotate(${y * 0.012}deg)`;
-      if (heroText) heroText.style.transform = window.innerWidth > 900 ? `translateY(${y * 0.22}px)` : '';
-    }
     if (marquee) {
       const w = marquee.scrollWidth / 3 || 1;
       x = (x + dt * 0.06 + Math.abs(v) * 0.9) % w;
@@ -147,8 +136,6 @@ export function startMotion(): () => void {
   const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   let leaning: HTMLElement | null = null;
   const move = (e: PointerEvent) => {
-    mx = e.clientX / window.innerWidth - 0.5;
-    my = e.clientY / window.innerHeight - 0.5;
     const b = (e.target as Element).closest?.<HTMLElement>('.btn') ?? null;
     if (leaning && leaning !== b) leaning.style.transform = '';
     leaning = b;
@@ -163,40 +150,4 @@ export function startMotion(): () => void {
     io.disconnect(); mo.disconnect(); cancelAnimationFrame(raf);
     window.removeEventListener('pointermove', move);
   };
-}
-
-/** Homepage opening: the ribbon draws itself, then the two circles land. */
-export function playOpening(root: HTMLElement) {
-  if (prefersStill() || window.scrollY > 200) return;
-  const rib = root.querySelector('#rib'), draw = root.querySelector('#draw');
-  if (rib && draw) {
-    rib.setAttribute('mask', 'url(#mk)');
-    const a = play(draw, [{ strokeDashoffset: 1.02 }, { strokeDashoffset: 0 }], 1900, 150);
-    a.onfinish = a.oncancel = () => rib.removeAttribute('mask');
-  }
-  root.querySelectorAll('.float image').forEach((e, i) =>
-    play(e, [{ transform: 'scale(0) rotate(-40deg)' }, { transform: 'none' }], 1300, 700 + i * 350));
-  root.querySelectorAll('.hero .t > p, .hero .t > .row').forEach((e, i) =>
-    play(e, [{ opacity: 0, transform: 'translateY(30px)' }, { opacity: 1, transform: 'none' }], 1000, 450 + i * 150));
-}
-
-/** Slides the words along the ribbon. Returns a cleanup function. */
-export function flowText(tp: SVGTextPathElement): () => void {
-  if (prefersStill()) return () => {};
-  let raf = 0, off = 0, last = 0, on = true;
-  const io = new IntersectionObserver((e) => { on = e[0].isIntersecting; });
-  io.observe(tp.ownerSVGElement!);
-  document.fonts.ready.then(() => {
-    const cycle = tp.getSubStringLength(0, tp.textContent!.indexOf('Order', 5));
-    const f = (t: number) => {
-      if (on && t - last > 32) {
-        off = (off + Math.min(t - last, 60) * 0.014) % cycle;
-        last = t;
-        tp.setAttribute('startOffset', String(-off));
-      }
-      raf = requestAnimationFrame(f);
-    };
-    raf = requestAnimationFrame(f);
-  });
-  return () => { io.disconnect(); cancelAnimationFrame(raf); };
 }
