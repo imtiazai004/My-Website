@@ -5,8 +5,12 @@ import { PROJECTS } from '../../data/projects';
 import Words from './Words';
 
 const ICONS = { LinkedIn: Linkedin, Facebook };
-/** Work the About page links to, one of each kind. */
-const LED = ['greater-heights-hair', 'dnc-dir-lower', 'soft-clipper'];
+/** Work the About page links to, one of each kind, labelled in the owner's words. */
+const LED: Record<string, string> = {
+  'greater-heights-hair': 'Websites with complete automated booking systems',
+  'dnc-dir-lower': 'Government systems',
+  'soft-clipper': 'Desktop and web apps',
+};
 
 const portrait = (
   <img src={FOUNDER.photo} alt={`${FOUNDER.name}, ${FOUNDER.jobTitle} of ${BUSINESS.brandName}`} width={640} height={640} loading="lazy" decoding="async" />
@@ -64,11 +68,11 @@ export function FounderStory() {
           <div className="row fs-go">{talk}<Profiles /></div>
           <h3>Projects led by {FOUNDER.name.split(' ')[0]}</h3>
           <ul className="fs-work">
-            {LED.flatMap((slug) => PROJECTS.find((p) => p.slug === slug) ?? []).map((p) => (
+            {Object.keys(LED).flatMap((slug) => PROJECTS.find((p) => p.slug === slug) ?? []).map((p) => (
               <li key={p.slug}>
                 <Link to={`/work#${p.slug}`}>
                   <img src={p.image} alt="" width={120} height={76} loading="lazy" decoding="async" />
-                  <span><b>{p.title}</b>{p.category}</span>
+                  <span><b>{p.title}</b>{LED[p.slug]}</span>
                   <ArrowUpRight aria-hidden="true" />
                 </Link>
               </li>
