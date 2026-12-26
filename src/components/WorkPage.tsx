@@ -89,7 +89,7 @@ export default function WorkPage() {
           ))}
         </div>
       </section>
-      <section className="serv band" aria-labelledby="demos-cta">
+      <section className="lite band" aria-labelledby="demos-cta">
         <div className="in head" style={{ marginBottom: 0 }}>
           <h2 id="demos-cta"><Words>Want a tool like this for your business?</Words></h2>
           <div>
