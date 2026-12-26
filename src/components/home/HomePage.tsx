@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { DEFAULT_SECTION_SETTINGS, FAQS } from '../../constants';
 import { DEMO_APPS } from '../../data/demos';
-import { WEBSITE_PROJECTS } from '../../data/projects';
+import { PROJECTS, WEBSITE_PROJECTS } from '../../data/projects';
 import { SERVICES, type Service } from '../../data/services';
 import { HOME_JSONLD, HOME_SEO } from '../../lib/homeSeo';
 import { readingTime } from '../../lib/markdown';
@@ -30,8 +30,8 @@ function ServiceVisual({ id }: { id: string }) {
 
 const demoOf = (s: Service) => s.examples.find((e) => e.href === `/demos/${SERVICE_DEMOS[s.id]}`);
 
-/** Articles for the owners of salons, clinics and shops, best first. The rest stay on the blog. */
-const OWNER_POSTS = ['salon-empty-chair', 'clinic-patient-token-queues', 'ai-assistant-whatsapp-website-any-business', 'shopkeeper-real-profit', 'whatsapp-ai-restaurant-ordering'];
+/** Articles for the owners of salons, clinics and shops, the fuller ones first. The rest stay on the blog. */
+const OWNER_POSTS = ['ai-agents-get-their-own-phone-number', 'ai-agents-live-in-text-messages', 'salon-empty-chair', 'clinic-patient-token-queues'];
 
 /** What people ask before they buy. Every question is answered on /faq. */
 const BUYING_FAQS = ['9', '1', '4', '7', '3', '8'];
@@ -102,6 +102,10 @@ export default function HomePage() {
               <figure className="card-q"><blockquote className="lit">“{lead.content.trim().split(/\s+/).map((w, i) => <span key={i}>{i > 0 && ' '}{w}</span>)}”</blockquote><Who r={lead} /></figure>
               {others.slice(0, 2).map((r) => <figure key={r.id} className="card-q" data-up><blockquote>“{r.content.trim()}”</blockquote><Who r={r} /></figure>)}
             </div>
+            <div className="row nv-go">
+              <a className="btn" href="#contact">Start a project</a>
+              <Link className="btn alt" to="/work">See all {PROJECTS.length} projects</Link>
+            </div>
           </div>
         </section>
       )}
@@ -142,7 +146,7 @@ export default function HomePage() {
           <ol className="steps">
             <li data-up><h3>Tell us the problem</h3><p>Two lines on WhatsApp are enough. We book a free 30-minute call.</p></li>
             <li data-up><h3>Get a fixed price</h3><p>You receive a written proposal priced per project, with a timeline.</p></li>
-            <li data-up><h3>We build it</h3><p>Trained on your own prices, timings and policies, and fitted to your workflow.</p></li>
+            <li data-up><h3>We build it</h3><p>Fitted to the way you work, with your own services, prices and details inside.</p></li>
             <li data-up><h3>Launch with support</h3><p>30 days of free fixes, then a monthly plan only if you want one.</p></li>
           </ol>
           <ul className="sure">
@@ -157,7 +161,7 @@ export default function HomePage() {
             <div className="head"><h2 id="posts-h"><Words>For salons, clinics and shops</Words></h2><Link className="lnk" to="/blog">All articles</Link></div>
             <div className="rows">
               {posts.map((p) => (
-                <Link key={p.id} to={`/blog/${p.slug}`} data-up><h3>{p.title}</h3><p>{p.excerpt}</p><span className="go">{readingTime(p.content)} min read</span></Link>
+                <Link key={p.id} to={`/blog/${p.slug}`} data-up><h3>{p.title}</h3><p>{p.excerpt}</p><span className="go">{readingTime(p.content) > 1 ? `${readingTime(p.content)} min read` : 'Short read'}</span></Link>
               ))}
             </div>
           </div>

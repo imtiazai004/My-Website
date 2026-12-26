@@ -87,7 +87,7 @@ body:has(>.sts-about){flex-direction:column}
     <div class="card"><h3 data-i18n="s2">2 · Choose your beautician</h3><div class="staffrow" id="staff"></div></div>
     <div class="card"><h3 data-i18n="s3">3 · Pick a day & time</h3><div class="datestrip" id="dates" style="margin-bottom:10px"></div><div class="slots" id="slots"></div></div>
     <div class="card"><h3 data-i18n="s4">4 · Your details</h3><input class="f" id="fName" data-i18n-ph="phName" placeholder="Your name"><input class="f" id="fPhone" data-i18n-ph="phPhone" placeholder="Phone / WhatsApp number"><button class="btn" onclick="confirm()" data-i18n="confirmBtn">Confirm booking ✨</button></div>
-    <div class="card view" id="doneCard" style="margin-bottom:14px"><div class="success"><div class="big">✅</div><h3 data-i18n="doneT">Booking confirmed!</h3><p style="font-size:14px;color:#666" id="doneInfo"></p><div class="rembox" id="remPrev"></div><button class="btn gold" onclick="addUpsell()" data-i18n="upsell">💆 Add Hair Spa too — save 20% (Rs 2,560)</button></div></div>
+    <div class="card view" id="doneCard" style="margin-bottom:14px"><div class="success"><div class="big">✅</div><h3 data-i18n="doneT">Booking confirmed!</h3><p style="font-size:14px;color:#666" id="doneInfo"></p><div class="rembox" id="remPrev"></div><button class="btn gold" onclick="addUpsell()" data-i18n="upsell">💆 Add Hair Spa too — save 20% ($60)</button></div></div>
   </div>
   <div class="view" id="vw-o">
     <div class="card"><h3 data-i18n="todayT">📅 Today's appointments</h3><div id="appts"></div></div>
@@ -103,18 +103,18 @@ s1:{en:'1 · Choose a service',ur:'1 · سروس منتخب کریں'},s2:{en:'2
 s3:{en:'3 · Pick a day & time',ur:'3 · دن اور وقت منتخب کریں'},s4:{en:'4 · Your details',ur:'4 · آپ کی تفصیل'},
 phName:{en:'Your name',ur:'آپ کا نام'},phPhone:{en:'Phone / WhatsApp number',ur:'فون / واٹس ایپ نمبر'},
 confirmBtn:{en:'Confirm booking ✨',ur:'بکنگ پکی کریں ✨'},doneT:{en:'Booking confirmed!',ur:'بکنگ پکی ہو گئی!'},
-upsell:{en:'💆 Add Hair Spa too — save 20% (Rs 2,560)',ur:'💆 ہیئر اسپا بھی شامل کریں — 20% رعایت (2560 روپے)'},
+upsell:{en:'💆 Add Hair Spa too — save 20% ($60)',ur:'💆 ہیئر اسپا بھی شامل کریں — 20% رعایت ($60)'},
 todayT:{en:"📅 Today's appointments",ur:'📅 آج کی اپائنٹمنٹس'},histT:{en:'👤 Client history — tap an appointment',ur:'👤 گاہک کی ہسٹری — اپائنٹمنٹ دبائیں'},
 histHint:{en:'Select an appointment above to see visits, preferences and lifetime spend.',ur:'اوپر اپائنٹمنٹ منتخب کریں — ملاقاتیں، پسند اور کل خرچ دیکھیں۔'},
 rem1:{en:'📲 WhatsApp reminder scheduled: 24h before',ur:'📲 واٹس ایپ یاد دہانی: 24 گھنٹے پہلے'},rem2:{en:'📲 WhatsApp reminder scheduled: 2h before',ur:'📲 واٹس ایپ یاد دہانی: 2 گھنٹے پہلے'},
 wlT:{en:'This slot is full — join the waitlist?',ur:'یہ وقت بھر چکا — ویٹ لسٹ میں شامل ہوں؟'},wlJ:{en:'Join waitlist',ur:'ویٹ لسٹ میں شامل ہوں'},
 full:{en:'FULL',ur:'بھر چکا'}
 };
-const SVC=[{n:{en:'Haircut & Styling',ur:'بال کٹنگ'},p:800},{n:{en:'Signature Facial',ur:'فیشل'},p:2500},{n:{en:'Hair Spa Ritual',ur:'ہیئر اسپا'},p:3200}];
+const SVC=[{n:{en:'Haircut & Styling',ur:'بال کٹنگ'},p:25},{n:{en:'Signature Facial',ur:'فیشل'},p:60},{n:{en:'Hair Spa Ritual',ur:'ہیئر اسپا'},p:75}];
 const STAFF=[{n:{en:'Ayesha',ur:'عائشہ'},s:{en:'Color specialist',ur:'کلر ماہر'}},{n:{en:'Mahnoor',ur:'ماہ نور'},s:{en:'Skin expert',ur:'جلد کی ماہر'}},{n:{en:'Sana',ur:'ثناء'},s:{en:'Bridal artist',ur:'دلہن آرٹسٹ'}}];
 const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],DNUM=[5,6,7,8,9,10,11];
 const SLOTS=['11:00 AM','12:30 PM','2:00 PM','3:30 PM','5:00 PM','6:30 PM'];
-const APPTS=[{t:'11:00 AM',n:'Fatima Raza',s:'Signature Facial',st:'ok',hist:{v:14,pref:{en:'Sensitive skin · aloe products',ur:'حساس جلد · ایلو مصنوعات'},spend:38500}},{t:'12:30 PM',n:'Hira Shah',s:'Haircut & Styling',st:'ok',hist:{v:9,pref:{en:'Layered cut · prefers Ayesha',ur:'لیئرڈ کٹ · عائشہ کو ترجیح'},spend:12400}},{t:'3:30 PM',n:'Sadia Noor',s:'Hair Spa Ritual',st:'wait',hist:{v:6,pref:{en:'Dry hair · monthly spa',ur:'خشک بال · ماہانہ اسپا'},spend:19800}},{t:'5:00 PM',n:'Areeba Tariq',s:'Signature Facial',st:'wait',hist:{v:3,pref:{en:'First visit last month',ur:'پچھلے ماہ پہلی بار'},spend:7500}}];
+const APPTS=[{t:'11:00 AM',n:'Fatima Raza',s:'Signature Facial',st:'ok',hist:{v:14,pref:{en:'Sensitive skin · aloe products',ur:'حساس جلد · ایلو مصنوعات'},spend:960}},{t:'12:30 PM',n:'Hira Shah',s:'Haircut & Styling',st:'ok',hist:{v:9,pref:{en:'Layered cut · prefers Ayesha',ur:'لیئرڈ کٹ · عائشہ کو ترجیح'},spend:310}},{t:'3:30 PM',n:'Sadia Noor',s:'Hair Spa Ritual',st:'wait',hist:{v:6,pref:{en:'Dry hair · monthly spa',ur:'خشک بال · ماہانہ اسپا'},spend:495}},{t:'5:00 PM',n:'Areeba Tariq',s:'Signature Facial',st:'wait',hist:{v:3,pref:{en:'First visit last month',ur:'پچھلے ماہ پہلی بار'},spend:190}}];
 function t(k){return T[k]?T[k][LANG]:k}
 function setLang(l){LANG=l;document.documentElement.lang=l;document.documentElement.dir=l==='ur'?'rtl':'ltr';
 document.querySelectorAll('[data-i18n]').forEach(e=>{const k=e.getAttribute('data-i18n');if(T[k])e.innerHTML=T[k][l]});
@@ -123,20 +123,20 @@ document.getElementById('langToggle').textContent=l==='en'?'اردو':'EN';rende
 function toast(m){const e=document.getElementById('toast');e.textContent=m;e.classList.add('show');clearTimeout(e._x);e._x=setTimeout(()=>e.classList.remove('show'),2400)}
 function setView(v){view=v;document.getElementById('vtC').classList.toggle('on',v==='c');document.getElementById('vtO').classList.toggle('on',v==='o');
 document.getElementById('vw-c').classList.toggle('active',v==='c');document.getElementById('vw-o').classList.toggle('active',v==='o')}
-function renderAll(){document.getElementById('svcs').innerHTML=SVC.map((s,i)=>`<div class="svc ${svc===i?'on':''}" onclick="svc=${i};renderAll()"><b>${s.n[LANG]}</b><span>45–60 min</span><div class="pr">Rs ${s.p.toLocaleString()}</div></div>`).join('');
+function renderAll(){document.getElementById('svcs').innerHTML=SVC.map((s,i)=>`<div class="svc ${svc===i?'on':''}" onclick="svc=${i};renderAll()"><b>${s.n[LANG]}</b><span>45–60 min</span><div class="pr">$${s.p.toLocaleString()}</div></div>`).join('');
 document.getElementById('staff').innerHTML=STAFF.map((s,i)=>`<div class="stf ${stf===i?'on':''}" onclick="stf=${i};renderAll()"><div class="sav">${s.n[LANG][0]}</div><b>${s.n[LANG]}</b><span>${s.s[LANG]}</span></div>`).join('');
 document.getElementById('dates').innerHTML=DNUM.map((d,i)=>`<div class="date ${dateI===i?'on':''}" onclick="dateI=${i};slotI=null;renderAll()"><b>${d}</b><span>${DAYS[i]}</span></div>`).join('');
 document.getElementById('slots').innerHTML=SLOTS.map((s,i)=>{const full=(i+dateI)%3===2;
 return full?`<button class="slot wait" onclick="joinWait('${s}')">${s} · ${t('full')}</button>`:`<button class="slot ${slotI===i?'on':''}" onclick="slotI=${i};renderAll()">${s}</button>`}).join('');
 document.getElementById('appts').innerHTML=APPTS.map((a,i)=>`<div class="appt" style="cursor:pointer" onclick="showHist(${i})"><div class="tm">${a.t}</div><div class="inf"><b>${a.n}</b><span>${a.s}</span></div><span class="pill ${a.st==='ok'?'ok':'wait'}">${a.st==='ok'?(LANG==='en'?'Confirmed':'پکی'):(LANG==='en'?'Arriving':'آ رہی ہیں')}</span></div>`).join('')}
 function joinWait(s){toast('📋 '+(LANG==='en'?'Waitlisted for ':'ویٹ لسٹ: ')+s+' — '+(LANG==='en'?'we will auto-offer you the slot if someone cancels ✓':'منسوخی پر خودکار پیشکش ✓'))}
-function showHist(i){const a=APPTS[i];document.getElementById('histBox').innerHTML=`<div class="hist"><b>${a.n}</b> · ${a.s}<br>🗓 ${a.hist.v} visits · 💰 Lifetime spend: Rs ${a.hist.spend.toLocaleString()}<br>💡 ${a.hist.pref[LANG]}</div>`}
+function showHist(i){const a=APPTS[i];document.getElementById('histBox').innerHTML=`<div class="hist"><b>${a.n}</b> · ${a.s}<br>🗓 ${a.hist.v} visits · 💰 Lifetime spend: $${a.hist.spend.toLocaleString()}<br>💡 ${a.hist.pref[LANG]}</div>`}
 function confirm(){const n=document.getElementById('fName').value.trim()||(LANG==='en'?'Guest':'مہمان');
 if(slotI===null){toast(LANG==='en'?'Please pick a time slot first':'پہلے وقت منتخب کریں');return}
-document.getElementById('doneInfo').innerHTML=`${SVC[svc].n[LANG]} · ${STAFF[stf].n[LANG]} · Oct ${DNUM[dateI]}, ${SLOTS[slotI]}<br><b>Rs ${SVC[svc].p.toLocaleString()}</b> — ${n}`;
+document.getElementById('doneInfo').innerHTML=`${SVC[svc].n[LANG]} · ${STAFF[stf].n[LANG]} · Oct ${DNUM[dateI]}, ${SLOTS[slotI]}<br><b>$${SVC[svc].p.toLocaleString()}</b> — ${n}`;
 document.getElementById('remPrev').innerHTML=t('rem1')+'<br>'+t('rem2');
 document.getElementById('doneCard').classList.add('active');document.getElementById('doneCard').scrollIntoView({behavior:'smooth',block:'nearest'})}
-function addUpsell(){toast('💆 '+(LANG==='en'?'Hair Spa added — you saved Rs 640 ✓':'ہیئر اسپا شامل — 640 روپے بچت ✓'))}
+function addUpsell(){toast('💆 '+(LANG==='en'?'Hair Spa added — you saved $15 ✓':'ہیئر اسپا شامل — $15 بچت ✓'))}
 renderAll();
 </script>
 

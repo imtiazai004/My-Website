@@ -7,9 +7,9 @@ const bot = (text: string): Line => ({ text });
 
 const CHATS = [
   { tab: 'Online shop', demo: 'codconfirm', name: 'CODConfirm', done: 'Order confirmed and size updated', lines: [
-    bot('Assalam o Alaikum! You ordered 1 black hoodie, size L, cash on delivery. Shall we ship it?'),
+    bot('Hi! You ordered 1 black hoodie, size L, cash on delivery. Shall we ship it?'),
     us('Yes, but make it size M please'),
-    bot('Done, changed to size M. It ships tomorrow and you pay Rs 2,850 at the door.')] },
+    bot('Done, changed to size M. It ships tomorrow and you pay $38 at the door.')] },
   { tab: 'Clinic', demo: 'clinictoken', name: 'ClinicToken', done: 'Slot locked, reminder set', lines: [
     us('Can I see the dentist today?'),
     bot('Two slots are open today: 4:30 pm and 6:00 pm. Which suits you?'),

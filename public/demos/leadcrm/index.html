@@ -94,7 +94,7 @@ body:has(>.sts-about){flex-direction:column}
 <div class="modal" id="addModal"><div class="box"><h3 data-i18n="addT">＋ Add lead</h3>
   <label data-i18n="fName">Name</label><input id="aName" placeholder="e.g. Kamran Sheikh">
   <label data-i18n="fBiz">Business</label><input id="aBiz" placeholder="e.g. Sheikh Fabrics">
-  <label data-i18n="fVal">Deal value (Rs)</label><input id="aVal" type="number" placeholder="e.g. 150000">
+  <label data-i18n="fVal">Deal value ($)</label><input id="aVal" type="number" placeholder="e.g. 1500">
   <button class="btn" onclick="saveLead()" data-i18n="saveLead">Save lead</button>
   <button class="btn ghost" onclick="closeAdd()" data-i18n="cancel">Cancel</button></div></div>
 <div class="toast" id="toast"></div>
@@ -102,7 +102,7 @@ body:has(>.sts-about){flex-direction:column}
 let LANG='en', cur=null;
 const T={
 pipeV:{en:'Pipeline value',ur:'پائپ لائن ویلیو'},wFore:{en:'Weighted forecast',ur:'متوقع آمدنی'},addLead:{en:'＋ Add lead',ur:'＋ نیا لیڈ'},
-addT:{en:'＋ Add lead',ur:'＋ نیا لیڈ شامل کریں'},fName:{en:'Name',ur:'نام'},fBiz:{en:'Business',ur:'کاروبار'},fVal:{en:'Deal value (Rs)',ur:'ڈیل کی رقم (روپے)'},
+addT:{en:'＋ Add lead',ur:'＋ نیا لیڈ شامل کریں'},fName:{en:'Name',ur:'نام'},fBiz:{en:'Business',ur:'کاروبار'},fVal:{en:'Deal value ($)',ur:'ڈیل کی رقم (روپے)'},
 saveLead:{en:'Save lead',ur:'محفوظ کریں'},cancel:{en:'Cancel',ur:'منسوخ'},
 colNew:{en:'New',ur:'نئے'},colCon:{en:'Contacted',ur:'رابطہ ہوا'},colProp:{en:'Proposal sent',ur:'تجویز بھیجی'},colWon:{en:'Won 🎉',ur:'کامیاب 🎉'},colLost:{en:'Lost',ur:'ضائع'},
 hot:{en:'HOT',ur:'گرم'},warm:{en:'WARM',ur:'نیم گرم'},cold:{en:'COLD',ur:'ٹھنڈا'},
@@ -115,14 +115,14 @@ winback:{en:'💪 Win back → Contacted',ur:'💪 واپس لائیں → را�
 const COLS=['new','con','prop','won','lost'];
 const W={new:.1,con:.3,prop:.6,won:1,lost:0};
 let LEADS=[
-{n:'Danish Ali',b:'Ali Textiles',v:250000,col:'new',idle:2,note:'Wants a full e-commerce website. Asked for portfolio.',last:'2 days ago'},
-{n:'Sadia Noor',b:'Noor Boutique',v:120000,col:'new',idle:9,note:'Instagram seller, needs order system.',last:'9 days ago'},
-{n:'Fahad Khan',b:'Khan Motors',v:180000,col:'con',idle:4,note:'Met at expo. Wants inventory app.',last:'4 days ago'},
-{n:'Hira Shah',b:'Glow Studio',v:95000,col:'con',idle:11,note:'Salon booking system demo sent.',last:'11 days ago'},
-{n:'Usman Tariq',b:'Tariq Foods',v:320000,col:'prop',idle:3,note:'Proposal sent for WhatsApp ordering bot.',last:'3 days ago'},
-{n:'Mahnoor Asif',b:'Asif Mart',v:140000,col:'prop',idle:8,note:'Waiting on proposal approval.',last:'8 days ago'},
-{n:'Kamran Yousaf',b:'Yousaf Traders',v:210000,col:'won',idle:0,note:'Digital khata project — 50% advance received.',last:'Today'},
-{n:'Rabia Aslam',b:'Rabia Crafts',v:80000,col:'lost',idle:21,note:'Went silent after pricing.',last:'21 days ago',reason:'rPrice'}];
+{n:'Danish Ali',b:'Ali Textiles',v:2500,col:'new',idle:2,note:'Wants a full e-commerce website. Asked for portfolio.',last:'2 days ago'},
+{n:'Sadia Noor',b:'Noor Boutique',v:1200,col:'new',idle:9,note:'Instagram seller, needs order system.',last:'9 days ago'},
+{n:'Fahad Khan',b:'Khan Motors',v:1800,col:'con',idle:4,note:'Met at expo. Wants inventory app.',last:'4 days ago'},
+{n:'Hira Shah',b:'Glow Studio',v:950,col:'con',idle:11,note:'Salon booking system demo sent.',last:'11 days ago'},
+{n:'Usman Tariq',b:'Tariq Foods',v:3200,col:'prop',idle:3,note:'Proposal sent for WhatsApp ordering bot.',last:'3 days ago'},
+{n:'Mahnoor Asif',b:'Asif Mart',v:1400,col:'prop',idle:8,note:'Waiting on proposal approval.',last:'8 days ago'},
+{n:'Kamran Yousaf',b:'Yousaf Traders',v:2100,col:'won',idle:0,note:'Digital khata project — 50% advance received.',last:'Today'},
+{n:'Rabia Aslam',b:'Rabia Crafts',v:800,col:'lost',idle:21,note:'Went silent after pricing.',last:'21 days ago',reason:'rPrice'}];
 function t(k){return T[k]?T[k][LANG]:k}
 function setLang(l){LANG=l;document.documentElement.lang=l;document.documentElement.dir=l==='ur'?'rtl':'ltr';
 document.querySelectorAll('[data-i18n]').forEach(e=>{const k=e.getAttribute('data-i18n');if(T[k])e.innerHTML=T[k][l]});
@@ -132,14 +132,14 @@ function score(ld){if(ld.col==='won'||ld.col==='lost')return'';const s=ld.v>=200
 function render(){const bd=document.getElementById('board');
 bd.innerHTML=COLS.map(c=>{const ls=LEADS.map((l,i)=>({l,i})).filter(({l})=>l.col===c);
 const tot=ls.reduce((s,{l})=>s+l.v,0);
-return `<div class="col ${c==='won'?'won':c==='lost'?'lost':''}"><h4>${t('col'+c[0].toUpperCase()+c.slice(1))}<span class="ctot">Rs ${(tot/1000).toFixed(0)}k</span></h4>
-${ls.map(({l,i})=>`<div class="card" onclick="openLead(${i})"><b>${l.n}</b><div class="biz">${l.b}</div><div class="cval">Rs ${l.v.toLocaleString()}</div>${score(l)}${l.idle>7&&l.col!=='won'?`<span class="idle">${l.idle} ${t('idleD')}</span>`:''}${l.reason?`<div style="font-size:11px;color:#b91c1c;margin-top:4px">${t(l.reason)}</div>`:''}</div>`).join('')}</div>`}).join('');
+return `<div class="col ${c==='won'?'won':c==='lost'?'lost':''}"><h4>${t('col'+c[0].toUpperCase()+c.slice(1))}<span class="ctot">$${(tot/1000).toFixed(1)}k</span></h4>
+${ls.map(({l,i})=>`<div class="card" onclick="openLead(${i})"><b>${l.n}</b><div class="biz">${l.b}</div><div class="cval">$${l.v.toLocaleString()}</div>${score(l)}${l.idle>7&&l.col!=='won'?`<span class="idle">${l.idle} ${t('idleD')}</span>`:''}${l.reason?`<div style="font-size:11px;color:#b91c1c;margin-top:4px">${t(l.reason)}</div>`:''}</div>`).join('')}</div>`}).join('');
 const pipe=LEADS.filter(l=>l.col!=='lost').reduce((s,l)=>s+l.v,0),wf=LEADS.reduce((s,l)=>s+l.v*W[l.col],0);
-document.getElementById('pipeV').textContent='Rs '+pipe.toLocaleString();document.getElementById('wFore').textContent='Rs '+Math.round(wf).toLocaleString();
+document.getElementById('pipeV').textContent='$'+pipe.toLocaleString();document.getElementById('wFore').textContent='$'+Math.round(wf).toLocaleString();
 document.getElementById('fbarFill').style.width=Math.min(100,wf/600000*100)+'%'}
 function openLead(i){cur=i;const l=LEADS[i];const ni=COLS.indexOf(l.col);
 const seq=l.seq||[];
-document.getElementById('drawer').innerHTML=`<h3>${l.n}</h3><div class="dsub">${l.b} · <b style="color:#0d9488">Rs ${l.v.toLocaleString()}</b> · ${t('col'+l.col[0].toUpperCase()+l.col.slice(1))}</div>
+document.getElementById('drawer').innerHTML=`<h3>${l.n}</h3><div class="dsub">${l.b} · <b style="color:#0d9488">$${l.v.toLocaleString()}</b> · ${t('col'+l.col[0].toUpperCase()+l.col.slice(1))}</div>
 <div class="dsec">${t('notes')}</div><div class="note">${l.note}</div><div style="font-size:12px;color:#5f9e97">🕐 ${t('lastC')}: ${l.last}</div>
 ${l.col!=='won'&&l.col!=='lost'?`<div class="dsec">${t('fuSeq')}</div><div class="seqchips">${[1,3,7].map(d=>`<button class="sq ${seq.includes(d)?'on':''}" onclick="togSeq(${d})">Day ${d} ${seq.includes(d)?'✓':''}</button>`).join('')}</div>
 <button class="btn" onclick="followUp()">${t('sendFu')}</button>`:''}
@@ -153,7 +153,7 @@ function winBack(){const l=LEADS[cur];l.col='con';l.idle=0;l.reason=null;closeDr
 function closeDrawer(){document.getElementById('drawer').classList.remove('open');document.getElementById('ovl').classList.remove('open')}
 function openAdd(){document.getElementById('addModal').classList.add('open')}
 function closeAdd(){document.getElementById('addModal').classList.remove('open')}
-function saveLead(){const n=document.getElementById('aName').value.trim()||(LANG==='en'?'New Lead':'نیا لیڈ'),b=document.getElementById('aBiz').value.trim()||'—',v=+document.getElementById('aVal').value||50000;
+function saveLead(){const n=document.getElementById('aName').value.trim()||(LANG==='en'?'New Lead':'نیا لیڈ'),b=document.getElementById('aBiz').value.trim()||'—',v=+document.getElementById('aVal').value||500;
 LEADS.unshift({n,b,v,col:'new',idle:0,note:LANG==='en'?'Just added.':'ابھی شامل کیا۔',last:'Today'});closeAdd();render();toast('＋ '+n)}
 render();
 </script>

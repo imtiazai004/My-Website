@@ -1,7 +1,6 @@
 import { useEffect, useRef, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import { prefersStill } from '../../lib/motion';
-import Words from '../site/Words';
 
 /** Different kinds of work at one equal size, light and dark in turn, so no single client stands for the agency. */
 const CARDS = [
@@ -108,18 +107,6 @@ export default function HomeHero() {
           ))}
         </div>
       </section>
-      <Next />
     </div>
-  );
-}
-
-function Next() {
-  return (
-    <section className="kh-next" aria-labelledby="next-h">
-      <div className="in">
-        <h2 id="next-h"><Words>Your website, your bookings and your back office, built to work together</Words></h2>
-        <div data-up><p>Clients see a site they enjoy using. You get the system that runs the work behind it, from the first booking to the last invoice.</p></div>
-      </div>
-    </section>
   );
 }

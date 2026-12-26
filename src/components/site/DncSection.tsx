@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { GOVERNMENT_PROJECTS, PROJECTS } from '../../data/projects';
+import { GOVERNMENT_PROJECTS } from '../../data/projects';
 import Words from './Words';
 
 const STEPS = [
@@ -36,7 +36,7 @@ export default function DncSection({ link = true, short = false }: { link?: bool
         {!short && <ol className="nv-flow" aria-label="How a case moves through the system">
           {STEPS.map((s) => <li key={s.title} data-up><h3>{s.title}</h3><p>{s.text}</p></li>)}
         </ol>}
-        <div className="nv-two">
+        <div className="nv-two" tabIndex={0} role="group" aria-label="Districts">
           {GOVERNMENT_PROJECTS.map((p) => (
             <article key={p.slug} id={p.slug} data-up>
               <p className="nv-status">{p.status}</p>
@@ -48,7 +48,7 @@ export default function DncSection({ link = true, short = false }: { link?: bool
         {short ? (
           <div className="row nv-go">
             <Link className="btn" to="/work#district-nerve-center">See how it works</Link>
-            <Link className="btn alt" to="/work">See all {PROJECTS.length} projects</Link>
+            <Link className="btn alt" to="/services/government-systems">Systems for government</Link>
           </div>
         ) : <div className="nv-more">
           <img src="/work/dnc-report.webp" width={1300} height={812} loading="lazy" decoding="async" data-up="" alt="Control room report form with emergency types such as fire, flood, medical and road accident" />

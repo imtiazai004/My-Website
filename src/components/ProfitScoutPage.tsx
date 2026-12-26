@@ -4,7 +4,6 @@ import Faqs, { faqJsonLd } from './site/Faqs';
 import PageHero from './site/PageHero';
 import Words from './site/Words';
 
-const STORE_URL = 'https://chromewebstore.google.com';
 const SELLING_PLATFORMS = ['Amazon', 'eBay', 'TikTok Shop', 'Walmart', 'Etsy'];
 const SOURCING_PLATFORMS = ['AliExpress', 'Alibaba', '1688.com', 'DHgate', 'Global Sources', 'Made-in-China'];
 
@@ -139,7 +138,6 @@ export default function ProfitScoutPage() {
       >
         <div className="facts-row"><span>Built by {FOUNDER.name}</span><span>44 features</span><span>12 platforms</span></div>
         <div className="row">
-          <a className="btn" href={STORE_URL} target="_blank" rel="noopener noreferrer">Add to Chrome</a>
           <a className="btn alt" href="#features">See the features</a>
         </div>
       </PageHero>
