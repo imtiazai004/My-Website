@@ -218,7 +218,7 @@ export const PROJECTS: WorkProject[] = [
   {
     slug: 'soft-clipper',
     title: 'Soft Clipper',
-    summary: 'Windows app that turns long videos into ready-to-post vertical clips for TikTok, Reels and Shorts.',
+    summary: 'Windows and Mac app that turns long videos into ready-to-post vertical clips for TikTok, Reels and Shorts.',
     description:
       'AI finds the strongest moments in a long video, reframes them to 9:16 while keeping the speaker in frame, burns in captions and exports finished clips. Sold as a one-time purchase through its own website.',
     category: 'Desktop app',

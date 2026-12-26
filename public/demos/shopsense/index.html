@@ -56,8 +56,8 @@ body{background:#f0fdf4;min-height:100vh;padding:26px}body.embed{background:tran
   <div class="top"><h1>🛍️ Shop<span>Sense</span></h1></div>
   <div class="alert"><div class="big">💬</div><div class="txt">Five dashboards, one tired owner. Ask your shop a question instead — and let the agent draft the ad, but never spend without your yes.</div></div>
   <div class="stats">
-    <div class="stat"><div class="sv" id="stS">£4,280</div><div class="sl">Sales this week</div></div>
-    <div class="stat"><div class="sv" id="stR">£186</div><div class="sl">Refunds this week</div></div>
+    <div class="stat"><div class="sv" id="stS">$4,280</div><div class="sl">Sales this week</div></div>
+    <div class="stat"><div class="sv" id="stR">$186</div><div class="sl">Refunds this week</div></div>
     <div class="stat"><div class="sv" id="stL">3</div><div class="sl">Items low in stock</div></div>
     <div class="stat"><div class="sv" id="stC">0</div><div class="sl">Campaigns live</div></div>
   </div>
@@ -80,10 +80,10 @@ let LASTQ='';
 const ORDER=['ask','camp','appr'];
 const LABEL={ask:'Draft the campaign',camp:'Review & approve',appr:'Ask another question'};
 const ANSWERS=[
- {k:['worst','slowest','losing','bottom'],t:'Worst seller this week',a:'<b>Lavender room spray — 2 sold, £24 revenue, 14 still in stock.</b> It has sat in the bottom three for three weeks running. Bundle it with the soy candle or cut the price before you reorder.'},
- {k:['refund','return'],t:'What refunds cost you',a:'<b>£186 this week — 4.3% of sales.</b> Biggest: damaged ceramic vase, £96 (2 returns). Then the wrong-shade throw, £54, and a late-delivery candle, £36. The vase supplier\u2019s packaging is the repeat cause.'},
+ {k:['worst','slowest','losing','bottom'],t:'Worst seller this week',a:'<b>Lavender room spray — 2 sold, $24 revenue, 14 still in stock.</b> It has sat in the bottom three for three weeks running. Bundle it with the soy candle or cut the price before you reorder.'},
+ {k:['refund','return'],t:'What refunds cost you',a:'<b>$186 this week — 4.3% of sales.</b> Biggest: damaged ceramic vase, $96 (2 returns). Then the wrong-shade throw, $54, and a late-delivery candle, $36. The vase supplier\u2019s packaging is the repeat cause.'},
  {k:['low','stock','reorder','running out'],t:'What is running low',a:'<b>3 items under 5 units.</b> Fig &amp; Cassis candle: 4 left, sells about 7 a week. Linen throw in sage: 3 left. Small ceramic vase: 2 left — and 2 of those came back damaged. Reorder the candle first.'},
- {k:['best','top','selling'],t:'Best seller this week',a:'<b>Hand-poured soy candle — Fig &amp; Cassis: 46 sold, £828 revenue.</b> That is about a third of the week\u2019s sales, and it is the item running lowest in stock. It is also the obvious hero for the weekend campaign.'}
+ {k:['best','top','selling'],t:'Best seller this week',a:'<b>Hand-poured soy candle — Fig &amp; Cassis: 46 sold, $828 revenue.</b> That is about a third of the week\u2019s sales, and it is the item running lowest in stock. It is also the obvious hero for the weekend campaign.'}
 ];
 function toast(m){const e=document.getElementById('toast');e.textContent=m;e.classList.add('show');clearTimeout(e._x);e._x=setTimeout(()=>e.classList.remove('show'),2800)}
 function setTab(t){TAB=t;['ask','camp','appr'].forEach(x=>document.getElementById(x+'Tab').classList.toggle('on',x===t));document.getElementById('nextBtn').textContent='Next step → '+LABEL[t];render()}
@@ -115,7 +115,7 @@ function approveCampaign(){
  LIVE=true;
  document.getElementById('stC').textContent='1';
  render();
- toast('✅ Campaign approved and live — £10/day, starts Saturday 09:00');
+ toast('✅ Campaign approved and live — $10/day, starts Saturday 09:00');
 }
 function render_gate(){
  const gate=document.getElementById('gate');
@@ -124,15 +124,15 @@ function render_gate(){
   gate.innerHTML=`<div class="card"><b>💬 What just happened</b><div class="q">One question, one answer from the shop's own data — no dashboard opened, no spreadsheet checked. The numbers come with the answer, so you can trust it or check it.</div><div class="row"><span class="flag ok">✅ ANSWERED FROM REAL DATA</span><span class="flag run">📊 SALES · STOCK · REFUNDS</span></div></div>`;
  }else if(TAB==='camp'){
   gate.innerHTML = DRAFTED
-  ? `<div class="card"><b>📣 Draft ready — waiting for you</b><div class="q">Keywords, headline, audience and budget are set. Nothing is published and nothing is spent until you approve it in the next tab.</div><div class="row"><span class="flag wait">⏸️ DRAFT — NOT PUBLISHED</span><span class="flag run">💰 £70 TOTAL BUDGET</span></div></div>`
+  ? `<div class="card"><b>📣 Draft ready — waiting for you</b><div class="q">Keywords, headline, audience and budget are set. Nothing is published and nothing is spent until you approve it in the next tab.</div><div class="row"><span class="flag wait">⏸️ DRAFT — NOT PUBLISHED</span><span class="flag run">💰 $70 TOTAL BUDGET</span></div></div>`
   : `<div class="card"><b>📣 No draft yet</b><div class="q">Type your goal in one sentence and tap “Draft campaign”. The agent does the keyword research, the creative, the audience and the setup — you only review and approve.</div><div class="row"><span class="flag wait">⏸️ WAITING FOR YOUR GOAL</span></div></div>`;
  }else{
   if(!DRAFTED){
    gate.innerHTML=`<div class="card"><b>⏸️ Nothing to approve yet</b><div class="q">No campaign has been drafted. Go back to the Campaign tab and draft one first — the approval step only appears when there is something to approve.</div><div class="row"><span class="flag wait">⏸️ NO DRAFT YET</span></div></div>`;
   }else if(!LIVE){
-   gate.innerHTML=`<div class="card"><b>🛡️ Approval gate — nothing spends itself</b><div class="q">The agent drafted the campaign, but NOTHING has been published or spent yet. Review the budget and the audience, then decide.</div><div class="draft">“Hand-Poured Soy Candles — Made in Manchester.” Small-batch soy candles, poured in Manchester. This weekend: 10% off the candle range in store. Budget £10/day for 7 days — £70 total.</div><div class="row"><button class="abtn ok" onclick="approveCampaign()">✅ Approve &amp; publish</button><button class="abtn no" onclick="toast('✏️ Change the goal or the budget first')">Change goal / budget</button></div></div>`;
+   gate.innerHTML=`<div class="card"><b>🛡️ Approval gate — nothing spends itself</b><div class="q">The agent drafted the campaign, but NOTHING has been published or spent yet. Review the budget and the audience, then decide.</div><div class="draft">“Hand-Poured Soy Candles — Made in Manchester.” Small-batch soy candles, poured in Manchester. This weekend: 10% off the candle range in store. Budget $10/day for 7 days — $70 total.</div><div class="row"><button class="abtn ok" onclick="approveCampaign()">✅ Approve &amp; publish</button><button class="abtn no" onclick="toast('✏️ Change the goal or the budget first')">Change goal / budget</button></div></div>`;
   }else{
-   gate.innerHTML=`<div class="card"><b>✅ Campaign live — Saturday 09:00</b><div class="q">Approved by Emily Carter. £10/day for 7 days, audience within 8 miles of the shop. The agent reports sales against the spend, so you can see whether the weekend paid for itself.</div><div class="row"><span class="flag ok">✅ LIVE — £10/DAY</span><span class="flag run">📍 WITHIN 8 MILES</span></div></div>`;
+   gate.innerHTML=`<div class="card"><b>✅ Campaign live — Saturday 09:00</b><div class="q">Approved by Emily Carter. $10/day for 7 days, audience within 8 miles of the shop. The agent reports sales against the spend, so you can see whether the weekend paid for itself.</div><div class="row"><span class="flag ok">✅ LIVE — $10/DAY</span><span class="flag run">📍 WITHIN 8 MILES</span></div></div>`;
   }
  }
 }
@@ -142,10 +142,10 @@ function render(){
   panel.innerHTML=`<div class="panel"><b>💬 Ask your shop anything</b><div class="q">Answers come from this week's sales, stock and refund data for Willow &amp; Thread — not a guess, not a template.</div><div><span class="chip" onclick="askQ('Which product sold worst this week?')">Which product sold worst this week?</span><span class="chip" onclick="askQ('How much did refunds cost me?')">How much did refunds cost me?</span><span class="chip" onclick="askQ('What is running low?')">What is running low?</span></div><input class="qbox" id="qbox" type="text" placeholder="Type your question…" value="${LASTQ.replace(/"/g,'&quot;')}"><div class="ans" id="ans" style="display:none"></div><div style="margin-top:10px"><button class="abtn run" onclick="askQ()">Ask ShopSense →</button></div><div class="src">Data: sales, stock and refunds, week of 24 Nov · Willow &amp; Thread, Manchester</div></div>`;
  }else if(TAB==='camp'){
   panel.innerHTML=`<div class="panel"><b>📣 Campaign builder — one sentence in</b><div class="q">Describe the goal in everyday words. The agent handles keyword research, the creative, the audience and the setup.</div><input class="qbox" id="goalbox" type="text" value="Bring more weekend shoppers in for the candle range"><div style="margin-top:10px"><button class="abtn run" onclick="draftCampaign()">Draft campaign →</button></div>`
-  +(DRAFTED?`<div style="margin-top:12px"><div class="kv"><span>Keywords</span><span>4 researched</span></div><div class="kv"><span>Headline</span><span>Hand-Poured Soy Candles</span></div><div class="kv"><span>Audience</span><span>Within 8 miles</span></div><div class="kv"><span>Budget</span><span>£10/day · £70 total</span></div></div><div class="src">Keywords: scented candles Manchester · soy candles near me · candle gifts Manchester · hand poured candles UK</div>`:`<div class="src">Built on the same data as the Ask tab — the agent already knows the hero product is the Fig &amp; Cassis candle.</div>`)
+  +(DRAFTED?`<div style="margin-top:12px"><div class="kv"><span>Keywords</span><span>4 researched</span></div><div class="kv"><span>Headline</span><span>Hand-Poured Soy Candles</span></div><div class="kv"><span>Audience</span><span>Within 8 miles</span></div><div class="kv"><span>Budget</span><span>$10/day · $70 total</span></div></div><div class="src">Keywords: scented candles Manchester · soy candles near me · candle gifts Manchester · hand poured candles UK</div>`:`<div class="src">Built on the same data as the Ask tab — the agent already knows the hero product is the Fig &amp; Cassis candle.</div>`)
   +`</div>`;
  }else{
-  panel.innerHTML=`<div class="panel"><b>✅ Approve — the human stays in charge</b><div class="q">Every campaign, every pound of spend, waits for one tap. The agent drafts; Emily decides.</div><div class="kv"><span>Campaign</span><span>${DRAFTED?'Weekend candle push':'Not drafted yet'}</span></div><div class="kv"><span>Budget</span><span>${DRAFTED?'£70 total':'—'}</span></div><div class="kv"><span>Status</span><span>${LIVE?'LIVE — Sat 09:00':(DRAFTED?'Awaiting approval':'No draft')}</span></div></div>`;
+  panel.innerHTML=`<div class="panel"><b>✅ Approve — the human stays in charge</b><div class="q">Every campaign, every pound of spend, waits for one tap. The agent drafts; Emily decides.</div><div class="kv"><span>Campaign</span><span>${DRAFTED?'Weekend candle push':'Not drafted yet'}</span></div><div class="kv"><span>Budget</span><span>${DRAFTED?'$70 total':'—'}</span></div><div class="kv"><span>Status</span><span>${LIVE?'LIVE — Sat 09:00':(DRAFTED?'Awaiting approval':'No draft')}</span></div></div>`;
  }
  render_gate();
 }

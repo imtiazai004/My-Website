@@ -11,10 +11,11 @@ const CLIPPER_EDITS: [string, string][] = [
   ['using a free AI tool', 'using an AI tool'],
   ['automatically using AI — for free.', 'automatically using AI.'],
   ['Do it free with Soft Clipper', 'Do it with Soft Clipper'],
-  ['is a free Windows app', 'is a paid Windows app'],
-  ['[Download Soft Clipper for Windows (free)]', '[Get Soft Clipper for Windows]'],
+  ['is a free Windows app', 'is a paid Windows and Mac app'],
+  ['[Download Soft Clipper for Windows (free)]', '[Get Soft Clipper for Windows and Mac]'],
+  ['Everything runs on your own PC', 'Everything runs on your own computer'],
   ['Is it really free?\nYes. The app is free; AI features', 'Is Soft Clipper free?\nNo. It is a paid app, sold as a one-time purchase. AI features'],
-  ['[Download Soft Clipper — free for Windows]', '[Get Soft Clipper for Windows]'],
+  ['[Download Soft Clipper — free for Windows]', '[Get Soft Clipper for Windows and Mac]'],
 ];
 
 const everywhere = (text = '') => text
