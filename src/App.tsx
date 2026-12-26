@@ -42,6 +42,7 @@ const DemosPage = lazy(() => import('./components/DemosPage'));
 const WorkPage = lazy(() => import('./components/WorkPage'));
 const NotFound = lazy(() => import('./components/NotFound'));
 const ServicePage = lazy(() => import('./components/ServicePage'));
+const FaqPage = lazy(() => import('./components/FaqPage'));
 const AboutPage = lazy(() => import('./components/AboutPage'));
 
 export const ADMIN_PATH = '/sts-x9k2m7p4-console';
@@ -106,6 +107,7 @@ export default function App() {
           <Route path="/work" element={page(<WorkPage />)} />
           <Route path="/services/:id" element={page(<ServicePage />)} />
           <Route path="/about" element={page(<AboutPage />)} />
+          <Route path="/faq" element={page(<FaqPage />)} />
           <Route path="/demos" element={page(<DemosPage />)} />
           <Route path="/profitscout" element={page(<ProfitScoutPage />)} />
           <Route path="/profitscout-privacy" element={page(<PrivacyPolicy />)} />

@@ -20,6 +20,7 @@ const routes = {
   '/': 'home.html',
   '/work': 'work.html',
   '/about': 'about.html',
+  '/faq': 'faq.html',
   '/services/ai-assistants': 'services-ai-assistants.html',
   '/services/automation': 'services-automation.html',
   '/services/ecommerce': 'services-ecommerce.html',

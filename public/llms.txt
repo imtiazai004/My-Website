@@ -201,6 +201,7 @@ Yes. We sign an NDA before any confidential discussion, and the contract assigns
 ## Other pages
 
 - About the company and founder: https://aisofttechsolution.com/about
+- Questions and answers: https://aisofttechsolution.com/faq
 - Blog (problems we solve, explained): https://aisofttechsolution.com/blog
 - Blueprint library: https://aisofttechsolution.com/blueprint-library
 - ProfitScout Chrome extension: https://aisofttechsolution.com/profitscout

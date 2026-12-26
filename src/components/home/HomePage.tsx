@@ -1,14 +1,14 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { DEFAULT_SECTION_SETTINGS, BILLING_FAQ, FAQS } from '../../constants';
+import { DEFAULT_SECTION_SETTINGS, FAQS } from '../../constants';
 import { DEMO_APPS } from '../../data/demos';
 import { WEBSITE_PROJECTS } from '../../data/projects';
-import { SERVICES } from '../../data/services';
+import { SERVICES, type Service } from '../../data/services';
 import { HOME_JSONLD, HOME_SEO } from '../../lib/homeSeo';
 import { readingTime } from '../../lib/markdown';
 import { usePageSeo } from '../../lib/seo';
 import type { BlogPost, SectionSettings, Testimonial } from '../../types';
-import Faqs, { faqJsonLd } from '../site/Faqs';
+import Faqs from '../site/Faqs';
 import BookingShowcase from '../site/BookingShowcase';
 import DncSection from '../site/DncSection';
 import ProjectShot from '../site/ProjectShot';
@@ -20,17 +20,22 @@ const BANDS = ['Websites', 'Booking systems', 'Custom software', 'AI assistants'
 /** Services with a card on the homepage; the others are linked below them. */
 const LEAD_SERVICES = ['websites', 'custom-apps', 'ai-assistants'];
 
-const SERVICE_IMAGES: Record<string, string> = {
-  automation: '/demos/thumbs/salonbook.webp',
-  ecommerce: '/demos/thumbs/codconfirm.webp',
-  'custom-apps': '/demos/thumbs/khatabook.webp',
-  websites: '/work/greater-heights-dashboard.webp',
-};
+/** The demo shown on a service card; its button opens the same demo. */
+const SERVICE_DEMOS: Record<string, string> = { websites: 'salonbook', 'custom-apps': 'leadcrm', 'ai-assistants': 'bizbot' };
 
 function ServiceVisual({ id }: { id: string }) {
   if (id === 'ai-assistants') return <SampleChat />;
-  return <img className="s-pic" src={SERVICE_IMAGES[id]} alt="" loading="lazy" decoding="async" />;
+  return <div className="frame"><img src={`/work/service-${SERVICE_DEMOS[id]}.webp`} alt="" width="960" height="600" loading="lazy" decoding="async" /></div>;
 }
+
+const demoOf = (s: Service) => s.examples.find((e) => e.href === `/demos/${SERVICE_DEMOS[s.id]}`);
+
+/** Articles for the owners of salons, clinics and shops, best first. The rest stay on the blog. */
+const OWNER_POSTS = ['salon-empty-chair', 'clinic-patient-token-queues', 'ai-assistant-whatsapp-website-any-business', 'shopkeeper-real-profit', 'whatsapp-ai-restaurant-ordering'];
+
+/** What people ask before they buy. Every question is answered on /faq. */
+const BUYING_FAQS = ['9', '1', '4', '7', '3', '8'];
+const HOME_FAQS = FAQS.filter((f) => BUYING_FAQS.includes(f.id)).map((f) => ({ q: f.question, a: f.answer }));
 
 /** Shown only once the owner has confirmed the review is genuine. */
 const REVIEWS_ON_HOLD = /deputy commissioner/i;
@@ -39,9 +44,6 @@ export default function HomePage() {
   const [sections, setSections] = useState<SectionSettings>(DEFAULT_SECTION_SETTINGS);
   const [reviews, setReviews] = useState<Testimonial[]>([]);
   const [posts, setPosts] = useState<BlogPost[]>([]);
-  const [faqs, setFaqs] = useState(FAQS);
-
-  const faqItems = faqs.map((f) => ({ q: f.question, a: f.answer }));
   usePageSeo({ ...HOME_SEO, jsonLd: HOME_JSONLD });
 
   // Firebase is loaded after first paint, so it never blocks the hero.
@@ -54,12 +56,7 @@ export default function HomePage() {
       stops.push(
         db.subscribeToSectionSettings((s) => setSections({ ...DEFAULT_SECTION_SETTINGS, ...s })),
         db.subscribeToTestimonials((all) => setReviews(all.filter((r) => !REVIEWS_ON_HOLD.test(`${r.name} ${r.role}`)))),
-        db.subscribeToPublishedPosts((all) => setPosts(all.slice(0, 3))),
-        db.subscribeToFAQs((data) => {
-          if (!data.length) return;
-          const billing = BILLING_FAQ.question.trim().toLowerCase();
-          setFaqs([...data.filter((f) => f.question.trim().toLowerCase() !== billing), BILLING_FAQ].sort((a, b) => a.order - b.order));
-        })
+        db.subscribeToPublishedPosts((all) => setPosts(OWNER_POSTS.flatMap((slug) => all.find((p) => p.slug === slug) ?? []).slice(0, 3)))
       );
     });
     return () => {
@@ -68,11 +65,12 @@ export default function HomePage() {
     };
   }, []);
 
-  // The longest review leads; it is the one that says the most.
-  const [lead, ...others] = [...reviews].sort((a, b) => b.content.length - a.content.length);
+  // Family Dental leads: a client people can look up, whose website is shown just above.
+  const isDental = (r: Testimonial) => /family dental/i.test(`${r.role} ${r.company}`);
+  const [lead, ...others] = [...reviews].sort((a, b) => Number(isDental(b)) - Number(isDental(a)));
 
   return (
-    <main id="main" className="hp">
+    <main id="main" className="hp home">
       <HomeHero />
 
       <div className="mq" aria-hidden="true"><div>{[0, 1, 2].flatMap((n) => BANDS.map((b) => <span key={n + b}>{b}</span>))}</div></div>
@@ -96,6 +94,18 @@ export default function HomePage() {
         </section>
       )}
 
+      {sections.testimonials && lead && (
+        <section className="rev band" id="testimonials" aria-labelledby="reviews-h">
+          <div className="in">
+            <div className="head"><h2 id="reviews-h"><Words>What clients say</Words></h2><Link className="lnk" to="/submit-testimonial">Write a review</Link></div>
+            <div className="g">
+              <figure className="card-q"><blockquote className="lit">“{lead.content.trim().split(/\s+/).map((w, i) => <span key={i}>{i > 0 && ' '}{w}</span>)}”</blockquote><Who r={lead} /></figure>
+              {others.slice(0, 2).map((r) => <figure key={r.id} className="card-q" data-up><blockquote>“{r.content.trim()}”</blockquote><Who r={r} /></figure>)}
+            </div>
+          </div>
+        </section>
+      )}
+
       {sections.projects && <DncSection short />}
 
       {sections.services && (
@@ -110,8 +120,8 @@ export default function HomePage() {
                       <h3><Link to={`/services/${s.id}`}>{s.label}</Link></h3>
                       <p>{s.description}</p>
                       <div className="row">
-                        <Link className="btn" to={`/services/${s.id}`}>How it works</Link>
-                        {s.examples.slice(0, 1).map((e) => <a key={e.href} className="btn alt" href={e.href}>{e.label}</a>)}
+                        <Link className="btn blue" to={`/services/${s.id}`}>How it works</Link>
+                        {demoOf(s) && <a className="btn alt" href={demoOf(s)!.href}>Try the demo</a>}
                       </div>
                     </div>
                     <ServiceVisual id={s.id} />
@@ -126,17 +136,6 @@ export default function HomePage() {
         </section>
       )}
 
-      <section className="facts band" aria-label="What you can count on">
-        <div className="in">
-          <dl>
-            <div data-up><dt>working demos to try before you pay</dt><dd data-count={DEMO_APPS.length}>{DEMO_APPS.length}</dd></div>
-            <div data-up><dt>hours at most before we reply to you</dt><dd data-count="24">24</dd></div>
-            <div data-up><dt>days of free support after launch</dt><dd data-count="30">30</dd></div>
-            <div data-up><dt>of the code, designs and assets are yours</dt><dd data-count="100" data-suffix="%">100%</dd></div>
-          </dl>
-        </div>
-      </section>
-
       <section className="band" id="process" aria-labelledby="process-h">
         <div className="in">
           <div className="head"><h2 id="process-h"><Words>How a project runs</Words></h2><p data-up>A landing page takes 1 to 2 weeks, a full web app 4 to 8 weeks, and larger systems 3 to 6 months.</p></div>
@@ -146,25 +145,16 @@ export default function HomePage() {
             <li data-up><h3>We build it</h3><p>Trained on your own prices, timings and policies, and fitted to your workflow.</p></li>
             <li data-up><h3>Launch with support</h3><p>30 days of free fixes, then a monthly plan only if you want one.</p></li>
           </ol>
+          <ul className="sure">
+            <li>{DEMO_APPS.length} working demos to try first</li><li>A reply within 24 hours</li><li>30 days of free fixes</li><li>You own the code and the designs</li>
+          </ul>
         </div>
       </section>
-
-      {sections.testimonials && lead && (
-        <section className="rev band" id="testimonials" aria-labelledby="reviews-h">
-          <div className="in">
-            <div className="head"><h2 id="reviews-h"><Words>What clients say</Words></h2><Link className="lnk" to="/submit-testimonial">Write a review</Link></div>
-            <div className="g">
-              <figure><blockquote className="lit">“{lead.content.trim().split(/\s+/).map((w, i) => <span key={i}>{w} </span>)}”</blockquote><Who r={lead} /></figure>
-              <div>{others.slice(0, 3).map((r) => <figure key={r.id} data-up style={{ marginBottom: 40 }}><blockquote>“{r.content.trim()}”</blockquote><Who r={r} /></figure>)}</div>
-            </div>
-          </div>
-        </section>
-      )}
 
       {posts.length > 0 && (
         <section className="band" id="latest-articles" aria-labelledby="posts-h">
           <div className="in">
-            <div className="head"><h2 id="posts-h"><Words>Latest articles</Words></h2><Link className="lnk" to="/blog">All articles</Link></div>
+            <div className="head"><h2 id="posts-h"><Words>For salons, clinics and shops</Words></h2><Link className="lnk" to="/blog">All articles</Link></div>
             <div className="rows">
               {posts.map((p) => (
                 <Link key={p.id} to={`/blog/${p.slug}`} data-up><h3>{p.title}</h3><p>{p.excerpt}</p><span className="go">{readingTime(p.content)} min read</span></Link>
@@ -176,10 +166,9 @@ export default function HomePage() {
 
       {sections.faq && (
         <section className="band" id="faq" aria-labelledby="faq-h">
-          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', ...faqJsonLd(faqItems) }) }} />
           <div className="in faq">
-            <div className="s"><h2 id="faq-h"><Words>Questions people ask first</Words></h2><p>Something else on your mind? Send it on WhatsApp and we will answer within 24 hours.</p></div>
-            <Faqs items={faqItems} />
+            <div className="s"><h2 id="faq-h"><Words>Questions people ask first</Words></h2><Link className="lnk" to="/faq">All questions</Link></div>
+            <Faqs items={HOME_FAQS} />
           </div>
         </section>
       )}

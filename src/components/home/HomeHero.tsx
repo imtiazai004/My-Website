@@ -1,9 +1,7 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import { prefersStill } from '../../lib/motion';
 import Words from '../site/Words';
-
-const EASE = 'cubic-bezier(.16,1,.3,1)';
 
 /** Different kinds of work at one equal size, light and dark in turn, so no single client stands for the agency. */
 const CARDS = [
@@ -15,12 +13,18 @@ const CARDS = [
   { slug: 'profitflow', image: 'profitflow', name: 'ProfitFlow', kind: 'Finance tool' },
   { slug: 'sinma-hair-beauty', image: 'salon', name: 'Sinma', kind: 'Salon website' },
   { slug: 'niche-researcher', image: 'niche', name: 'Niche Researcher', kind: 'AI tool' },
+  { slug: 'greater-heights-hair', image: 'braids', name: 'Greater Heights Hair', kind: 'Salon website' },
 ];
+
+declare global {
+  interface Window { __firstPaint?: number }
+}
 
 /** The headline over a curved row of project cards that drifts past, like a wall seen from its middle. */
 export default function HomeHero() {
-  const root = useRef<HTMLElement>(null);
   const row = useRef<HTMLDivElement>(null);
+  // index.html may already be showing this opening (see firstPaint in vite.config.ts): carry its entrance on, don't restart it.
+  const shown = typeof window !== 'undefined' && window.__firstPaint ? performance.now() - window.__firstPaint : 0;
   useEffect(() => {
     const box = row.current!, cards = [...box.children] as HTMLElement[];
     const still = prefersStill();
@@ -44,14 +48,6 @@ export default function HomeHero() {
     ro.observe(box);
     measure();
     if (still) return () => ro.disconnect();
-
-    if (window.scrollY < 200) {
-      const enter = (el: Element, from: Keyframe, delay: number, duration = 1100) =>
-        el.animate([from, { opacity: 1, transform: 'none' }], { duration, delay, easing: EASE, fill: 'backwards' });
-      root.current!.querySelectorAll('.kh-l > span').forEach((l, i) => enter(l, { transform: 'translateY(110%)' }, 60 + i * 110));
-      root.current!.querySelectorAll('.kh-say > *').forEach((l, i) => enter(l, { opacity: 0, transform: 'translateY(24px)' }, 380 + i * 100, 900));
-      [2, 1, 3, 0, 4, 7, 5, 6].forEach((card, i) => enter(cards[card].firstElementChild!, { opacity: 0, transform: 'translateY(150px) scale(.94)' }, 480 + i * 70, 1300));
-    }
 
     const loop = (now: number) => {
       const passed = Math.min(50, now - (last || now));
@@ -83,7 +79,7 @@ export default function HomeHero() {
 
   return (
     <div className="kh">
-      <section className="kh-top" ref={root}>
+      <section className="kh-top" style={{ '--t': `${-Math.round(shown)}ms` } as CSSProperties}>
         <svg className="kh-mark" viewBox="0 0 500 745" aria-hidden="true">
           <path d="M210 35C100 60 28 135 28 225C28 330 130 375 210 425C285 472 314 530 314 590C314 640 285 680 240 710C370 675 472 590 472 475C472 385 400 334 285 262C205 212 150 185 150 120C150 90 165 65 210 35Z" />
           <circle cx="318" cy="115" r="92" /><circle cx="163" cy="587" r="92" />
@@ -102,8 +98,8 @@ export default function HomeHero() {
           </div>
         </div>
         <div className="kh-row" ref={row} aria-hidden="true">
-          {CARDS.map((c) => (
-            <div key={c.slug}>
+          {CARDS.map((c, i) => (
+            <div key={c.slug} style={{ '--i': (i > 6 ? i - CARDS.length : i) - 2 } as CSSProperties}>
               <Link to={`/work#${c.slug}`} tabIndex={-1}>
                 <img src={`/work/card-${c.image}.webp`} alt="" width="720" height="432" decoding="async" draggable={false} />
                 <span><b>{c.name}</b>{c.kind}</span>

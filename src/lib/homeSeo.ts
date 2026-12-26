@@ -11,8 +11,7 @@ export const HOME_SEO = {
 };
 
 /**
- * Homepage-only structured data. FAQPage is emitted by the FAQ section itself
- * (from the exact questions shown), so it is not repeated here.
+ * Homepage-only structured data. FAQPage lives on /faq, where every question is shown.
  */
 export const HOME_JSONLD = {
   '@context': 'https://schema.org',

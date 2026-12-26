@@ -1,10 +1,13 @@
-/* Rethink Sans is the only web font the site uses; it is loaded with <link> tags in
-   index.html (not @import here) so it downloads in parallel with this CSS. */
 @import "tailwindcss";
+
+/* Both fonts are served from /fonts and preloaded in index.html. Rethink Sans is for text,
+   Unbounded for the large headings. */
+@font-face{font-family:"Rethink Sans";font-weight:400 800;font-display:swap;src:url(/fonts/rethink-sans.woff2) format("woff2")}
+@font-face{font-family:"Unbounded";font-weight:700;font-display:swap;src:url(/fonts/unbounded.woff2) format("woff2")}
 
 @theme {
   --font-sans: "Rethink Sans", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Rethink Sans", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Unbounded", "Rethink Sans", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
   --color-brand-bg: #ffffff;

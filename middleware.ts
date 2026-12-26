@@ -45,6 +45,7 @@ const STATIC_SNAPSHOTS: Record<string, string> = {
   '/': '/prerendered/home.html',
   '/work': '/prerendered/work.html',
   '/about': '/prerendered/about.html',
+  '/faq': '/prerendered/faq.html',
   '/services/ai-assistants': '/prerendered/services-ai-assistants.html',
   '/services/automation': '/prerendered/services-automation.html',
   '/services/ecommerce': '/prerendered/services-ecommerce.html',

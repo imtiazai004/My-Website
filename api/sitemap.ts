@@ -10,9 +10,10 @@ const SITE = 'https://aisofttechsolution.com';
 type Entry = { loc: string; lastmod: string; changefreq: string; priority: string };
 
 const STATIC_PAGES: Entry[] = [
-  { loc: '/', lastmod: '2026-10-20', changefreq: 'weekly', priority: '1.0' },
+  { loc: '/', lastmod: '2026-12-26', changefreq: 'weekly', priority: '1.0' },
   { loc: '/work', lastmod: '2026-12-26', changefreq: 'monthly', priority: '0.9' },
   { loc: '/about', lastmod: '2026-12-26', changefreq: 'monthly', priority: '0.8' },
+  { loc: '/faq', lastmod: '2026-12-26', changefreq: 'monthly', priority: '0.7' },
   { loc: '/services/ai-assistants', lastmod: '2026-12-26', changefreq: 'monthly', priority: '0.9' },
   { loc: '/services/automation', lastmod: '2026-12-26', changefreq: 'monthly', priority: '0.9' },
   { loc: '/services/ecommerce', lastmod: '2026-12-26', changefreq: 'monthly', priority: '0.9' },
