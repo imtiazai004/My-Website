@@ -1,8 +1,6 @@
-import { collection, query, orderBy, onSnapshot, doc, setDoc, deleteDoc, Timestamp, addDoc, serverTimestamp, limit, getDoc, where } from 'firebase/firestore';
+import { collection, query, orderBy, onSnapshot, doc, setDoc, deleteDoc, Timestamp, addDoc, serverTimestamp, limit, getDoc } from 'firebase/firestore';
 import { app, db, handleFirestoreError, logFirestoreError } from '../lib/firebase';
 import { Project, Testimonial, Skill, FAQ, SectionSettings, BlogPost, Blueprint } from '../types';
-import { REMOVED_POSTS } from '../../api/_removed';
-import { editPost } from '../../api/_post-edits';
 import { DEFAULT_SECTION_SETTINGS } from '../constants';
 
 export const subscribeToProjects = (callback: (projects: Project[]) => void) => {
@@ -16,16 +14,27 @@ export const subscribeToProjects = (callback: (projects: Project[]) => void) => 
   }, (error) => { logFirestoreError(error, 'list', 'projects'); callback([]); });
 };
 
-/** Public: visible testimonials (public submissions are approved on creation; admin can un-approve to hide). Sorted client-side so no composite index is needed. */
-export const subscribeToTestimonials = (callback: (testimonials: Testimonial[]) => void) => {
-  const q = query(collection(db, 'testimonials'), where('approved', '==', true));
-  return onSnapshot(q, (snapshot) => {
-    const testimonials = snapshot.docs
-      .map(d => ({ id: d.id, ...d.data() } as Testimonial & { createdAt?: { seconds?: number } }))
-      .sort((a, b) => (b.createdAt?.seconds ?? 0) - (a.createdAt?.seconds ?? 0));
-    callback(testimonials);
-  }, (error) => { logFirestoreError(error, 'list', 'testimonials'); callback([]); });
+/**
+ * Published content for visitors. It comes from the shared cached copy (api/content.ts), not
+ * from Firestore directly: one read per visitor per article used up the daily limit. The
+ * saved copy in public/data/ covers local previews and an API failure.
+ */
+const loadContent = <T>(kind: 'posts' | 'reviews', callback: (items: T[]) => void) => {
+  let cancelled = false;
+  const load = async (url: string): Promise<T[]> => {
+    const res = await fetch(url);
+    if (!res.ok || !res.headers.get('content-type')?.includes('json')) throw new Error(`${url}: ${res.status}`);
+    return res.json();
+  };
+  load(`/api/content?kind=${kind}`)
+    .catch(() => load(`/data/${kind}.json`))
+    .catch((error) => { console.error('Content failed', error); return []; })
+    .then((items) => { if (!cancelled) callback(items); });
+  return () => { cancelled = true; };
 };
+
+/** Public: approved reviews, newest first (admin can un-approve to hide). */
+export const subscribeToTestimonials = (callback: (testimonials: Testimonial[]) => void) => loadContent('reviews', callback);
 
 /** Admin: every testimonial, approved or pending. */
 export const subscribeToAllTestimonials = (callback: (testimonials: Testimonial[]) => void) => {
@@ -206,7 +215,7 @@ export const deleteFAQ = async (id: string) => {
 export const subscribeToSectionSettings = (callback: (settings: SectionSettings) => void) => {
   return onSnapshot(doc(db, 'settings', 'sections'), (snap) => {
     callback(snap.exists() ? (snap.data() as SectionSettings) : DEFAULT_SECTION_SETTINGS);
-  });
+  }, (error) => logFirestoreError(error, 'get', 'settings/sections'));
 };
 
 export const saveSectionSettings = async (settings: SectionSettings) => {
@@ -260,9 +269,8 @@ export const subscribeToPosts = (callback: (posts: BlogPost[]) => void) => {
   return () => { cancelled = true; if (timer) clearTimeout(timer); unsub(); };
 };
 
-export const subscribeToPublishedPosts = (callback: (posts: BlogPost[]) => void) => {
-  return subscribeToPosts((posts) => callback(posts.filter(p => p.published && !REMOVED_POSTS.has(p.slug)).map(editPost)));
-};
+/** Public: published articles, newest first. */
+export const subscribeToPublishedPosts = (callback: (posts: BlogPost[]) => void) => loadContent('posts', callback);
 
 export const savePost = async (post: Partial<BlogPost> & { id?: string }) => {
   try {

@@ -57,7 +57,7 @@ export default function BlogPage() {
           )}
           <div className="cards">
             {rest.map((p) => (
-              <article key={p.id} className="card" data-up>
+              <article key={p.slug} className="card" data-up>
                 {p.coverImage && <Link className="pic" to={`/blog/${p.slug}`} tabIndex={-1} aria-hidden="true"><img src={p.coverImage} alt="" loading="lazy" decoding="async" /></Link>}
                 <p className="meta">{formatPostDate(p.createdAt)}, {readingTime(p.content)} min read</p>
                 <h3><Link className="stretch" to={`/blog/${p.slug}`}>{p.title}</Link></h3>

@@ -54,7 +54,7 @@ export default function SubmitTestimonial() {
   if (submitted) {
     return (
       <main id="main" className="hp">
-        <PageHero title="Thank you" lead="Your review is now live on the website.">
+        <PageHero title="Thank you" lead="Your review will be on the website within a few minutes.">
           <div className="row"><Link className="btn" to="/#testimonials">See it on the website</Link></div>
         </PageHero>
       </main>

@@ -1,6 +1,6 @@
 /**
  * Corrections applied to articles when they are shown. The originals in Firestore stay as
- * written. Used by the website (src/services/dataService.ts) and the crawler pages (_blog-html.ts).
+ * written. Applied in _blog-html.ts, for the website and the crawler pages alike.
  */
 interface Editable { slug: string; title: string; excerpt: string; content: string; coverImage: string }
 

@@ -87,8 +87,31 @@ async function runQuery(structuredQuery: object): Promise<any[]> {
   return res.json();
 }
 
+/**
+ * Reads from Firestore, or from the copy saved in public/data/ when Firestore refuses
+ * (the free plan stops answering once its daily reads are used up).
+ */
+async function withSavedCopy<T>(file: 'posts' | 'reviews', read: () => Promise<T[]>): Promise<T[]> {
+  try {
+    return await read();
+  } catch (e) {
+    console.error(`Firestore ${file} failed, using the saved copy`, e);
+    const res = await fetch(`${SITE}/data/${file}.json`);
+    if (!res.ok) throw new Error(`Saved ${file} failed: ${res.status}`);
+    return res.json();
+  }
+}
+
 export async function fetchPost(slug: string): Promise<BlogPost | null> {
   if (REMOVED_POSTS.has(slug)) return null;
+  try {
+    return await readPost(slug);
+  } catch {
+    return (await fetchPublishedPosts()).find((p) => p.slug === slug) ?? null;
+  }
+}
+
+async function readPost(slug: string): Promise<BlogPost | null> {
   const url = `${BASE}/posts/${encodeURIComponent(slug)}?key=${KEY}`;
   const res = await fetch(url);
   if (res.ok) {
@@ -109,7 +132,39 @@ export async function fetchPost(slug: string): Promise<BlogPost | null> {
   return post.published ? post : null;
 }
 
-export async function fetchPublishedPosts(): Promise<BlogPost[]> {
+export const fetchPublishedPosts = () => withSavedCopy('posts', readPublishedPosts);
+
+export interface Review {
+  id: string;
+  name: string;
+  role: string;
+  company: string;
+  content: string;
+  avatarUrl: string;
+  createdAt: string | null;
+}
+
+/** Approved reviews, newest first. Sorted here so no composite index is needed. */
+export const fetchReviews = () => withSavedCopy<Review>('reviews', async () => {
+  const rows = await runQuery({
+    from: [{ collectionId: 'testimonials' }],
+    where: { fieldFilter: { field: { fieldPath: 'approved' }, op: 'EQUAL', value: { booleanValue: true } } },
+  });
+  return rows
+    .filter((r: any) => r.document)
+    .map(({ document: { name, fields = {} } }: any): Review => ({
+      id: name.split('/').pop(),
+      name: str(fields.name),
+      role: str(fields.role),
+      company: str(fields.company),
+      content: str(fields.content),
+      avatarUrl: str(fields.avatarUrl),
+      createdAt: fields.createdAt?.timestampValue ?? null,
+    }))
+    .sort((a, b) => (b.createdAt ?? '').localeCompare(a.createdAt ?? ''));
+});
+
+async function readPublishedPosts(): Promise<BlogPost[]> {
   const url = `${BASE}:runQuery?key=${KEY}`;
   const res = await fetch(url, {
     method: 'POST',
