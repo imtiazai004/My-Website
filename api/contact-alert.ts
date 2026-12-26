@@ -38,7 +38,7 @@ export default async function handler(req: any, res: any) {
   const key = process.env.RESEND_API_KEY;
   if (!key) {
     console.error('contact-alert: RESEND_API_KEY is not set');
-    return res.status(200).json({ sent: false });
+    return res.status(200).json({ sent: false, reason: 'no key' });
   }
   const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
   if (!allowed(ip)) return res.status(429).json({ sent: false });
@@ -56,7 +56,7 @@ export default async function handler(req: any, res: any) {
       }),
     });
     if (!mail.ok) console.error('contact-alert: Resend answered', mail.status, (await mail.text()).slice(0, 200));
-    return res.status(200).json({ sent: mail.ok });
+    return res.status(200).json(mail.ok ? { sent: true } : { sent: false, reason: `mail service ${mail.status}` });
   } catch (e) {
     console.error('contact-alert failed', e);
     return res.status(200).json({ sent: false });
