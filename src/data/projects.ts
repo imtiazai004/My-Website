@@ -178,9 +178,8 @@ export const PROJECTS: WorkProject[] = [
     description:
       'Upload one or many pages and get clean, editable text back. Uses Gemini with an EasyOCR fallback and runs as a progressive web app.',
     category: 'AI tool',
-    status: 'Live',
+    status: 'Completed',
     tags: ['Python', 'Streamlit', 'Gemini', 'OCR'],
-    links: { live: 'https://composer.aisofttechsolution.com' },
     image: '/work/composer.webp',
     imageAlt: 'Composer with a sample invoice uploaded and ready to be turned into text',
     keepLeft: true,

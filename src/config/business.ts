@@ -15,7 +15,7 @@ export const BUSINESS = {
   },
   social: {
     linkedin: 'https://www.linkedin.com/in/imtiazahmad004',
-    facebook: 'https://www.facebook.com/share/1ELxeBqWEC/',
+    facebook: 'https://www.facebook.com/imtiaz.ahmad.3133',
     linkedinCompany: 'https://www.linkedin.com/company/ai-soft-tech-solution',
   },
 } as const;

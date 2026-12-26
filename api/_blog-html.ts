@@ -28,6 +28,11 @@ const BASE = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databas
 const SITE = 'https://aisofttechsolution.com';
 const BRAND = 'Soft Tech Solution';
 
+/** The Soft Clipper repository is no longer public. Same replacements as in src/services/dataService.ts. */
+const currentLinks = (text: string) => text
+  .replaceAll('https://cdn.jsdelivr.net/gh/imtiazai004/Soft-Clipper@main/website/soft-clipper.svg', 'https://aisofttechsolution.com/work/clipper.webp')
+  .replaceAll('https://github.com/imtiazai004/Soft-Clipper/releases/latest/download/Soft-Clipper.zip', 'https://softclipper.pro/');
+
 export interface BlogPost {
   slug: string;
   title: string;
@@ -74,8 +79,8 @@ function parsePost(name: string, fields: any): BlogPost {
     slug,
     title: str(fields.title),
     excerpt: str(fields.excerpt),
-    content: str(fields.content),
-    coverImage: str(fields.coverImage),
+    content: currentLinks(str(fields.content)),
+    coverImage: currentLinks(str(fields.coverImage)),
     author: str(fields.author),
     tags: tagList(fields.tags),
     published: bool(fields.published),
