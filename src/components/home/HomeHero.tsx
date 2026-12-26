@@ -1,38 +1,55 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { startFlowField } from '../../lib/flowField';
 import { prefersStill } from '../../lib/motion';
 import Words from '../site/Words';
 
-/** Real projects, one after another beside the headline. The dashboards are close-ups, so their text can be read. */
-const SCREENS = ['greater-heights', 'screen-bookings', 'dental', 'screen-district', 'sinma'].map((name) => `/work/${name}.webp`);
-
+/**
+ * The homepage opening: one line, and one real project under it. The salon website sits
+ * behind, its booking dashboard in front. Once, a booking leaves the site's own
+ * "Book appointment" button and lands in the dashboard.
+ */
 export default function HomeHero() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const title = useRef<HTMLHeadingElement>(null);
-  const screen = useRef<HTMLDivElement>(null);
-  const [shown, setShown] = useState(0);
-  const [allScreens, setAllScreens] = useState(false);
+  const show = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const still = prefersStill();
     const stop = startFlowField(canvas.current!, still);
-    if (still) return stop;
+    if (still || window.scrollY > 200) return stop;
 
     const ease = 'cubic-bezier(.16,1,.3,1)';
-    const lines = [...title.current!.querySelectorAll<HTMLElement>('.kh-l > span')];
-    if (window.scrollY < 200) {
-      lines.forEach((l, i) => l.animate([{ transform: 'translateY(110%)' }, { transform: 'none' }], { duration: 1200, delay: 100 + i * 130, easing: ease, fill: 'backwards' }));
-      screen.current!.animate([{ clipPath: 'inset(100% 0 0 0 round 20px)' }, { clipPath: 'inset(0 0 0 0 round 20px)' }], { duration: 1200, delay: 700, easing: ease, fill: 'backwards' });
-    }
-    const load = setTimeout(() => setAllScreens(true), 1200);
-    const turn = setInterval(() => {
-      if (!document.hidden && window.scrollY < window.innerHeight) setShown((n) => (n + 1) % SCREENS.length);
-    }, 2800);
+    const running: Animation[] = [];
+    const play = (el: Element, frames: Keyframe[], duration: number, delay: number, easing = ease) =>
+      running.push(el.animate(frames, { duration, delay, easing, fill: 'backwards' }));
+    const part = (name: string) => show.current!.querySelector<HTMLElement>(`.kh-${name}`)!;
+
+    title.current!.querySelectorAll('.kh-l > span').forEach((l, i) => play(l, [{ transform: 'translateY(110%)' }, { transform: 'none' }], 1200, 100 + i * 130));
+    play(part('site'), [{ opacity: 0, transform: 'translateY(90px)' }, { opacity: 1, transform: 'none' }], 1200, 350);
+    play(part('dash'), [{ opacity: 0, transform: 'translate(40px,70px)' }, { opacity: 1, transform: 'none' }], 1200, 750);
+
+    // The booking: press, fly, land. The request already waiting moves down to make room.
+    const site = part('site').getBoundingClientRect(), slot = part('new').getBoundingClientRect(), chip = part('chip');
+    const from = { x: site.left + site.width * 0.887, y: site.top + site.height * 0.043 };
+    const to = { x: slot.left + slot.width / 2, y: slot.top + slot.height / 2 };
+    chip.style.left = `${from.x - show.current!.getBoundingClientRect().left}px`;
+    chip.style.top = `${from.y - show.current!.getBoundingClientRect().top}px`;
+    const at = (x: number, y: number, more = '') => `translate(-50%,-50%) translate(${x}px,${y}px) ${more}`;
+    const x = to.x - from.x, y = to.y - from.y;
+    play(part('tap'), [{ opacity: 0.9, transform: 'translate(-50%,-50%) scale(.2)' }, { opacity: 0, transform: 'translate(-50%,-50%) scale(1)' }], 700, 2100, 'ease-out');
+    play(chip, [
+      { opacity: 0, transform: at(0, 0, 'scale(.6)') },
+      { opacity: 1, transform: at(x * -0.05, y * 0.12, 'scale(1)'), offset: 0.18 },
+      { opacity: 1, transform: at(x * 0.25, y * 0.62, 'rotate(-3deg)'), offset: 0.62 },
+      { opacity: 1, transform: at(x, y), offset: 0.94 },
+      { opacity: 0, transform: at(x, y, 'scale(1.06)') },
+    ], 1500, 2200, 'cubic-bezier(.5,0,.25,1)');
+    play(part('new'), [{ opacity: 0, transform: 'scale(.94)' }, { opacity: 1, transform: 'none' }], 500, 3600);
+    play(part('next-one'), [{ transform: `translateY(${slot.top - part('next-one').getBoundingClientRect().top}px)` }, { transform: 'none' }], 600, 3350);
     return () => {
       stop();
-      clearTimeout(load);
-      clearInterval(turn);
+      running.forEach((a) => a.cancel());
     };
   }, []);
 
@@ -42,15 +59,27 @@ export default function HomeHero() {
       <section className="kh-top">
         <div className="in">
           <h1 className="kh-big" ref={title}>
-            <span className="kh-l"><span>Websites </span></span>
-            <span className="kh-l"><span>that run </span></span>
+            <span className="kh-l"><span>Websites <br />that run </span></span>
             <span className="kh-l"><span>your <br /><em>business.</em></span></span>
           </h1>
-          <div className="kh-screen" ref={screen} aria-hidden="true">
-            {SCREENS.map((src, i) => (i === 0 || allScreens) && <img key={src} className={i === shown ? 'on' : ''} src={src} alt="" decoding="async" />)}
+          <div className="kh-say">
+            <p className="answer">Soft Tech Solution builds websites with complete booking systems, custom software, mobile apps and WhatsApp AI assistants for businesses worldwide.</p>
+            <div className="kh-go">
+              <a className="btn" href="#contact">Start a project</a>
+              <Link className="lnk" to="/work">See our work</Link>
+            </div>
+            <p className="kh-for">Built for Greater Heights Hair, Family Dental, Sinma Hair &amp; Beauty and the districts of Bajaur, Dir Lower and Bannu.</p>
           </div>
-          <p className="kh-say answer">Soft Tech Solution builds websites with complete booking systems, custom software, mobile apps and WhatsApp AI assistants for businesses worldwide.</p>
-          <div className="kh-go"><Link className="btn" to="/work">See our work</Link></div>
+          <div className="kh-show" ref={show} role="img" aria-label="The Greater Heights Hair website, with its booking dashboard in front showing new booking requests to confirm (sample bookings)">
+            <img className="kh-site" src="/work/hero-site.webp" width={1500} height={915} alt="" fetchPriority="high" />
+            <i className="kh-tap" />
+            <div className="kh-dash">
+              <img src="/work/hero-dash-top.webp" width={596} height={44} alt="" />
+              <img className="kh-new" src="/work/hero-dash-new.webp" width={596} height={204} alt="" />
+              <img className="kh-next-one" src="/work/hero-dash-next.webp" width={596} height={210} alt="" />
+            </div>
+            <span className="kh-chip">Ghana Braids, 9:30am</span>
+          </div>
         </div>
       </section>
       <section className="kh-next" aria-labelledby="next-h">
