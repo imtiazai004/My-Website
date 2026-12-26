@@ -2,6 +2,7 @@ import { collection, query, orderBy, onSnapshot, doc, setDoc, deleteDoc, Timesta
 import { app, db, handleFirestoreError, logFirestoreError } from '../lib/firebase';
 import { Project, Testimonial, Skill, FAQ, SectionSettings, BlogPost, Blueprint } from '../types';
 import { REMOVED_POSTS } from '../../api/_removed';
+import { editPost } from '../../api/_post-edits';
 import { DEFAULT_SECTION_SETTINGS } from '../constants';
 
 export const subscribeToProjects = (callback: (projects: Project[]) => void) => {
@@ -259,15 +260,8 @@ export const subscribeToPosts = (callback: (posts: BlogPost[]) => void) => {
   return () => { cancelled = true; if (timer) clearTimeout(timer); unsub(); };
 };
 
-// The Soft Clipper repository is no longer public, so older posts point at files
-// that are gone. Same replacements as in api/_blog-html.ts.
-const currentLinks = (text = '') => text
-  .replaceAll('https://cdn.jsdelivr.net/gh/imtiazai004/Soft-Clipper@main/website/soft-clipper.svg', '/work/clipper.webp')
-  .replaceAll('https://github.com/imtiazai004/Soft-Clipper/releases/latest/download/Soft-Clipper.zip', 'https://softclipper.pro/');
-
 export const subscribeToPublishedPosts = (callback: (posts: BlogPost[]) => void) => {
-  return subscribeToPosts((posts) => callback(posts.filter(p => p.published && !REMOVED_POSTS.has(p.slug))
-    .map(p => ({ ...p, content: currentLinks(p.content), coverImage: currentLinks(p.coverImage) }))));
+  return subscribeToPosts((posts) => callback(posts.filter(p => p.published && !REMOVED_POSTS.has(p.slug)).map(editPost)));
 };
 
 export const savePost = async (post: Partial<BlogPost> & { id?: string }) => {

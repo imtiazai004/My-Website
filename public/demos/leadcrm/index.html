@@ -83,8 +83,8 @@ body:has(>.sts-about){flex-direction:column}
 <script>try{if(new URLSearchParams(location.search).get("embed")==="phone")document.body.classList.add("embed")}catch(e){}</script>
 <div class="wrap">
   <div class="top"><h1>📇 Lead<span>CRM</span></h1><button class="lang" id="langToggle" onclick="setLang(LANG==='en'?'ur':'en')">اردو</button></div>
-  <div class="forecast"><div class="fi"><div class="fl" data-i18n="pipeV">Pipeline value</div><div class="fv" id="pipeV">Rs 0</div></div>
-    <div class="fi"><div class="fl" data-i18n="wFore">Weighted forecast</div><div class="fv" id="wFore">Rs 0</div></div>
+  <div class="forecast"><div class="fi"><div class="fl" data-i18n="pipeV">Pipeline value</div><div class="fv" id="pipeV">$0</div></div>
+    <div class="fi"><div class="fl" data-i18n="wFore">Weighted forecast</div><div class="fv" id="wFore">$0</div></div>
     <div class="fbar"><div id="fbarFill" style="width:0%"></div></div>
     <button class="addlead" style="width:auto;margin:0;padding:11px 22px" onclick="openAdd()" data-i18n="addLead">＋ Add lead</button></div>
   <div class="board" id="board"></div>
@@ -102,7 +102,7 @@ body:has(>.sts-about){flex-direction:column}
 let LANG='en', cur=null;
 const T={
 pipeV:{en:'Pipeline value',ur:'پائپ لائن ویلیو'},wFore:{en:'Weighted forecast',ur:'متوقع آمدنی'},addLead:{en:'＋ Add lead',ur:'＋ نیا لیڈ'},
-addT:{en:'＋ Add lead',ur:'＋ نیا لیڈ شامل کریں'},fName:{en:'Name',ur:'نام'},fBiz:{en:'Business',ur:'کاروبار'},fVal:{en:'Deal value ($)',ur:'ڈیل کی رقم (روپے)'},
+addT:{en:'＋ Add lead',ur:'＋ نیا لیڈ شامل کریں'},fName:{en:'Name',ur:'نام'},fBiz:{en:'Business',ur:'کاروبار'},fVal:{en:'Deal value ($)',ur:'ڈیل کی رقم ($)'},
 saveLead:{en:'Save lead',ur:'محفوظ کریں'},cancel:{en:'Cancel',ur:'منسوخ'},
 colNew:{en:'New',ur:'نئے'},colCon:{en:'Contacted',ur:'رابطہ ہوا'},colProp:{en:'Proposal sent',ur:'تجویز بھیجی'},colWon:{en:'Won 🎉',ur:'کامیاب 🎉'},colLost:{en:'Lost',ur:'ضائع'},
 hot:{en:'HOT',ur:'گرم'},warm:{en:'WARM',ur:'نیم گرم'},cold:{en:'COLD',ur:'ٹھنڈا'},
@@ -128,7 +128,7 @@ function setLang(l){LANG=l;document.documentElement.lang=l;document.documentElem
 document.querySelectorAll('[data-i18n]').forEach(e=>{const k=e.getAttribute('data-i18n');if(T[k])e.innerHTML=T[k][l]});
 document.getElementById('langToggle').textContent=l==='en'?'اردو':'EN';render()}
 function toast(m){const e=document.getElementById('toast');e.textContent=m;e.classList.add('show');clearTimeout(e._x);e._x=setTimeout(()=>e.classList.remove('show'),2400)}
-function score(ld){if(ld.col==='won'||ld.col==='lost')return'';const s=ld.v>=200000&&ld.idle<=5?'hot':ld.idle>7?'cold':'warm';return `<span class="score ${s}">${t(s)}</span>`}
+function score(ld){if(ld.col==='won'||ld.col==='lost')return'';const s=ld.v>=2000&&ld.idle<=5?'hot':ld.idle>7?'cold':'warm';return `<span class="score ${s}">${t(s)}</span>`}
 function render(){const bd=document.getElementById('board');
 bd.innerHTML=COLS.map(c=>{const ls=LEADS.map((l,i)=>({l,i})).filter(({l})=>l.col===c);
 const tot=ls.reduce((s,{l})=>s+l.v,0);
@@ -136,7 +136,7 @@ return `<div class="col ${c==='won'?'won':c==='lost'?'lost':''}"><h4>${t('col'+c
 ${ls.map(({l,i})=>`<div class="card" onclick="openLead(${i})"><b>${l.n}</b><div class="biz">${l.b}</div><div class="cval">$${l.v.toLocaleString()}</div>${score(l)}${l.idle>7&&l.col!=='won'?`<span class="idle">${l.idle} ${t('idleD')}</span>`:''}${l.reason?`<div style="font-size:11px;color:#b91c1c;margin-top:4px">${t(l.reason)}</div>`:''}</div>`).join('')}</div>`}).join('');
 const pipe=LEADS.filter(l=>l.col!=='lost').reduce((s,l)=>s+l.v,0),wf=LEADS.reduce((s,l)=>s+l.v*W[l.col],0);
 document.getElementById('pipeV').textContent='$'+pipe.toLocaleString();document.getElementById('wFore').textContent='$'+Math.round(wf).toLocaleString();
-document.getElementById('fbarFill').style.width=Math.min(100,wf/600000*100)+'%'}
+document.getElementById('fbarFill').style.width=Math.min(100,wf/10000*100)+'%'}
 function openLead(i){cur=i;const l=LEADS[i];const ni=COLS.indexOf(l.col);
 const seq=l.seq||[];
 document.getElementById('drawer').innerHTML=`<h3>${l.n}</h3><div class="dsub">${l.b} · <b style="color:#0d9488">$${l.v.toLocaleString()}</b> · ${t('col'+l.col[0].toUpperCase()+l.col.slice(1))}</div>
@@ -162,11 +162,11 @@ render();
 <h2 id="sts-about-title">LeadCRM: a simple CRM for small businesses</h2>
 <p>LeadCRM is for small businesses whose warm leads die in spreadsheets and inboxes. It keeps every lead, deal value and follow-up in one place.</p>
 <h3>What this demo shows</h3>
-<ul><li>Add a lead with name, business and deal value in rupees</li><li>A follow-up sequence by day, with each step ticked off</li><li>Pipeline value and a weighted forecast</li><li>Win-back and close actions</li></ul>
+<ul><li>Add a lead with name, business and deal value</li><li>A follow-up sequence by day, with each step ticked off</li><li>Pipeline value and a weighted forecast</li><li>Win-back and close actions</li></ul>
 <p class="sts-note">The demo runs on sample data, so you can click through it freely.</p>
 <h3>What we build for your business</h3>
 <p>We set up your sales stages and follow-up messages, and import your existing leads from spreadsheets. You get a fixed-price proposal after a free 30-minute call, and you own the code.</p>
-<p><a href="/blog/cold-leads-buried-money">Read the problem it solves</a> · <a href="/demos">See all 24 demos</a> · <a href="https://wa.me/447462086661">WhatsApp UK</a> · <a href="https://wa.me/923005863032">WhatsApp Pakistan</a></p>
+<p><a href="/blog/cold-leads-buried-money">Read the problem it solves</a> · <a href="/demos">See all demos</a> · <a href="https://wa.me/447462086661">WhatsApp UK</a> · <a href="https://wa.me/923005863032">WhatsApp Pakistan</a></p>
 <p class="sts-meta">Built by <a href="/">Soft Tech Solution</a> · Last updated: <time datetime="2026-10-22">22 October 2026</time></p>
 </section>
 </body>

@@ -32,7 +32,7 @@ function ServiceVisual({ id }: { id: string }) {
 const demoOf = (s: Service) => s.examples.find((e) => e.href === `/demos/${SERVICE_DEMOS[s.id]}`);
 
 /** Articles for the owners of salons, clinics and shops, the fuller ones first. The rest stay on the blog. */
-const OWNER_POSTS = ['ai-agents-get-their-own-phone-number', 'ai-agents-live-in-text-messages', 'salon-empty-chair', 'clinic-patient-token-queues'];
+const OWNER_POSTS = ['salon-empty-chair', 'clinic-patient-token-queues', 'whatsapp-ai-restaurant-ordering'];
 
 /** What people ask before they buy. Every question is answered on /faq. */
 const BUYING_FAQS = ['9', '1', '4', '7', '3', '8'];

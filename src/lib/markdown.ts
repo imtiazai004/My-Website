@@ -3,6 +3,8 @@
 // images, blockquotes, unordered/ordered lists, horizontal rules, paragraphs.
 // Content is author-controlled (admin only); raw HTML is escaped first.
 
+import { BUSINESS } from '../config/business';
+
 // Whitelisted interactive demo embeds: :::demo <name>::: renders a same-origin iframe.
 const DEMO_NAMES = new Set([
   'khatabook', 'foodbot', 'tikfulfill', 'supportai',
@@ -123,14 +125,14 @@ export function renderMarkdown(md: string): string {
       !/^\s*\d+\.\s+/.test(lines[i])
     ) { para.push(lines[i]); i++; }
     const pHtml = `<p>${inline(para.join('<br />'))}</p>`;
-    // In-post CTA: a fully-italic paragraph containing "DM me" becomes a CTA
-    // card with a direct Contact Us link. Applies to published posts too,
-    // since rendering happens client-side from the stored markdown.
-    const cta = pHtml.match(/^<p><em>([\s\S]*DM me[\s\S]*)<\/em><\/p>$/);
+    // In-post CTA: a fully-italic paragraph containing "Message me" becomes a CTA
+    // card with a button that opens WhatsApp, carrying the word the text asks for.
+    const cta = pHtml.match(/^<p><em>([\s\S]*Message me[\s\S]*)<\/em><\/p>$/);
     if (cta) {
+      const word = cta[1].match(/Message me "([A-Z]+)"/)?.[1];
       out.push(
         `<div class="post-cta"><p class="post-cta-text">${cta[1]}</p>` +
-        `<a class="post-cta-btn" href="/#contact">Contact Us &rarr;</a></div>`
+        `<a class="post-cta-btn" href="${BUSINESS.whatsapp.uk.href}${word ? `?text=${word}` : ''}" target="_blank" rel="noopener noreferrer">Message on WhatsApp &rarr;</a></div>`
       );
     } else {
       out.push(pHtml);

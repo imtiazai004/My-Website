@@ -70,8 +70,8 @@ body:has(>.sts-about){flex-direction:column}
   <div class="alert" id="alertBanner"><div class="big" id="alertNum">3</div><div class="txt" id="alertTxt">items expire within 30 days — check them before your customers do.</div></div>
   <div class="stats">
     <div class="stat"><div class="sv" id="stRisk">3</div><div class="sl">Expiring &lt;30 days</div></div>
-    <div class="stat"><div class="sv" id="stVal">Rs 940</div><div class="sl">Value at risk</div></div>
-    <div class="stat"><div class="sv" id="stSave">Rs 0</div><div class="sl">Saved via discount</div></div>
+    <div class="stat"><div class="sv" id="stVal">$94</div><div class="sl">Value at risk</div></div>
+    <div class="stat"><div class="sv" id="stSave">$0</div><div class="sl">Saved via discount</div></div>
   </div>
   <div class="tabs">
     <div class="tab on" id="invTab" onclick="setTab('inv')">📦 Inventory</div>
@@ -91,14 +91,14 @@ body:has(>.sts-about){flex-direction:column}
 <script>
 let TAB='inv', FILT='all';
 let ITEMS=[
-{id:0,n:'Fresh Milk 1L',b:'Batch B-241',d:12,v:340},
-{id:1,n:'Yogurt Cups ×24',b:'Batch B-238',d:22,v:380},
-{id:2,n:'Chicken Breast 500g',b:'Batch B-244',d:28,v:220},
-{id:3,n:'Glucose Biscuits',b:'Batch B-220',d:45,v:150},
-{id:4,n:'Cooking Oil 1.5L',b:'Batch B-215',d:67,v:420},
-{id:5,n:'Shampoo 400ml',b:'Batch B-209',d:40,v:260},
-{id:6,n:'Basmati Rice 5kg',b:'Batch B-198',d:210,v:890},
-{id:7,n:'Detergent Powder 1kg',b:'Batch B-191',d:320,v:540}];
+{id:0,n:'Fresh Milk 1L',b:'Batch B-241',d:12,v:34},
+{id:1,n:'Yogurt Cups ×24',b:'Batch B-238',d:22,v:38},
+{id:2,n:'Chicken Breast 500g',b:'Batch B-244',d:28,v:22},
+{id:3,n:'Glucose Biscuits',b:'Batch B-220',d:45,v:15},
+{id:4,n:'Cooking Oil 1.5L',b:'Batch B-215',d:67,v:42},
+{id:5,n:'Shampoo 400ml',b:'Batch B-209',d:40,v:26},
+{id:6,n:'Basmati Rice 5kg',b:'Batch B-198',d:210,v:89},
+{id:7,n:'Detergent Powder 1kg',b:'Batch B-191',d:320,v:54}];
 function st(d){return d<30?'red':d<90?'amber':'green'}
 function left(d){return d===1?'1 day left':d+' days left'}
 function toast(m){const e=document.getElementById('toast');e.textContent=m;e.classList.add('show');clearTimeout(e._x);e._x=setTimeout(()=>e.classList.remove('show'),2400)}
@@ -106,10 +106,10 @@ function setTab(t){TAB=t;['inv','clear','log'].forEach(x=>document.getElementByI
 function setFilter(f){FILT=f;['all','red','amber','green'].forEach(x=>document.getElementById('filter'+x[0].toUpperCase()+x.slice(1)).classList.toggle('on',x===f));render()}
 function discount(id){const it=ITEMS.find(i=>i.id===id);if(it.disc)return;it.disc=20;render();toast('💸 '+it.n+' — 20% off, moved to Clearance')}
 function removeItem(id){const ix=ITEMS.findIndex(i=>i.id===id);const it=ITEMS[ix];ITEMS.splice(ix,1);LOG.unshift({n:it.n,b:it.b,d:it.d,v:it.v});render();toast('🗑 '+it.n+' removed from shelf — logged')}
-const LOG=[{n:'Strawberry Milk 500ml',b:'Batch B-199',d:0,v:180},{n:'Cream Cheese 200g',b:'Batch B-186',d:0,v:240}];
+const LOG=[{n:'Strawberry Milk 500ml',b:'Batch B-199',d:0,v:18},{n:'Cream Cheese 200g',b:'Batch B-186',d:0,v:24}];
 function card(it){const s=st(it.d);
 const acts=it.disc?`<span class="badge disc">💸 ON DISCOUNT −20%</span>`:s!=='green'?`<div class="acts"><button class="abtn d" id="discountBtn${it.id}" onclick="discount(${it.id})">💸 Put on discount</button>${s==='red'?`<button class="abtn r" id="removeBtn${it.id}" onclick="removeItem(${it.id})">🗑 Remove</button>`:''}</div>`:'';
-return `<div class="card ${s}"><div class="dot ${s}"></div><div class="info"><b>${it.n}</b><div class="meta">${it.b} · Rs ${it.v}</div><div class="left ${s}">${left(it.d)}</div>${it.disc?'':s!=='green'?`<span class="badge">${s==='red'?'⚠ Action needed':'⏳ Watch closely'}</span>`:''}</div>${acts}</div>`}
+return `<div class="card ${s}"><div class="dot ${s}"></div><div class="info"><b>${it.n}</b><div class="meta">${it.b} · $${it.v}</div><div class="left ${s}">${left(it.d)}</div>${it.disc?'':s!=='green'?`<span class="badge">${s==='red'?'⚠ Action needed':'⏳ Watch closely'}</span>`:''}</div>${acts}</div>`}
 function render(){
 const list=document.getElementById('list');
 if(TAB==='inv'){
@@ -118,16 +118,16 @@ list.innerHTML=items.length?items.map(card).join(''):'<div class="empty">No item
 }else if(TAB==='clear'){
 const items=ITEMS.filter(i=>i.disc);
 document.getElementById('clearCount').textContent=items.length?`(${items.length})`:'';
-list.innerHTML=items.length?items.map(it=>`<div class="card amber"><div class="dot amber"></div><div class="info"><b>${it.n}</b><div class="meta">${it.b} · <s>Rs ${it.v}</s> <b style="display:inline;color:#15803d">Rs ${Math.round(it.v*.8)}</b></div><div class="left amber">${left(it.d)}</div></div><span class="badge disc">💸 −20% CLEARANCE</span></div>`).join(''):'<div class="empty">Nothing on clearance yet.<br>Tap “Put on discount” on any near-expiry item.</div>';
+list.innerHTML=items.length?items.map(it=>`<div class="card amber"><div class="dot amber"></div><div class="info"><b>${it.n}</b><div class="meta">${it.b} · <s>$${it.v}</s> <b style="display:inline;color:#15803d">$${Math.round(it.v*.8)}</b></div><div class="left amber">${left(it.d)}</div></div><span class="badge disc">💸 −20% CLEARANCE</span></div>`).join(''):'<div class="empty">Nothing on clearance yet.<br>Tap “Put on discount” on any near-expiry item.</div>';
 }else{
-list.innerHTML=LOG.length?LOG.map(l=>`<div class="logcard"><div class="ic">🗑</div><div><b>${l.n}</b><div class="m">${l.b} · removed today · Rs ${l.v} written off</div></div></div>`).join(''):'<div class="empty">Nothing removed yet.</div>';
+list.innerHTML=LOG.length?LOG.map(l=>`<div class="logcard"><div class="ic">🗑</div><div><b>${l.n}</b><div class="m">${l.b} · removed today · $${l.v} written off</div></div></div>`).join(''):'<div class="empty">Nothing removed yet.</div>';
 }
 const red=ITEMS.filter(i=>i.d<30);
 document.getElementById('alertNum').textContent=red.length;
 document.getElementById('alertTxt').textContent=red.length?`items expire within 30 days — check them before your customers do.`:'all stock is safe. Nice work! 🎉';
 document.getElementById('stRisk').textContent=red.length;
-document.getElementById('stVal').textContent='Rs '+red.filter(i=>!i.disc).reduce((s,i)=>s+i.v,0);
-document.getElementById('stSave').textContent='Rs '+ITEMS.filter(i=>i.disc).reduce((s,i)=>s+i.v,0)}
+document.getElementById('stVal').textContent='$'+red.filter(i=>!i.disc).reduce((s,i)=>s+i.v,0);
+document.getElementById('stSave').textContent='$'+ITEMS.filter(i=>i.disc).reduce((s,i)=>s+i.v,0)}
 render();
 </script>
 
@@ -139,7 +139,7 @@ render();
 <p class="sts-note">The demo runs on sample data, so you can click through it freely.</p>
 <h3>What we build for your business</h3>
 <p>We load your product list and batches, connect it to your stock records and send expiry alerts to the right person before the discount window closes. You get a fixed-price proposal after a free 30-minute call, and you own the code.</p>
-<p><a href="/blog/expired-stock-customer-complaints">Read the problem it solves</a> · <a href="/demos">See all 24 demos</a> · <a href="https://wa.me/447462086661">WhatsApp UK</a> · <a href="https://wa.me/923005863032">WhatsApp Pakistan</a></p>
+<p><a href="/blog/expired-stock-customer-complaints">Read the problem it solves</a> · <a href="/demos">See all demos</a> · <a href="https://wa.me/447462086661">WhatsApp UK</a> · <a href="https://wa.me/923005863032">WhatsApp Pakistan</a></p>
 <p class="sts-meta">Built by <a href="/">Soft Tech Solution</a> · Last updated: <time datetime="2026-10-22">22 October 2026</time></p>
 </section>
 </body>

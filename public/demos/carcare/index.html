@@ -95,7 +95,7 @@ function toast(m){const e=document.getElementById('toast');e.textContent=m;e.cla
 function setTab(t){TAB=t;['svc','job'].forEach(x=>document.getElementById(x+'Tab').classList.toggle('on',x===t));render()}
 function nudge(id){const v=VEH.find(x=>x.id===id);if(v.sent)return;v.sent=true;render();toast('📩 Service reminder sent to '+v.owner.split(' ')[0])}
 function upd(id){const j=JOBS.find(x=>x.id===id);j.upd=true;render();toast('💬 WhatsApp update sent to '+j.owner.split(' ')[0])}
-function adv(id){const j=JOBS.find(x=>x.id===id);if(j.stage<2){j.stage++;render();toast('🧾 Job "'+j.job+'" → '+STAGES[j.stage])}else{JOBS=JOBS.filter(x=>x.id!==id);done++;render();toast('✅ Job delivered & invoiced — Rs 8,500')}}
+function adv(id){const j=JOBS.find(x=>x.id===id);if(j.stage<2){j.stage++;render();toast('🧾 Job "'+j.job+'" → '+STAGES[j.stage])}else{JOBS=JOBS.filter(x=>x.id!==id);done++;render();toast('✅ Job delivered & invoiced — $85')}}
 function vehCard(v){const c=v.d<0?'red':v.d<=3?'amber':'green';
 return `<div class="card ${v.d<0?'overdue':''}"><div class="row"><div class="info" style="flex:1"><b>${v.owner}</b><div class="meta">${v.car}</div><div class="due ${c}">${dueL(v.d)}</div><div class="hlist"><div class="h">📜 ${v.hist.join('<br>📜 ')}</div></div></div><div class="acts"><button class="abtn n" onclick="nudge(${v.id})" ${v.sent?'disabled':''}>${v.sent?'✓ Sent':'🔔 Nudge'}</button></div></div></div>`}
 function jobCard(j){const st=j.stage===0?'ci':j.stage===1?'ip':'rd';
@@ -122,7 +122,7 @@ render();
 <p class="sts-note">The demo runs on sample data, so you can click through it freely.</p>
 <h3>What we build for your business</h3>
 <p>We set it up for your workshop and send reminders based on the service dates you record. You get a fixed-price proposal after a free 30-minute call, and you own the code.</p>
-<p><a href="/blog/auto-workshop-service-reminders">Read the problem it solves</a> · <a href="/demos">See all 24 demos</a> · <a href="https://wa.me/447462086661">WhatsApp UK</a> · <a href="https://wa.me/923005863032">WhatsApp Pakistan</a></p>
+<p><a href="/blog/auto-workshop-service-reminders">Read the problem it solves</a> · <a href="/demos">See all demos</a> · <a href="https://wa.me/447462086661">WhatsApp UK</a> · <a href="https://wa.me/923005863032">WhatsApp Pakistan</a></p>
 <p class="sts-meta">Built by <a href="/">Soft Tech Solution</a> · Last updated: <time datetime="2026-10-22">22 October 2026</time></p>
 </section>
 </body>

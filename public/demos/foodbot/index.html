@@ -91,9 +91,9 @@ greet:{en:'Assalam o Alaikum! 👋 Welcome to <b>Lazeez Foods</b>. I can take yo
 cMenu:{en:'🍽️ View Menu',ur:'🍽️ مینیو دیکھیں'},cUsual:{en:'🔁 Reorder my usual',ur:'🔁 معمول کا آرڈر'},cTrack:{en:'🛵 Track order',ur:'🛵 آرڈر ٹریک کریں'},
 menuH:{en:'Here is our menu — tap <b>+ Add</b> on anything you like:',ur:'یہ رہا ہمارا مینیو — پسند پر <b>+ شامل کریں</b> دبائیں:'},
 checkout:{en:'Checkout →',ur:'ادائیگی →'},items:{en:'items',ur:'آئٹمز'},
-custT:{en:'Customize',ur:'اپنی پسند بنائیں'},size:{en:'Size',ur:'سائز'},reg:{en:'Regular',ur:'ریگولر'},large:{en:'Large +Rs 150',ur:'لارج +150 روپے'},
+custT:{en:'Customize',ur:'اپنی پسند بنائیں'},size:{en:'Size',ur:'سائز'},reg:{en:'Regular',ur:'ریگولر'},large:{en:'Large +$3',ur:'لارج +$3'},
 spice:{en:'Spice level',ur:'مصالحہ'},mild:{en:'Mild',ur:'ہلکا'},med:{en:'Medium',ur:'درمیانہ'},extra:{en:'Extra hot',ur:'تیز'},
-addons:{en:'Add-ons',ur:'اضافی'},cheese:{en:'Extra cheese +Rs 120',ur:'اضافی پنیر +120 روپے'},raita:{en:'Raita +Rs 50',ur:'رائتہ +50 روپے'},
+addons:{en:'Add-ons',ur:'اضافی'},cheese:{en:'Extra cheese +$2',ur:'اضافی پنیر +$2'},raita:{en:'Raita +$1',ur:'رائتہ +$1'},
 addToOrder:{en:'Add to order',ur:'آرڈر میں شامل کریں'},added:{en:'added ✓',ur:'شامل ✓'},
 addrQ:{en:'Where should we deliver? Tap your saved address:',ur:'ڈیلیوری کہاں کرنی ہے؟ محفوظ پتہ منتخب کریں:'},
 addr1:{en:'🏠 House 12, Street 4, Timergarah',ur:'🏠 مکان 12، گلی 4، تیمرگرہ'},addrNew:{en:'📍 Send new location',ur:'📍 نیا پتہ بھیجیں'},
@@ -103,12 +103,12 @@ queue:{en:'📋 Peak hours — <b>3 orders ahead of you</b>. Your food goes on t
 riderN:{en:'Kamran · your rider',ur:'کامران · آپ کا رائڈر'},riderD:{en:'12 min away · 🛵 Honda CD-70',ur:'12 منٹ دور · 🛵 ہونڈا CD-70'},
 sRec:{en:'Received',ur:'موصول'},sRecD:{en:'Kitchen has your order',ur:'کچن کو آرڈر مل گیا'},sPrep:{en:'Preparing',ur:'تیار ہو رہا ہے'},
 sPrepD:{en:'On the flame — 15 min left',ur:'چولہے پر — 15 منٹ باقی'},sWay:{en:'On the way',ur:'راستے میں'},sWayD:{en:'Rider picked up your food',ur:'رائڈر نے کھانا اٹھا لیا'},
-usual:{en:'Your usual: <b>1x Chicken Karahi (Large)</b> + <b>4x Roghni Naan</b> — Rs 1,150. Shall I place it again?',ur:'آپ کا معمول: <b>1x چکن کڑاہی (لارج)</b> + <b>4x روغنی نان</b> — 1150 روپے۔ دوبارہ لگا دوں؟'},
+usual:{en:'Your usual: <b>1x Chicken Karahi (Large)</b> + <b>4x Roghni Naan</b> — $25. Shall I place it again?',ur:'آپ کا معمول: <b>1x چکن کڑاہی (لارج)</b> + <b>4x روغنی نان</b> — $25۔ دوبارہ لگا دوں؟'},
 yesReorder:{en:'Yes, reorder',ur:'جی، دوبارہ لگائیں'},
 noTrack:{en:'No active order yet — order something delicious first! 👆',ur:'ابھی کوئی آرڈر نہیں — پہلے کچھ مزیدار منگوائیں! 👆'},
 total:{en:'Total',ur:'کل رقم'}
 };
-const MENU=[{n:{en:'Chicken Karahi',ur:'چکن کڑاہی'},p:850},{n:{en:'Chicken Biryani',ur:'چکن بریانی'},p:320},{n:{en:'Seekh Kabab (4 pc)',ur:'سیخ کباب (4 عدد)'},p:450},{n:{en:'Roghni Naan',ur:'روغنی نان'},p:60}];
+const MENU=[{n:{en:'Chicken Karahi',ur:'چکن کڑاہی'},p:14},{n:{en:'Chicken Biryani',ur:'چکن بریانی'},p:9},{n:{en:'Seekh Kabab (4 pc)',ur:'سیخ کباب (4 عدد)'},p:11},{n:{en:'Roghni Naan',ur:'روغنی نان'},p:2}];
 let cart=[], custItem=null, cust={size:0,spice:1,addons:[]}, orderPlaced=false;
 function t(k){return T[k]?T[k][LANG]:k}
 function setLang(l){LANG=l;document.documentElement.lang=l;document.documentElement.dir=l==='ur'?'rtl':'ltr';
@@ -121,21 +121,21 @@ function setChips(list){document.getElementById('chips').innerHTML=list.map(c=>`
 function chip(label,fn){return{label,fn}}
 function reset(){document.getElementById('chat').innerHTML='';document.getElementById('cartbar').classList.remove('show');cart=[];orderPlaced=false;
 typing(()=>{addMsg(t('greet'),'bot');setChips([chip(t('cMenu'),'showMenu()'),chip(t('cUsual'),'reorder()'),chip(t('cTrack'),'track()')])},700)}
-function showMenu(){addMsg(t('cMenu').replace(/^[🍽️ ]+/,'').trim()||'Menu','user');typing(()=>{let h=t('menuH');MENU.forEach((m,i)=>{h+=`<div class="menuitem"><div class="mi"><b>${m.n[LANG]}</b><span>Rs ${m.p}</span></div><button class="addb" onclick="customize(${i})">+ ${LANG==='en'?'Add':'شامل'}</button></div>`});addMsg(h,'bot');setChips([chip(t('cTrack'),'track()')])},800)}
+function showMenu(){addMsg(t('cMenu').replace(/^[🍽️ ]+/,'').trim()||'Menu','user');typing(()=>{let h=t('menuH');MENU.forEach((m,i)=>{h+=`<div class="menuitem"><div class="mi"><b>${m.n[LANG]}</b><span>$${m.p}</span></div><button class="addb" onclick="customize(${i})">+ ${LANG==='en'?'Add':'شامل'}</button></div>`});addMsg(h,'bot');setChips([chip(t('cTrack'),'track()')])},800)}
 function customize(i){custItem=i;cust={size:0,spice:1,addons:[]};document.getElementById('custTitle').textContent=t('custT')+' — '+MENU[i].n[LANG];renderCustOpts();document.getElementById('custAdd').textContent=t('addToOrder');document.getElementById('custModal').classList.add('open')}
 function renderCustOpts(){const o=document.getElementById('custOpts');
 o.innerHTML=`<div class="opt"><div class="ol">${t('size')}</div><div class="orow">${[t('reg'),t('large')].map((s,k)=>`<button class="opick ${cust.size===k?'on':''}" onclick="cust.size=${k};renderCustOpts()">${s}</button>`).join('')}</div></div>
 <div class="opt"><div class="ol">${t('spice')}</div><div class="orow">${[t('mild'),t('med'),t('extra')].map((s,k)=>`<button class="opick ${cust.spice===k?'on':''}" onclick="cust.spice=${k};renderCustOpts()">${s}</button>`).join('')}</div></div>
-<div class="opt"><div class="ol">${t('addons')}</div><div class="orow">${[{l:t('cheese'),p:120},{l:t('raita'),p:50}].map((a,k)=>`<button class="opick ${cust.addons.includes(k)?'on':''}" onclick="togAddon(${k})">${a.l}</button>`).join('')}</div></div>`}
+<div class="opt"><div class="ol">${t('addons')}</div><div class="orow">${[{l:t('cheese'),p:2},{l:t('raita'),p:1}].map((a,k)=>`<button class="opick ${cust.addons.includes(k)?'on':''}" onclick="togAddon(${k})">${a.l}</button>`).join('')}</div></div>`}
 function togAddon(k){cust.addons.includes(k)?cust.addons=cust.addons.filter(x=>x!==k):cust.addons.push(k);renderCustOpts()}
-function confirmCust(){const m=MENU[custItem];let price=m.p+(cust.size===1?150:0)+cust.addons.reduce((s,k)=>s+(k===0?120:50),0);
+function confirmCust(){const m=MENU[custItem];let price=m.p+(cust.size===1?3:0)+cust.addons.reduce((s,k)=>s+(k===0?2:1),0);
 cart.push({n:m.n[LANG]+(cust.size===1?' ('+(LANG==='en'?'Large':'لارج')+')':''),p:price});document.getElementById('custModal').classList.remove('open');
-addMsg(`${m.n[LANG]} ${t('added')} — Rs ${price}`,'user');updCart()}
+addMsg(`${m.n[LANG]} ${t('added')} — $${price}`,'user');updCart()}
 function updCart(){const n=cart.length,tot=cart.reduce((s,i)=>s+i.p,0);const bar=document.getElementById('cartbar');
-if(n){bar.classList.add('show');document.getElementById('cartTxt').innerHTML=`🛒 ${n} ${t('items')} · <b>Rs ${tot}</b>`;document.getElementById('coBtn').textContent=t('checkout')}else bar.classList.remove('show')}
+if(n){bar.classList.add('show');document.getElementById('cartTxt').innerHTML=`🛒 ${n} ${t('items')} · <b>$${tot}</b>`;document.getElementById('coBtn').textContent=t('checkout')}else bar.classList.remove('show')}
 function checkout(){addMsg(t('checkout'),'user');typing(()=>{addMsg(t('addrQ')+`<br><button class="addrchip" onclick="addrPick()">${t('addr1')}</button><button class="addrchip" onclick="addrPick()">${t('addrNew')}</button>`,'bot');setChips([])},700)}
 function addrPick(){addMsg(t('addr1'),'user');const tot=cart.reduce((s,i)=>s+i.p,0);
-typing(()=>{let h=t('confirmQ')+'<br><br>'+cart.map(i=>`• ${i.n} — Rs ${i.p}`).join('<br>')+`<br><br><b>${t('total')}: Rs ${tot}</b>`;addMsg(h,'bot');setChips([chip(t('confirm'),'placeOrder()')])},800)}
+typing(()=>{let h=t('confirmQ')+'<br><br>'+cart.map(i=>`• ${i.n} — $${i.p}`).join('<br>')+`<br><br><b>${t('total')}: $${tot}</b>`;addMsg(h,'bot');setChips([chip(t('confirm'),'placeOrder()')])},800)}
 function placeOrder(){addMsg(t('confirm'),'user');orderPlaced=true;
 typing(()=>{addMsg(`<b>${t('confirmed')}</b><br>${t('ordNo')}<div class="queue">${t('queue')}</div>`,'bot');setChips([chip(t('cTrack'),'track()'),chip(t('cMenu'),'showMenu()')]);document.getElementById('cartbar').classList.remove('show')},1000)}
 function track(){if(!orderPlaced){addMsg(t('cTrack'),'user');typing(()=>addMsg(t('noTrack'),'bot'),700);return}
@@ -145,7 +145,7 @@ addMsg(t('cTrack'),'user');typing(()=>{addMsg(`<div class="tl">
 <div class="step"><div class="dot wait">…</div><div class="sl"><b>${t('sWay')}</b><span>${t('sWayD')}</span></div></div></div>
 <div class="rider"><div class="rav">K</div><div><b>${t('riderN')}</b><span>${t('riderD')}</span></div></div>`,'bot')},900)}
 function reorder(){addMsg(t('cUsual'),'user');typing(()=>{addMsg(t('usual'),'bot');setChips([chip(t('yesReorder'),'doReorder()'),chip(t('cMenu'),'showMenu()')])},800)}
-function doReorder(){cart=[{n:LANG==='en'?'Chicken Karahi (Large)':'چکن کڑاہی (لارج)',p:990},{n:LANG==='en'?'4x Roghni Naan':'4x روغنی نان',p:240}];orderPlaced=false;addMsg(t('yesReorder'),'user');updCart();typing(()=>{addMsg(t('addrQ')+`<br><button class="addrchip" onclick="addrPick()">${t('addr1')}</button>`,'bot')},700)}
+function doReorder(){cart=[{n:LANG==='en'?'Chicken Karahi (Large)':'چکن کڑاہی (لارج)',p:17},{n:LANG==='en'?'4x Roghni Naan':'4x روغنی نان',p:8}];orderPlaced=false;addMsg(t('yesReorder'),'user');updCart();typing(()=>{addMsg(t('addrQ')+`<br><button class="addrchip" onclick="addrPick()">${t('addr1')}</button>`,'bot')},700)}
 reset();
 </script>
 
@@ -157,7 +157,7 @@ reset();
 <p class="sts-note">The demo runs on sample data, so you can click through it freely.</p>
 <h3>What we build for your business</h3>
 <p>We set it up with your real menu, prices, delivery areas and kitchen screen or printer, so orders arrive confirmed and complete without anyone picking up the phone. You get a fixed-price proposal after a free 30-minute call, and you own the code.</p>
-<p><a href="/blog/whatsapp-ai-restaurant-ordering">Read the problem it solves</a> · <a href="/demos">See all 24 demos</a> · <a href="https://wa.me/447462086661">WhatsApp UK</a> · <a href="https://wa.me/923005863032">WhatsApp Pakistan</a></p>
+<p><a href="/blog/whatsapp-ai-restaurant-ordering">Read the problem it solves</a> · <a href="/demos">See all demos</a> · <a href="https://wa.me/447462086661">WhatsApp UK</a> · <a href="https://wa.me/923005863032">WhatsApp Pakistan</a></p>
 <p class="sts-meta">Built by <a href="/">Soft Tech Solution</a> · Last updated: <time datetime="2026-10-22">22 October 2026</time></p>
 </section>
 </body>

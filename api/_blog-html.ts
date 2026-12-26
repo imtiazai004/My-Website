@@ -9,6 +9,7 @@
 // key, not a secret. The posts collection is publicly readable by design.
 
 import { REMOVED_POSTS } from './_removed.js';
+import { editPost } from './_post-edits.js';
 
 // Related-link data: the client template (src/components/BlogPostPage.tsx)
 // renders the same "Keep reading" block for humans — keep the two in sync.
@@ -29,11 +30,6 @@ const KEY = 'AIzaSyAOIkyhFjsa99A93xf_2_EW4y1X3iVxsIE'; // placeholder, replaced 
 const BASE = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/${DATABASE_ID}/documents`;
 const SITE = 'https://aisofttechsolution.com';
 const BRAND = 'Soft Tech Solution';
-
-/** The Soft Clipper repository is no longer public. Same replacements as in src/services/dataService.ts. */
-const currentLinks = (text: string) => text
-  .replaceAll('https://cdn.jsdelivr.net/gh/imtiazai004/Soft-Clipper@main/website/soft-clipper.svg', 'https://aisofttechsolution.com/work/clipper.webp')
-  .replaceAll('https://github.com/imtiazai004/Soft-Clipper/releases/latest/download/Soft-Clipper.zip', 'https://softclipper.pro/');
 
 export interface BlogPost {
   slug: string;
@@ -67,18 +63,18 @@ function parsePost(name: string, fields: any): BlogPost {
   // Posts created by the daily publisher use the slug as the document ID;
   // posts created in the admin panel have an auto ID plus a `slug` field.
   const slug = str(fields.slug) || name.split('/').pop() || '';
-  return {
+  return editPost({
     slug,
     title: str(fields.title),
     excerpt: str(fields.excerpt),
-    content: currentLinks(str(fields.content)),
-    coverImage: currentLinks(str(fields.coverImage)),
+    content: str(fields.content),
+    coverImage: str(fields.coverImage),
     author: str(fields.author),
     tags: tagList(fields.tags),
     published: bool(fields.published),
     createdAt: fields.createdAt?.timestampValue ?? null,
     updatedAt: fields.updatedAt?.timestampValue ?? null,
-  };
+  });
 }
 
 async function runQuery(structuredQuery: object): Promise<any[]> {

@@ -116,7 +116,7 @@ We price per project, not per hour. After your free discovery call, we send a fi
 React and TypeScript for web apps, Node.js and Python (FastAPI, Flask) on the server, PostgreSQL, Supabase or Firebase for data, Flutter for mobile apps, and Gemini, Claude and OpenAI models for AI features. We pick what fits your project and budget.
 
 **Can you integrate AI into my existing business?**
-Yes — this is our core work. We build WhatsApp and website assistants that answer from your own business information, document readers that turn photos and PDFs into text, and automations that confirm orders or send reminders inside the tools you already use.
+Yes. We build WhatsApp and website assistants that answer from your own business information, document readers that turn photos and PDFs into text, and automations that confirm orders or send reminders inside the tools you already use.
 
 **Which countries do you work with?**
 Any country. The company is registered in England and Wales as Atlantic LTD STORE LIMITED, and we work with clients anywhere in the world over WhatsApp (+44 7462 086661 and +92 300 5863032), email and video calls.
@@ -289,12 +289,12 @@ Founder & CEO, Soft Tech Solution
 Talk to Imtiaz (https://wa.me/447462086661)More about Imtiaz (/about)
 ## For salons, clinics and shops
 All articles (/blog)
-### Your AI Agent Just Got Its Own Phone Number — Here's the Booking System a Small Business Should Build Behind It
-AgentPhone raised $4.5M to give AI agents their own phone numbers — more than a million calls and texts a day, live in the US, Canada and the UK. The number is the news. The approval gate and the system behind it are what a small business actually needs. 4 min read (/blog/ai-agents-get-their-own-phone-number)
-### Your Customers Won't Open Your App — They'll Just Text You. Now the AI Agent Lives in the Message
-Your customers will not download your app — they will just text you. The AI agents in TechCrunch's 21 November 2026 roundup live inside SMS, WhatsApp, iMessage and Telegram, answering stock questions, booking appointments and chasing no-shows without a download or a dashboard. 4 min read (/blog/ai-agents-live-in-text-messages)
 ### An Empty Chair Earns Zero
 Double bookings, no-shows, forgotten clients — the paper register is quietly costing salons real money every week. Short read (/blog/salon-empty-chair)
+### Do Your Patients Wait for You — or Do You Waste Their Time?
+Paper tokens, a packed waiting room, staff shouting names — patients sit for hours with no idea when their turn will come. Short read (/blog/clinic-patient-token-queues)
+### Missed the Call at Rush Hour? The Order Went to Your Competitor
+One phone line, a busy counter, peak hours — restaurants lose orders every single day. A WhatsApp AI bot takes orders 24/7. Short read (/blog/whatsapp-ai-restaurant-ordering)
 ## Questions people ask first
 All questions (/faq)
 ### Can I see your work before hiring you?
@@ -304,7 +304,7 @@ Project timelines vary by scope. A landing page takes 1–2 weeks, a full web ap
 ### How does your pricing work?
 We price per project, not per hour. After your free discovery call, we send a fixed-price proposal scoped to your requirements. No surprise invoices. For ongoing work, we offer monthly retainer arrangements.
 ### Can you integrate AI into my existing business?
-Yes — this is our core work. We build WhatsApp and website assistants that answer from your own business information, document readers that turn photos and PDFs into text, and automations that confirm orders or send reminders inside the tools you already use.
+Yes. We build WhatsApp and website assistants that answer from your own business information, document readers that turn photos and PDFs into text, and automations that confirm orders or send reminders inside the tools you already use.
 ### Do you offer ongoing support after launch?
 Yes. Every project comes with 30 days of free post-launch support. After that we offer Basic (bug fixes only), Standard (monthly updates + monitoring) and Premium (dedicated developer on-call) plans.
 ### How do we get started?
@@ -1426,7 +1426,8 @@ Privacy questions can be sent to info@aisofttechsolution.com (mailto:info@aisoft
 
 Terms & Conditions | Soft Tech Solution
 # Terms & Conditions
-These Terms explain who operates Soft Tech Solution and the basis on which we provide our website and services, including cancellations, refunds, and how licence terms for project deliverables are set out in the relevant proposal.
+These Terms explain who operates Soft Tech Solution and the basis on which we provide our website and services, including cancellations, refunds, and who owns the finished work.
+Last updated: December 27, 2026
 ## 1. Who we are
 Soft Tech Solution is a trading and customer-facing brand operated by Atlantic LTD STORE LIMITED, a company registered in England and Wales. In these Terms, “Soft Tech Solution”, “we”, “us”, and “our” refer to Atlantic LTD STORE LIMITED.
 ## 2. Scope of these Terms
@@ -1442,7 +1443,7 @@ This policy applies to purchases made from Soft Tech Solution, which is operated
 ## 6. Customer responsibilities
 You are responsible for providing accurate information, timely feedback, necessary access, and any materials required for the agreed work. You must have permission to provide us with any content, data, credentials, or intellectual property used for your project.
 ## 7. Intellectual property
-Ownership and licence terms for project deliverables are defined in the applicable proposal or written agreement. Third-party software, open-source components, fonts, media, and platform services remain subject to their own licence terms.
+You own 100% of the code, designs and assets we produce for you. The assignment is written into your project contract. Third-party software, open-source components, fonts, media, and platform services remain subject to their own licence terms.
 ## 8. Contact
 Questions about these Terms or a purchase can be sent to info@aisofttechsolution.com (mailto:info@aisofttechsolution.com).
 # Websites that run your business.
@@ -1482,25 +1483,26 @@ WhatsApp: +92 300 5863032 (https://wa.me/923005863032)
 Software Agency vs Freelancer: Which to Hire | Soft Tech Solution
 # Agency or freelancer: which should you hire?
 Hire a freelancer for a small, narrow task. Hire a team like Soft Tech Solution when the project needs several skills, a fixed price, an NDA and support after launch. A freelancer is usually one person billed hourly; we agree one price in writing before work starts and include 30 days of support.
-Checked September 2026 against our own published terms
+Checked December 2026 against our own published terms
 ## Side by side
 Freelancer terms vary from person to person. That column describes common patterns, not any one individual.
 Soft Tech Solution A typical freelancer
 Pricing model Fixed price, agreed in a written proposal before work starts Usually hourly or per-task — final cost often moves with scope
 Skills covered under one contract Full-stack, mobile, AI/LLM integration, cloud/DevOps and API work together Typically one person's specialty — extra skills mean extra freelancers to coordinate
-Continuity risk Not a single point of failure Illness, other clients or a change of plans can stall the whole project
+Who leads the work Imtiaz Ahmad, the founder, leads every project from the first call to the launch The freelancer, alongside their other clients
+If plans change Scope, price and timeline are agreed in writing, and you own the code Depends on what was agreed, which is often informal
 NDA & IP terms NDA signed before any confidential discussion; contracts assign 100% IP to the client Varies by individual — often needs to be negotiated separately
 Response time Under 24 hours Varies with the freelancer's other commitments
 Typical timeline Quoted upfront — landing page 1-2 weeks, full web app 4-8 weeks, enterprise system 3-6 months Estimated, but can slip if the freelancer is juggling other clients
 Post-launch support 30 days included free on every project Usually ends at delivery unless separately agreed
-Best for A multi-discipline project you want one team accountable for, start to finish A small, narrowly-scoped task where one specialist is genuinely all you need
+Best for A multi-discipline project you want one studio accountable for, start to finish A small, narrowly-scoped task where one specialist is genuinely all you need
 ## Choose a freelancer when
 The task is small and narrow. A quick script, one bug fix or a single design tweak.
 Budget is very tight. A few hours of hourly work can cost less than any fixed-scope quote.
 You already know exactly what you want. You need less of the scoping a larger project includes.
 ## Choose Soft Tech Solution when
 The project needs several skills. Web, mobile, AI and cloud work under one contract.
-The work has to keep moving. Delivery is not tied to one person's availability.
+You want to talk to the person in charge. The founder leads every project, with no account managers in between.
 Confidentiality must be formal. An NDA before any confidential talk, and 100% of the IP assigned to you.
 You want the price fixed first. One proposal and one price, agreed before work starts.
 ## Common questions
@@ -1508,9 +1510,9 @@ Still unsure? A free 30-minute call is the fastest way to find out.
 ### Is a freelancer cheaper than an agency?
 For one small, well-defined task, often yes on an hourly basis. But a project that needs full-stack development, mobile, AI integration and cloud infrastructure usually means hiring and coordinating several freelancers — and that coordination time is a real cost. Soft Tech Solution quotes one fixed price that covers the whole scope.
 ### What happens if my freelancer becomes unavailable mid-project?
-That is the core risk of a single-person engagement — illness, a higher-paying client, or simply disappearing can stall work with no easy way to recover it. A team-based engagement is built to not depend on any one person's availability.
+Work can stall, and it is hard to recover if nothing was put in writing. Whoever you hire, ask for a written contract and clear ownership of the code. Our project contract gives you both, so the work stays yours whatever happens.
 ### Is Soft Tech Solution a big agency or a small team?
-It runs as a lean, founder-led team rather than a large agency with account managers — you get direct access to the people actually building, with the contract and process structure (fixed price, NDA, IP assignment, 30 days of post-launch support) that a solo freelancer engagement typically doesn't formalise.
+It is a small, founder-led studio, not a large agency with account managers. Imtiaz Ahmad leads every project and you talk to them directly, with the contract and process structure (fixed price, NDA, IP assignment, 30 days of post-launch support) that a solo freelancer engagement typically doesn't formalise.
 ### When does hiring a freelancer make more sense?
 When the task is small, narrowly scoped, and squarely inside one person's specialty — a quick script, a single bug fix, a one-off design tweak. For that kind of work, a good freelancer is often the faster, cheaper choice.
 ## Tell us what slows you down
@@ -1618,7 +1620,7 @@ Your shop does not need Poland's scale. It needs the same after-call worker, as 
 👉 Try the interactive demo: aftercall (https://aisofttechsolution.com/demos/aftercall)
 The call books the appointment. The Routine does the rest — booked, written to the CRM, confirmed on WhatsApp, chase scheduled — and anything that is a promise to a customer waits for your approval first.
 Try the demo above: run the booking, the CRM update and the confirmation, then approve the Friday chase.
-Run a salon, clinic or shop? DM me "ROUTINE" — I'll show you the after-call shift for your business.
+Run a salon, clinic or shop? Message me "ROUTINE" on WhatsApp — I'll show you the after-call shift for your business.
 ## Keep reading
 Newer: Your Customers Won't Open Your App — They'll Just Text You. Now the AI Agent Lives in the Message (https://aisofttechsolution.com/blog/ai-agents-live-in-text-messages)
 Older: A Customer Left a 1-Star Review. Nobody Replied for 21 Days. (https://aisofttechsolution.com/blog/ai-agent-answers-your-google-reviews)
@@ -1637,7 +1639,7 @@ The point is not the robot. It is the minutes. Answered in minutes, a review rea
 👉 Try the interactive demo: reviewdesk (https://aisofttechsolution.com/demos/reviewdesk)
 One inbox for every Google review. The agent drafts a warm reply for the 5-star fans, a careful one for the unhappy ones — and the 1-star review is escalated to you before anything goes out. One click approves it.
 Try the demo above: approve a drafted reply, flag the 1-star review for a human, and check your rating breakdown. The review sat there for 21 days. It did not have to.
-Got reviews sitting unanswered? DM me "REVIEW" — I'll show you what an agent answering your Google reviews looks like for your business.
+Got reviews sitting unanswered? Message me "REVIEW" on WhatsApp — I'll show you what an agent answering your Google reviews looks like for your business.
 ## Keep reading
 Newer: Your Voice Agent Finally Remembers Your Customers — and Does the Follow-Up Work After the Call (https://aisofttechsolution.com/blog/voice-agent-after-call-work)
 Older: They Bought From You Once. Then Silence. An Agent Can Fix That. (https://aisofttechsolution.com/blog/ai-agent-reactivates-dormant-customers)
@@ -1657,7 +1659,7 @@ Meet WinBack:
 👉 Try the interactive demo: winback (https://aisofttechsolution.com/demos/winback)
 One screen for the customers you already won. The agent spots who went quiet 30, 60 or 90 days ago, drafts a personal message for each one — referencing their last visit, not a generic blast — sends it, and tracks who replies and rebooks.
 Try the demo above: send a win-back to Emily, watch the replies come in, book them back in. These aren't new leads. They're your regulars. They just need a nudge.
-Customers going quiet on you? DM me "WINBACK" — I'll show you what a win-back agent looks like for your business.
+Customers going quiet on you? Message me "WINBACK" on WhatsApp — I'll show you what a win-back agent looks like for your business.
 ## Keep reading
 Newer: A Customer Left a 1-Star Review. Nobody Replied for 21 Days. (https://aisofttechsolution.com/blog/ai-agent-answers-your-google-reviews)
 Older: Your Chatbot Asks Every Customer the Same Question Twice. It Doesn't Have To. (https://aisofttechsolution.com/blog/ai-chatbot-remembers-your-customers)
@@ -1677,7 +1679,7 @@ The fix is a chatbot with a memory. Meet MemoCare:
 👉 Try the interactive demo: memocare (https://aisofttechsolution.com/demos/memocare)
 A returning customer asks about an order, and the bot already knows the last purchase, the size, the preference and the open ticket. No re-explaining, no repeated questions. The Memory tab holds what the bot knows; the Tickets tab keeps every open issue in view.
 Try the demo above: send a memory-aware reply, open the Memory tab, and resolve Emily's open exchange ticket.
-Run a shop? DM me "MEMORY" — I'll show you what a chatbot that remembers looks like for your business.
+Run a shop? Message me "MEMORY" on WhatsApp — I'll show you what a chatbot that remembers looks like for your business.
 ## Keep reading
 Newer: They Bought From You Once. Then Silence. An Agent Can Fix That. (https://aisofttechsolution.com/blog/ai-agent-reactivates-dormant-customers)
 Older: Your Google Listing Now Answers Customers While You Sleep. (https://aisofttechsolution.com/blog/google-profile-answers-customers-for-you)
@@ -1696,7 +1698,7 @@ It is invite-only — you cannot switch it on today. And there is fine print: th
 The listing that used to sit there waiting is becoming the front desk:
 👉 Try the interactive demo: profilebot (https://aisofttechsolution.com/demos/profilebot)
 Try the demo above: a customer asks if you're open Saturday — the agent answers from your hours, offers a booking slot, and hands the tricky question to you. Check the bookings it arranged. Your hours and services are the agent's brain — keep them right, and it answers like your best receptionist.
-Run a local business? DM me "PROFILE" — I'll show you what an AI front desk looks like for your listing.
+Run a local business? Message me "PROFILE" on WhatsApp — I'll show you what an AI front desk looks like for your listing.
 ## Keep reading
 Newer: Your Chatbot Asks Every Customer the Same Question Twice. It Doesn't Have To. (https://aisofttechsolution.com/blog/ai-chatbot-remembers-your-customers)
 Older: 62% of Your Calls Go Unanswered. Each One Was a Paying Customer. (https://aisofttechsolution.com/blog/ai-voice-receptionist-missed-calls)
@@ -1714,7 +1716,7 @@ Voice AI is now the fastest-growing buying category in small business. Twilio's 
 The fix is an AI receptionist: it answers in seconds, qualifies the caller, books straight into the calendar, and hands the urgent jobs to a human — with a transcript and a summary for every call.
 👉 Try the interactive demo: voicefront (https://aisofttechsolution.com/demos/voicefront)
 Try the demo above: answer the ringing call, book the emergency visit, hand the urgent job to a human, then check the bookings and transcripts your receptionist made after hours.
-Miss calls after hours? DM me "CALLS" — I'll show you what an AI receptionist looks like for your business.
+Miss calls after hours? Message me "CALLS" on WhatsApp — I'll show you what an AI receptionist looks like for your business.
 ## Keep reading
 Newer: Your Google Listing Now Answers Customers While You Sleep. (https://aisofttechsolution.com/blog/google-profile-answers-customers-for-you)
 Older: Your Meeting Rooms Are Booked. Your Calendar Doesn't Know. (https://aisofttechsolution.com/blog/coworking-space-booking-chaos)
@@ -1734,7 +1736,7 @@ The fix is one system for rooms, seats, and billing:
 👉 Try the interactive demo: leasemind (https://aisofttechsolution.com/demos/leasemind)
 A meeting-room calendar that warns and blocks the moment you try to book a taken slot. A seat-booking grid for the hot-desk floor. Invoices for shared spaces with one-tap payment reminders — all in one place.
 Try the demo above: attempt a double-booking and watch it get blocked, grab seats on the floor grid, chase an unpaid invoice. Chaos out, system in.
-Run a co-working or shared office? DM me "LEASE" — I'll show you what this looks like for your space.
+Run a co-working or shared office? Message me "LEASE" on WhatsApp — I'll show you what this looks like for your space.
 ## Keep reading
 Try the interactive demo: LeaseMind — Room and seat booking plus invoicing for co-working spaces. (https://aisofttechsolution.com/demos/leasemind)
 Newer: 62% of Your Calls Go Unanswered. Each One Was a Paying Customer. (https://aisofttechsolution.com/blog/ai-voice-receptionist-missed-calls)
@@ -1754,7 +1756,7 @@ The fix is a workshop system with a memory:
 👉 Try the interactive demo: carcare (https://aisofttechsolution.com/demos/carcare)
 Every vehicle's service date tracked, overdue ones flagged, automatic nudges before the interval slips — and digital job cards that move from check-in to in-progress to ready, with a WhatsApp update to the customer at every stage. Full service history, one click.
 Try the demo above: nudge a customer, advance a job card, send the pickup update. Your bays stay full because your system never forgets.
-Run a workshop? DM me "SERVICE" — I'll show you what this looks like with your own vehicles.
+Run a workshop? Message me "SERVICE" on WhatsApp — I'll show you what this looks like with your own vehicles.
 ## Keep reading
 Try the interactive demo: CarCare — Digital job cards and service-due reminders for auto workshops. (https://aisofttechsolution.com/demos/carcare)
 Newer: Your Meeting Rooms Are Booked. Your Calendar Doesn't Know. (https://aisofttechsolution.com/blog/coworking-space-booking-chaos)
@@ -1774,7 +1776,7 @@ The fix is a pipeline that keeps every candidate moving:
 👉 Try the interactive demo: hirepipe (https://aisofttechsolution.com/demos/hirepipe)
 A kanban from Sourced to Offer. Candidates advance with one click, stalled ones get flagged before they cool off, interviews book without the email tennis match, and follow-ups go out on time — every time.
 Try the demo above: advance a candidate, book their interview, nudge a stalled one back. Hiring is a speed game, and speed is a system.
-Hiring right now? DM me "HIRE" — I'll show you what this looks like for your open roles.
+Hiring right now? Message me "HIRE" on WhatsApp — I'll show you what this looks like for your open roles.
 ## Keep reading
 Try the interactive demo: HirePipe — A hiring pipeline with interview scheduling and candidate follow-ups. (https://aisofttechsolution.com/demos/hirepipe)
 Newer: Your Customers Forget Their Car Service. Your Workshop Remembers. (https://aisofttechsolution.com/blog/auto-workshop-service-reminders)
@@ -1794,7 +1796,7 @@ The fix is a refill system that remembers for everyone:
 👉 Try the interactive demo: scriptrefill (https://aisofttechsolution.com/demos/scriptrefill)
 Every patient with a refill due date, overdue cases flagged red, adherence streaks that reward the on-time patients, and one-tap SMS/WhatsApp reminders that go out before the bottle is empty — not after the patient is gone.
 Try the demo above: send a reminder, mark a refill recovered, watch the recovery rate climb. Then imagine your whole patient list covered.
-Run a pharmacy? DM me "REFILL" — I'll show you what this looks like with your own patients.
+Run a pharmacy? Message me "REFILL" on WhatsApp — I'll show you what this looks like with your own patients.
 ## Keep reading
 Try the interactive demo: ScriptRefill — Refill reminders for pharmacies that bring chronic patients back before their medicine runs out. (https://aisofttechsolution.com/demos/scriptrefill)
 Newer: Great Candidates Don't Wait. Neither Should Your Hiring. (https://aisofttechsolution.com/blog/candidate-ghosting-recruiters)
@@ -1815,7 +1817,7 @@ One calendar holds everything:
 A month view where booked dates are locked — red, unclickable, impossible to double-book. Tap a booked date and the whole event opens up: the vendor checklist (catering, decor, sound, photography) with checkboxes, so nothing falls through a chat crack. The payment milestones with due dates and amounts — advance, mid, balance — each marked as it lands, with a progress bar showing exactly what's collected.
 Tap a free date and you book it live: name, guests, done. The date locks the instant it's taken.
 Try the demo above: open a booked date, confirm a vendor, mark a milestone paid, then book a free date yourself.
-Run a wedding hall or event venue? DM me "HALLBOOK" — I'll show you what this looks like with your calendar on it.
+Run a wedding hall or event venue? Message me "HALLBOOK" on WhatsApp — I'll show you what this looks like with your calendar on it.
 ## Keep reading
 Try the interactive demo: HallBook — Wedding-hall booking that locks dates, tracks vendors and chases payment milestones. (https://aisofttechsolution.com/demos/hallbook)
 Newer: Your Best Customers Forget. Your Pharmacy Shouldn't. (https://aisofttechsolution.com/blog/pharmacy-refill-reminders)
@@ -1836,7 +1838,7 @@ One board fixes the whole day:
 A daily timeline with every job — time, customer, address, assigned technician. One tap sends the customer an ETA on WhatsApp, so "where is the plumber?" calls stop happening. Technicians get assigned from a dropdown as the day shifts. Start a job, mark it done, and the board updates itself.
 And the quotes stop drowning in WhatsApp. Every quote sits in one list with its amount — accept or decline, and accepted quotes are right there ready to schedule.
 Try the demo above: notify a customer, reassign a technician, accept a quote.
-Run a plumbing, electrical or home-service business? DM me "JOBTRACK" — I'll show you what this looks like with your jobs on it.
+Run a plumbing, electrical or home-service business? Message me "JOBTRACK" on WhatsApp — I'll show you what this looks like with your jobs on it.
 ## Keep reading
 Try the interactive demo: JobTrack — One board for every job, technician and quote, with WhatsApp updates to customers. (https://aisofttechsolution.com/demos/jobtrack)
 Newer: One Double-Booked Hall Costs More Than Software Ever Will. (https://aisofttechsolution.com/blog/wedding-hall-double-booking)
@@ -1857,7 +1859,7 @@ That's what a membership dashboard changes:
 One screen, every member. Attendance trends as simple bars — green when they're training, red when they're going quiet. Churn-risk flags on the members whose numbers are sliding. One tap sends a win-back offer on WhatsApp: 20% off next month plus a free personal training session.
 And the silent killer — expired memberships. The app watches every expiry date and nudges you before a renewal lapses, so a payment that should have been automatic never becomes a cancellation.
 Try the demo above: filter by risk level, send a win-back offer, check the expiring tab.
-Run a gym or fitness studio? DM me "CLASSFLOW" — I'll show you what this looks like with your members in it.
+Run a gym or fitness studio? Message me "CLASSFLOW" on WhatsApp — I'll show you what this looks like with your members in it.
 ## Keep reading
 Try the interactive demo: ClassFlow — Flags members whose attendance is dropping so the gym can win them back early. (https://aisofttechsolution.com/demos/classflow)
 Newer: The Plumber Who Shows Up Late Loses Twice. (https://aisofttechsolution.com/blog/home-service-job-scheduling-chaos)
@@ -1952,7 +1954,7 @@ The fix is a fee collection dashboard that chases politely and automatically:
 👉 Try the interactive demo: feechaser (https://aisofttechsolution.com/demos/feechaser)
 Every student, every fee status, in one view. Overdue fees glow red with the days late. One tap sends a WhatsApp reminder to the parents — no teacher has to make the awkward call. When the money comes in, one tap records the payment, updates the balance, and issues a receipt. And the defaulter report always knows the total outstanding and the longest overdue — no end-of-month surprises.
 Teachers should teach. The system should chase.
-Run a school or tuition center? DM me "FEES" — I'll show you what this looks like for your students.
+Run a school or tuition center? Message me "FEES" on WhatsApp — I'll show you what this looks like for your students.
 ## Keep reading
 Try the interactive demo: FeeChaser — A fee-collection dashboard for schools with automatic reminders to parents and a live defaulters list. (https://aisofttechsolution.com/demos/feechaser)
 Newer: How to Confirm COD Orders on WhatsApp in Pakistan (Step by Step) (https://aisofttechsolution.com/blog/confirm-cod-orders-whatsapp-pakistan)
@@ -1972,7 +1974,7 @@ The fix is a viewing scheduler that never lets a buyer slip:
 👉 Try the interactive demo: viewbook (https://aisofttechsolution.com/demos/viewbook)
 Every viewing — buyer, property, time — in one list. One tap confirms, one tap reschedules, one tap flags a no-show. Hot buyers get a 🔥 badge with an engagement score, so you know exactly who deserves the callback today. Turn on auto follow-up for the hot ones and the system chases them between viewings. And the no-shows? They land in a follow-up queue with a one-tap re-engagement message instead of rotting in your call history.
 The viewing you confirm today is the commission you collect next month.
-Estate agent? DM me "VIEW" — I'll show you what this looks like with your listings.
+Estate agent? Message me "VIEW" on WhatsApp — I'll show you what this looks like with your listings.
 ## Keep reading
 Try the interactive demo: ViewBook — Property-viewing booking with confirmations, reminders and follow-ups after every visit. (https://aisofttechsolution.com/demos/viewbook)
 Newer: Stop Chasing Fees by Hand — Let the System Do It (https://aisofttechsolution.com/blog/school-fee-defaulters-reminders)
@@ -1991,7 +1993,7 @@ The fix is a collection dashboard that does the chasing:
 👉 Try the interactive demo: rentguard (https://aisofttechsolution.com/demos/rentguard)
 Every tenant, every due date, every payment status on one screen. Overdue tenants get flagged in red with the days late staring back at you. One tap sends a WhatsApp reminder — and the reminders log proves it was sent. Defaulters get their own list with the total owed, so you never "forget" the big one. And the month's numbers — collected vs pending vs overdue — update themselves the moment a payment is recorded.
 RentGuard turns collection from an awkward monthly ritual into a system that runs while you sleep.
-Manage rentals? DM me "RENT" — I'll show you what this looks like with your properties.
+Manage rentals? Message me "RENT" on WhatsApp — I'll show you what this looks like with your properties.
 ## Keep reading
 Try the interactive demo: RentGuard — A rent-collection dashboard with automatic follow-ups for landlords and property managers. (https://aisofttechsolution.com/demos/rentguard)
 Newer: Every No-Show Viewing Is a Buyer You Lost to Someone Else (https://aisofttechsolution.com/blog/real-estate-viewing-no-shows)
@@ -2010,7 +2012,7 @@ The fix is a guard that watches the dates for you:
 👉 Try the interactive demo: expiryguard (https://aisofttechsolution.com/demos/expiryguard)
 Every item's expiry tracked by batch. Red flags for under 30 days, amber for under 90, green for safe — the risk is visible at a glance. Near-expiry items go on discount to clear before they die. Dead stock gets removed before a customer ever sees it. The dashboard even shows how much value you rescued.
 The customer should never be your quality inspector. Let the system inspect first.
-Stock with expiry dates? DM me "STOCK" — I will show you the guard in action.
+Stock with expiry dates? Message me "STOCK" on WhatsApp — I will show you the guard in action.
 ## Keep reading
 Try the interactive demo: ExpiryGuard — Tracks batch expiry dates and warns before stock goes bad, so nothing expired is sold. (https://aisofttechsolution.com/demos/expiryguard)
 Newer: Late Rent Is Not a Tenant Problem — It's a System Problem (https://aisofttechsolution.com/blog/late-rent-reminders-property-managers)
@@ -2029,7 +2031,7 @@ The fix is one dashboard for all of them:
 👉 Try the interactive demo: shopconsole (https://aisofttechsolution.com/demos/shopconsole)
 Every order from every shop in one list. Stock levels across all shops on one screen — slow sellers and stock-outs flagged before they cost you. Low on something? One tap creates the purchase order and restocking starts.
 Sellers who consolidate do not just save time. They finally answer the question the five logins never could: which shop actually makes the money.
-Running multiple shops? DM me "SHOPS" — I will show you the consolidated view.
+Running multiple shops? Message me "SHOPS" on WhatsApp — I will show you the consolidated view.
 ## Keep reading
 Try the interactive demo: ShopConsole — One dashboard for every TikTok shop: orders, revenue and stock side by side. (https://aisofttechsolution.com/demos/shopconsole)
 Newer: Your Customer Shouldn't Be Your Quality Inspector (https://aisofttechsolution.com/blog/expired-stock-customer-complaints)
@@ -2048,7 +2050,7 @@ The fix is seeing your real number every single day:
 👉 Try the interactive demo: profitlens (https://aisofttechsolution.com/demos/profitlens)
 Log every sale and every expense — wages, rent, utilities, wastage — as it happens. The screen shows today's real profit, live. The 7-day view shows whether you are climbing or sliding. The categories show exactly where the money leaks.
 Most shopkeepers find the leak in a week: wastage they never measured, or a slow shift that costs more in wages than it earns. One number, seen daily, changes every decision after it.
-Run a shop? DM me "PROFIT" — I will show you what your week really looks like.
+Run a shop? Message me "PROFIT" on WhatsApp — I will show you what your week really looks like.
 ## Keep reading
 Try the interactive demo: ProfitLens — Shows real daily profit after costs, so the owner sees whether the shop is growing or just busy. (https://aisofttechsolution.com/demos/profitlens)
 Newer: 5 Shops, 5 Logins, Zero Idea Where the Money Is (https://aisofttechsolution.com/blog/multiple-tiktok-shops-one-dashboard)
@@ -2067,7 +2069,7 @@ The fix is proposals that build themselves:
 👉 Try the interactive demo: proposalgen (https://aisofttechsolution.com/demos/proposalgen)
 Pick your services from your own templates, set the price, and the proposal is ready in minutes — your branding, your terms. Send it through a WhatsApp link the client opens on their phone. They read, they tap accept, and you get the notification instantly.
 Fast proposals do not just win more clients. They signal how you will work: sharp, responsive, professional. The client who waits two days for a proposal starts wondering what delivery will look like.
-Freelancer or agency? DM me "PROPOSAL" — I will show you the full client flow.
+Freelancer or agency? Message me "PROPOSAL" on WhatsApp — I will show you the full client flow.
 ## Keep reading
 Try the interactive demo: ProposalGen — Branded proposals in minutes — sent, tracked when opened, and accepted online. (https://aisofttechsolution.com/demos/proposalgen)
 Newer: Is Your Shop Running — or Just Spinning? (https://aisofttechsolution.com/blog/shopkeeper-real-profit)
@@ -2087,7 +2089,7 @@ The fix is a digital token system:
 The patient checks in and gets a token on their phone — live position in the queue and the real waiting time. When the turn is near, a WhatsApp alert arrives: you are next. The doctor presses one button — call next. No shouting, no confusion, no lost tokens.
 And for the first time, the clinic sees its own numbers: average wait, busiest hours, and how many patients left without being seen. You cannot fix what you cannot see.
 Your patients' time is worth as much as yours. Stop wasting both.
-Run a clinic? DM me "TOKEN" — I will show you what this looks like in your waiting room.
+Run a clinic? Message me "TOKEN" on WhatsApp — I will show you what this looks like in your waiting room.
 ## Keep reading
 Try the interactive demo: ClinicToken — Digital patient tokens with live queue status, so patients arrive when it is nearly their turn. (https://aisofttechsolution.com/demos/clinictoken)
 Newer: While You Were Writing the Proposal, the Client Hired Someone Else (https://aisofttechsolution.com/blog/slow-proposals-lose-clients)
@@ -2106,7 +2108,7 @@ The fix is a lightweight CRM:
 👉 Try the interactive demo: leadcrm (https://aisofttechsolution.com/demos/leadcrm)
 Every prospect, last conversation, and next follow-up in one place — with the system reminding you. One-click re-engagement messages to dormant leads. A share of cold leads always comes back, and that share is pure profit. Lost deals get reason tags, so the patterns become visible.
 New leads are expensive. Old leads are free.
-Agency or service business? DM me "LEADS".
+Agency or service business? Message me "LEADS" on WhatsApp.
 ## Keep reading
 Try the interactive demo: LeadCRM — A simple CRM that keeps every lead, conversation and follow-up in one place. (https://aisofttechsolution.com/demos/leadcrm)
 Newer: Do Your Patients Wait for You — or Do You Waste Their Time? (https://aisofttechsolution.com/blog/clinic-patient-token-queues)
@@ -2143,7 +2145,7 @@ Now the courier charges both ways are yours. The stock sits in transit for days.
 The fix is confirmation before dispatch, done by machine:
 The moment an order arrives, an automatic WhatsApp goes out: reply YES to confirm. No reply in an hour triggers a reminder, then another. What isn't confirmed never ships. Duplicate and suspicious orders get flagged before they cost you anything.
 COD isn't a trust problem. It's a confirmation problem. And confirmation is a machine's job.
-Selling on Instagram, Facebook, or WhatsApp? DM me "COD" — I'll walk you through the full system.
+Selling on Instagram, Facebook, or WhatsApp? Message me "COD" on WhatsApp — I'll walk you through the full system.
 ## Keep reading
 Try the interactive demo: CODConfirm — Confirms every COD order on WhatsApp before it ships, so fake and impulse orders never leave the warehouse. (https://aisofttechsolution.com/demos/codconfirm)
 Newer: A Freelancer's Biggest Unpaid Job: Asking for His Own Money (https://aisofttechsolution.com/blog/freelancer-invoice-chasing)
@@ -2161,7 +2163,7 @@ The fix is a booking system that does the remembering for you:
 👉 Try the interactive demo: salonbook (https://aisofttechsolution.com/demos/salonbook)
 Slots lock, so double booking becomes impossible. WhatsApp reminders go out automatically — 24 hours and 2 hours before. Client history is saved, so repeat visits get personal: "you had a hair spa last time, it's due."
 The cure for an empty chair isn't new clients. It's reminding the old ones.
-Run a salon or parlour? DM me "CHAIR".
+Run a salon or parlour? Message me "CHAIR" on WhatsApp.
 ## Keep reading
 Try the interactive demo: SalonBook — Salon booking with locked slots, automatic WhatsApp reminders and client history. (https://aisofttechsolution.com/demos/salonbook)
 Newer: The Biggest Enemy of Pakistani Online Sellers: The Unconfirmed COD Order (https://aisofttechsolution.com/blog/unconfirmed-cod-orders)
@@ -2181,7 +2183,7 @@ The fix has two parts:
 👉 Try the interactive demo: supportai (https://aisofttechsolution.com/demos/supportai)
 An AI support bot wired to live order and carrier data answers instantly, 24/7 — with real tracking, not guesses. And proactive SMS at every stage (dispatched, in-transit, delivered) means the question never arises in the first place.
 Support isn't about putting out fires. It's about preventing them.
-Run an online store? DM me — I'll tell you how many of your tickets can be automated.
+Run an online store? Message me on WhatsApp — I'll tell you how many of your tickets can be automated.
 ## Keep reading
 Try the interactive demo: SupportAI — An AI support agent connected to order and courier data that gives real tracking answers instantly. (https://aisofttechsolution.com/demos/supportai)
 Newer: An Empty Chair Earns Zero (https://aisofttechsolution.com/blog/salon-empty-chair)
@@ -2202,7 +2204,7 @@ The old answer was staying glued to your phone. The new answer is an AI assistan
 One assistant, two places it meets your customers. On WhatsApp — where they already message you. And on your website — as a chat widget we install for you, so the midnight visitor browsing your site gets answers instantly instead of bouncing away.
 It answers FAQs, shares your menu, services and prices, takes bookings and orders, and confirms the details — 24/7, in English or Urdu. Ten customers at once. Zero missed messages.
 Try the demo above: switch the business type, then flip between WhatsApp and Website to see both channels.
-Want this on your WhatsApp and website? DM me "BOT" — I'll show you what it looks like for your business.
+Want this on your WhatsApp and website? Message me "BOT" on WhatsApp — I'll show you what it looks like for your business.
 ## Keep reading
 Try the interactive demo: BizBot — An AI assistant for any business that answers on WhatsApp and the website 24/7, in English or Urdu. (https://aisofttechsolution.com/demos/bizbot)
 Newer: The Most Expensive Sentence in E-commerce: 'Where Is My Order?' (https://aisofttechsolution.com/blog/wismo-most-expensive-sentence)
@@ -2218,7 +2220,7 @@ Then the weekend dispatch window gets missed — and TikTok penalizes the brand:
 The fix is auto-fulfillment:
 Orders flow into one queue with a live countdown on every dispatch deadline. One click prints labels in bulk. At-risk orders get flagged before the window closes, couriers get assigned, and exceptions get their own queue instead of exploding in your inbox.
 The platform will give you the orders. Handling them is your system's job.
-TikTok Shop seller? DM me "SPIKE" — I'll review your fulfillment workflow for free.
+TikTok Shop seller? Message me "SPIKE" on WhatsApp — I'll review your fulfillment workflow for free.
 ## Keep reading
 Try the interactive demo: TikFulfill — Automatic TikTok Shop fulfilment: orders pulled in, labels printed and dispatch tracked against the deadline. (https://aisofttechsolution.com/demos/tikfulfill)
 Free guide: TikFulfill Build Guide (https://aisofttechsolution.com/guides/tikfulfill-build-guide)
@@ -2237,7 +2239,7 @@ Now imagine a WhatsApp AI bot taking orders on your number, 24/7:
 👉 Try the interactive demo: foodbot (https://aisofttechsolution.com/demos/foodbot)
 The customer types "menu," picks items, customizes them, and checks out — the order goes straight to the kitchen with a confirmation and ETA. Ten customers at once. Zero missed calls. Zero wrong items.
 AI doesn't mean robots. It means your counter is never busy.
-Run a restaurant or dhaba? DM me "ORDER" — I'll show you how this looks on your menu.
+Run a restaurant or dhaba? Message me "ORDER" on WhatsApp — I'll show you how this looks on your menu.
 ## Keep reading
 Try the interactive demo: FoodBot — A WhatsApp ordering bot that takes the menu order, confirms it and sends it to the kitchen. (https://aisofttechsolution.com/demos/foodbot)
 Newer: Going Viral on TikTok Shop Can Be a Punishment, Not a Celebration (https://aisofttechsolution.com/blog/tiktok-shop-dispatch-penalty)
@@ -2256,21 +2258,21 @@ The fix isn't "stop giving credit." It's a digital khata:
 👉 Try the interactive demo: khatabook (https://aisofttechsolution.com/demos/khatabook)
 Every entry timestamped. Balances updating themselves. Partial payments tracked per entry, so you always know exactly how much of each bill is still outstanding. Anyone late gets an automatic WhatsApp reminder — the shopkeeper never has to remember, and never has to make the awkward call.
 Your money belongs in a system, not in a notebook.
-Run a shop? DM me "KHATA" — I'll show you what this looks like with your own customers.
+Run a shop? Message me "KHATA" on WhatsApp — I'll show you what this looks like with your own customers.
 ## Keep reading
 Try the interactive demo: KhataBook — A digital khata for shopkeepers that records credit and sends polite WhatsApp payment reminders. (https://aisofttechsolution.com/demos/khatabook)
 Newer: Missed the Call at Rush Hour? The Order Went to Your Competitor (https://aisofttechsolution.com/blog/whatsapp-ai-restaurant-ordering)
-Older: how-to-turn-long-videos-into-viral-tiktok-clips (https://aisofttechsolution.com/blog/how-to-turn-long-videos-into-viral-tiktok-clips)
+Older: How to Turn Long Videos Into Viral TikTok Clips (https://aisofttechsolution.com/blog/how-to-turn-long-videos-into-viral-tiktok-clips)
 
 
 ## Blog post: https://aisofttechsolution.com/blog/how-to-turn-long-videos-into-viral-tiktok-clips
 
-how-to-turn-long-videos-into-viral-tiktok-clips — Soft Tech Solution Blog
+How to Turn Long Videos Into Viral TikTok Clips — Soft Tech Solution Blog
 AI Tools TikTok Short-Form Video Content Creation Video Editing
-# how-to-turn-long-videos-into-viral-tiktok-clips
+# How to Turn Long Videos Into Viral TikTok Clips
 By Imtiaz Ahmad · 2026-07-15
 Every long video you record is sitting on a goldmine of short clips. A single 30-minute podcast, interview, or vlog can become 10–15 vertical clips for TikTok, Instagram Reels and YouTube Shorts. The problem? Cutting those clips by hand takes hours — finding the best moments, cropping to 9:16, adding captions, exporting each one.
-In this guide you'll learn how to turn long videos into viral short clips automatically using AI — for free.
+In this guide you'll learn how to turn long videos into viral short clips automatically using AI.
 Why short clips beat long videos for reach
 Short-form video is where the audience is. TikTok, Reels and Shorts push new content to people who don't follow you yet, so a single good clip can reach far more people than the full video ever will. Posting consistently is what grows an account — and the fastest way to post consistently is to repurpose content you've already made.
 The math is simple: one long video, many short clips, many chances to go viral.
@@ -2288,14 +2290,14 @@ Finds the viral moments — hooks, punchlines, emotional peaks — and scores th
 Reframes to 9:16 while keeping the speaker centered
 Adds captions automatically, because most people watch on mute
 Writes a caption and hashtags for each clip
-Do it free with Soft Clipper
-Soft Clipper (/soft-clipper) is a free Windows app that does exactly this. Here's the workflow:
+Do it with Soft Clipper
+Soft Clipper (/soft-clipper) is a paid Windows app that does exactly this. Here's the workflow:
 Add a video — paste a YouTube, TikTok or Facebook link, or use a file you already have.
 Let the AI detect moments — it ranks the best clips with a 0–100 virality score. You can also type what you want, like "funny moments" or "every goal".
 Reframe and caption — clips are cropped to 9:16 with face-tracking so the speaker stays in frame, and captions are burned in, in the original language (English, Urdu, Pashto, Hindi and more).
 Preview, fix and download — not happy with a cut? Fix it with a simple prompt, then download. You can also build teasers and highlight reels that stitch the best moments together.
 Everything runs on your own PC, so your videos stay private and there's no monthly fee. You just add your own free Google Gemini API key the first time.
-Download Soft Clipper for Windows (free) (https://softclipper.pro/)
+Get Soft Clipper for Windows (https://softclipper.pro/)
 5 tips to make your clips actually go viral
 Nail the first 3 seconds. The hook decides everything. Start on the most surprising or bold line — the virality score helps you pick these.
 Always use captions. Most feeds autoplay on mute, and burned-in captions keep people watching.
@@ -2303,8 +2305,8 @@ Keep it vertical (9:16). Full-screen vertical gets more reach than a letterboxed
 Keep the speaker in frame. A clip where the face drifts off-screen loses viewers instantly — face-tracking fixes this.
 Post consistently. Turn one long video into 8–10 clips and space them out over the week.
 FAQ
-Is it really free?
-Yes. The app is free; AI features use your own free Gemini API key.
+Is Soft Clipper free?
+No. It is a paid app, sold as a one-time purchase. AI features use your own free Gemini API key.
 Do I need editing skills?
 No. The AI finds the moments, reframes and captions for you. You just review and download.
 Which platforms are the clips for?
@@ -2313,6 +2315,6 @@ Does it work in other languages?
 Yes — Urdu, Pashto, Hindi, English and many more, with automatic AI transcription when a video has no captions.
 Start clipping today
 Stop letting your long videos gather dust. Turn each one into a week of short-form content, automatically.
-Download Soft Clipper — free for Windows (/soft-clipper)
+Get Soft Clipper for Windows (/soft-clipper)
 ## Keep reading
 Newer: A Shopkeeper's Biggest Thief Is His Own Credit Notebook (https://aisofttechsolution.com/blog/digital-khata-udhaar-notebook)

@@ -78,7 +78,7 @@ body:has(>.sts-about){flex-direction:column}
       <div class="kpis">
         <div class="kpi"><div class="v" id="kConf">82%</div><div class="l" data-i18n="k1">confirmation rate</div></div>
         <div class="kpi"><div class="v">34</div><div class="l" data-i18n="k2">refused parcels prevented</div></div>
-        <div class="kpi"><div class="v">Rs 48.6k</div><div class="l" data-i18n="k3">courier charges saved</div></div>
+        <div class="kpi"><div class="v">$486</div><div class="l" data-i18n="k3">courier charges saved</div></div>
       </div>
       <table><thead><tr><th data-i18n="cOrder">Order</th><th data-i18n="cCust">Customer</th><th data-i18n="cAmt">Amount</th><th data-i18n="cStatus">Status</th></tr></thead><tbody id="rows"></tbody></table>
       <button class="simbtn" onclick="newOrder()" data-i18n="simBtn">➕ Simulate new COD order</button>
@@ -106,19 +106,19 @@ stC:{en:'Confirmed',ur:'تصدیق شدہ'},stP:{en:'Pending',ur:'زیر الت�
 dup:{en:'⚠ Same phone · 3 orders in 10 min',ur:'⚠ ایک نمبر · 10 منٹ میں 3 آرڈر'},
 retry1:{en:'⏱ Retry 1 in 1h → Retry 2 in 4h → Final in 24h',ur:'⏱ دوبارہ 1 گھنٹے میں → پھر 4 گھنٹے میں → آخری 24 گھنٹے میں'}
 };
-const TPLS={en:'Assalam o Alaikum {name}! You ordered {product} for Rs {amount} (COD). Reply YES to confirm, NO to cancel.',ur:'السلام علیکم {name}! آپ نے {product} مبلغ {amount} روپے (کیش آن ڈیلیوری) منگوایا ہے۔ تصدیق کے لیے YES لکھیں، منسوخی کے لیے NO۔'};
+const TPLS={en:'Assalam o Alaikum {name}! You ordered {product} for ${amount} (COD). Reply YES to confirm, NO to cancel.',ur:'السلام علیکم {name}! آپ نے {product} مبلغ ${amount} (کیش آن ڈیلیوری) منگوایا ہے۔ تصدیق کے لیے YES لکھیں، منسوخی کے لیے NO۔'};
 let ORDERS=[
-{id:'COD-101',c:'Ayesha Khan',p:'Lawn Suit',amt:2450,st:'cf'},
-{id:'COD-102',c:'Bilal Ahmed',p:'Kurti',amt:1890,st:'pd'},
-{id:'COD-103',c:'Ayesha Khan',p:'Dupatta',amt:950,st:'pd',dup:true}];
-const NC=[['Sana Malik','Handbag',3200],['Usman Tariq','Watch',4500],['Iqra Nawaz','Shoes',2800],['Hamza Sheikh','Wallet',1500]];
+{id:'COD-101',c:'Ayesha Khan',p:'Lawn Suit',amt:25,st:'cf'},
+{id:'COD-102',c:'Bilal Ahmed',p:'Kurti',amt:19,st:'pd'},
+{id:'COD-103',c:'Ayesha Khan',p:'Dupatta',amt:10,st:'pd',dup:true}];
+const NC=[['Sana Malik','Handbag',32],['Usman Tariq','Watch',45],['Iqra Nawaz','Shoes',28],['Hamza Sheikh','Wallet',15]];
 function t(k){return T[k]?T[k][LANG]:k}
 function setLang(l){LANG=l;document.documentElement.lang=l;document.documentElement.dir=l==='ur'?'rtl':'ltr';
 document.querySelectorAll('[data-i18n]').forEach(e=>{const k=e.getAttribute('data-i18n');if(T[k])e.innerHTML=T[k][l]});
 document.getElementById('langToggle').textContent=l==='en'?'اردو':'EN';render();renderTpl()}
 function toast(m){const e=document.getElementById('toast');e.textContent=m;e.classList.add('show');clearTimeout(e._x);e._x=setTimeout(()=>e.classList.remove('show'),2400)}
 function pill(s){return s==='cf'?'<span class="pill cf">'+t('stC')+'</span>':s==='ex'?'<span class="pill ex">'+t('stE')+'</span>':'<span class="pill pd">'+t('stP')+'</span>'}
-function render(){document.getElementById('rows').innerHTML=ORDERS.map((o,i)=>`<tr class="${o.dup?'dup':''}"><td><b>${o.id}</b><br><span style="font-size:11px;color:#a16207">${o.p}</span></td><td>${o.c}${o.dup?'<br><span class="guard">'+t('dup')+'</span>':''}</td><td>Rs ${o.amt.toLocaleString()}</td><td>${pill(o.st)}</td></tr>`).join('');
+function render(){document.getElementById('rows').innerHTML=ORDERS.map((o,i)=>`<tr class="${o.dup?'dup':''}"><td><b>${o.id}</b><br><span style="font-size:11px;color:#a16207">${o.p}</span></td><td>${o.c}${o.dup?'<br><span class="guard">'+t('dup')+'</span>':''}</td><td>$${o.amt.toLocaleString()}</td><td>${pill(o.st)}</td></tr>`).join('');
 const cf=ORDERS.filter(o=>o.st==='cf').length;document.getElementById('kConf').textContent=Math.round(cf/ORDERS.length*100)+'%'}
 function addMsg(html,who){const d=document.createElement('div');d.className='msg '+who;d.innerHTML=html;const c=document.getElementById('chat');c.appendChild(d);c.scrollTop=1e6}
 function fillMsg(o){return TPLS[tplL].replace('{name}',o.c.split(' ')[0]).replace('{product}',o.p).replace('{amount}',o.amt.toLocaleString())}
@@ -143,7 +143,7 @@ render();renderTpl();askConfirm(ORDERS[1]);
 <p class="sts-note">The demo runs on sample data, so you can click through it freely.</p>
 <h3>What we build for your business</h3>
 <p>We connect it to your store or order sheet and your WhatsApp Business number, and only confirmed orders move to packing and courier booking. You get a fixed-price proposal after a free 30-minute call, and you own the code.</p>
-<p><a href="/blog/unconfirmed-cod-orders">Read the problem it solves</a> · <a href="/demos">See all 24 demos</a> · <a href="https://wa.me/447462086661">WhatsApp UK</a> · <a href="https://wa.me/923005863032">WhatsApp Pakistan</a></p>
+<p><a href="/blog/unconfirmed-cod-orders">Read the problem it solves</a> · <a href="/demos">See all demos</a> · <a href="https://wa.me/447462086661">WhatsApp UK</a> · <a href="https://wa.me/923005863032">WhatsApp Pakistan</a></p>
 <p class="sts-meta">Built by <a href="/">Soft Tech Solution</a> · Last updated: <time datetime="2026-10-22">22 October 2026</time></p>
 </section>
 </body>

@@ -100,13 +100,13 @@ body:has(>.sts-about){flex-direction:column}
   <div class="top"><h1>💹 Profit<span>Lens</span></h1><span class="tag">LIVE DEMO</span></div>
   <div class="hero">
     <div class="lbl">Today's real profit</div>
-    <div class="amt" id="todayProfit">Rs 0</div>
+    <div class="amt" id="todayProfit">$0</div>
     <div class="sub" id="heroSub">sales minus every cost</div>
     <span class="chip" id="marginChip">0% kept</span>
   </div>
   <div class="bars">
-    <div class="brow"><span class="bl">Sales</span><div class="btrack"><div class="bfill" id="salesBar" style="width:0%;background:linear-gradient(90deg,#34d399,#059669)"></div></div><span class="bval" id="salesVal">Rs 0</span></div>
-    <div class="brow"><span class="bl">Costs</span><div class="btrack"><div class="bfill" id="costsBar" style="width:0%;background:linear-gradient(90deg,#fca5a5,#dc2626)"></div></div><span class="bval" id="costsVal">Rs 0</span></div>
+    <div class="brow"><span class="bl">Sales</span><div class="btrack"><div class="bfill" id="salesBar" style="width:0%;background:linear-gradient(90deg,#34d399,#059669)"></div></div><span class="bval" id="salesVal">$0</span></div>
+    <div class="brow"><span class="bl">Costs</span><div class="btrack"><div class="bfill" id="costsBar" style="width:0%;background:linear-gradient(90deg,#fca5a5,#dc2626)"></div></div><span class="bval" id="costsVal">$0</span></div>
   </div>
   <div class="tabs">
     <button class="tab on" id="tabToday" onclick="switchTab('today')">📊 Today</button>
@@ -135,7 +135,7 @@ body:has(>.sts-about){flex-direction:column}
     <button class="preset" data-p="Wastage" onclick="pickType(this)">Wastage</button>
   </div>
   <label>Type</label><input id="expName" placeholder="e.g. Staff wages">
-  <label>Amount (Rs)</label><input id="expAmt" type="number" placeholder="e.g. 1500">
+  <label>Amount ($)</label><input id="expAmt" type="number" placeholder="e.g. 150">
   <div class="srow">
     <button class="sbtn save" id="expSave" onclick="saveExp()">Save</button>
     <button class="sbtn cancel" id="expCancel" onclick="closeExp()">Cancel</button>
@@ -144,19 +144,19 @@ body:has(>.sts-about){flex-direction:column}
 <div class="toast" id="toast"></div>
 <script>
 const PRODUCTS=[
-{n:'Basmati Rice 5kg',s:12500,c:9800},
-{n:'Cooking Oil 1L',s:8900,c:7600},
-{n:'Sugar 5kg',s:6300,c:5200},
-{n:'Detergent 1kg',s:4500,c:3100},
-{n:'Tea 950g',s:3100,c:2300}];
+{n:'Basmati Rice 5kg',s:1250,c:980},
+{n:'Cooking Oil 1L',s:890,c:760},
+{n:'Sugar 5kg',s:630,c:520},
+{n:'Detergent 1kg',s:450,c:310},
+{n:'Tea 950g',s:310,c:230}];
 let EXP=[
-{t:'Rent (daily share)',a:1667},
-{t:'Staff wages',a:2000},
-{t:'Utilities',a:667},
-{t:'Wastage / spoilage',a:900}];
+{t:'Rent (daily share)',a:167},
+{t:'Staff wages',a:200},
+{t:'Utilities',a:67},
+{t:'Wastage / spoilage',a:90}];
 const WEEK=[
-{d:'Mon',p:6120},{d:'Tue',p:5480},{d:'Wed',p:7010},{d:'Thu',p:5890},{d:'Fri',p:7740},{d:'Sat',p:8930},{d:'Sun',p:4310}];
-const fmt=n=>'Rs '+Math.round(n).toLocaleString();
+{d:'Mon',p:612},{d:'Tue',p:548},{d:'Wed',p:701},{d:'Thu',p:589},{d:'Fri',p:774},{d:'Sat',p:893},{d:'Sun',p:431}];
+const fmt=n=>'$'+Math.round(n).toLocaleString();
 function totals(){const s=PRODUCTS.reduce((x,p)=>x+p.s,0),g=PRODUCTS.reduce((x,p)=>x+p.c,0),e=EXP.reduce((x,p)=>x+p.a,0);
 return{s,g,e,profit:s-g-e,margin:(s-g-e)/s*100}}
 function toast(m){const el=document.getElementById('toast');el.textContent=m;el.classList.add('show');clearTimeout(el._x);el._x=setTimeout(()=>el.classList.remove('show'),2400)}
@@ -180,7 +180,7 @@ return `<div class="prow" id="prodRow${i+1}" onclick="toggleRow(this)">
 </div></div></div>`}).join('');
 document.getElementById('expList').innerHTML=EXP.map(e=>`<div class="exprow"><span>${e.t}</span><span class="ea">− ${fmt(e.a)}</span></div>`).join('');
 const mx=Math.max(...WEEK.map(w=>w.p));
-document.getElementById('weekChart').innerHTML=WEEK.map(w=>`<div class="wcol"><div class="wbar" style="height:${Math.round(w.p/mx*100)}%"></div><div class="wv">${(w.p/1000).toFixed(1)}k</div><div class="wd">${w.d}</div></div>`).join('');
+document.getElementById('weekChart').innerHTML=WEEK.map(w=>`<div class="wcol"><div class="wbar" style="height:${Math.round(w.p/mx*100)}%"></div><div class="wv">$${w.p}</div><div class="wd">${w.d}</div></div>`).join('');
 const tot=WEEK.reduce((x,w)=>x+w.p,0);
 document.getElementById('weekNote').textContent='7-day real profit: '+fmt(tot)+' · avg '+fmt(tot/7)+'/day'}
 function toggleRow(el){el.classList.toggle('open')}
@@ -208,7 +208,7 @@ render();
 <p class="sts-note">The demo runs on sample data, so you can click through it freely.</p>
 <h3>What we build for your business</h3>
 <p>We connect it to your sales records or point-of-sale system and add the costs you track, so the profit figure is ready every evening without spreadsheets. You get a fixed-price proposal after a free 30-minute call, and you own the code.</p>
-<p><a href="/blog/shopkeeper-real-profit">Read the problem it solves</a> · <a href="/demos">See all 24 demos</a> · <a href="https://wa.me/447462086661">WhatsApp UK</a> · <a href="https://wa.me/923005863032">WhatsApp Pakistan</a></p>
+<p><a href="/blog/shopkeeper-real-profit">Read the problem it solves</a> · <a href="/demos">See all demos</a> · <a href="https://wa.me/447462086661">WhatsApp UK</a> · <a href="https://wa.me/923005863032">WhatsApp Pakistan</a></p>
 <p class="sts-meta">Built by <a href="/">Soft Tech Solution</a> · Last updated: <time datetime="2026-10-22">22 October 2026</time></p>
 </section>
 </body>

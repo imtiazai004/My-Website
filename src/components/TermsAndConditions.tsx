@@ -12,8 +12,8 @@ export default function TermsAndConditions() {
   return (
     <LegalPageLayout
       title="Terms & Conditions"
-      description={`These Terms explain who operates ${BUSINESS.brandName} and the basis on which we provide our website and services, including cancellations, refunds, and how licence terms for project deliverables are set out in the relevant proposal.`}
-      lastUpdated="July 27, 2026"
+      description={`These Terms explain who operates ${BUSINESS.brandName} and the basis on which we provide our website and services, including cancellations, refunds, and who owns the finished work.`}
+      lastUpdated="December 27, 2026"
     >
       <LegalSection title="1. Who we are" highlighted>
         <p>
@@ -70,8 +70,8 @@ export default function TermsAndConditions() {
 
       <LegalSection title="7. Intellectual property">
         <p>
-          Ownership and licence terms for project deliverables are defined in the applicable proposal or
-          written agreement. Third-party software, open-source components, fonts, media, and platform services
+          You own 100% of the code, designs and assets we produce for you. The assignment is written into
+          your project contract. Third-party software, open-source components, fonts, media, and platform services
           remain subject to their own licence terms.
         </p>
       </LegalSection>
