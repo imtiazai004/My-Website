@@ -1,11 +1,8 @@
-import { useEffect } from 'react';
 import { BUSINESS, PAYMENT_DISCLOSURE, STATEMENT_DESCRIPTOR_DISCLOSURE } from '../config/business';
 import { usePageSeo } from '../lib/seo';
 import { LegalPageLayout, LegalSection } from './LegalPageLayout';
 
 export default function TermsAndConditions() {
-  useEffect(() => window.scrollTo(0, 0), []);
-
   usePageSeo({
     title: `Terms & Conditions | ${BUSINESS.brandName}`,
     description: `Terms governing use of the ${BUSINESS.brandName} website and services operated by ${BUSINESS.legalCompanyName}.`,

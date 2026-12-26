@@ -2,7 +2,8 @@
 // public/demos/thumbs/<slug>.webp (640×400), used by the /demos gallery and
 // the homepage. Re-run after adding or changing a demo:
 //   1. npm run build && npx vite preview --port 4173   (leave running)
-//   2. npm run thumbs
+//   2. npm run thumbs            (all demos)
+//      npm run thumbs -- a b     (only these slugs)
 // Optional: OFFLINE_FONTS_CSS=/path/to/fonts.css serves Google Fonts from a
 // local stylesheet when the machine has no internet access.
 import { chromium } from 'playwright';
@@ -17,7 +18,8 @@ fs.mkdirSync(OUT_DIR, { recursive: true });
 const slugs = fs
   .readdirSync(DEMOS_DIR, { withFileTypes: true })
   .filter((d) => d.isDirectory() && fs.existsSync(path.join(DEMOS_DIR, d.name, 'index.html')))
-  .map((d) => d.name);
+  .map((d) => d.name)
+  .filter((name) => process.argv.length < 3 || process.argv.slice(2).includes(name));
 
 const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
 const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 });

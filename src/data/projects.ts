@@ -1,5 +1,5 @@
 /**
- * Real projects only. Every entry here maps to a product we run, a build
+ * Real projects only, each checked against the imtiazai004 GitHub account. Every entry here maps to a product we run, a build
  * we delivered, or a live deployment. Source code is never linked from the site. No stock photos, no
  * invented metrics — the `status` label says honestly where each one stands.
  *
@@ -26,8 +26,9 @@ export interface WorkProject {
   category: string;
   status: ProjectStatus;
   tags: string[];
-  /** Illustration in /public/projects, if one exists. */
+  /** Real screenshot in /public/work, if one exists. */
   image?: string;
+  imageAlt?: string;
   links?: {
     live?: string;
     download?: string;
@@ -42,6 +43,53 @@ export interface WorkProject {
 
 export const PROJECTS: WorkProject[] = [
   {
+    slug: 'family-dental-3d',
+    title: 'Family Dental 3D Website',
+    summary: 'Immersive 3D scroll website for a dental clinic, with an on-page booking assistant.',
+    description:
+      'Visitors take a tooth apart layer by layer, explore treatments in interactive 3D and book through a chat assistant. A second, simpler version covers 15 treatment pages for clinics that want speed over spectacle.',
+    category: 'Website',
+    status: 'Live',
+    tags: ['Three.js', 'GSAP', 'Vite'],
+    links: { live: '/demos/family-dental/' },
+    image: '/work/dental.webp',
+    imageAlt: 'Family Dental website showing a 3D tooth separated into enamel, dentin, pulp and roots',
+    featured: true,
+    gradient: 'from-cyan-500 to-teal-600',
+    icon: 'tooth',
+  },
+  {
+    slug: 'soft-clipper',
+    title: 'Soft Clipper',
+    summary: 'Windows app that turns long videos into ready-to-post vertical clips for TikTok, Reels and Shorts.',
+    description:
+      'AI finds the strongest moments in a long video, reframes them to 9:16 while keeping the speaker in frame, burns in captions and exports finished clips. Sold as a one-time purchase through its own website.',
+    category: 'Desktop app',
+    status: 'Live product',
+    tags: ['Python', 'FastAPI', 'React', 'Gemini'],
+    links: { live: 'https://softclipper.pro' },
+    image: '/work/clipper.webp',
+    imageAlt: 'Soft Clipper website: one long video turned into three vertical clips',
+    featured: true,
+    gradient: 'from-slate-800 to-slate-950',
+    icon: 'scissors',
+  },
+  {
+    slug: 'fixr-ai',
+    title: 'Fixr AI',
+    summary: 'Voice-first booking agent for local services like AC repair, electricians and plumbers.',
+    description:
+      'Five cooperating agents (intent, discovery, ranking, booking, follow-up) turn a spoken request in English, Roman Urdu or Urdu into a confirmed booking, with a visible trace of every decision. Built for the Google Antigravity Hackathon 2026.',
+    category: 'AI agent',
+    status: 'Hackathon build',
+    tags: ['Node.js', 'Multi-agent', 'Web Speech API', 'Leaflet'],
+    image: '/work/fixr.webp',
+    imageAlt: 'Fixr AI app home screen with a voice button and home services',
+    featured: true,
+    gradient: 'from-violet-600 to-blue-700',
+    icon: 'bot',
+  },
+  {
     slug: 'district-nerve-center',
     title: 'District Nerve Center (DNC)',
     summary: 'Emergency coordination platform for a district control room in Khyber Pakhtunkhwa — in daily use.',
@@ -55,33 +103,35 @@ export const PROJECTS: WorkProject[] = [
     icon: 'shield',
   },
   {
-    slug: 'soft-clipper',
-    title: 'Soft Clipper',
-    summary: 'Windows app that turns long videos into ready-to-post vertical clips for TikTok, Reels and Shorts.',
+    slug: 'sinma-hair-beauty',
+    title: 'Sinma Hair & Beauty',
+    summary: 'Website for a hair and beauty salon in Tooting, London, with online booking and a searchable price list.',
     description:
-      'AI finds the strongest moments in a long video, reframes them to 9:16 while keeping the speaker in frame, burns in captions and exports finished clips. Sold as a one-time purchase through its own website.',
-    category: 'Desktop app',
-    status: 'Live product',
-    tags: ['Python', 'FastAPI', 'React', 'Gemini'],
-    image: '/projects/soft-clipper.svg',
-    links: { live: 'https://softclipper.pro' },
+      'Clients search every service and price, reserve a time online and get confirmation on WhatsApp. A 24/7 assistant answers questions about hours and treatments. Built in two versions: a 3D scroll design and a lighter classic one.',
+    category: 'Website',
+    status: 'Live',
+    tags: ['HTML', 'CSS', 'JavaScript', 'WhatsApp booking'],
+    image: '/work/sinma.webp',
+    imageAlt: 'Sinma Hair and Beauty website home page with booking buttons',
+    links: { live: '/demos/sinma-3d/' },
     featured: true,
-    gradient: 'from-slate-800 to-slate-950',
-    icon: 'scissors',
+    gradient: 'from-rose-400 to-rose-700',
+    icon: 'sparkles',
   },
   {
-    slug: 'profitscout',
-    title: 'ProfitScout',
-    summary: 'Free Chrome extension for product research on Amazon, eBay, TikTok Shop, Walmart and Etsy.',
+    slug: 'nursenotes',
+    title: 'NurseNotes',
+    summary: 'Turns a nursing student’s own slides and notes into summaries, MCQs and a study plan.',
     description:
-      'Analyses listings in the browser with an X-Ray niche scanner, ROI calculator, price tracker, lead manager and Gemini-powered insights. No sign-up; data stays in the browser.',
-    category: 'Chrome extension',
-    status: 'Live product',
-    tags: ['JavaScript', 'Chrome Extension', 'Gemini'],
-    links: { page: '/profitscout' },
+      'Answers and questions are generated strictly from the uploaded material, so students revise what their course actually covers.',
+    category: 'EdTech',
+    status: 'Completed',
+    tags: ['React', 'Gemini', 'Firebase'],
+    image: '/work/nursenotes.webp',
+    imageAlt: 'NurseNotes dashboard with upload, summaries and practice questions',
     featured: true,
-    gradient: 'from-orange-500 to-rose-600',
-    icon: 'search',
+    gradient: 'from-teal-500 to-emerald-600',
+    icon: 'book',
   },
   {
     slug: 'sellops',
@@ -92,13 +142,12 @@ export const PROJECTS: WorkProject[] = [
     category: 'SaaS',
     status: 'Completed',
     tags: ['Next.js', 'PostgreSQL (Neon)', 'Better Auth', 'Claude API'],
-    featured: true,
     gradient: 'from-fuchsia-600 to-purple-700',
     icon: 'store',
   },
   {
     slug: 'composer-ocr',
-    title: 'Composer — AI Document Scanner',
+    title: 'Composer AI Document Scanner',
     summary: 'Extracts text from photos and scans in 10+ languages; installs as an app on phone or desktop.',
     description:
       'Upload one or many pages and get clean, editable text back. Uses Gemini with an EasyOCR fallback and runs as a progressive web app.',
@@ -106,59 +155,8 @@ export const PROJECTS: WorkProject[] = [
     status: 'Live',
     tags: ['Python', 'Streamlit', 'Gemini', 'OCR'],
     links: { live: 'https://composer.aisofttechsolution.com' },
-    featured: true,
     gradient: 'from-indigo-500 to-violet-600',
     icon: 'scan',
-  },
-  {
-    slug: 'family-dental-3d',
-    title: 'Family Dental — 3D Clinic Website',
-    summary: 'Immersive 3D scroll website for a dental clinic, with an on-page booking assistant.',
-    description:
-      'Visitors take a tooth apart layer by layer, explore treatments in interactive 3D and book through a chat assistant. A second, simpler version covers 15 treatment pages for clinics that want speed over spectacle.',
-    category: 'Website',
-    status: 'Live',
-    tags: ['Three.js', 'GSAP', 'Vite'],
-    links: { live: '/demos/family-dental/' },
-    featured: true,
-    gradient: 'from-cyan-500 to-teal-600',
-    icon: 'tooth',
-  },
-  {
-    slug: 'dir-ride',
-    title: 'Dir Ride',
-    summary: 'Bike-taxi app for Timergara that replaces booking rides through WhatsApp groups.',
-    description:
-      'One Flutter app for customers and riders with role-based screens, a Supabase backend and a Next.js admin dashboard with Google Maps.',
-    category: 'Mobile app',
-    status: 'In development',
-    tags: ['Flutter', 'Supabase', 'Next.js', 'Google Maps'],
-    gradient: 'from-emerald-500 to-green-700',
-    icon: 'bike',
-  },
-  {
-    slug: 'fixr-ai',
-    title: 'Fixr AI',
-    summary: 'Voice-first booking agent for local services like AC repair, electricians and plumbers.',
-    description:
-      'Five cooperating agents (intent, discovery, ranking, booking, follow-up) turn a spoken request in English, Roman Urdu or Urdu into a confirmed booking, with a visible trace of every decision. Built for the Google Antigravity Hackathon 2026.',
-    category: 'AI agent',
-    status: 'Hackathon build',
-    tags: ['Node.js', 'Multi-agent', 'Web Speech API', 'Leaflet'],
-    gradient: 'from-violet-600 to-blue-700',
-    icon: 'bot',
-  },
-  {
-    slug: 'etsy-automation',
-    title: 'Etsy Automation Tool',
-    summary: 'From niche research to a published Etsy listing: research, product files and auto-listing.',
-    description:
-      'Claude scores niches for demand and competition, scans top sellers for gaps, writes titles, descriptions and 13 tags, generates the PDF/SVG/PNG product files and publishes through the official Etsy API with seller consent.',
-    category: 'E-commerce automation',
-    status: 'Prototype',
-    tags: ['FastAPI', 'React', 'Claude API', 'Etsy API'],
-    gradient: 'from-amber-500 to-orange-600',
-    icon: 'sparkles',
   },
   {
     slug: 'school-finance-system',
@@ -171,19 +169,6 @@ export const PROJECTS: WorkProject[] = [
     tags: ['Python', 'Flask', 'SQLite', 'Windows'],
     gradient: 'from-blue-600 to-blue-800',
     icon: 'school',
-  },
-  {
-    slug: 'nursify',
-    title: 'Nursify — Nursing Study Assistant',
-    summary: 'Turns a nursing student’s own slides and notes into summaries, MCQs and a study plan.',
-    description:
-      'Answers and questions are generated strictly from the uploaded material, so students revise what their course actually covers.',
-    category: 'EdTech',
-    status: 'Completed',
-    tags: ['React', 'Gemini', 'Firebase'],
-    image: '/projects/nursing-app.svg',
-    gradient: 'from-teal-500 to-emerald-600',
-    icon: 'book',
   },
   {
     slug: 'profitflow',
@@ -199,7 +184,7 @@ export const PROJECTS: WorkProject[] = [
   },
   {
     slug: 'smart-education',
-    title: 'Smart Education — School Management',
+    title: 'SmartEdu',
     summary: 'School management system with separate portals for admin, staff and guardians.',
     description:
       'Admissions and onboarding, role-based operations, fee and finance records, staff directory and Gemini-powered analytics.',
@@ -221,17 +206,6 @@ export const PROJECTS: WorkProject[] = [
     icon: 'youtube',
   },
   {
-    slug: 'formula-wizard',
-    title: 'FormulaWizard',
-    summary: 'Write what you want in plain English and get the Excel formula.',
-    description: 'Generates and explains complex spreadsheet formulas from a plain-language request.',
-    category: 'AI tool',
-    status: 'Prototype',
-    tags: ['React', 'Gemini'],
-    gradient: 'from-green-600 to-emerald-700',
-    icon: 'table',
-  },
-  {
     slug: 'voxgen',
     title: 'VoxGen',
     summary: 'Text-to-speech app with several natural-sounding voices.',
@@ -241,29 +215,6 @@ export const PROJECTS: WorkProject[] = [
     tags: ['React', 'Gemini TTS'],
     gradient: 'from-pink-500 to-fuchsia-600',
     icon: 'mic',
-  },
-  {
-    slug: 'report-analyzer',
-    title: 'ReportAnalyzer AI',
-    summary: 'Upload a report and get a command-centre view of its findings.',
-    description: 'Hackathon build that reads long reports and turns them into a structured dashboard of key points and actions.',
-    category: 'AI tool',
-    status: 'Hackathon build',
-    tags: ['React', 'Express', 'Gemini'],
-    gradient: 'from-slate-600 to-slate-800',
-    icon: 'file',
-  },
-  {
-    slug: 'googly-eyes',
-    title: 'Googly Eyes for Windows',
-    summary: 'A voice desktop companion on an Android phone that can point at and operate a Windows PC.',
-    description:
-      'Talks through OpenAI Realtime and, when asked, uses the computer — with a master kill switch (Ctrl+Alt+S), a self-check mode and guardrails on every action.',
-    category: 'AI agent',
-    status: 'Prototype',
-    tags: ['C#', 'Kotlin', 'OpenAI Realtime'],
-    gradient: 'from-blue-500 to-indigo-600',
-    icon: 'eye',
   },
 ];
 

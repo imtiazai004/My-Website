@@ -1,10 +1,8 @@
-import { useEffect } from 'react';
-import { Link } from 'react-router-dom';
-import { CheckCircle2, ArrowRight } from 'lucide-react';
-import Navbar from './Navbar';
-import ShaderBackground from './ui/shader-background';
-import { usePageSeo } from '../lib/seo';
 import { BUSINESS } from '../config/business';
+import { usePageSeo } from '../lib/seo';
+import Faqs, { faqJsonLd } from './site/Faqs';
+import PageHero from './site/PageHero';
+import Words from './site/Words';
 
 // Pricing checked against this site's own published facts (see public/llms.txt) —
 // keep this date current whenever those facts change, same discipline as the
@@ -42,190 +40,74 @@ const FAQS = [
 ];
 
 export default function AgencyVsFreelancer() {
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
   usePageSeo({
-    title: `${BUSINESS.brandName} vs Hiring a Freelancer`,
+    title: `Software Agency vs Freelancer: Which to Hire | ${BUSINESS.brandName}`,
     description: `${BUSINESS.brandName} vs a freelancer: fixed price, NDA and full IP ownership versus hourly, one-person work. An honest side-by-side comparison.`,
     canonical: `${BUSINESS.websiteUrl}/compare/agency-vs-freelancer`,
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
-        {
-          '@type': 'FAQPage',
-          mainEntity: FAQS.map((f) => ({
-            '@type': 'Question',
-            name: f.q,
-            acceptedAnswer: { '@type': 'Answer', text: f.a },
-          })),
-        },
-        {
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Home', item: BUSINESS.websiteUrl },
-            {
-              '@type': 'ListItem',
-              position: 2,
-              name: 'Agency vs Freelancer',
-              item: `${BUSINESS.websiteUrl}/compare/agency-vs-freelancer`,
-            },
-          ],
-        },
+        faqJsonLd(FAQS),
       ],
     },
   });
 
   return (
-    <div className="min-h-screen selection:bg-brand-accent selection:text-white scroll-smooth relative overflow-x-hidden">
-      <ShaderBackground />
-      <div className="grain-bg" />
-      <div className="grid-texture" />
-      <div className="soft-vignette" />
-      <div
-        className="fixed top-0 left-1/4 w-[1200px] h-[1200px] bg-brand-accent/5 rounded-full blur-[180px] -translate-y-1/2 -translate-x-1/2 pointer-events-none"
-        aria-hidden="true"
-      />
+    <main id="main" className="hp">
+      <PageHero
+        title="Agency or freelancer: which should you hire?"
+        lead={`Hire a freelancer for a small, narrow task. Hire a team like ${BUSINESS.brandName} when the project needs several skills, a fixed price, an NDA and support after launch. A freelancer is usually one person billed hourly; we agree one price in writing before work starts and include 30 days of support.`}
+      >
+        <div className="facts-row"><span>Checked {CHECKED} against our own published terms</span></div>
+      </PageHero>
 
-      <Navbar />
-
-      <main className="relative z-20 px-6 pb-24 pt-36">
-        <div className="mx-auto max-w-4xl">
-          <Link
-            to="/"
-            className="mb-8 inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-slate-500 transition-colors hover:text-brand-accent"
-          >
-            &larr; Back to Home
-          </Link>
-
-          <header className="mb-12 max-w-2xl">
-            <div className="mb-4 w-fit rounded-full border border-brand-accent/20 bg-brand-accent/10 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-brand-accent">
-              Compare
-            </div>
-            <h1 className="mb-3 text-4xl font-bold text-slate-900 md:text-5xl" style={{ fontFamily: 'Poppins, sans-serif' }}>
-              {BUSINESS.brandName} vs hiring a freelancer
-            </h1>
-            {/* "answer" flags this as the citable, self-contained lead for
-                bots that can't run JS — kept 20-90 words, same convention as
-                every other page on this site. */}
-            <p className="answer text-base leading-relaxed text-slate-600">
-              Both can build your product. The real difference is structure: {BUSINESS.brandName} is a
-              fixed-price engagement covering full-stack, mobile, AI and cloud work under one NDA-backed
-              contract with 30 days of post-launch support, while a freelancer is usually one person, billed
-              hourly, whose availability and skill coverage are their own. Choose the freelancer for a small,
-              narrowly-scoped task; choose the team for anything bigger than one person's specialty.
-            </p>
-            <p className="mt-3 text-xs font-medium uppercase tracking-wider text-slate-400">
-              Figures checked {CHECKED} — from this site's own published facts, not third-party data.
-            </p>
-          </header>
-
-          <section className="mb-14">
-            <h2 className="mb-2 text-2xl font-bold text-slate-900" style={{ fontFamily: 'Poppins, sans-serif' }}>
-              Side by side
-            </h2>
-            <p className="mb-6 text-sm text-slate-500">
-              A freelancer's terms vary person to person — the figures on that side describe common industry
-              patterns, not any specific individual.
-            </p>
-            <div className="overflow-x-auto rounded-2xl border border-slate-900/10">
-              <table className="w-full text-left text-sm">
-                <thead>
-                  <tr className="border-b border-slate-900/10 bg-slate-900/[0.03]">
-                    <th className="p-4 font-bold text-slate-900">&nbsp;</th>
-                    <th className="p-4 font-bold text-slate-900">{BUSINESS.brandName}</th>
-                    <th className="p-4 font-bold text-slate-900">A typical freelancer</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {ROWS.map((r) => (
-                    <tr key={r.f} className="border-b border-slate-900/[0.06] last:border-0">
-                      <td className="p-4 font-semibold text-slate-900 align-top">{r.f}</td>
-                      <td className="p-4 text-slate-600 align-top">{r.a}</td>
-                      <td className="p-4 text-slate-600 align-top">{r.b}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
-
-          <section className="mb-14 grid gap-6 md:grid-cols-2">
-            <div className="rounded-2xl border border-slate-900/10 bg-slate-900/[0.03] p-6 md:p-8">
-              <h2 className="mb-4 text-lg font-bold text-slate-900" style={{ fontFamily: 'Poppins, sans-serif' }}>
-                Where a freelancer is the better choice
-              </h2>
-              <ul className="space-y-3 text-sm text-slate-600">
-                <li className="flex items-start gap-3">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-accent" />
-                  <span><strong className="text-slate-900">The task is small and narrow.</strong> A quick script, one bug fix, a single design tweak — a specialist can be the faster route.</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-accent" />
-                  <span><strong className="text-slate-900">Budget is very tight.</strong> An hourly rate for a few hours of work can undercut any fixed-scope quote.</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-accent" />
-                  <span><strong className="text-slate-900">You already know exactly what you want built.</strong> Less need for the discovery/scoping process a larger engagement includes.</span>
-                </li>
-              </ul>
-            </div>
-            <div className="rounded-2xl border border-brand-accent/25 bg-brand-accent/[0.06] p-6 md:p-8">
-              <h2 className="mb-4 text-lg font-bold text-slate-900" style={{ fontFamily: 'Poppins, sans-serif' }}>
-                Where {BUSINESS.brandName} is the better choice
-              </h2>
-              <ul className="space-y-3 text-sm text-slate-600">
-                <li className="flex items-start gap-3">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-accent" />
-                  <span><strong className="text-slate-900">The project spans multiple disciplines.</strong> Full-stack, mobile, AI/LLM and cloud infrastructure covered under one contract, not coordinated across several people.</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-accent" />
-                  <span><strong className="text-slate-900">You need continuity guaranteed.</strong> Delivery isn't tied to one person's availability.</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-accent" />
-                  <span><strong className="text-slate-900">IP and confidentiality need to be formal.</strong> NDA before any confidential discussion, and every contract assigns 100% IP to the client — written in, not negotiated case by case.</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-accent" />
-                  <span><strong className="text-slate-900">You want the price fixed upfront.</strong> One proposal, one price, agreed before work starts — no hourly meter running.</span>
-                </li>
-              </ul>
-            </div>
-          </section>
-
-          <section className="mb-14">
-            <h2 className="mb-6 text-2xl font-bold text-slate-900" style={{ fontFamily: 'Poppins, sans-serif' }}>
-              Common questions
-            </h2>
-            <div className="space-y-4">
-              {FAQS.map((faq) => (
-                <div key={faq.q} className="rounded-2xl border border-slate-900/10 bg-slate-900/[0.03] p-6">
-                  <p className="mb-2 text-sm font-semibold text-slate-900">{faq.q}</p>
-                  <p className="text-sm leading-relaxed text-slate-600">{faq.a}</p>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          <section className="rounded-2xl border border-brand-accent/25 bg-brand-accent/[0.06] p-8 text-center">
-            <h2 className="mb-3 text-2xl font-bold text-slate-900" style={{ fontFamily: 'Poppins, sans-serif' }}>
-              Not sure which fits your project?
-            </h2>
-            <p className="mb-6 text-sm text-slate-600">
-              A free 30-minute discovery call is the fastest way to find out — no commitment either way.
-            </p>
-            <a
-              href="/#contact"
-              className="inline-flex items-center gap-2 rounded-xl bg-brand-accent px-8 py-4 text-sm font-bold text-white shadow-[0_0_30px_rgba(26,127,230,0.3)] transition-all hover:bg-blue-400 hover:shadow-[0_0_40px_rgba(26,127,230,0.5)]"
-            >
-              Book a discovery call <ArrowRight className="h-4 w-4" />
-            </a>
-          </section>
+      <section className="band" aria-labelledby="table-h">
+        <div className="in">
+          <div className="head">
+            <h2 id="table-h"><Words>Side by side</Words></h2>
+            <p>Freelancer terms vary from person to person. That column describes common patterns, not any one individual.</p>
+          </div>
+          <div className="sheet">
+            <table>
+              <thead><tr><td /><th scope="col">{BUSINESS.brandName}</th><th scope="col">A typical freelancer</th></tr></thead>
+              <tbody>
+                {ROWS.map((r) => (
+                  <tr key={r.f}><th scope="row">{r.f}</th><td data-l={BUSINESS.brandName}>{r.a}</td><td data-l="Freelancer">{r.b}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section className="band" style={{ paddingTop: 0 }}>
+        <div className="in split">
+          <div className="panel" data-up>
+            <h2 className="sec-h">Choose a freelancer when</h2>
+            <ul className="tick">
+              <li><b>The task is small and narrow.</b> A quick script, one bug fix or a single design tweak.</li>
+              <li><b>Budget is very tight.</b> A few hours of hourly work can cost less than any fixed-scope quote.</li>
+              <li><b>You already know exactly what you want.</b> You need less of the scoping a larger project includes.</li>
+            </ul>
+          </div>
+          <div className="panel dark" data-up>
+            <h2 className="sec-h">Choose {BUSINESS.brandName} when</h2>
+            <ul className="tick">
+              <li><b>The project needs several skills.</b> Web, mobile, AI and cloud work under one contract.</li>
+              <li><b>The work has to keep moving.</b> Delivery is not tied to one person's availability.</li>
+              <li><b>Confidentiality must be formal.</b> An NDA before any confidential talk, and 100% of the IP assigned to you.</li>
+              <li><b>You want the price fixed first.</b> One proposal and one price, agreed before work starts.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="band" style={{ paddingTop: 0 }} aria-labelledby="q-h">
+        <div className="in faq">
+          <div className="s"><h2 id="q-h"><Words>Common questions</Words></h2><p>Still unsure? A free 30-minute call is the fastest way to find out.</p></div>
+          <Faqs items={FAQS} />
+        </div>
+      </section>
+    </main>
   );
 }

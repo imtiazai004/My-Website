@@ -4,9 +4,9 @@ import { FEATURED_PROJECTS } from '../data/projects';
 import { DEMO_APPS } from '../data/demos';
 
 export const HOME_SEO = {
-  title: `WhatsApp AI Assistants & Seller Apps | ${BUSINESS.brandName}`,
+  title: `WhatsApp AI Assistants & Custom Apps | ${BUSINESS.brandName}`,
   description:
-    `WhatsApp AI assistants, COD order confirmation, booking systems, TikTok Shop tools and custom apps. UK-registered studio. Try ${DEMO_APPS.length} live demos before you pay.`,
+    `Soft Tech Solution builds WhatsApp AI assistants, booking systems, seller tools and custom apps for the UK and Pakistan. Try ${DEMO_APPS.length} live demos first.`,
   canonical: `${BUSINESS.websiteUrl}/`,
 };
 
@@ -39,7 +39,7 @@ export const HOME_JSONLD = {
         name: 'Services',
         itemListElement: SERVICES.map((s) => ({
           '@type': 'Offer',
-          itemOffered: { '@type': 'Service', name: s.label, description: `${s.description} For: ${s.forWho}` },
+          itemOffered: { '@type': 'Service', '@id': `${BUSINESS.websiteUrl}/services/${s.id}#service`, url: `${BUSINESS.websiteUrl}/services/${s.id}`, name: s.label, description: `${s.description} For: ${s.forWho}` },
         })),
       },
     },

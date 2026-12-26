@@ -1,99 +1,46 @@
-import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { BookOpen, ArrowRight, LibraryBig, FileText } from 'lucide-react';
-import Navbar from './Navbar';
-import ShaderBackground from './ui/shader-background';
 import { usePageSeo } from '../lib/seo';
 import { BUSINESS } from '../config/business';
 import { GUIDES } from '../data/guides';
+import PageHero from './site/PageHero';
 
-
+const CANONICAL = `${BUSINESS.websiteUrl}/guides`;
 
 export default function GuidesLibraryPage() {
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
   usePageSeo({
-    title: 'Free Guides — Soft Tech Solution',
-    description:
-      'Free step-by-step guides from Soft Tech Solution: build your own AI seller copilot, your own TikTok Shop fulfilment dashboard, and more. Download the PDFs free.',
-    canonical: `${BUSINESS.websiteUrl}/guides`,
+    title: `Free Guides: Build AI Tools for Your Business | ${BUSINESS.brandName}`,
+    description: `${GUIDES.length} free step-by-step guides: build an AI seller copilot, a TikTok Shop fulfilment dashboard, a price watcher and more. Read online or download the PDF.`,
+    canonical: CANONICAL,
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@graph': [{
+        '@type': 'CollectionPage',
+        '@id': `${CANONICAL}#page`,
+        url: CANONICAL,
+        name: `Free guides by ${BUSINESS.brandName}`,
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: GUIDES.length,
+          itemListElement: GUIDES.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: g.title, url: `${CANONICAL}/${g.slug}` })),
+        },
+      }],
+    },
   });
 
   return (
-    <div className="min-h-screen selection:bg-brand-accent selection:text-white scroll-smooth relative overflow-x-hidden">
-      <ShaderBackground />
-      <div className="grain-bg" />
-      <div className="grid-texture" />
-      <div className="soft-vignette" />
-
-      <Navbar />
-
-      <main className="relative z-20 px-6 pb-24 pt-36">
-        <div className="mx-auto max-w-5xl">
-          <Link
-            to="/"
-            className="mb-8 inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-slate-500 transition-colors hover:text-brand-accent"
-          >
-            &larr; Back to Home
-          </Link>
-
-          <header className="mb-12 max-w-3xl">
-            <div className="mb-4 flex w-fit items-center gap-2 rounded-full border border-brand-accent/20 bg-brand-accent/10 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-brand-accent">
-              <LibraryBig size={12} /> Free library
-            </div>
-            <h1
-              className="mb-3 text-4xl font-bold text-slate-900 md:text-5xl"
-              style={{ fontFamily: 'Poppins, sans-serif' }}
-            >
-              Free Guides
-            </h1>
-            <p className="text-lg text-slate-600">
-              Step-by-step playbooks from {BUSINESS.brandName} — build real
-              tools for your business yourself, with AI doing the heavy
-              lifting. Read them here or download the PDFs free.
-            </p>
-          </header>
-
-          <div className="grid gap-6 md:grid-cols-2">
-            {GUIDES.map((guide) => (
-              <Link
-                key={guide.slug}
-                to={`/guides/${guide.slug}`}
-                className="group flex flex-col rounded-2xl border border-slate-200 bg-white/80 p-6 shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl"
-              >
-                <div className="mb-4 flex items-center justify-between">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-accent/10 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-brand-accent">
-                    <BookOpen size={11} /> {guide.badge}
-                  </span>
-                  <ArrowRight
-                    size={18}
-                    className="text-slate-300 transition-all group-hover:translate-x-1 group-hover:text-brand-accent"
-                  />
-                </div>
-                <h2
-                  className="mb-2 text-xl font-bold text-slate-900"
-                  style={{ fontFamily: 'Poppins, sans-serif' }}
-                >
-                  {guide.title}
-                </h2>
-                <p className="mb-4 flex-1 text-sm text-slate-600">
-                  {guide.description}
-                </p>
-                <div className="inline-flex items-center gap-1.5 text-xs text-slate-500">
-                  <FileText size={13} /> {guide.meta}
-                </div>
-              </Link>
-            ))}
-          </div>
-
-          <p className="mt-12 text-center text-sm text-slate-500">
-            More guides are on the way. Written by {BUSINESS.brandName} — we
-            build websites, tools and applications that help businesses grow.
-          </p>
+    <main id="main" className="hp">
+      <PageHero title="Free guides to build it yourself" lead={`${GUIDES.length} step-by-step guides from ${BUSINESS.brandName}. Build real tools for your business with AI doing the heavy lifting. Read them here or download the PDFs free.`} />
+      <section className="band" aria-label="All guides">
+        <div className="in rows">
+          {GUIDES.map((g) => (
+            <Link key={g.slug} to={`/guides/${g.slug}`} data-up>
+              <div><h2 className="sec-h" style={{ margin: 0 }}>{g.title}</h2><p style={{ marginTop: 10 }}>{g.meta}</p></div>
+              <p>{g.description}</p>
+              <span className="go">Read guide</span>
+            </Link>
+          ))}
         </div>
-      </main>
-    </div>
+      </section>
+    </main>
   );
 }

@@ -1,15 +1,15 @@
 # Soft Tech Solution
 
-> UK-registered software studio that builds AI assistants, automation systems and custom apps for online sellers and small businesses — WhatsApp AI assistants, COD order confirmation, booking and reminder systems, TikTok Shop tools, custom web/mobile/desktop apps and government office systems. Visitors can try 36 working demos before they pay.
+> UK-registered software studio that builds AI assistants, automation systems and custom apps for online sellers and small businesses — WhatsApp AI assistants, COD order confirmation, booking and reminder systems, TikTok Shop tools, custom web/mobile/desktop apps and government office systems. Visitors can try 39 working demos before they pay.
 
 This file is generated from the same data files the website uses (src/data/*.ts). Every project listed is real; statuses are stated honestly.
 
 ## Facts
 
-- Company: Soft Tech Solution, a brand operated by Atlantic LTD STORE LIMITED, a company registered in England and Wales.
+- Company: Soft Tech Solution, a brand operated by Atlantic LTD STORE LIMITED, a company registered in England and Wales, company number 15025294.
 - Founder: Imtiaz Ahmad, founder and lead engineer (https://www.linkedin.com/in/imtiazahmad004).
 - Clients: businesses in the United Kingdom and Pakistan. Languages: English and Urdu.
-- Proof of work: 18 projects at https://aisofttechsolution.com/work and 36 interactive demos at https://aisofttechsolution.com/demos.
+- Proof of work: 13 projects at https://aisofttechsolution.com/work and 39 interactive demos at https://aisofttechsolution.com/demos.
 - Pricing model: fixed-price proposals after a free 30-minute discovery call; no hourly billing; no published price list.
 - Typical timelines: landing page 1–2 weeks, full web app 4–8 weeks, larger systems 3–6 months.
 - Support: 30 days of free post-launch support; Basic, Standard or Premium plans after that.
@@ -19,33 +19,28 @@ This file is generated from the same data files the website uses (src/data/*.ts)
 
 ## Services
 
-- **WhatsApp & website AI assistants** — An AI assistant trained on your prices, timings and policies answers customers on WhatsApp and your website, takes orders and bookings, and hands the conversation to a person when it should. For: Restaurants, clinics, salons, shops and online stores that lose customers to unanswered messages. Examples: BizBot demo (https://aisofttechsolution.com/demos/bizbot), FoodBot demo (https://aisofttechsolution.com/demos/foodbot), SupportAI demo (https://aisofttechsolution.com/demos/supportai).
-- **Booking, reminder & payment-collection systems** — Appointments without double bookings, digital queue tokens, and automatic WhatsApp reminders for fees, rent, invoices, refills and services — with a dashboard that shows who has paid. For: Salons, clinics, pharmacies, schools, landlords, workshops and freelancers. Examples: SalonBook demo (https://aisofttechsolution.com/demos/salonbook), ClinicToken demo (https://aisofttechsolution.com/demos/clinictoken), FeeChaser demo (https://aisofttechsolution.com/demos/feechaser).
-- **E-commerce & TikTok Shop tools** — COD order confirmation, automatic TikTok Shop fulfilment, one dashboard for several shops, order-status bots and product research — the tools online sellers need once orders start piling up. For: Online sellers in Pakistan and TikTok Shop sellers and agencies in the UK. Examples: CODConfirm demo (https://aisofttechsolution.com/demos/codconfirm), TikFulfill demo (https://aisofttechsolution.com/demos/tikfulfill), ProfitScout (https://aisofttechsolution.com/profitscout).
-- **Custom web, mobile & desktop apps** — CRMs, digital khata and profit dashboards, school management, ride-booking apps and offline Windows tools — built for your workflow, with your data in your hands. For: Businesses that have outgrown notebooks, spreadsheets and WhatsApp groups. Examples: KhataBook demo (https://aisofttechsolution.com/demos/khatabook), LeadCRM demo (https://aisofttechsolution.com/demos/leadcrm), All projects (https://aisofttechsolution.com/work).
-- **Business websites & 3D experiences** — Clean business websites with service pages, reviews and WhatsApp booking built in — or an immersive 3D site when you want to stand out. For: Clinics, firms and local businesses that need to be found and trusted online. Examples: 3D dental website (https://aisofttechsolution.com/demos/family-dental/), Website demos (https://aisofttechsolution.com/demos).
-- **Government & office systems** — Emergency coordination, file tracking and reporting systems for district offices — every case logged once, routed to the right officer, and tracked until it is closed. For: District administrations, control rooms and government departments. Examples: District Nerve Center (https://aisofttechsolution.com/work#district-nerve-center).
+- **WhatsApp & website AI assistants** — An AI assistant trained on your prices, timings and policies answers customers on WhatsApp and your website, takes orders and bookings, and hands the conversation to a person when it should. For: Restaurants, clinics, salons, shops and online stores that lose customers to unanswered messages. Page: https://aisofttechsolution.com/services/ai-assistants Examples: BizBot demo (https://aisofttechsolution.com/demos/bizbot), FoodBot demo (https://aisofttechsolution.com/demos/foodbot), SupportAI demo (https://aisofttechsolution.com/demos/supportai).
+- **Booking, reminder & payment-collection systems** — Appointments without double bookings, digital queue tokens, and automatic WhatsApp reminders for fees, rent, invoices, refills and services — with a dashboard that shows who has paid. For: Salons, clinics, pharmacies, schools, landlords, workshops and freelancers. Page: https://aisofttechsolution.com/services/automation Examples: SalonBook demo (https://aisofttechsolution.com/demos/salonbook), ClinicToken demo (https://aisofttechsolution.com/demos/clinictoken), FeeChaser demo (https://aisofttechsolution.com/demos/feechaser).
+- **E-commerce & TikTok Shop tools** — COD order confirmation, automatic TikTok Shop fulfilment, one dashboard for several shops, order-status bots and product research — the tools online sellers need once orders start piling up. For: Online sellers in Pakistan and TikTok Shop sellers and agencies in the UK. Page: https://aisofttechsolution.com/services/ecommerce Examples: CODConfirm demo (https://aisofttechsolution.com/demos/codconfirm), TikFulfill demo (https://aisofttechsolution.com/demos/tikfulfill), ShopConsole demo (https://aisofttechsolution.com/demos/shopconsole).
+- **Custom web, mobile & desktop apps** — CRMs, digital khata and profit dashboards, school management and offline Windows tools — built for your workflow, with your data in your hands. For: Businesses that have outgrown notebooks, spreadsheets and WhatsApp groups. Page: https://aisofttechsolution.com/services/custom-apps Examples: KhataBook demo (https://aisofttechsolution.com/demos/khatabook), LeadCRM demo (https://aisofttechsolution.com/demos/leadcrm), All projects (https://aisofttechsolution.com/work).
+- **Business websites & 3D experiences** — Clean business websites with service pages, reviews and WhatsApp booking built in — or an immersive 3D site when you want to stand out. For: Clinics, firms and local businesses that need to be found and trusted online. Page: https://aisofttechsolution.com/services/websites Examples: 3D dental website (https://aisofttechsolution.com/demos/family-dental/), Website demos (https://aisofttechsolution.com/demos).
+- **Government & office systems** — Emergency coordination, file tracking and reporting systems for district offices — every case logged once, routed to the right officer, and tracked until it is closed. For: District administrations, control rooms and government departments. Page: https://aisofttechsolution.com/services/government-systems Examples: District Nerve Center (https://aisofttechsolution.com/work#district-nerve-center).
 
 ## Products and projects
 
-- **District Nerve Center (DNC)** (Government system; status: In daily use) — Emergency coordination platform for a district control room in Khyber Pakhtunkhwa — in daily use. Every emergency reported in the district is logged once, sent to the responsible department and officer on WhatsApp, and must be acknowledged within a set time or it escalates automatically. Supervisors see every open case in one command view and download response-time reports. Designed with the control room staff around how they actually work. Built with TypeScript, Node.js, PostgreSQL, WhatsApp alerts.
+- **Family Dental 3D Website** (Website; status: Live) — Immersive 3D scroll website for a dental clinic, with an on-page booking assistant. Visitors take a tooth apart layer by layer, explore treatments in interactive 3D and book through a chat assistant. A second, simpler version covers 15 treatment pages for clinics that want speed over spectacle. Built with Three.js, GSAP, Vite. live: https://aisofttechsolution.com/demos/family-dental/
 - **Soft Clipper** (Desktop app; status: Live product) — Windows app that turns long videos into ready-to-post vertical clips for TikTok, Reels and Shorts. AI finds the strongest moments in a long video, reframes them to 9:16 while keeping the speaker in frame, burns in captions and exports finished clips. Sold as a one-time purchase through its own website. Built with Python, FastAPI, React, Gemini. live: https://softclipper.pro
-- **ProfitScout** (Chrome extension; status: Live product) — Free Chrome extension for product research on Amazon, eBay, TikTok Shop, Walmart and Etsy. Analyses listings in the browser with an X-Ray niche scanner, ROI calculator, price tracker, lead manager and Gemini-powered insights. No sign-up; data stays in the browser. Built with JavaScript, Chrome Extension, Gemini. page: https://aisofttechsolution.com/profitscout
-- **SellOps** (SaaS; status: Completed) — Operations dashboard for TikTok Shop agencies and Etsy sellers. Revenue tracking, creator management, invoicing and payroll for TikTok Shop agencies, plus AI niche research and listing generation for Etsy — in one login. Built with Next.js, PostgreSQL (Neon), Better Auth, Claude API.
-- **Composer — AI Document Scanner** (AI tool; status: Live) — Extracts text from photos and scans in 10+ languages; installs as an app on phone or desktop. Upload one or many pages and get clean, editable text back. Uses Gemini with an EasyOCR fallback and runs as a progressive web app. Built with Python, Streamlit, Gemini, OCR. live: https://composer.aisofttechsolution.com
-- **Family Dental — 3D Clinic Website** (Website; status: Live) — Immersive 3D scroll website for a dental clinic, with an on-page booking assistant. Visitors take a tooth apart layer by layer, explore treatments in interactive 3D and book through a chat assistant. A second, simpler version covers 15 treatment pages for clinics that want speed over spectacle. Built with Three.js, GSAP, Vite. live: https://aisofttechsolution.com/demos/family-dental/
-- **Dir Ride** (Mobile app; status: In development) — Bike-taxi app for Timergara that replaces booking rides through WhatsApp groups. One Flutter app for customers and riders with role-based screens, a Supabase backend and a Next.js admin dashboard with Google Maps. Built with Flutter, Supabase, Next.js, Google Maps.
 - **Fixr AI** (AI agent; status: Hackathon build) — Voice-first booking agent for local services like AC repair, electricians and plumbers. Five cooperating agents (intent, discovery, ranking, booking, follow-up) turn a spoken request in English, Roman Urdu or Urdu into a confirmed booking, with a visible trace of every decision. Built for the Google Antigravity Hackathon 2026. Built with Node.js, Multi-agent, Web Speech API, Leaflet.
-- **Etsy Automation Tool** (E-commerce automation; status: Prototype) — From niche research to a published Etsy listing: research, product files and auto-listing. Claude scores niches for demand and competition, scans top sellers for gaps, writes titles, descriptions and 13 tags, generates the PDF/SVG/PNG product files and publishes through the official Etsy API with seller consent. Built with FastAPI, React, Claude API, Etsy API.
+- **District Nerve Center (DNC)** (Government system; status: In daily use) — Emergency coordination platform for a district control room in Khyber Pakhtunkhwa — in daily use. Every emergency reported in the district is logged once, sent to the responsible department and officer on WhatsApp, and must be acknowledged within a set time or it escalates automatically. Supervisors see every open case in one command view and download response-time reports. Designed with the control room staff around how they actually work. Built with TypeScript, Node.js, PostgreSQL, WhatsApp alerts.
+- **Sinma Hair & Beauty** (Website; status: Live) — Website for a hair and beauty salon in Tooting, London, with online booking and a searchable price list. Clients search every service and price, reserve a time online and get confirmation on WhatsApp. A 24/7 assistant answers questions about hours and treatments. Built in two versions: a 3D scroll design and a lighter classic one. Built with HTML, CSS, JavaScript, WhatsApp booking. live: https://aisofttechsolution.com/demos/sinma-3d/
+- **NurseNotes** (EdTech; status: Completed) — Turns a nursing student’s own slides and notes into summaries, MCQs and a study plan. Answers and questions are generated strictly from the uploaded material, so students revise what their course actually covers. Built with React, Gemini, Firebase.
+- **SellOps** (SaaS; status: Completed) — Operations dashboard for TikTok Shop agencies and Etsy sellers. Revenue tracking, creator management, invoicing and payroll for TikTok Shop agencies, plus AI niche research and listing generation for Etsy — in one login. Built with Next.js, PostgreSQL (Neon), Better Auth, Claude API.
+- **Composer AI Document Scanner** (AI tool; status: Live) — Extracts text from photos and scans in 10+ languages; installs as an app on phone or desktop. Upload one or many pages and get clean, editable text back. Uses Gemini with an EasyOCR fallback and runs as a progressive web app. Built with Python, Streamlit, Gemini, OCR. live: https://composer.aisofttechsolution.com
 - **School Finance System** (Desktop app; status: Completed) — Offline fee management for schools on Windows — no internet needed. Student records, fee collection, receipts and payment tracking, shared across the school network from one PC. One-click setup. Built with Python, Flask, SQLite, Windows.
-- **Nursify — Nursing Study Assistant** (EdTech; status: Completed) — Turns a nursing student’s own slides and notes into summaries, MCQs and a study plan. Answers and questions are generated strictly from the uploaded material, so students revise what their course actually covers. Built with React, Gemini, Firebase.
 - **ProfitFlow** (Finance tool; status: Completed) — Profit & loss and balance-sheet reports for small businesses, built from uploaded statements. AI reads bank and sales statements, categorises entries and produces P&L and balance-sheet PDFs a shop owner can hand to an accountant. Built with React, Express, SQLite, Gemini.
-- **Smart Education — School Management** (Web app; status: Completed) — School management system with separate portals for admin, staff and guardians. Admissions and onboarding, role-based operations, fee and finance records, staff directory and Gemini-powered analytics. Built with React, Firebase, Gemini.
+- **SmartEdu** (Web app; status: Completed) — School management system with separate portals for admin, staff and guardians. Admissions and onboarding, role-based operations, fee and finance records, staff directory and Gemini-powered analytics. Built with React, Firebase, Gemini.
 - **Niche Researcher** (AI tool; status: Completed) — Finds similar YouTube channels and the topics trending in a niche over the last 24 hours. Scrapes channel data and uses Gemini to surface peak-performing videos, rising topics and look-alike creators. Built with React, Express, Gemini.
-- **FormulaWizard** (AI tool; status: Prototype) — Write what you want in plain English and get the Excel formula. Generates and explains complex spreadsheet formulas from a plain-language request. Built with React, Gemini.
 - **VoxGen** (AI tool; status: Completed) — Text-to-speech app with several natural-sounding voices. Gemini-powered speech generation with voice selection and natural prosody. Built with React, Gemini TTS.
-- **ReportAnalyzer AI** (AI tool; status: Hackathon build) — Upload a report and get a command-centre view of its findings. Hackathon build that reads long reports and turns them into a structured dashboard of key points and actions. Built with React, Express, Gemini.
-- **Googly Eyes for Windows** (AI agent; status: Prototype) — A voice desktop companion on an Android phone that can point at and operate a Windows PC. Talks through OpenAI Realtime and, when asked, uses the computer — with a master kill switch (Ctrl+Alt+S), a self-check mode and guardrails on every action. Built with C#, Kotlin, OpenAI Realtime.
 
 ## Live demos
 
@@ -86,8 +81,10 @@ All demos: https://aisofttechsolution.com/demos
 - **DesignDesk** (Sales & admin) — Describe the business in one sentence and an AI design agent returns a full WordPress theme — colours, fonts, layout and imagery — ready for your approval before anything goes live. Problem it solves: The website looks five years old, a redesign costs money, and doing it yourself costs weekends. https://aisofttechsolution.com/demos/designdesk · explained: https://aisofttechsolution.com/blog/wordpress-ai-design-agent-miles
 - **CallAgent** (Sales & admin) — Give your AI agent its own phone number: it calls and texts customers for reminders and rebookings, and every conversation lands in one log — with your approval before anything goes out. Problem it solves: The phone rings while you are with a customer — and by the time you call back, the booking has gone elsewhere. https://aisofttechsolution.com/demos/callagent · explained: https://aisofttechsolution.com/blog/ai-agents-get-their-own-phone-number
 - **FallbackDesk** (Sales & admin) — One booking agent on WhatsApp, website chat and SMS: if a channel goes dark, the same agent keeps booking through the others, with the diary and every conversation intact in one log. Problem it solves: Your booking agent lives on WhatsApp — and one policy change or outage can silence it mid-conversation. https://aisofttechsolution.com/demos/fallbackdesk · explained: https://aisofttechsolution.com/blog/whatsapp-evicts-ai-agents-december-14
-- **AgentFleet** (Sales & admin) — Ten agents working the inbox, bookings and orders, with only flagged actions waiting in one approval queue and a full log behind them. Problem it solves: Once agents outnumber people, nobody can read everything they do. https://aisofttechsolution.com/demos/agentfleet · explained: https://aisofttechsolution.com/blog/anthropic-shadow-company-agents-10x-staff-73-million-views
-- **PlanRace** (Services & trades) — An owner describes a booking app in plain words and two clocks race: the screen builds in seconds while the planning checklist is still being written. Problem it solves: software is now faster to build than to plan, and the decisions are the expensive part. https://aisofttechsolution.com/demos/planrace · explained: https://aisofttechsolution.com/blog/software-singularity-faster-to-build-than-plan-648-points
+- **ShopYear** (Retail & shops) — A simulated shop year run by two agents: price tests, supplier renegotiation and expansion decisions, each logged, with owner approval gates before money moves. Problem it solves: An agent running your shop for a year sounds great — until it spends, refunds or messages customers with no visible log. https://aisofttechsolution.com/demos/shopyear · explained: https://aisofttechsolution.com/blog/two-ai-agents-ran-business-year-5550-to-73596-vending-bench
+- **CostPerJob** (Sales & admin) — The same support inbox run on two models at one token price, with live token counters and cost per resolved ticket kept in plain sight. Problem it solves: Two models at the same token price can produce bills four times apart — and the quote never shows it. https://aisofttechsolution.com/demos/costperjob · explained: https://aisofttechsolution.com/blog/dont-pay-claude-api-rates-821-points-cost-per-task
+- **AgentFleet** (Sales & admin) — Ten agents working the inbox, bookings and orders, with only flagged actions waiting in one approval queue and a full log behind them. Problem it solves: Once agents outnumber people, nobody can read everything they do — the owner finds out about the unapproved refund from the customer. https://aisofttechsolution.com/demos/agentfleet · explained: https://aisofttechsolution.com/blog/anthropic-shadow-company-agents-10x-staff-73-million-views
+- **PlanRace** (Services & trades) — An owner describes a booking app in plain words and two clocks race: the screen builds in seconds while the planning checklist of rules, limits and approvals is still being written. Problem it solves: A working booking screen now appears in minutes — but cancellation rules, refund limits and approval gates still take human time. https://aisofttechsolution.com/demos/planrace · explained: https://aisofttechsolution.com/blog/software-singularity-faster-to-build-than-plan-648-points
 - **Greater Heights Hair — Salon Website + Booking Dashboard** (Website + Dashboard) — An Afro-Caribbean salon website with its own booking system — clients pick a style and a free time, the owner and her team confirm it in a salon dashboard, and WhatsApp confirmations, reminders and new-booking alerts go out from the salon number. https://aisofttechsolution.com/demos/greater-heights/
 - **Family Dental & Aesthetic Clinic — Immersive 3D Website** (3D Experience) — A cinematic 3D scroll experience — take a tooth apart layer by layer, explore treatments in interactive 3D, and book through an on-page assistant. https://aisofttechsolution.com/demos/family-dental/
 - **Family Dental & Aesthetic Clinic — Simple Website** (Business Website) — Clean and fast clinic website — home, about, services with 15 treatment pages, reviews and contact, with a chat booking assistant built in. https://flourishing-figolla-d8bb17.netlify.app/
@@ -123,7 +120,7 @@ All guides: https://aisofttechsolution.com/guides
 ## FAQs
 
 **Can I see your work before hiring you?**
-Yes. You can try 36 working demos at aisofttechsolution.com/demos and see the products we built and run at /work.
+Yes. You can try 39 working demos at aisofttechsolution.com/demos and see the products we built and run at /work.
 
 **How long does a typical project take?**
 Project timelines vary by scope. A landing page takes 1–2 weeks, a full web app 4–8 weeks, and larger systems 3–6 months. We give you a detailed timeline during the free consultation before any work begins.
@@ -155,8 +152,48 @@ Message us on WhatsApp or use the contact form with two lines about your project
 **Why does AI SOFT TECH SOLUTION appear on my bank statement?**
 AI SOFT TECH SOLUTION is our payment statement descriptor. Payments for Soft Tech Solution are processed by Atlantic LTD STORE LIMITED. Soft Tech Solution is operated by Atlantic LTD STORE LIMITED.
 
+**What does the assistant answer from?** (https://aisofttechsolution.com/services/ai-assistants)
+Only from the business information you give it: your menu or price list, opening hours, delivery areas and policies. When something is outside that, it passes the chat to a person.
+
+**Can I try one before I pay?** (https://aisofttechsolution.com/services/ai-assistants)
+Yes. BizBot, FoodBot and SupportAI are live demos you can open now, and we can show you which one is closest to your business.
+
+**Which businesses is this for?** (https://aisofttechsolution.com/services/automation)
+Salons, clinics, pharmacies, schools, landlords, workshops and freelancers: anyone who books time or collects regular payments.
+
+**How long does it take to build?** (https://aisofttechsolution.com/services/automation)
+A full web app usually takes 4 to 8 weeks. You get a detailed timeline before work begins.
+
+**How does COD confirmation reduce refused parcels?** (https://aisofttechsolution.com/services/ecommerce)
+The customer gets a WhatsApp message to confirm, change or cancel the order before you pack it. Fake and impulse orders are caught before you pay for shipping.
+
+**Who is this for?** (https://aisofttechsolution.com/services/ecommerce)
+Online sellers in Pakistan, and TikTok Shop sellers and agencies in the UK.
+
+**How long does a custom app take?** (https://aisofttechsolution.com/services/custom-apps)
+A full web app usually takes 4 to 8 weeks and larger systems 3 to 6 months. You get a detailed timeline before work begins.
+
+**Can you work on an app someone else built?** (https://aisofttechsolution.com/services/custom-apps)
+Yes. We start with a technical review to find the risks, then repair or extend the existing code.
+
+**How long does a business website take?** (https://aisofttechsolution.com/services/websites)
+A landing page takes 1 to 2 weeks. A larger site with booking takes longer, and you get the timeline before work begins.
+
+**Will a 3D website be slow?** (https://aisofttechsolution.com/services/websites)
+It is heavier than a simple site. That is why we also build a lighter classic version, as we did for Family Dental and Sinma, and help you choose.
+
+**Is there a system like this in use today?** (https://aisofttechsolution.com/services/government-systems)
+Yes. The District Nerve Center coordinates emergencies for a district control room in Khyber Pakhtunkhwa and is in daily use. It is private, so ask us for a walkthrough.
+
+**How long does a system like this take?** (https://aisofttechsolution.com/services/government-systems)
+Larger systems take 3 to 6 months. You get a detailed timeline before work begins.
+
+**Do you sign an NDA?** (https://aisofttechsolution.com/services/government-systems)
+Yes. We sign an NDA before any confidential discussion, and the contract assigns 100% of the code and designs to you.
+
 ## Other pages
 
+- About the company and founder: https://aisofttechsolution.com/about
 - Blog (problems we solve, explained): https://aisofttechsolution.com/blog
 - Blueprint library: https://aisofttechsolution.com/blueprint-library
 - ProfitScout Chrome extension: https://aisofttechsolution.com/profitscout

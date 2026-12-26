@@ -1,11 +1,8 @@
-import { useEffect } from 'react';
 import { BUSINESS } from '../config/business';
 import { usePageSeo } from '../lib/seo';
 import { LegalPageLayout, LegalSection } from './LegalPageLayout';
 
 export default function WebsitePrivacyPolicy() {
-  useEffect(() => window.scrollTo(0, 0), []);
-
   usePageSeo({
     title: `Privacy Policy | ${BUSINESS.brandName}`,
     description: `How ${BUSINESS.legalCompanyName}, operating as ${BUSINESS.brandName}, handles information submitted through this website.`,

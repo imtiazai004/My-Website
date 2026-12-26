@@ -26,6 +26,13 @@ const BOT_UA = 'Mozilla/5.0 (compatible; GPTBot/1.0; +https://openai.com/gptbot)
 const ROUTES = [
   ['/', 'home.html'],
   ['/work', 'work.html'],
+  ['/about', 'about.html'],
+  ['/services/ai-assistants', 'services-ai-assistants.html'],
+  ['/services/automation', 'services-automation.html'],
+  ['/services/ecommerce', 'services-ecommerce.html'],
+  ['/services/custom-apps', 'services-custom-apps.html'],
+  ['/services/websites', 'services-websites.html'],
+  ['/services/government-systems', 'services-government-systems.html'],
   ['/demos', 'demos.html'],
   ['/guides', 'guides.html'],
   ['/source', 'source.html'],

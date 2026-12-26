@@ -3,6 +3,7 @@
 import { PROJECTS } from '../src/data/projects';
 import { SERVICES } from '../src/data/services';
 import { DEMO_APPS, DEMOS } from '../src/data/demos';
+import { SERVICE_PAGES } from '../src/data/servicePages';
 import { GUIDES } from '../src/data/guides';
 import { FAQS } from '../src/constants';
 
@@ -13,7 +14,7 @@ L.push('# Soft Tech Solution', '');
 L.push(`> UK-registered software studio that builds AI assistants, automation systems and custom apps for online sellers and small businesses — WhatsApp AI assistants, COD order confirmation, booking and reminder systems, TikTok Shop tools, custom web/mobile/desktop apps and government office systems. Visitors can try ${DEMO_APPS.length} working demos before they pay.`, '');
 L.push('This file is generated from the same data files the website uses (src/data/*.ts). Every project listed is real; statuses are stated honestly.', '');
 L.push('## Facts', '');
-L.push('- Company: Soft Tech Solution, a brand operated by Atlantic LTD STORE LIMITED, a company registered in England and Wales.');
+L.push('- Company: Soft Tech Solution, a brand operated by Atlantic LTD STORE LIMITED, a company registered in England and Wales, company number 15025294.');
 L.push('- Founder: Imtiaz Ahmad, founder and lead engineer (https://www.linkedin.com/in/imtiazahmad004).');
 L.push('- Clients: businesses in the United Kingdom and Pakistan. Languages: English and Urdu.');
 L.push(`- Proof of work: ${PROJECTS.length} projects at ${SITE}/work and ${DEMO_APPS.length} interactive demos at ${SITE}/demos.`);
@@ -25,7 +26,7 @@ L.push('- Payment descriptor: charges appear as "AI SOFT TECH SOLUTION", process
 L.push('- Contact: info@aisofttechsolution.com · WhatsApp UK +44 7462 086661 · WhatsApp Pakistan +92 300 5863032. Open Monday to Saturday, 24 hours (closed Sunday). Replies within 24 hours.', '');
 L.push('## Services', '');
 for (const s of SERVICES) {
-  L.push(`- **${s.label}** — ${s.description} For: ${s.forWho} Examples: ${s.examples.map((e) => `${e.label} (${abs(e.href)})`).join(', ')}.`);
+  L.push(`- **${s.label}** — ${s.description} For: ${s.forWho} Page: ${SITE}/services/${s.id} Examples: ${s.examples.map((e) => `${e.label} (${abs(e.href)})`).join(', ')}.`);
 }
 L.push('', '## Products and projects', '');
 for (const p of PROJECTS) {
@@ -47,7 +48,14 @@ L.push('## Compare', '');
 L.push(`- [Soft Tech Solution vs hiring a freelancer](${SITE}/compare/agency-vs-freelancer) — side-by-side on pricing model, skill coverage, continuity risk, NDA/IP terms and timelines.`, '');
 L.push('## FAQs', '');
 for (const f of FAQS) L.push(`**${f.question}**`, f.answer, '');
+for (const [id, page] of Object.entries(SERVICE_PAGES)) {
+  for (const f of page.faqs) {
+    if (f.a.startsWith('We price per project')) continue; // same answer on every service, already covered above
+    L.push(`**${f.q}** (${SITE}/services/${id})`, f.a, '');
+  }
+}
 L.push('## Other pages', '');
+L.push(`- About the company and founder: ${SITE}/about`);
 L.push(`- Blog (problems we solve, explained): ${SITE}/blog`);
 L.push(`- Blueprint library: ${SITE}/blueprint-library`);
 L.push(`- ProfitScout Chrome extension: ${SITE}/profitscout`);

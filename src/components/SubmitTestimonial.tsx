@@ -1,21 +1,20 @@
-import { useState } from "react";
-import { motion } from "motion/react";
-import { Link } from "react-router-dom";
-import { CheckCircle, Send, User, Briefcase, Building2, MessageSquare, ArrowLeft } from "lucide-react";
-import { submitTestimonial } from "../services/dataService";
-import { usePageSeo } from "../lib/seo";
+import { useState, type FormEvent } from 'react';
+import { Link } from 'react-router-dom';
+import { submitTestimonial } from '../services/dataService';
+import { usePageSeo } from '../lib/seo';
+import PageHero from './site/PageHero';
 
 export default function SubmitTestimonial() {
-  usePageSeo({ title: "Leave a review | Soft Tech Solution", noindex: true });
-  const [form, setForm] = useState({ name: "", role: "", company: "", content: "" });
-  const [honeypot, setHoneypot] = useState("");
+  usePageSeo({ title: 'Leave a review | Soft Tech Solution', noindex: true });
+  const [form, setForm] = useState({ name: '', role: '', company: '', content: '' });
+  const [honeypot, setHoneypot] = useState('');
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState('');
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    setError("");
+    setError('');
 
     // Bots fill hidden fields; silently pretend success
     if (honeypot) {
@@ -24,15 +23,15 @@ export default function SubmitTestimonial() {
     }
 
     if (!form.name.trim() || !form.role.trim() || !form.content.trim()) {
-      setError("Name, role and feedback are required.");
+      setError('Name, role and feedback are required.');
       return;
     }
     if (form.name.trim().length < 2 || form.role.trim().length < 2) {
-      setError("Please enter your full name and role.");
+      setError('Please enter your full name and role.');
       return;
     }
     if (form.content.trim().length < 10) {
-      setError("Feedback must be at least 10 characters.");
+      setError('Feedback must be at least 10 characters.');
       return;
     }
 
@@ -46,7 +45,7 @@ export default function SubmitTestimonial() {
       });
       setSubmitted(true);
     } catch {
-      setError("Something went wrong. Please try again.");
+      setError('Something went wrong. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -54,146 +53,40 @@ export default function SubmitTestimonial() {
 
   if (submitted) {
     return (
-      <div className="min-h-screen bg-[#030712] flex items-center justify-center px-6">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          className="bg-white/5 border border-white/10 rounded-2xl p-12 text-center max-w-md"
-        >
-          <CheckCircle className="w-16 h-16 text-green-400 mx-auto mb-6" />
-          <h2 className="text-2xl font-bold text-white mb-3">Thank You!</h2>
-          <p className="text-brand-text-muted">
-            Your review is now live on the website.
-          </p>
-          <Link
-            to="/#testimonials"
-            className="inline-flex items-center gap-2 mt-8 bg-brand-accent hover:bg-brand-accent/90 text-white font-semibold px-6 py-3 rounded-xl transition-colors"
-          >
-            <ArrowLeft className="w-4 h-4" /> See it on the website
-          </Link>
-        </motion.div>
-      </div>
+      <main id="main" className="hp">
+        <PageHero title="Thank you" lead="Your review is now live on the website.">
+          <div className="row"><Link className="btn" to="/#testimonials">See it on the website</Link></div>
+        </PageHero>
+      </main>
     );
   }
 
+  const field = (name: keyof typeof form) => ({
+    id: `review-${name}`,
+    value: form[name],
+    onChange: (e: { target: { value: string } }) => setForm((p) => ({ ...p, [name]: e.target.value })),
+  });
+
   return (
-    <div className="min-h-screen bg-[#030712] flex items-center justify-center px-6 py-20 relative overflow-hidden">
-      <div
-        className="absolute inset-0 opacity-[0.03] pointer-events-none"
-        style={{ backgroundImage: "radial-gradient(circle, rgba(255,255,255,0.5) 1px, transparent 1px)", backgroundSize: "40px 40px" }}
-      />
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-accent/5 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-0 left-1/4 w-[400px] h-[400px] bg-indigo-500/5 rounded-full blur-[120px] pointer-events-none" />
-
-      <div className="w-full max-w-lg relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-10"
-        >
-          <h1 className="text-3xl font-bold text-white mb-3">Share Your Experience</h1>
-          <p className="text-brand-text-muted">
-            Your feedback helps others understand the value we deliver.
-          </p>
-        </motion.div>
-
-        <motion.form
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          onSubmit={handleSubmit}
-          className="bg-white/5 border border-white/10 rounded-2xl p-8 space-y-5 backdrop-blur-sm"
-        >
-          {/* Honeypot: hidden from humans, bots fill it */}
-          <input
-            type="text"
-            name="website"
-            value={honeypot}
-            onChange={e => setHoneypot(e.target.value)}
-            tabIndex={-1}
-            autoComplete="off"
-            aria-hidden="true"
-            className="absolute -left-[9999px] w-px h-px opacity-0"
-          />
-
-          <div className="space-y-2">
-            <label className="text-sm font-medium text-white/70 flex items-center gap-2">
-              <User className="w-4 h-4" /> Your Name *
-            </label>
-            <input
-              type="text"
-              value={form.name}
-              onChange={e => setForm(p => ({ ...p, name: e.target.value }))}
-              placeholder="e.g. Ali Hassan"
-              maxLength={100}
-              className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-brand-accent/50 focus:border-brand-accent/50 transition-colors"
-              required
-            />
+    <main id="main" className="hp">
+      <PageHero title="Tell others how it went" lead="A few honest lines about the project help the next person decide." />
+      <div className="band lite">
+        <form className="box in" style={{ maxWidth: 640 }} onSubmit={handleSubmit}>
+          <div className="trap" aria-hidden="true">
+            <label>Website<input type="text" name="website" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} tabIndex={-1} autoComplete="off" /></label>
           </div>
-
-          <div className="space-y-2">
-            <label className="text-sm font-medium text-white/70 flex items-center gap-2">
-              <Briefcase className="w-4 h-4" /> Your Role / Designation *
-            </label>
-            <input
-              type="text"
-              value={form.role}
-              onChange={e => setForm(p => ({ ...p, role: e.target.value }))}
-              placeholder="e.g. CEO, Project Manager"
-              maxLength={100}
-              className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-brand-accent/50 focus:border-brand-accent/50 transition-colors"
-              required
-            />
-          </div>
-
-          <div className="space-y-2">
-            <label className="text-sm font-medium text-white/70 flex items-center gap-2">
-              <Building2 className="w-4 h-4" /> Company <span className="text-white/30 text-xs">(optional)</span>
-            </label>
-            <input
-              type="text"
-              value={form.company}
-              onChange={e => setForm(p => ({ ...p, company: e.target.value }))}
-              placeholder="e.g. TechCorp Pvt Ltd"
-              maxLength={100}
-              className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-brand-accent/50 focus:border-brand-accent/50 transition-colors"
-            />
-          </div>
-
-          <div className="space-y-2">
-            <label className="text-sm font-medium text-white/70 flex items-center gap-2">
-              <MessageSquare className="w-4 h-4" /> Your Feedback *
-            </label>
-            <textarea
-              value={form.content}
-              onChange={e => setForm(p => ({ ...p, content: e.target.value }))}
-              placeholder="Share your experience working with us..."
-              rows={5}
-              maxLength={1000}
-              className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-brand-accent/50 focus:border-brand-accent/50 transition-colors resize-none"
-              required
-            />
-          </div>
-
-          {error && <p className="text-red-400 text-sm text-center">{error}</p>}
-
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full bg-brand-accent hover:bg-brand-accent/90 text-white font-semibold py-4 rounded-xl transition-colors flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
-          >
-            {loading ? (
-              <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-            ) : (
-              <>
-                <Send className="w-4 h-4" />
-                Submit Testimonial
-              </>
-            )}
-          </button>
-        </motion.form>
+          <label htmlFor="review-name">Your name</label>
+          <input {...field('name')} type="text" autoComplete="name" maxLength={100} required />
+          <label htmlFor="review-role">Your role</label>
+          <input {...field('role')} type="text" autoComplete="organization-title" maxLength={100} required placeholder="Owner, manager" />
+          <label htmlFor="review-company">Company (optional)</label>
+          <input {...field('company')} type="text" autoComplete="organization" maxLength={100} />
+          <label htmlFor="review-content">Your review</label>
+          <textarea {...field('content')} rows={5} maxLength={1000} required placeholder="What we built, and what changed for you." />
+          {error && <p role="alert">{error}</p>}
+          <button type="submit" className="btn" disabled={loading}>{loading ? 'Sending' : 'Send review'}</button>
+        </form>
       </div>
-    </div>
+    </main>
   );
 }

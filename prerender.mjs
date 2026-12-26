@@ -19,6 +19,13 @@ fs.mkdirSync(OUT_DIR, { recursive: true });
 const routes = {
   '/': 'home.html',
   '/work': 'work.html',
+  '/about': 'about.html',
+  '/services/ai-assistants': 'services-ai-assistants.html',
+  '/services/automation': 'services-automation.html',
+  '/services/ecommerce': 'services-ecommerce.html',
+  '/services/custom-apps': 'services-custom-apps.html',
+  '/services/websites': 'services-websites.html',
+  '/services/government-systems': 'services-government-systems.html',
   '/demos': 'demos.html',
   '/guides': 'guides.html',
   '/source': 'source.html',
@@ -47,7 +54,7 @@ const routes = {
 };
 
 const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
-const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
 
 // The snapshot must not depend on the visitor: skip analytics and the chat widget's network calls.
 await page.route(/va\.vercel-scripts\.com|_vercel\/insights|\/api\/chat/, (r) => r.abort());

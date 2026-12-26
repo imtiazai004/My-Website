@@ -18,13 +18,17 @@ npm run lint       # type-check
 | What | File |
 |---|---|
 | Projects on the homepage and `/work` | `src/data/projects.ts` |
-| Services (section, navbar, structured data) | `src/data/services.ts` |
+| Services (homepage, `/services/<id>`, footer) | `src/data/services.ts` + `src/data/servicePages.ts` |
 | Demo apps (`/demos`, homepage) | `src/data/demos.ts` + `public/demos/<slug>/index.html` |
 | Free guides | `src/data/guides.ts` + the guide page components |
+| Header, footer, contact section, page hero, guide layout | `src/components/site/` |
+| Homepage | `src/components/home/HomePage.tsx` |
+| Styles | `src/site.css` (layout), `src/index.css` (colours, font) |
+| Animations | `src/lib/motion.ts`: add `data-up` to anything that should rise in on scroll |
 | Company facts, founder, social links | `src/config/business.ts` |
 | FAQ defaults | `src/constants.ts` (Firestore `faqs` overrides them) |
 | Blog posts | Firestore `posts`; queued posts in `blog-queue/posts.mjs` (published daily by the GitHub Action) |
-| Testimonials | Firestore `testimonials` — shown only after approval in the admin console |
+| Testimonials | Firestore `testimonials`; reviews on hold are filtered in `HomePage.tsx` (`REVIEWS_ON_HOLD`) |
 
 Rule: everything shown on the site must be real. No placeholder projects,
 stock photos presented as work, invented statistics or sample testimonials.

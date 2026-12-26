@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { BUSINESS } from '../config/business';
+import { GUIDES } from '../data/guides';
 
 interface SeoOptions {
   title: string;
@@ -13,8 +14,8 @@ interface SeoOptions {
 }
 
 const DEFAULTS = {
-  title: `${BUSINESS.brandName} – AI & Web Development Agency`,
-  description: `${BUSINESS.brandName} builds high-performance AI-powered web applications, SaaS platforms, and digital experiences.`,
+  title: `WhatsApp AI Assistants & Custom Apps | ${BUSINESS.brandName}`,
+  description: `${BUSINESS.brandName} builds WhatsApp AI assistants, booking and payment systems, seller tools and custom apps for businesses in the UK and Pakistan.`,
   image: `${BUSINESS.websiteUrl}/og-image.jpg`,
 };
 
@@ -36,6 +37,60 @@ function setLink(rel: string, href: string) {
     document.head.appendChild(el);
   }
   el.setAttribute('href', href);
+}
+
+const SECTION_NAMES: Record<string, string> = {
+  services: 'Services',
+  work: 'Work',
+  demos: 'Live demos',
+  guides: 'Guides',
+  blog: 'Blog',
+  'blueprint-library': 'Blueprint library',
+  about: 'About',
+};
+
+/** BreadcrumbList for any inner page, built from its canonical URL. */
+function breadcrumbs(canonical: string, pageName: string) {
+  const parts = canonical.replace(BUSINESS.websiteUrl, '').split('/').filter(Boolean);
+  const items = [{ name: 'Home', item: `${BUSINESS.websiteUrl}/` }];
+  // Only sections that have a page of their own become a middle step.
+  if (parts.length > 1 && SECTION_NAMES[parts[0]] && parts[0] !== 'services') {
+    items.push({ name: SECTION_NAMES[parts[0]], item: `${BUSINESS.websiteUrl}/${parts[0]}` });
+  }
+  items.push({ name: pageName, item: canonical });
+  return {
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((x, i) => ({ '@type': 'ListItem', position: i + 1, ...x })),
+  };
+}
+
+type Node = Record<string, unknown>;
+
+/**
+ * Adds what every inner page should carry: breadcrumbs, and on guides a real
+ * image, modified date and an author that points at the founder's own entry.
+ */
+function completeJsonLd(opts: SeoOptions): object | null {
+  const { canonical } = opts;
+  if (!canonical || opts.noindex || canonical === `${BUSINESS.websiteUrl}/`) return opts.jsonLd ?? null;
+  const source = opts.jsonLd as Node | null | undefined;
+  const nodes: Node[] = source ? ((source['@graph'] as Node[]) ?? [{ ...source, '@context': undefined }]) : [];
+  const guide = GUIDES.find((g) => canonical.endsWith(`/guides/${g.slug}`));
+  const graph = nodes.map((n) =>
+    n['@type'] === 'Article' && guide
+      ? {
+          ...n,
+          image: DEFAULTS.image,
+          dateModified: guide.updated,
+          author: { '@type': 'Person', '@id': `${BUSINESS.websiteUrl}/#founder`, name: 'Imtiaz Ahmad', url: `${BUSINESS.websiteUrl}/about` },
+          publisher: { '@id': `${BUSINESS.websiteUrl}/#organization` },
+        }
+      : n
+  );
+  if (!nodes.some((n) => n['@type'] === 'BreadcrumbList')) {
+    graph.push(breadcrumbs(canonical, opts.title.split(' | ')[0]));
+  }
+  return { '@context': 'https://schema.org', '@graph': graph };
 }
 
 /**
@@ -74,11 +129,12 @@ export function usePageSeo(opts: SeoOptions) {
     // Injected JSON-LD (id-scoped so we replace, not duplicate)
     const ID = 'page-jsonld';
     document.getElementById(ID)?.remove();
-    if (opts.jsonLd) {
+    const jsonLd = completeJsonLd(opts);
+    if (jsonLd) {
       const script = document.createElement('script');
       script.type = 'application/ld+json';
       script.id = ID;
-      script.text = JSON.stringify(opts.jsonLd);
+      script.text = JSON.stringify(jsonLd);
       document.head.appendChild(script);
     }
 

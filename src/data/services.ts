@@ -11,7 +11,7 @@ export interface Service {
   /** Full service name. */
   label: string;
   icon: 'bot' | 'bell' | 'cart' | 'app' | 'globe' | 'landmark';
-  /** Navbar accent colour. */
+  /** Accent colour. */
   color: string;
   tagline: string;
   description: string;
@@ -70,9 +70,9 @@ export const SERVICES: Service[] = [
     examples: [
       { label: 'CODConfirm demo', href: '/demos/codconfirm' },
       { label: 'TikFulfill demo', href: '/demos/tikfulfill' },
-      { label: 'ProfitScout', href: '/profitscout' },
+      { label: 'ShopConsole demo', href: '/demos/shopconsole' },
     ],
-    tags: ['TikTok Shop', 'COD', 'Chrome extensions'],
+    tags: ['TikTok Shop', 'COD', 'Order tracking'],
   },
   {
     id: 'custom-apps',
@@ -82,7 +82,7 @@ export const SERVICES: Service[] = [
     color: '#10b981',
     tagline: 'Software shaped around how your business already works.',
     description:
-      'CRMs, digital khata and profit dashboards, school management, ride-booking apps and offline Windows tools — built for your workflow, with your data in your hands.',
+      'CRMs, digital khata and profit dashboards, school management and offline Windows tools — built for your workflow, with your data in your hands.',
     forWho: 'Businesses that have outgrown notebooks, spreadsheets and WhatsApp groups.',
     examples: [
       { label: 'KhataBook demo', href: '/demos/khatabook' },

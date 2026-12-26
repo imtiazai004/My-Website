@@ -281,15 +281,15 @@ export function renderMarkdown(md: string): string {
 
 const STYLE = `
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:760px;margin:0 auto;padding:32px 20px;color:#1e293b;line-height:1.75}
-a{color:#1a7fe6;text-decoration:none}a:hover{text-decoration:underline}
+a{color:#0a43f5;text-decoration:none}a:hover{text-decoration:underline}
 header{border-bottom:1px solid #e2e8f0;padding-bottom:16px;margin-bottom:32px;font-weight:700}
-header a{color:#0f172a}.brand{color:#1a7fe6}
+header a{color:#0f172a}.brand{color:#0a43f5}
 h1{font-size:2rem;line-height:1.2;color:#0f172a}h2{font-size:1.4rem;color:#0f172a}h3{font-size:1.15rem;color:#0f172a}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.tag{background:#e8f2fe;color:#1a7fe6;padding:3px 12px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.tag{background:#e8f2fe;color:#0a43f5;padding:3px 12px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .meta{color:#94a3b8;font-size:14px;margin-bottom:24px}
 img{max-width:100%;border-radius:12px}pre{background:#0f172a;color:#e2e8f0;padding:16px;border-radius:12px;overflow:auto}
 code{background:#f1f5f9;padding:2px 6px;border-radius:4px}pre code{background:none;padding:0}
-blockquote{border-left:3px solid #1a7fe6;padding-left:16px;color:#475569;margin-left:0}
+blockquote{border-left:3px solid #0a43f5;padding-left:16px;color:#475569;margin-left:0}
 .demo-link{background:#f0f7ff;border:1px solid #bfdbfe;padding:14px 18px;border-radius:12px;font-weight:600}
 .post-card{border:1px solid #e2e8f0;border-radius:16px;padding:20px 24px;margin-bottom:20px}
 .post-card h2{margin:0 0 8px}.post-card p{margin:0;color:#475569}
@@ -352,7 +352,7 @@ export function postHtml(
     image,
     author: post.author && post.author !== 'Imtiaz Ahmad'
       ? { '@type': 'Person', name: post.author }
-      : { '@type': 'Person', name: 'Imtiaz Ahmad', url: 'https://www.linkedin.com/in/imtiazahmad004' },
+      : { '@type': 'Person', '@id': `${SITE}/#founder`, name: 'Imtiaz Ahmad', url: `${SITE}/about` },
     publisher: {
       '@type': 'Organization',
       '@id': `${SITE}/#organization`,
@@ -423,7 +423,7 @@ export function blueprintHtml(bp: BlueprintDoc): string {
       description: bp.description,
       url: canonical,
       ...(date ? { datePublished: date } : {}),
-      author: { '@type': 'Person', name: 'Imtiaz Ahmad', url: 'https://www.linkedin.com/in/imtiazahmad004' },
+      author: { '@type': 'Person', '@id': `${SITE}/#founder`, name: 'Imtiaz Ahmad', url: `${SITE}/about` },
       publisher: { '@type': 'Organization', '@id': `${SITE}/#organization`, name: BRAND },
     },
     body: `<main><article><div class="tags"><span class="tag">${escapeHtml(bp.category)}</span></div><h1>${escapeHtml(bp.title)}</h1><p><strong>${escapeHtml(bp.description)}</strong></p>${renderMarkdown(bp.content)}</article>${CTA}</main>`,
