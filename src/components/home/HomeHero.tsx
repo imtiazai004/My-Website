@@ -88,11 +88,11 @@ function WaveHero() {
     const box = wave.current!, tiles = [...box.children] as HTMLElement[];
     let raf = 0, x = 0, last = 0, on = true;
     const place = () => {
-      const w = tiles[0].offsetWidth, step = w * 1.12, total = step * tiles.length, W = box.clientWidth, high = box.clientHeight * 0.17;
+      const w = tiles[0].offsetWidth, step = w * 1.12, total = step * tiles.length, W = box.clientWidth, high = box.clientHeight * 0.1;
       tiles.forEach((tile, i) => {
         const left = ((((i * step - x) % total) + total) % total) - step;
         const phase = ((left + w / 2) / Math.max(W, 900)) * Math.PI * 2 + 0.5;
-        tile.style.transform = `translate(${left}px,${high + Math.sin(phase) * high}px) rotate(${Math.cos(phase) * 5}deg)`;
+        tile.style.transform = `translate(${left}px,${high + Math.sin(phase) * high}px) rotate(${Math.cos(phase) * 4}deg)`;
       });
     };
     place();

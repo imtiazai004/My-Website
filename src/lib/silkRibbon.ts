@@ -1,33 +1,47 @@
 /**
- * The ribbon of the logo as a strip of silk: one small mesh along an S curve, twisted
- * and lit in the vertex shader. It leans towards the pointer and turns with the scroll.
- * Drawing pauses whenever it is out of view.
+ * The logo's S as a strip of silk. Its two edges are the logo's own curves, so the outline
+ * always stays the mark; folds travel through the depth and the light. It turns slightly
+ * towards the pointer and with the scroll. Drawing pauses whenever it is out of view.
  */
-const LENGTH = 240, ACROSS = 28;
+const LENGTH = 200, ACROSS = 36;
 
-const VERT = `attribute vec2 a;uniform float t,aspect,turn,grow;uniform vec2 m;
-varying vec2 uv;varying vec3 nrm;varying float dep;
-vec2 path(float u){
-  float x=-.56*sin(6.2832*u)*(1.+.05*sin(t*.5))+.30*cos(3.1416*u)+.03*sin(t*.45+u*5.);
-  return vec2(x+m.x*.05*(u-.5),mix(.86,-.86,u)+.05*sin(6.2832*u*2.));
+/** The logo's edges as cubic curves, tip to tip, in its own drawing units. */
+const LEFT = [[210, 35], [100, 60], [28, 135], [28, 225], [28, 330], [130, 375], [210, 425], [285, 472], [314, 530], [314, 590], [314, 640], [285, 680], [240, 710]];
+const RIGHT = [[210, 35], [165, 65], [150, 90], [150, 120], [150, 185], [205, 212], [285, 262], [400, 334], [472, 385], [472, 475], [472, 590], [370, 675], [240, 710]];
+
+function edge(curve: number[][], u: number): [number, number] {
+  const part = Math.min(3, Math.floor(u * 4)), k = u * 4 - part, r = 1 - k;
+  const [a, b, c, d] = curve.slice(part * 3, part * 3 + 4);
+  const at = (i: number) => r * r * r * a[i] + 3 * r * r * k * b[i] + 3 * r * k * k * c[i] + k * k * k * d[i];
+  return [(at(0) - 250) / 385, (372 - at(1)) / 385];
+}
+
+const VERT = `attribute vec4 a;attribute vec2 b;uniform float t,aspect,turn;uniform vec2 m;
+varying vec2 uv;varying vec3 nrm;
+// a: position and place along/across; b: half the strip's width as a vector
+float fold(float u,float v,float w){
+  float s=v*w;
+  return .10*sin(6.2832*u+.3*sin(t*.4))
+    +.085*sin(u*8.5-t*.75+s*5.5)*smoothstep(0.,.12,u)*smoothstep(1.,.88,u)
+    +.030*sin(u*15.+t*.6-s*9.);
 }
 void main(){
-  float u=a.x*grow,v=a.y;
-  vec2 c=path(u),d=normalize(path(u+.004)-path(u-.004)),n=vec2(-d.y,d.x);
-  float twist=.35+turn*1.8+m.x*.25+.95*sin(u*6.6+4.2+.95*sin(t*.55))+v*(.75+.25*sin(t*.3))*sin(u*8.+5.7+.8*sin(t*.43+1.));
-  float taper=pow(sin(3.1416*clamp(u,.0,1.)),.62);
-  float w=.35*taper*(.94+.06*sin(u*5.+t*.4));
-  float ct=cos(twist),st=sin(twist);
-  // Seen a little from the side, so the strip keeps its body even when it turns edge-on.
-  vec2 p=c+w*v*(n*ct+(d*.35+n*.25)*st);
-  float z=w*v*st+.12*sin(6.2832*u);
-  uv=vec2(u,v);dep=z;
-  nrm=normalize(vec3(-n*st,ct));
-  float s=1.+z*.18;
-  gl_Position=vec4(p.x*s/aspect,p.y*s,-z*.5,1.);
+  float u=a.z,v=a.w,w=length(b);
+  float z=fold(u,v,w);
+  vec2 across=b/max(w,.0001),along=vec2(across.y,-across.x);
+  float dv=(fold(u,v+.02,w)-fold(u,v-.02,w))/(.04*max(w,.02));
+  float du=(fold(u+.004,v,w)-fold(u-.004,v,w))/(.008*2.3);
+  vec3 N=normalize(vec3(-across*dv-along*du,1.));
+  vec3 p=vec3(a.xy,z);
+  float ry=.20*sin(t*.38)+m.x*.28+turn*.7,rx=.07*sin(t*.31+1.)+m.y*.14;
+  mat3 R=mat3(cos(ry),0.,-sin(ry),0.,1.,0.,sin(ry),0.,cos(ry))*mat3(1.,0.,0.,0.,cos(rx),sin(rx),0.,-sin(rx),cos(rx));
+  p=R*p;nrm=R*N;uv=vec2(u,v);
+  float s=1./(1.-p.z*.35);
+  gl_Position=vec4(p.x*s/aspect,p.y*s,-p.z*.5,1.);
 }`;
-const FRAG = `precision mediump float;varying vec2 uv;varying vec3 nrm;varying float dep;
+const FRAG = `precision mediump float;varying vec2 uv;varying vec3 nrm;uniform float grow;
 void main(){
+  if(uv.x>grow)discard;
   vec3 N=normalize(nrm);float side=N.z<0.?-1.:1.;N*=side;
   vec3 L=normalize(vec3(-.45,.65,.75));
   float dif=clamp(dot(N,L),0.,1.);
@@ -59,24 +73,29 @@ export function startSilkRibbon(canvas: HTMLCanvasElement, still: boolean): () =
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return () => {};
   gl.useProgram(program);
 
-  const points = new Float32Array((LENGTH + 1) * (ACROSS + 1) * 2);
+  const points = new Float32Array((LENGTH + 1) * (ACROSS + 1) * 6);
   const index = new Uint16Array(LENGTH * ACROSS * 6);
   let p = 0, q = 0;
   for (let i = 0; i <= LENGTH; i++) for (let j = 0; j <= ACROSS; j++) {
-    points[p++] = i / LENGTH;
-    points[p++] = (j / ACROSS) * 2 - 1;
+    const along = i / LENGTH, v = (j / ACROSS) * 2 - 1;
+    const [lx, ly] = edge(LEFT, along), [rx, ry] = edge(RIGHT, along);
+    const hx = (rx - lx) / 2, hy = (ry - ly) / 2;
+    points.set([lx + hx * (v + 1), ly + hy * (v + 1), along, v, hx, hy], p);
+    p += 6;
     if (i === LENGTH || j === ACROSS) continue;
-    const a = i * (ACROSS + 1) + j, b = a + ACROSS + 1;
-    index.set([a, b, a + 1, a + 1, b, b + 1], q);
+    const at = i * (ACROSS + 1) + j, below = at + ACROSS + 1;
+    index.set([at, below, at + 1, at + 1, below, below + 1], q);
     q += 6;
   }
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
   gl.bufferData(gl.ARRAY_BUFFER, points, gl.STATIC_DRAW);
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
   gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, index, gl.STATIC_DRAW);
-  const at = gl.getAttribLocation(program, 'a');
-  gl.enableVertexAttribArray(at);
-  gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
+  for (const [name, count, offset] of [['a', 4, 0], ['b', 2, 16]] as const) {
+    const at = gl.getAttribLocation(program, name);
+    gl.enableVertexAttribArray(at);
+    gl.vertexAttribPointer(at, count, gl.FLOAT, false, 24, offset);
+  }
   gl.enable(gl.DEPTH_TEST);
   const u = (name: string) => gl.getUniformLocation(program, name);
   const ut = u('t'), ua = u('aspect'), uturn = u('turn'), ug = u('grow'), um = u('m');
@@ -91,7 +110,7 @@ export function startSilkRibbon(canvas: HTMLCanvasElement, still: boolean): () =
     gl.uniform1f(ut, 4 + (now - first) / 1000);
     gl.uniform1f(ua, canvas.width / canvas.height);
     gl.uniform1f(uturn, turn);
-    gl.uniform1f(ug, 1 - Math.pow(1 - k, 3));
+    gl.uniform1f(ug, 1.001 - Math.pow(1 - k, 3));
     gl.uniform2f(um, gx, -gy);
     gl.drawElements(gl.TRIANGLES, index.length, gl.UNSIGNED_SHORT, 0);
   };
