@@ -1,12 +1,12 @@
 import { BUSINESS, FOUNDER_JSONLD, ORGANIZATION_JSONLD } from '../config/business';
 import { SERVICES } from '../data/services';
-import { FEATURED_PROJECTS } from '../data/projects';
+import { FEATURED_PROJECTS, FLAGSHIP_PROJECTS } from '../data/projects';
 import { DEMO_APPS } from '../data/demos';
 
 export const HOME_SEO = {
   title: `Websites, Booking Systems & Software | ${BUSINESS.brandName}`,
   description:
-    `Websites with complete booking systems, custom software, mobile apps and WhatsApp AI assistants for businesses in the UK and Pakistan. Try ${DEMO_APPS.length} live demos.`,
+    `Websites with complete booking systems, custom software, mobile apps and WhatsApp AI assistants for businesses worldwide. Try ${DEMO_APPS.length} live demos.`,
   canonical: `${BUSINESS.websiteUrl}/`,
 };
 
@@ -28,10 +28,7 @@ export const HOME_JSONLD = {
       email: BUSINESS.supportEmail,
       telephone: BUSINESS.whatsapp.uk.tel,
       provider: { '@id': `${BUSINESS.websiteUrl}/#organization` },
-      areaServed: [
-        { '@type': 'Country', name: 'United Kingdom' },
-        { '@type': 'Country', name: 'Pakistan' },
-      ],
+      areaServed: 'Worldwide',
       knowsLanguage: ['en', 'ur'],
       description: HOME_SEO.description,
       hasOfferCatalog: {
@@ -47,7 +44,7 @@ export const HOME_JSONLD = {
       '@type': 'ItemList',
       name: 'Featured work',
       url: `${BUSINESS.websiteUrl}/work`,
-      itemListElement: FEATURED_PROJECTS.map((p, i) => ({
+      itemListElement: [...FLAGSHIP_PROJECTS, ...FEATURED_PROJECTS].map((p, i) => ({
         '@type': 'ListItem',
         position: i + 1,
         url: `${BUSINESS.websiteUrl}/work#${p.slug}`,

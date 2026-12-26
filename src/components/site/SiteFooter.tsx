@@ -9,7 +9,7 @@ export default function SiteFooter() {
         <div className="g">
           <div>
             <b>{BUSINESS.brandName}</b>
-            Websites, booking systems, custom software and WhatsApp AI assistants for businesses in the UK and Pakistan. Founded and led by{' '}
+            Websites, booking systems, custom software and WhatsApp AI assistants for businesses worldwide. Founded and led by{' '}
             <Link to="/about">{FOUNDER.name}</Link>.
           </div>
           <nav aria-label="Services">

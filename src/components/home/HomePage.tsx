@@ -10,26 +10,26 @@ import { flowText, playOpening } from '../../lib/motion';
 import { usePageSeo } from '../../lib/seo';
 import type { BlogPost, SectionSettings, Testimonial } from '../../types';
 import Faqs, { faqJsonLd } from '../site/Faqs';
-import ProjectShot from '../site/ProjectShot';
+import DncSection from '../site/DncSection';
+import ProjectShot, { WORK_SPANS } from '../site/ProjectShot';
 import Words from '../site/Words';
 import SampleChat from './SampleChat';
 
 const WAVES = 'Order confirmed · Table booked · Fee reminder sent · Refill due · ';
 const BANDS = ['Websites', 'Booking systems', 'Custom software', 'AI assistants', 'Mobile apps', 'Online shop tools'];
-/** Width of each featured project in the grid, in the order of projects.ts. */
-const SPANS = ['wide', 'w7', 'w5', 'w5', 'w7', 'wide'];
+/** Featured projects with a picture on the homepage; the rest are listed by name. */
+const ON_HOME = 10;
 
 const SERVICE_IMAGES: Record<string, string> = {
   automation: '/demos/thumbs/salonbook.webp',
   ecommerce: '/demos/thumbs/codconfirm.webp',
   'custom-apps': '/demos/thumbs/khatabook.webp',
   websites: '/work/sinma.webp',
+  'government-systems': '/work/dnc-stage.webp',
 };
 
 function ServiceVisual({ id }: { id: string }) {
   if (id === 'ai-assistants') return <SampleChat />;
-  const dnc = PROJECTS.find((p) => p.slug === 'district-nerve-center');
-  if (id === 'government-systems' && dnc) return <ProjectShot project={dnc} />;
   return <img className="s-pic" src={SERVICE_IMAGES[id]} alt="" loading="lazy" decoding="async" />;
 }
 
@@ -87,7 +87,7 @@ export default function HomePage() {
         <div className="in">
           <div className="t">
             <h1><Words>Websites and software that run your business</Words></h1>
-            <p className="answer">Soft Tech Solution is a UK-registered studio. We build websites with the complete booking system inside, plus custom software, mobile apps and WhatsApp AI assistants for businesses in the UK and Pakistan.</p>
+            <p className="answer">Soft Tech Solution builds websites with the complete booking system inside, plus custom software, mobile apps and WhatsApp AI assistants for businesses worldwide.</p>
             <div className="row">
               <a className="btn" href="#contact">Start a project</a>
               <Link className="btn alt" to="/demos">Try a live demo</Link>
@@ -116,6 +116,36 @@ export default function HomePage() {
 
       <div className="mq" aria-hidden="true"><div>{[0, 1, 2].flatMap((n) => BANDS.map((b) => <span key={n + b}>{b}</span>))}</div></div>
 
+      {sections.projects && <DncSection />}
+
+      {sections.projects && (
+        <section className="band" id="work" aria-labelledby="work-h">
+          <div className="in">
+            <div className="head"><h2 id="work-h"><Words>Projects we have designed and built</Words></h2><p data-up>Seller dashboards, school systems, AI tools and clinic websites. Each label says where the project stands today. App screens show sample data.</p></div>
+            <div className="work">
+              {FEATURED_PROJECTS.slice(0, ON_HOME).map((p, i) => (
+                <article key={p.slug} className={WORK_SPANS[i]}>
+                  <ProjectShot project={p} />
+                  <p className="meta" data-up>{p.category}, {p.status.toLowerCase()}</p>
+                  <h3 data-up>{p.title}</h3>
+                  <p data-up>{p.summary}</p>
+                  {p.links?.live && <a className="lnk" href={p.links.live}>{liveLabel(p)}</a>}
+                </article>
+              ))}
+            </div>
+            <div className="more">
+              <h3>More from our workshop</h3>
+              <ul>
+                {FEATURED_PROJECTS.slice(ON_HOME).map((p) => (
+                  <li key={p.slug} data-up><b><Link to={`/work#${p.slug}`}>{p.title}</Link></b><span>{p.summary}</span></li>
+                ))}
+              </ul>
+              <Link className="btn alt" to="/work" style={{ marginTop: 28 }}>See all {PROJECTS.length} projects</Link>
+            </div>
+          </div>
+        </section>
+      )}
+
       {sections.services && (
         <section className="serv band" id="services" aria-labelledby="services-h">
           <div className="in">
@@ -137,34 +167,6 @@ export default function HomePage() {
                 </li>
               ))}
             </ul>
-          </div>
-        </section>
-      )}
-
-      {sections.projects && (
-        <section className="band" id="work" aria-labelledby="work-h">
-          <div className="in">
-            <div className="head"><h2 id="work-h"><Words>Projects we have designed and built</Words></h2><p data-up>Clinic sites, desktop apps, AI agents and a government system. Each label says where the project stands today.</p></div>
-            <div className="work">
-              {FEATURED_PROJECTS.map((p, i) => (
-                <article key={p.slug} className={SPANS[i % SPANS.length]}>
-                  <ProjectShot project={p} />
-                  <p className="meta" data-up>{p.category}, {p.status.toLowerCase()}</p>
-                  <h3 data-up>{p.title}</h3>
-                  <p data-up>{p.summary}</p>
-                  {p.links?.live && <a className="lnk" href={p.links.live}>{liveLabel(p)}</a>}
-                </article>
-              ))}
-            </div>
-            <div className="more">
-              <h3>More from our workshop</h3>
-              <ul>
-                {PROJECTS.filter((p) => !p.featured).map((p) => (
-                  <li key={p.slug} data-up><b><Link to={`/work#${p.slug}`}>{p.title}</Link></b><span>{p.summary}</span></li>
-                ))}
-              </ul>
-              <Link className="btn alt" to="/work" style={{ marginTop: 28 }}>See all {PROJECTS.length} projects</Link>
-            </div>
           </div>
         </section>
       )}

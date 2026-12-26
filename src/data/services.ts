@@ -101,7 +101,7 @@ export const SERVICES: Service[] = [
     tagline: 'Fewer refused parcels, faster dispatch, one dashboard.',
     description:
       'COD order confirmation, automatic TikTok Shop fulfilment, one dashboard for several shops, order-status bots and product research — the tools online sellers need once orders start piling up.',
-    forWho: 'Online sellers in Pakistan and TikTok Shop sellers and agencies in the UK.',
+    forWho: 'Online sellers taking cash-on-delivery orders, and TikTok Shop sellers and agencies.',
     examples: [
       { label: 'CODConfirm demo', href: '/demos/codconfirm' },
       { label: 'TikFulfill demo', href: '/demos/tikfulfill' },

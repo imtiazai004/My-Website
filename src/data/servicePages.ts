@@ -19,7 +19,7 @@ const PRICE = 'We price per project. After a free 30-minute call you get a writt
 
 export const SERVICE_PAGES: Record<string, ServicePageCopy> = {
   'ai-assistants': {
-    title: 'WhatsApp AI Assistant for Business | UK and Pakistan',
+    title: 'WhatsApp AI Assistant for Business',
     description: 'An AI assistant that answers WhatsApp and website chats from your own prices and policies, day and night, in English or Urdu. Try three live demos first.',
     h1: 'WhatsApp and website AI assistants',
     answer: 'A WhatsApp AI assistant answers your customers from your own prices, timings and policies, day and night. It takes orders and bookings, replies in English or Urdu, and hands the chat to a person when a question needs one.',
@@ -53,7 +53,7 @@ export const SERVICE_PAGES: Record<string, ServicePageCopy> = {
     demos: ['codconfirm', 'tikfulfill', 'shopconsole', 'profitlens', 'shopshield', 'sourcepilot'],
     faqs: [
       { q: 'How does COD confirmation reduce refused parcels?', a: 'The customer gets a WhatsApp message to confirm, change or cancel the order before you pack it. Fake and impulse orders are caught before you pay for shipping.' },
-      { q: 'Who is this for?', a: 'Online sellers in Pakistan, and TikTok Shop sellers and agencies in the UK.' },
+      { q: 'Who is this for?', a: 'Online sellers taking cash-on-delivery orders, and TikTok Shop sellers and agencies.' },
       { q: 'How much does it cost?', a: PRICE },
     ],
   },
@@ -88,11 +88,11 @@ export const SERVICE_PAGES: Record<string, ServicePageCopy> = {
     title: 'Government and Office Case Tracking Systems',
     description: 'Case tracking for district and government offices: every case logged once, sent to the right officer on WhatsApp and escalated if nobody responds.',
     h1: 'Government and office systems',
-    answer: 'We build coordination and tracking systems for district offices. Every case is logged once, sent to the right officer on WhatsApp and tracked until it is closed. Our District Nerve Center is in daily use in Khyber Pakhtunkhwa.',
+    answer: 'We build coordination and tracking systems for district offices. Every case is logged once, sent to the right officer on WhatsApp and tracked until it is closed. Our District Nerve Center runs in two districts of Khyber Pakhtunkhwa, Bajaur and Dir Lower.',
     includes: ['Every case logged once with a clear owner', 'WhatsApp alerts to the responsible officer', 'Automatic escalation when nobody responds in time', 'One command view of all open cases', 'Response-time reports to download'],
     demos: [],
     faqs: [
-      { q: 'Is there a system like this in use today?', a: 'Yes. The District Nerve Center coordinates emergencies for a district control room in Khyber Pakhtunkhwa and is in daily use. It is private, so ask us for a walkthrough.' },
+      { q: 'Is there a system like this in use today?', a: 'Yes. The District Nerve Center coordinates emergencies for the district control rooms of Bajaur and Dir Lower in Khyber Pakhtunkhwa. It is private, so ask us for a walkthrough.' },
       { q: 'How long does a system like this take?', a: 'Larger systems take 3 to 6 months. You get a detailed timeline before work begins.' },
       { q: 'Do you sign an NDA?', a: 'Yes. We sign an NDA before any confidential discussion, and the contract assigns 100% of the code and designs to you.' },
     ],

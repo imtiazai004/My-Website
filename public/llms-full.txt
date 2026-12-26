@@ -125,8 +125,8 @@ React and TypeScript for web apps, Node.js and Python (FastAPI, Flask) on the se
 **Can you integrate AI into my existing business?**
 Yes — this is our core work. We build WhatsApp and website assistants that answer from your own business information, document readers that turn photos and PDFs into text, and automations that confirm orders or send reminders inside the tools you already use.
 
-**Do you work with clients in the UK and Pakistan?**
-Yes. The company is registered in England and Wales as Atlantic LTD STORE LIMITED, and we work with clients in the UK and Pakistan over WhatsApp (+44 7462 086661 and +92 300 5863032), email and video calls.
+**Which countries do you work with?**
+Yes. The company is registered in England and Wales as Atlantic LTD STORE LIMITED, and we work with clients anywhere in the world over WhatsApp (+44 7462 086661 and +92 300 5863032), email and video calls.
 
 **Do you offer ongoing support after launch?**
 Yes. Every project comes with 30 days of free post-launch support. After that we offer Basic (bug fixes only), Standard (monthly updates + monitoring) and Premium (dedicated developer on-call) plans.
@@ -205,7 +205,7 @@ Who we are
 ## A small studio
 that ships real products
 Soft Tech Solution builds AI assistants, automation systems and custom apps for online sellers, shops, clinics, schools and government offices. We also build and run our own products — Soft Clipper, ProfitScout and the District Nerve Center.
-The company is registered in England and Wales as Atlantic LTD STORE LIMITED. We work with clients in the UK and Pakistan over WhatsApp, email and video calls. Start a conversation
+The company is registered in England and Wales as Atlantic LTD STORE LIMITED. We work with clients anywhere in the world over WhatsApp, email and video calls. Start a conversation
 Products & apps built 18
 Live demos to try 24
 Free build guides 6
@@ -391,8 +391,8 @@ We price per project, not per hour. After your free discovery call, we send a fi
 React and TypeScript for web apps, Node.js and Python (FastAPI, Flask) on the server, PostgreSQL, Supabase or Firebase for data, Flutter for mobile apps, and Gemini, Claude and OpenAI models for AI features. We pick what fits your project and budget.
 ### Can you integrate AI into my existing business?
 Yes — this is our core work. We build WhatsApp and website assistants that answer from your own business information, document readers that turn photos and PDFs into text, and automations that confirm orders or send reminders inside the tools you already use.
-### Do you work with clients in the UK and Pakistan?
-Yes. The company is registered in England and Wales as Atlantic LTD STORE LIMITED, and we work with clients in the UK and Pakistan over WhatsApp (+44 7462 086661 and +92 300 5863032), email and video calls.
+### Which countries do you work with?
+Yes. The company is registered in England and Wales as Atlantic LTD STORE LIMITED, and we work with clients anywhere in the world over WhatsApp (+44 7462 086661 and +92 300 5863032), email and video calls.
 ### Do you offer ongoing support after launch?
 Yes. Every project comes with 30 days of free post-launch support. After that we offer Basic (bug fixes only), Standard (monthly updates + monitoring) and Premium (dedicated developer on-call) plans.
 ### Can you work with an existing codebase?

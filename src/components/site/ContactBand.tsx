@@ -42,8 +42,8 @@ export default function ContactBand() {
             <p>We reply within 24 hours with the demo that fits, or a plan and a fixed price.</p>
             <ul>
               <li>Email: <a className="lnk" href={`mailto:${BUSINESS.supportEmail}`}>{BUSINESS.supportEmail}</a></li>
-              <li>WhatsApp UK: <a className="lnk" href={BUSINESS.whatsapp.uk.href}>{BUSINESS.whatsapp.uk.display}</a></li>
-              <li>WhatsApp Pakistan: <a className="lnk" href={BUSINESS.whatsapp.pk.href}>{BUSINESS.whatsapp.pk.display}</a></li>
+              <li>WhatsApp: <a className="lnk" href={BUSINESS.whatsapp.uk.href}>{BUSINESS.whatsapp.uk.display}</a></li>
+              <li>WhatsApp: <a className="lnk" href={BUSINESS.whatsapp.pk.href}>{BUSINESS.whatsapp.pk.display}</a></li>
             </ul>
           </div>
           {status === 'sent' ? (

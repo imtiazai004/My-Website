@@ -405,7 +405,7 @@ export function postHtml(
   });
 }
 
-const CTA = `<aside class="demo-link"><p>Want this for your business? Try our <a href="${SITE}/demos">live demos</a>, see <a href="${SITE}/work">what we have built</a>, or message us on WhatsApp: <a href="https://wa.me/447462086661">+44 7462 086661</a> (UK) · <a href="https://wa.me/923005863032">+92 300 5863032</a> (Pakistan).</p></aside>`;
+const CTA = `<aside class="demo-link"><p>Want this for your business? Try our <a href="${SITE}/demos">live demos</a>, see <a href="${SITE}/work">what we have built</a>, or message us on WhatsApp: <a href="https://wa.me/447462086661">+44 7462 086661</a> or <a href="https://wa.me/923005863032">+92 300 5863032</a>.</p></aside>`;
 
 export function blueprintHtml(bp: BlueprintDoc): string {
   const canonical = `${SITE}/blueprint-library/${bp.id}`;

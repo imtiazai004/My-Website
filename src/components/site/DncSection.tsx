@@ -1,0 +1,63 @@
+import { Link } from 'react-router-dom';
+import { FLAGSHIP_PROJECTS } from '../../data/projects';
+import Words from './Words';
+
+const STEPS = [
+  { title: 'Reported once', text: 'A citizen, an officer or the control room files it in seconds, even when the internet is down.' },
+  { title: 'Sent to one officer', text: 'The control room assigns it and the officer gets the details on WhatsApp. No new app to learn.' },
+  { title: 'Escalated if silent', text: 'The server runs the clock. No reply in the set time and it moves up on its own.' },
+  { title: 'Closed on record', text: 'Every step is kept, from the first report to the last action taken.' },
+];
+
+const ABILITIES = [
+  'Public complaints by WhatsApp',
+  'Daily situation reports',
+  'Department activities with photos and video',
+  'Development project tracking',
+  'Directives, meetings and due dates',
+  'Response times by officer and department',
+  'English and Urdu',
+  'Nightly backups',
+];
+
+/** The District Nerve Center, shown with its real screens (sample data only) and the two districts it runs in. */
+export default function DncSection({ link = true }: { link?: boolean }) {
+  return (
+    <section className="nerve band" id="district-nerve-center" aria-labelledby="dnc-h">
+      <div className="in">
+        <div className="nv-head">
+          <h2 id="dnc-h"><Words>District Nerve Center</Words></h2>
+          <p data-up>The system two districts of Khyber Pakhtunkhwa use to handle emergencies. One control room, one record, and an officer who has to answer.</p>
+        </div>
+        <figure className="nv-stage">
+          <img className="nv-wide" src="/work/dnc-stage.webp" width={1500} height={938} loading="lazy" decoding="async" alt="District Nerve Center launch screen for Dir Lower, with the district administration seal and a round Launch button" />
+          <img className="nv-phone" src="/work/dnc-phone.webp" width={560} height={1212} loading="lazy" decoding="async" alt="Reporting a flood on a phone: pick what happened, how serious it is and where" />
+        </figure>
+        <ol className="nv-flow" aria-label="How a case moves through the system">
+          {STEPS.map((s) => <li key={s.title} data-up><h3>{s.title}</h3><p>{s.text}</p></li>)}
+        </ol>
+        <div className="nv-two">
+          {FLAGSHIP_PROJECTS.map((p) => (
+            <article key={p.slug} id={p.slug} data-up>
+              <p className="nv-status">{p.status}</p>
+              <h3>{p.title.replace('District Nerve Center ', '')}</h3>
+              <p>{p.description}</p>
+            </article>
+          ))}
+        </div>
+        <div className="nv-more">
+          <img src="/work/dnc-report.webp" width={1300} height={812} loading="lazy" decoding="async" data-up="" alt="Control room report form with emergency types such as fire, flood, medical and road accident" />
+          <div>
+            <h3>Everything the district office needs, in one place</h3>
+            <ul>{ABILITIES.map((a) => <li key={a}>{a}</li>)}</ul>
+            <div className="row">
+              <a className="btn" href="#contact">Ask for a walkthrough</a>
+              {link && <Link className="btn alt" to="/services/government-systems">Systems for government</Link>}
+            </div>
+          </div>
+        </div>
+        <p className="nv-note">Screens are from the Dir Lower system and show sample data only.</p>
+      </div>
+    </section>
+  );
+}

@@ -9,12 +9,14 @@ import DemoCard from './site/DemoCard';
 import Faqs, { faqJsonLd } from './site/Faqs';
 import NotFound from './NotFound';
 import PageHero from './site/PageHero';
+import DncSection from './site/DncSection';
 import ProjectShot from './site/ProjectShot';
 import Words from './site/Words';
 
 const RELATED_WORK: Record<string, string[]> = {
   websites: ['family-dental-3d', 'sinma-hair-beauty'],
-  'government-systems': ['district-nerve-center'],
+  'custom-apps': ['sellops', 'smart-education'],
+  automation: ['school-finance-system', 'profitflow'],
 };
 
 export default function ServicePage() {
@@ -46,7 +48,7 @@ function Service({ id }: { id: string }) {
           description: copy.answer,
           url: canonical,
           provider: { '@id': `${BUSINESS.websiteUrl}/#organization` },
-          areaServed: [{ '@type': 'Country', name: 'United Kingdom' }, { '@type': 'Country', name: 'Pakistan' }],
+          areaServed: 'Worldwide',
           audience: { '@type': 'Audience', audienceType: service.forWho },
         },
         faqJsonLd(copy.faqs),
@@ -77,6 +79,8 @@ function Service({ id }: { id: string }) {
           </div>
         </div>
       </section>
+
+      {id === 'government-systems' && <DncSection link={false} />}
 
       {(demos.length > 0 || work.length > 0) && (
         <section className="band lite" id="proof">
