@@ -164,7 +164,7 @@ export default function HomePage() {
             <div className="head"><h2 id="posts-h"><Words>For salons, clinics and shops</Words></h2><Link className="lnk" to="/blog">All articles</Link></div>
             <div className="rows">
               {posts.map((p) => (
-                <Link key={p.id} to={`/blog/${p.slug}`} data-up><h3>{p.title}</h3><p>{p.excerpt}</p><span className="go">{readingTime(p.content) > 1 ? `${readingTime(p.content)} min read` : 'Short read'}</span></Link>
+                <Link key={p.slug} to={`/blog/${p.slug}`} data-up><h3>{p.title}</h3><p>{p.excerpt}</p><span className="go">{readingTime(p.content) > 1 ? `${readingTime(p.content)} min read` : 'Short read'}</span></Link>
               ))}
             </div>
           </div>
