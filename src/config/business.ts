@@ -25,6 +25,8 @@ export const FOUNDER = {
   name: 'Imtiaz Ahmad',
   jobTitle: 'Founder & CEO',
   photo: '/imtiaz-ahmad.webp',
+  /** Spoken by the founder on the homepage. */
+  line: 'You talk to me, not to an account manager.',
   url: BUSINESS.social.linkedin,
   /** The only public profiles shown, as the owner asked. */
   profiles: [
