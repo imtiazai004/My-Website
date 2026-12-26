@@ -83,10 +83,11 @@ export function startMotion(): () => void {
   });
   mo.observe(document.getElementById('root')!, { childList: true, subtree: true });
 
-  let x = 0, v = 0, ly = window.scrollY, lt = 0, raf = 0;
+  let moved = document.body.classList.contains('moved'), x = 0, v = 0, ly = window.scrollY, lt = 0, raf = 0;
   const loop = (t: number) => {
     const dt = Math.min(50, t - lt); lt = t;
     const y = window.scrollY, H = window.innerHeight;
+    if ((y > 60) !== moved) document.body.classList.toggle('moved', (moved = !moved));
     v += (y - ly - v) * 0.12; ly = y;
     if (marquee) {
       const w = marquee.scrollWidth / 3 || 1;

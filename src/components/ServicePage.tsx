@@ -9,6 +9,7 @@ import DemoCard from './site/DemoCard';
 import Faqs, { faqJsonLd } from './site/Faqs';
 import NotFound from './NotFound';
 import PageHero from './site/PageHero';
+import BookingDemo from './site/BookingDemo';
 import DncSection from './site/DncSection';
 import ProjectShot from './site/ProjectShot';
 import Words from './site/Words';
@@ -80,6 +81,7 @@ function Service({ id }: { id: string }) {
         </div>
       </section>
 
+      {id === 'websites' && <BookingDemo />}
       {id === 'government-systems' && <DncSection link={false} />}
 
       {(demos.length > 0 || work.length > 0) && (

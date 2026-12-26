@@ -13,7 +13,7 @@ import BookingShowcase from '../site/BookingShowcase';
 import DncSection from '../site/DncSection';
 import ProjectShot from '../site/ProjectShot';
 import Words from '../site/Words';
-import BookingHero from './BookingHero';
+import HomeHero from './HomeHero';
 import SampleChat from './SampleChat';
 
 const BANDS = ['Websites', 'Booking systems', 'Custom software', 'AI assistants', 'Mobile apps', 'Online shop tools'];
@@ -73,7 +73,7 @@ export default function HomePage() {
 
   return (
     <main id="main" className="hp">
-      <BookingHero />
+      <HomeHero />
 
       <div className="mq" aria-hidden="true"><div>{[0, 1, 2].flatMap((n) => BANDS.map((b) => <span key={n + b}>{b}</span>))}</div></div>
 

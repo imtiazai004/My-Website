@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { prefersStill } from '../../lib/motion';
 import { PROJECTS } from '../../data/projects';
-import Words from '../site/Words';
+import Words from './Words';
 
 /** Styles and starting prices as listed on the Greater Heights Hair website. */
 const STYLES = [
@@ -23,11 +22,11 @@ type Stage = 'choosing' | 'sending' | 'asked' | 'confirmed';
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 /**
- * The homepage hero is a small working model of a site we built: a client books on
- * the left, the salon confirms on the right. It plays through once, then it is the
+ * A small working model of a site we built: a client books on the left, the salon
+ * confirms on the right. It plays through once, then it is the
  * visitor's to try. Touching it at any point hands over control.
  */
-export default function BookingHero() {
+export default function BookingDemo() {
   const [style, setStyle] = useState(STYLES[0]);
   const [time, setTime] = useState(TIMES[2]);
   const [stage, setStage] = useState<Stage>('choosing');
@@ -76,10 +75,6 @@ export default function BookingHero() {
   useEffect(() => {
     const photos = setTimeout(() => setAllPhotos(true), 1200);
     if (prefersStill()) return () => clearTimeout(photos);
-    const side = window.innerWidth > 900 ? 'X' : 'Y';
-    if (window.scrollY < 200)
-      dash.current!.animate([{ transform: `translate${side}(-100%)` }, { transform: 'none' }], { duration: 1300, delay: 500, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
-
     let gone = false;
     const mine = () => !gone && !touched.current;
     const run = async () => {
@@ -106,28 +101,22 @@ export default function BookingHero() {
   const live = PROJECTS.find((p) => p.slug === 'greater-heights-hair')!.links!.live;
 
   return (
-    <section className="hero">
+    <section className="hero band" id="try" aria-labelledby="try-h">
       <div className="in">
-        <div className="bh-t">
-          <h1><Words>We build your website and the system behind it</Words></h1>
-          <div>
-            <p className="answer">Soft Tech Solution builds websites with complete booking systems, custom software, mobile apps and WhatsApp AI assistants for businesses worldwide.</p>
-            <div className="row">
-              <a className="btn" href="#contact">Start a project</a>
-              <Link className="btn alt" to="/work">See our work</Link>
-            </div>
-          </div>
+        <div className="head">
+          <h2 id="try-h"><Words>Try a booking yourself</Words></h2>
+          <p>Book on the website, then confirm it on the dashboard. This is what your clients and your team would use.</p>
         </div>
 
         <div className="bh" ref={box} onPointerDown={() => { touched.current = true; }} onKeyDown={() => { touched.current = true; }}>
           <div className="bh-site">
             <div className="bh-pic" aria-hidden="true">
               {STYLES.map((s, i) => (i === 0 || allPhotos) && (
-                <img key={s.id} className={s.id === style.id ? 'on' : ''} src={`/work/hero-${s.id}.webp`} alt="" width={640} height={960} decoding="async" fetchPriority={i === 0 ? 'high' : 'auto'} />
+                <img key={s.id} className={s.id === style.id ? 'on' : ''} src={`/work/hero-${s.id}.webp`} alt="" width={640} height={960} decoding="async" loading="lazy" />
               ))}
             </div>
             <p className="bh-k">Your website</p>
-            <h2>Book your next style</h2>
+            <h3>Book your next style</h3>
             <div className="bh-l" role="group" aria-label="Choose a style">
               {STYLES.map((s) => (
                 <button key={s.id} type="button" aria-pressed={s.id === style.id} onClick={() => pick(() => setStyle(s))}>{s.name}<span>from {s.price}</span></button>
@@ -141,7 +130,7 @@ export default function BookingHero() {
 
           <div className="bh-dash" ref={dash}>
             <p className="bh-k">Your dashboard</p>
-            <h2>Today at the salon</h2>
+            <h3>Today at the salon</h3>
             <div ref={slot} className={waiting ? 'bh-req new' : 'bh-req'}>
               {waiting ? (
                 <>
