@@ -1,118 +1,137 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { startFlowField } from '../../lib/flowField';
+import { PROJECTS } from '../../data/projects';
 import { prefersStill } from '../../lib/motion';
+import { startSilkRibbon } from '../../lib/silkRibbon';
 import Words from '../site/Words';
 
-/**
- * The homepage opening: one line, and one real project under it. The salon website sits
- * behind, its booking dashboard in front. Once, a booking leaves the site's own
- * "Book appointment" button and lands in the dashboard.
- */
+const EASE = 'cubic-bezier(.16,1,.3,1)';
+
+/** Different kinds of work at one equal size, so no single client stands for the agency. */
+const WALL = ['voxgen', 'sinma-hair-beauty', 'sellops', 'family-dental-3d', 'dnc-dir-lower', 'smart-education', 'family-dental-classic', 'profitflow', 'niche-researcher']
+  .flatMap((slug) => PROJECTS.find((p) => p.slug === slug && p.image) ?? []);
+
+/** Two openings to choose between: the logo's ribbon, or a wave of equal project screens. */
 export default function HomeHero() {
-  const canvas = useRef<HTMLCanvasElement>(null);
-  const title = useRef<HTMLHeadingElement>(null);
-  const show = useRef<HTMLDivElement>(null);
-
+  const [version, setVersion] = useState<'1' | '2'>('1');
   useEffect(() => {
-    const still = prefersStill();
-    const stop = startFlowField(canvas.current!, still);
-    if (still || window.scrollY > 200) return stop;
-
-    const ease = 'cubic-bezier(.16,1,.3,1)';
-    const running: Animation[] = [];
-    const play = (el: Element, frames: Keyframe[], duration: number, delay: number, easing = ease) =>
-{
-      const a = el.animate(frames, { duration, delay, easing, fill: 'backwards' });
-      running.push(a);
-      return a;
-    };
-    const part = (name: string) => show.current!.querySelector<HTMLElement>(`.kh-${name}`)!;
-
-    // Measured before anything moves.
-    const site = part('site').getBoundingClientRect(), slot = part('new').getBoundingClientRect(), chip = part('chip');
-    const from = { x: site.left + site.width * 0.887, y: site.top + site.height * 0.043 };
-    const to = { x: slot.left + slot.width / 2, y: slot.top + slot.height / 2 };
-    chip.style.left = `${from.x - show.current!.getBoundingClientRect().left}px`;
-    chip.style.top = `${from.y - show.current!.getBoundingClientRect().top}px`;
-    const at = (x: number, y: number, more = '') => `translate(-50%,-50%) translate(${x}px,${y}px) ${more}`;
-    const x = to.x - from.x, y = to.y - from.y;
-    const drop = slot.top - part('next-one').getBoundingClientRect().top;
-    // Swings out to the right so it never crosses the face; a phone has no room for that.
-    const swing = window.innerWidth > 760 ? -0.35 : 0.3;
-
-    title.current!.querySelectorAll('.kh-l > span').forEach((l, i) => play(l, [{ transform: 'translateY(110%)' }, { transform: 'none' }], 1200, 100 + i * 130));
-    play(part('site'), [{ opacity: 0, transform: 'translateY(90px)' }, { opacity: 1, transform: 'none' }], 1200, 350);
-    play(part('dash'), [{ opacity: 0, transform: 'translate(40px,70px)' }, { opacity: 1, transform: 'none' }], 1200, 750);
-
-    // The booking: press, fly, land. The request already waiting moves down to make room.
-    // It waits, paused on its first frame, until the dashboard is really on the screen.
-    const booking = [
-      play(part('tap'), [{ opacity: 0.9, transform: 'translate(-50%,-50%) scale(.2)' }, { opacity: 0, transform: 'translate(-50%,-50%) scale(1)' }], 700, 0, 'ease-out'),
-      play(chip, [
-        { opacity: 0, transform: at(0, 0, 'scale(.6)') },
-        { opacity: 1, transform: at(x * swing * 0.4, y * 0.14), offset: 0.18 },
-        { opacity: 1, transform: at(x * swing, y * 0.62), offset: 0.62 },
-        { opacity: 1, transform: at(x, y), offset: 0.94 },
-        { opacity: 0, transform: at(x, y, 'scale(1.06)') },
-      ], 1500, 100, 'cubic-bezier(.5,0,.25,1)'),
-      play(part('new'), [{ opacity: 0, transform: 'scale(.94)' }, { opacity: 1, transform: 'none' }], 500, 1500),
-      play(part('next-one'), [{ transform: `translateY(${drop}px)` }, { transform: 'none' }], 600, 1250),
-    ];
-    booking.forEach((a) => a.pause());
-    const began = performance.now();
-    let wait = 0;
-    const io = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return;
-      io.disconnect();
-      wait = window.setTimeout(() => booking.forEach((a) => a.play()), Math.max(300, 2100 - (performance.now() - began)));
-    }, { threshold: 0.7 });
-    io.observe(part('dash'));
-    return () => {
-      stop();
-      io.disconnect();
-      clearTimeout(wait);
-      running.forEach((a) => a.cancel());
-    };
+    if (new URLSearchParams(window.location.search).get('hero') === '2') setVersion('2');
   }, []);
-
+  const choose = (v: '1' | '2') => {
+    window.history.replaceState(window.history.state, '', v === '2' ? '/?hero=2' : '/');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    setVersion(v);
+  };
   return (
-    <div className="kh">
-      <div className="kh-bg" aria-hidden="true"><canvas ref={canvas} /></div>
-      <section className="kh-top">
-        <div className="in">
-          <h1 className="kh-big" ref={title}>
-            <span className="kh-l"><span>Websites <br />that run </span></span>
-            <span className="kh-l"><span>your <br /><em>business.</em></span></span>
-          </h1>
-          <div className="kh-say">
-            <p className="answer">Soft Tech Solution builds websites with complete booking systems, custom software, mobile apps and WhatsApp AI assistants for businesses worldwide.</p>
-            <div className="kh-go">
-              <a className="btn" href="#contact">Start a project</a>
-              <Link className="lnk" to="/work">See our work</Link>
-            </div>
-            <p className="kh-for">Built for Greater Heights Hair, Family Dental, Sinma Hair &amp; Beauty and the districts of Bajaur, Dir Lower and Bannu.</p>
-          </div>
-          <div className="kh-show" ref={show} role="img" aria-label="The Greater Heights Hair website, with its booking dashboard in front showing new booking requests to confirm (sample bookings)">
-            <img className="kh-site" src="/work/hero-site.webp" width={1500} height={915} alt="" fetchPriority="high" />
-            <i className="kh-tap" />
-            <div className="kh-dash">
-              <img src="/work/hero-dash-top.webp" width={596} height={44} alt="" />
-              <img className="kh-new" src="/work/hero-dash-new.webp" width={596} height={204} alt="" />
-              <img className="kh-next-one" src="/work/hero-dash-next.webp" width={596} height={210} alt="" />
-            </div>
-            <span className="kh-chip">Ghana Braids, 9:30am</span>
-          </div>
+    <>
+      {version === '1' ? <RibbonHero /> : <WaveHero />}
+      {import.meta.env.DEV && (
+        <div className="kh-pick" role="group" aria-label="Compare hero versions">
+          {(['1', '2'] as const).map((v) => <button key={v} type="button" aria-pressed={v === version} onClick={() => choose(v)}>Hero {v}</button>)}
         </div>
-      </section>
-      <section className="kh-next" aria-labelledby="next-h">
-        <div className="in">
-        <h2 id="next-h"><Words>Your website, your bookings and your back office, built to work together</Words></h2>
-        <div data-up>
-          <p>Clients see a site they enjoy using. You get the system that runs the work behind it, from the first booking to the last invoice.</p>
-        </div>
-        </div>
-      </section>
+      )}
+    </>
+  );
+}
+
+function Headline() {
+  return (
+    <h1 className="kh-big">
+      <span className="kh-l"><span>Websites </span></span>
+      <span className="kh-l"><span>that run </span></span>
+      <span className="kh-l"><span>your <br /><em>business.</em></span></span>
+    </h1>
+  );
+}
+
+function Say() {
+  return (
+    <div className="kh-say">
+      <p className="answer">Soft Tech Solution builds websites with complete booking systems, custom software, mobile apps and WhatsApp AI assistants for businesses worldwide.</p>
+      <div className="kh-go">
+        <a className="btn" href="#contact">Start a project</a>
+        <Link className="lnk" to="/work">See our work</Link>
+      </div>
     </div>
+  );
+}
+
+function rise(root: HTMLElement) {
+  if (prefersStill() || window.scrollY > 200) return;
+  root.querySelectorAll('.kh-l > span').forEach((l, i) => l.animate([{ transform: 'translateY(110%)' }, { transform: 'none' }], { duration: 1200, delay: 80 + i * 120, easing: EASE, fill: 'backwards' }));
+  root.querySelectorAll('.kh-say > *').forEach((l, i) => l.animate([{ opacity: 0, transform: 'translateY(26px)' }, { opacity: 1, transform: 'none' }], { duration: 1000, delay: 550 + i * 120, easing: EASE, fill: 'backwards' }));
+}
+
+function RibbonHero() {
+  const root = useRef<HTMLElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    rise(root.current!);
+    return startSilkRibbon(canvas.current!, prefersStill());
+  }, []);
+  return (
+    <div className="kh kh-ribbon">
+      <section className="kh-top" ref={root}>
+        <div className="in"><Headline /><Say /></div>
+        <div className="kh-mark" aria-hidden="true"><i /><canvas ref={canvas} /><i /></div>
+      </section>
+      <Next />
+    </div>
+  );
+}
+
+function WaveHero() {
+  const root = useRef<HTMLElement>(null);
+  const wave = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    rise(root.current!);
+    const box = wave.current!, tiles = [...box.children] as HTMLElement[];
+    let raf = 0, x = 0, last = 0, on = true;
+    const place = () => {
+      const w = tiles[0].offsetWidth, step = w * 1.12, total = step * tiles.length, W = box.clientWidth, high = box.clientHeight * 0.17;
+      tiles.forEach((tile, i) => {
+        const left = ((((i * step - x) % total) + total) % total) - step;
+        const phase = ((left + w / 2) / Math.max(W, 900)) * Math.PI * 2 + 0.5;
+        tile.style.transform = `translate(${left}px,${high + Math.sin(phase) * high}px) rotate(${Math.cos(phase) * 5}deg)`;
+      });
+    };
+    place();
+    if (prefersStill()) return;
+    const loop = (now: number) => {
+      x += Math.min(50, now - (last || now)) * 0.045;
+      last = now;
+      place();
+      raf = on ? requestAnimationFrame(loop) : 0;
+    };
+    const io = new IntersectionObserver(([e]) => {
+      on = e.isIntersecting;
+      last = 0;
+      if (on && !raf) raf = requestAnimationFrame(loop);
+    });
+    io.observe(box);
+    if (window.scrollY < 200) box.animate([{ opacity: 0, transform: 'translateY(140px)' }, { opacity: 1, transform: 'none' }], { duration: 1400, delay: 500, easing: EASE, fill: 'backwards' });
+    return () => { on = false; io.disconnect(); cancelAnimationFrame(raf); };
+  }, []);
+  return (
+    <div className="kh kh-wave">
+      <section className="kh-top" ref={root}>
+        <div className="in"><Headline /><Say /></div>
+        <div className="kh-tiles" ref={wave} aria-hidden="true">
+          {WALL.map((p) => <figure key={p.slug}><img src={p.image} alt="" decoding="async" /><figcaption>{p.title.replace('Nerve Center Dir Lower', 'Nerve Center')}</figcaption></figure>)}
+        </div>
+      </section>
+      <Next />
+    </div>
+  );
+}
+
+function Next() {
+  return (
+    <section className="kh-next" aria-labelledby="next-h">
+      <div className="in">
+        <h2 id="next-h"><Words>Your website, your bookings and your back office, built to work together</Words></h2>
+        <div data-up><p>Clients see a site they enjoy using. You get the system that runs the work behind it, from the first booking to the last invoice.</p></div>
+      </div>
+    </section>
   );
 }
