@@ -26,7 +26,6 @@ const SERVICE_IMAGES: Record<string, string> = {
   ecommerce: '/demos/thumbs/codconfirm.webp',
   'custom-apps': '/demos/thumbs/khatabook.webp',
   websites: '/work/greater-heights-dashboard.webp',
-  'government-systems': '/work/dnc-stage.webp',
 };
 
 function ServiceVisual({ id }: { id: string }) {

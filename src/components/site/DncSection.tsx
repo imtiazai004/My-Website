@@ -30,8 +30,8 @@ export default function DncSection({ link = true, short = false }: { link?: bool
           <p data-up>The system two districts of Khyber Pakhtunkhwa use to handle emergencies. One control room, one record, and an officer who has to answer.</p>
         </div>
         <figure className="nv-stage">
-          <img className="nv-wide" src="/work/dnc-stage.webp" width={1500} height={938} loading="lazy" decoding="async" alt="District Nerve Center launch screen for Dir Lower, with the district administration seal and a round Launch button" />
-          <img className="nv-phone" src="/work/dnc-phone.webp" width={560} height={1212} loading="lazy" decoding="async" alt="Reporting a flood on a phone: pick what happened, how serious it is and where" />
+          <img className="nv-wide" src="/work/dnc-home.webp" width={1700} height={796} loading="lazy" decoding="async" alt="District Nerve Center home screen for Dir Lower: emergencies started today, officers who responded, cases resolved and the state of each open emergency" />
+          <img className="nv-phone" src="/work/dnc-phone.webp" width={560} height={1212} loading="lazy" decoding="async" alt="The same home screen on a phone, with each open emergency marked as responded or still waiting" />
         </figure>
         {!short && <ol className="nv-flow" aria-label="How a case moves through the system">
           {STEPS.map((s) => <li key={s.title} data-up><h3>{s.title}</h3><p>{s.text}</p></li>)}

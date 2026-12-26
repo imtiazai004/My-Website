@@ -320,26 +320,26 @@ summary::after{transition:rotate .4s}[open] summary::after{rotate:180deg}
 .cw small{padding:0 14px 10px;color:var(--mute);font-size:14px}
 
 /* District Nerve Center */
-.nerve{background:radial-gradient(60vw 46vw at 78% 6%,#3a2bb5aa,#3a2bb500 70%),radial-gradient(50vw 40vw at 8% 60%,#0a43f566,#0a43f500 70%),#05061a;color:#fff;overflow:clip}
+.nerve{background:#0c2a21;color:#fff;overflow:clip}
 .nv-head{display:grid;gap:22px;justify-items:center;text-align:center;margin-bottom:clamp(36px,4.5vw,64px)}
 .nerve .nv-head h2{font-size:clamp(44px,8.4vw,132px);line-height:.96;max-width:none}
-.nv-head p{font-size:clamp(18px,1.6vw,23px);color:#c9d0f5;max-width:44ch}
-.nv-stage{position:relative;margin:0 auto;padding-bottom:clamp(24px,7vw,96px)}
-.nv-wide{display:block;width:100%;height:auto;border-radius:clamp(16px,2.2vw,32px);box-shadow:0 0 0 1px #ffffff24,0 40px 120px -30px #5b3df5}
-.nv-phone{position:absolute;right:clamp(14px,4vw,64px);bottom:0;width:clamp(94px,17vw,225px);height:auto;border-radius:clamp(16px,2.2vw,32px);border:clamp(4px,.55vw,8px) solid #12142e;box-shadow:0 0 0 1px #ffffff3d,0 30px 70px -10px #000}
+.nv-head p{font-size:clamp(18px,1.6vw,23px);color:#cfe3da;max-width:44ch}
+.nv-stage{position:relative;margin:0 auto;}
+.nv-wide{display:block;width:100%;height:auto;border-radius:clamp(16px,2.2vw,32px);box-shadow:0 0 0 1px #ffffff24,0 40px 90px -30px #000c}
+.nv-phone{display:none}
 .nv-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:clamp(48px,5vw,76px);position:relative}
 .nv-flow li{position:relative;padding-top:34px;border-top:2px solid #ffffff2e}
-.nv-flow li::before{content:"";position:absolute;top:-9px;left:0;width:16px;height:16px;border-radius:50%;background:#8f7bff;box-shadow:0 0 0 6px #8f7bff33}
+.nv-flow li::before{content:"";position:absolute;top:-9px;left:0;width:16px;height:16px;border-radius:50%;background:#f0a93b;box-shadow:0 0 0 6px #f0a93b33}
 .nv-flow li:nth-child(3)::before{background:var(--hot);box-shadow:0 0 0 6px #ff5a3633}
 .nv-flow li:last-child::before{background:#3ddc97;box-shadow:0 0 0 6px #3ddc9733}
 .nv-flow h3{font-size:clamp(20px,1.7vw,25px);margin-bottom:8px}
-.nerve li p,.nerve article p{color:#c0c8ec}
+.nerve li p,.nerve article p{color:#c3d8cf}
 .nv-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:clamp(52px,6vw,92px)}
-.nv-two article{border-radius:28px;padding:clamp(26px,3.4vw,48px);background:linear-gradient(150deg,#0a43f5,#061a8c);scroll-margin-top:100px}
-.nv-two article+article{background:linear-gradient(150deg,#6d4bff,#2b1a8f)}
+.nv-two article{border-radius:28px;padding:clamp(26px,3.4vw,48px);background:#1b5141;scroll-margin-top:100px}
+.nv-two article+article{background:#f0a93b;color:#1d1503}
 .nerve .nv-two h3{font-size:clamp(40px,5.6vw,88px);line-height:1;letter-spacing:-.04em;margin:clamp(40px,6vw,96px) 0 18px}
-.nerve .nv-two p{color:#e6eaff;max-width:48ch;font-size:clamp(16px,1.25vw,18px)}
-.nerve .nv-two .nv-status{display:inline-flex;align-items:center;gap:10px;font-weight:700;color:#fff}
+.nerve .nv-two p{color:inherit;max-width:48ch;font-size:clamp(16px,1.25vw,18px)}
+.nerve .nv-two .nv-status{display:inline-flex;align-items:center;gap:10px;font-weight:700}
 .nv-status::before{content:"";width:10px;height:10px;border-radius:50%;background:#3ddc97;box-shadow:0 0 0 5px #3ddc9740}
 .nv-more{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,4.5vw,72px);align-items:center;margin-top:clamp(52px,6vw,92px)}
 .nv-more img{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 0 0 1px #ffffff24}
@@ -348,18 +348,14 @@ summary::after{transition:rotate .4s}[open] summary::after{rotate:180deg}
 .nv-more li{border-top:1px solid #ffffff2e;padding:12px 0;font-weight:500;line-height:1.35}
 .nerve .btn{background:#fff;color:var(--ink)}.nerve .btn.alt{background:none;color:#fff;box-shadow:inset 0 0 0 2px #ffffff80}
 .hp .shot.left img{object-position:0 0}
-.nv-note{margin-top:32px;font-size:15px;color:#a9b2de}
+.nv-note{margin-top:32px;font-size:15px;color:#a9c4b9}
 @media(max-width:900px){.nv-flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 24px}.nv-more{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:620px){.nv-flow,.nv-two{grid-template-columns:minmax(0,1fr)}.nv-stage{padding-bottom:104px}}
+@media(max-width:620px){.nv-flow,.nv-two{grid-template-columns:minmax(0,1fr)}.nv-wide{display:none}.nv-phone{display:block;width:min(74%,290px);height:auto;margin:0 auto;border-radius:32px;border:7px solid #0a1813;box-shadow:0 0 0 1px #ffffff3d,0 30px 60px -20px #000}}
 @media(prefers-reduced-motion:no-preference){
+.nv-two article+article .nv-status::before{background:#0b6b45;box-shadow:0 0 0 5px #0b6b4533}
 .nv-status::before{animation:nv-live 2s infinite alternate}
-@supports(animation-timeline:view()){
-.nv-wide{animation:nv-in linear both;animation-timeline:view();animation-range:entry 0% cover 42%}
-.nv-phone{animation:nv-up linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
-}}
+}
 @keyframes nv-live{to{box-shadow:0 0 0 9px #3ddc9700}}
-@keyframes nv-in{from{transform:perspective(1400px) rotateX(16deg) scale(.86)}}
-@keyframes nv-up{from{transform:translateY(120px)}}
 
 /* Greater Heights Hair: website and dashboard together */
 .gh{background:#2c1524;color:#fff;border-radius:clamp(24px,2.6vw,36px);padding:clamp(22px,4vw,60px);overflow:clip;scroll-margin-top:100px}
