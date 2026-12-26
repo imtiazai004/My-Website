@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { DEFAULT_SECTION_SETTINGS, BILLING_FAQ, FAQS } from '../../constants';
 import { DEMO_APPS } from '../../data/demos';
-import { PROJECTS, FEATURED_PROJECTS, type WorkProject } from '../../data/projects';
+import { WEBSITE_PROJECTS } from '../../data/projects';
 import { SERVICES } from '../../data/services';
 import { HOME_JSONLD, HOME_SEO } from '../../lib/homeSeo';
 import { readingTime } from '../../lib/markdown';
@@ -10,21 +10,22 @@ import { flowText, playOpening } from '../../lib/motion';
 import { usePageSeo } from '../../lib/seo';
 import type { BlogPost, SectionSettings, Testimonial } from '../../types';
 import Faqs, { faqJsonLd } from '../site/Faqs';
+import BookingShowcase from '../site/BookingShowcase';
 import DncSection from '../site/DncSection';
-import ProjectShot, { WORK_SPANS } from '../site/ProjectShot';
+import ProjectShot from '../site/ProjectShot';
 import Words from '../site/Words';
 import SampleChat from './SampleChat';
 
 const WAVES = 'Order confirmed · Table booked · Fee reminder sent · Refill due · ';
 const BANDS = ['Websites', 'Booking systems', 'Custom software', 'AI assistants', 'Mobile apps', 'Online shop tools'];
-/** Featured projects with a picture on the homepage; the rest are listed by name. */
-const ON_HOME = 10;
+/** Services with a card on the homepage; the others are linked below them. */
+const LEAD_SERVICES = ['websites', 'custom-apps', 'ai-assistants'];
 
 const SERVICE_IMAGES: Record<string, string> = {
   automation: '/demos/thumbs/salonbook.webp',
   ecommerce: '/demos/thumbs/codconfirm.webp',
   'custom-apps': '/demos/thumbs/khatabook.webp',
-  websites: '/work/sinma.webp',
+  websites: '/work/greater-heights-dashboard.webp',
   'government-systems': '/work/dnc-stage.webp',
 };
 
@@ -35,8 +36,6 @@ function ServiceVisual({ id }: { id: string }) {
 
 /** Shown only once the owner has confirmed the review is genuine. */
 const REVIEWS_ON_HOLD = /deputy commissioner/i;
-
-const liveLabel = (p: WorkProject) => (p.category === 'Website' ? 'Open the website' : `Visit ${p.title}`);
 
 export default function HomePage() {
   const [sections, setSections] = useState<SectionSettings>(DEFAULT_SECTION_SETTINGS);
@@ -107,7 +106,7 @@ export default function HomePage() {
                 <path fill="url(#r)" d="M228 69C150 85 126 140 126 182C126 250 190 285 225 310C275 345 300 380 245 447C330 425 374 370 374 312C374 245 310 215 275 190C225 158 165 120 228 69Z" />
                 <text fill="#fff" fontSize="13.5" fontWeight="600" dominantBaseline="middle"><textPath ref={flow} href="#flow" startOffset="0">{WAVES + WAVES + WAVES}</textPath></text>
               </g>
-              <g className="float"><image href="/work/dot-dental.webp" x="242" y="62" width="110" height="110" clipPath="url(#c1)" /></g>
+              <g className="float"><image href="/work/dot-greater-heights.webp" x="242" y="62" width="110" height="110" clipPath="url(#c1)" /></g>
               <g className="float b"><image href="/work/dot-sinma.webp" x="137" y="327" width="110" height="110" clipPath="url(#c2)" /></g>
             </svg>
           </div>
@@ -116,42 +115,33 @@ export default function HomePage() {
 
       <div className="mq" aria-hidden="true"><div>{[0, 1, 2].flatMap((n) => BANDS.map((b) => <span key={n + b}>{b}</span>))}</div></div>
 
-      {sections.projects && <DncSection />}
-
       {sections.projects && (
         <section className="band" id="work" aria-labelledby="work-h">
           <div className="in">
-            <div className="head"><h2 id="work-h"><Words>Projects we have designed and built</Words></h2><p data-up>Seller dashboards, school systems, AI tools and clinic websites. Each label says where the project stands today. App screens show sample data.</p></div>
-            <div className="work">
-              {FEATURED_PROJECTS.slice(0, ON_HOME).map((p, i) => (
-                <article key={p.slug} className={WORK_SPANS[i]}>
+            <div className="head"><h2 id="work-h"><Words>Websites with the booking built in</Words></h2><p data-up>Clients choose a service and a time on the site. You confirm it and run the day from your own dashboard.</p></div>
+            <BookingShowcase />
+            <div className="trio">
+              {WEBSITE_PROJECTS.slice(1).map((p) => (
+                <article key={p.slug}>
                   <ProjectShot project={p} />
-                  <p className="meta" data-up>{p.category}, {p.status.toLowerCase()}</p>
                   <h3 data-up>{p.title}</h3>
                   <p data-up>{p.summary}</p>
-                  {p.links?.live && <a className="lnk" href={p.links.live}>{liveLabel(p)}</a>}
+                  <a className="lnk" href={p.links!.live}>Open the website</a>
                 </article>
               ))}
-            </div>
-            <div className="more">
-              <h3>More from our workshop</h3>
-              <ul>
-                {FEATURED_PROJECTS.slice(ON_HOME).map((p) => (
-                  <li key={p.slug} data-up><b><Link to={`/work#${p.slug}`}>{p.title}</Link></b><span>{p.summary}</span></li>
-                ))}
-              </ul>
-              <Link className="btn alt" to="/work" style={{ marginTop: 28 }}>See all {PROJECTS.length} projects</Link>
             </div>
           </div>
         </section>
       )}
 
+      {sections.projects && <DncSection short />}
+
       {sections.services && (
         <section className="serv band" id="services" aria-labelledby="services-h">
           <div className="in">
-            <div className="head"><h2 id="services-h"><Words>What we build for you</Words></h2><p data-up>Six services. Each one has a working demo or a finished project you can look at before you decide.</p></div>
+            <div className="head"><h2 id="services-h"><Words>What we build for you</Words></h2><p data-up>Each one has a working demo or a finished project you can look at before you decide.</p></div>
             <ul className="stack">
-              {SERVICES.map((s) => (
+              {LEAD_SERVICES.flatMap((id) => SERVICES.find((s) => s.id === id) ?? []).map((s) => (
                 <li key={s.id}>
                   <div className="s-card">
                     <div>
@@ -167,6 +157,9 @@ export default function HomePage() {
                 </li>
               ))}
             </ul>
+            <p className="also">We also build {SERVICES.filter((s) => !LEAD_SERVICES.includes(s.id)).map((s, i, all) => (
+              <span key={s.id}>{i > 0 && (i === all.length - 1 ? ' and ' : ', ')}<Link to={`/services/${s.id}`}>{s.label}</Link></span>
+            ))}.</p>
           </div>
         </section>
       )}

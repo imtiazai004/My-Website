@@ -34,6 +34,7 @@ export const SERVICES: Service[] = [
       'More than pages. Customers see your services and prices, pick a time and book on the site, and the confirmation goes out on WhatsApp. Want to stand out? We also build 3D scroll websites.',
     forWho: 'Clinics, firms and local businesses that need to be found and trusted online.',
     examples: [
+      { label: 'Greater Heights Hair', href: '/demos/greater-heights/' },
       { label: 'Sinma salon website', href: '/demos/sinma-3d/' },
       { label: '3D dental website', href: '/demos/family-dental/' },
       { label: 'SalonBook booking demo', href: '/demos/salonbook' },

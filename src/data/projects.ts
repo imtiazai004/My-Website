@@ -38,16 +38,72 @@ export interface WorkProject {
   };
   /** Shown in order as steps when there is no screen to show. */
   steps?: string[];
-  /** Shown in the project grids, in this order. */
-  featured?: boolean;
-  /** Has its own section instead of a place in the grid. */
-  flagship?: boolean;
   /** Gradient used when there is no illustration. */
   gradient: string;
   icon: 'shield' | 'scissors' | 'search' | 'scan' | 'store' | 'tooth' | 'bike' | 'bot' | 'sparkles' | 'school' | 'chart' | 'book' | 'youtube' | 'mic' | 'file' | 'eye' | 'table';
 }
 
 export const PROJECTS: WorkProject[] = [
+  {
+    slug: 'greater-heights-hair',
+    title: 'Greater Heights Hair',
+    summary: 'An Afro-Caribbean hair salon in Tooting, London. Clients pick a style and a free time on the website, and the salon confirms it from its own dashboard.',
+    description:
+      'An Afro-Caribbean hair salon in Tooting, London. Clients pick a style, a day and a free time without making an account. The owner and stylists confirm it from their own dashboard, which also holds the calendar, client records, prices, opening hours and earnings, and the client gets the confirmation on WhatsApp.',
+    category: 'Website',
+    status: 'Live',
+    tags: ['Booking system', 'Salon dashboard', 'Netlify Functions', 'WhatsApp'],
+    links: { live: '/demos/greater-heights/' },
+    image: '/work/greater-heights.webp',
+    imageAlt: 'Greater Heights Hair website: a woman with braided hair beside the headline and a Book an appointment button',
+    gradient: 'from-amber-500 to-rose-900',
+    icon: 'scissors',
+  },
+  {
+    slug: 'family-dental-3d',
+    title: 'Family Dental 3D Website',
+    summary: 'Immersive 3D scroll website for a dental clinic, with an on-page booking assistant.',
+    description:
+      'Visitors take a tooth apart layer by layer, explore treatments in interactive 3D and book through a chat assistant.',
+    category: 'Website',
+    status: 'Live',
+    tags: ['Three.js', 'GSAP', 'Vite'],
+    links: { live: '/demos/family-dental/' },
+    image: '/work/dental.webp',
+    imageAlt: 'Family Dental website showing a 3D tooth separated into enamel, dentin, pulp and roots',
+    gradient: 'from-cyan-500 to-teal-600',
+    icon: 'tooth',
+  },
+  {
+    slug: 'sinma-hair-beauty',
+    title: 'Sinma Hair & Beauty',
+    summary: 'Website for a hair and beauty salon in Tooting, London, with online booking and a searchable price list.',
+    description:
+      'Clients search every service and price, reserve a time online and get confirmation on WhatsApp. A 24/7 assistant answers questions about hours and treatments. Built in two versions: a 3D scroll design and a lighter classic one.',
+    category: 'Website',
+    status: 'Live',
+    tags: ['HTML', 'CSS', 'JavaScript', 'WhatsApp booking'],
+    image: '/work/sinma.webp',
+    imageAlt: 'Sinma Hair and Beauty website home page with booking buttons',
+    links: { live: '/demos/sinma-3d/' },
+    gradient: 'from-rose-400 to-rose-700',
+    icon: 'sparkles',
+  },
+  {
+    slug: 'family-dental-classic',
+    title: 'Family Dental Clinic Website',
+    summary: 'The fast, classic site for the same clinic: 15 treatment pages and a chat assistant that takes bookings.',
+    description:
+      'A clean, quick website for a dental clinic in Peshawar, with 15 treatment pages, reviews, WhatsApp contact and a chat assistant that takes appointment requests.',
+    category: 'Website',
+    status: 'Live',
+    tags: ['Next.js', 'Booking assistant', 'WhatsApp'],
+    links: { live: '/demos/family-dental-classic/' },
+    image: '/work/dental-classic.webp',
+    imageAlt: 'Family Dental clinic website home page with booking and call buttons',
+    gradient: 'from-purple-400 to-purple-800',
+    icon: 'tooth',
+  },
   {
     slug: 'dnc-bajaur',
     title: 'District Nerve Center Bajaur',
@@ -57,7 +113,6 @@ export const PROJECTS: WorkProject[] = [
     category: 'Government system',
     status: 'In daily use',
     tags: ['TypeScript', 'Node.js', 'PostgreSQL', 'WhatsApp alerts'],
-    flagship: true,
     gradient: 'from-sky-600 to-indigo-700',
     icon: 'shield',
   },
@@ -72,7 +127,6 @@ export const PROJECTS: WorkProject[] = [
     image: '/work/dnc-stage.webp',
     imageAlt: 'District Nerve Center launch screen for Dir Lower',
     tags: ['TypeScript', 'Node.js', 'PostgreSQL', 'WhatsApp alerts'],
-    flagship: true,
     gradient: 'from-sky-600 to-indigo-700',
     icon: 'shield',
   },
@@ -88,7 +142,6 @@ export const PROJECTS: WorkProject[] = [
     image: '/work/sellops.webp',
     imageAlt: 'SellOps TikTok Shop dashboard with revenue, creators, invoices and payroll, filled with sample data',
     keepLeft: true,
-    featured: true,
     gradient: 'from-fuchsia-600 to-purple-700',
     icon: 'store',
   },
@@ -104,7 +157,6 @@ export const PROJECTS: WorkProject[] = [
     image: '/work/smartedu.webp',
     imageAlt: 'SmartEdu finance overview with fee revenue by class, filled with sample data',
     keepLeft: true,
-    featured: true,
     gradient: 'from-sky-500 to-blue-700',
     icon: 'school',
   },
@@ -121,7 +173,6 @@ export const PROJECTS: WorkProject[] = [
     image: '/work/composer.webp',
     imageAlt: 'Composer with a sample invoice uploaded and ready to be turned into text',
     keepLeft: true,
-    featured: true,
     gradient: 'from-indigo-500 to-violet-600',
     icon: 'scan',
   },
@@ -136,7 +187,6 @@ export const PROJECTS: WorkProject[] = [
     image: '/work/voxgen.webp',
     imageAlt: 'VoxGen screen with a list of voices and a text box ready to be read aloud',
     keepLeft: true,
-    featured: true,
     gradient: 'from-pink-500 to-fuchsia-600',
     icon: 'mic',
   },
@@ -152,25 +202,23 @@ export const PROJECTS: WorkProject[] = [
     image: '/work/profitflow.webp',
     imageAlt: 'ProfitFlow dashboard with income, expenses and net profit, filled with sample data',
     keepLeft: true,
-    featured: true,
     gradient: 'from-lime-500 to-emerald-600',
     icon: 'chart',
   },
   {
-    slug: 'family-dental-3d',
-    title: 'Family Dental 3D Website',
-    summary: 'Immersive 3D scroll website for a dental clinic, with an on-page booking assistant.',
+    slug: 'soft-clipper',
+    title: 'Soft Clipper',
+    summary: 'Windows app that turns long videos into ready-to-post vertical clips for TikTok, Reels and Shorts.',
     description:
-      'Visitors take a tooth apart layer by layer, explore treatments in interactive 3D and book through a chat assistant. A second, simpler version covers 15 treatment pages for clinics that want speed over spectacle.',
-    category: 'Website',
-    status: 'Live',
-    tags: ['Three.js', 'GSAP', 'Vite'],
-    links: { live: '/demos/family-dental/' },
-    image: '/work/dental.webp',
-    imageAlt: 'Family Dental website showing a 3D tooth separated into enamel, dentin, pulp and roots',
-    featured: true,
-    gradient: 'from-cyan-500 to-teal-600',
-    icon: 'tooth',
+      'AI finds the strongest moments in a long video, reframes them to 9:16 while keeping the speaker in frame, burns in captions and exports finished clips. Sold as a one-time purchase through its own website.',
+    category: 'Desktop app',
+    status: 'Live product',
+    tags: ['Python', 'FastAPI', 'React', 'Gemini'],
+    links: { live: 'https://softclipper.pro' },
+    image: '/work/clipper.webp',
+    imageAlt: 'Soft Clipper website: one long video turned into three vertical clips',
+    gradient: 'from-slate-800 to-slate-950',
+    icon: 'scissors',
   },
   {
     slug: 'school-finance-system',
@@ -182,7 +230,6 @@ export const PROJECTS: WorkProject[] = [
     status: 'Completed',
     tags: ['Python', 'Flask', 'SQLite', 'Windows'],
     steps: ['Student added once', 'Fee collected at the desk', 'Receipt printed', 'Balance updated on every PC'],
-    featured: true,
     gradient: 'from-blue-600 to-blue-800',
     icon: 'school',
   },
@@ -197,41 +244,22 @@ export const PROJECTS: WorkProject[] = [
     image: '/work/niche.webp',
     imageAlt: 'Niche Researcher dashboard with a view chart and hot categories, filled with sample data',
     keepLeft: true,
-    featured: true,
     gradient: 'from-red-500 to-rose-700',
     icon: 'youtube',
   },
   {
-    slug: 'sinma-hair-beauty',
-    title: 'Sinma Hair & Beauty',
-    summary: 'Website for a hair and beauty salon in Tooting, London, with online booking and a searchable price list.',
+    slug: 'fixr-ai',
+    title: 'Fixr AI',
+    summary: 'Voice-first booking agent for local services like AC repair, electricians and plumbers.',
     description:
-      'Clients search every service and price, reserve a time online and get confirmation on WhatsApp. A 24/7 assistant answers questions about hours and treatments. Built in two versions: a 3D scroll design and a lighter classic one.',
-    category: 'Website',
-    status: 'Live',
-    tags: ['HTML', 'CSS', 'JavaScript', 'WhatsApp booking'],
-    image: '/work/sinma.webp',
-    imageAlt: 'Sinma Hair and Beauty website home page with booking buttons',
-    links: { live: '/demos/sinma-3d/' },
-    featured: true,
-    gradient: 'from-rose-400 to-rose-700',
-    icon: 'sparkles',
-  },
-  {
-    slug: 'soft-clipper',
-    title: 'Soft Clipper',
-    summary: 'Windows app that turns long videos into ready-to-post vertical clips for TikTok, Reels and Shorts.',
-    description:
-      'AI finds the strongest moments in a long video, reframes them to 9:16 while keeping the speaker in frame, burns in captions and exports finished clips. Sold as a one-time purchase through its own website.',
-    category: 'Desktop app',
-    status: 'Live product',
-    tags: ['Python', 'FastAPI', 'React', 'Gemini'],
-    links: { live: 'https://softclipper.pro' },
-    image: '/work/clipper.webp',
-    imageAlt: 'Soft Clipper website: one long video turned into three vertical clips',
-    featured: true,
-    gradient: 'from-slate-800 to-slate-950',
-    icon: 'scissors',
+      'Five cooperating agents (intent, discovery, ranking, booking, follow-up) turn a spoken request in English, Roman Urdu or Urdu into a confirmed booking, with a visible trace of every decision. Built for the Google Antigravity Hackathon 2026.',
+    category: 'AI agent',
+    status: 'Hackathon build',
+    tags: ['Node.js', 'Multi-agent', 'Web Speech API', 'Leaflet'],
+    image: '/work/fixr.webp',
+    imageAlt: 'Fixr AI app home screen with a voice button and home services',
+    gradient: 'from-violet-600 to-blue-700',
+    icon: 'bot',
   },
   {
     slug: 'nursenotes',
@@ -245,26 +273,12 @@ export const PROJECTS: WorkProject[] = [
     image: '/work/nursenotes.webp',
     imageAlt: 'NurseNotes dashboard with upload, summaries and practice questions',
     keepLeft: true,
-    featured: true,
     gradient: 'from-teal-500 to-emerald-600',
     icon: 'book',
   },
-  {
-    slug: 'fixr-ai',
-    title: 'Fixr AI',
-    summary: 'Voice-first booking agent for local services like AC repair, electricians and plumbers.',
-    description:
-      'Five cooperating agents (intent, discovery, ranking, booking, follow-up) turn a spoken request in English, Roman Urdu or Urdu into a confirmed booking, with a visible trace of every decision. Built for the Google Antigravity Hackathon 2026.',
-    category: 'AI agent',
-    status: 'Hackathon build',
-    tags: ['Node.js', 'Multi-agent', 'Web Speech API', 'Leaflet'],
-    image: '/work/fixr.webp',
-    imageAlt: 'Fixr AI app home screen with a voice button and home services',
-    featured: true,
-    gradient: 'from-violet-600 to-blue-700',
-    icon: 'bot',
-  },
 ];
 
-export const FLAGSHIP_PROJECTS = PROJECTS.filter((p) => p.flagship);
-export const FEATURED_PROJECTS = PROJECTS.filter((p) => p.featured);
+/** The order on the site: websites with booking first, then government systems, then apps and tools. */
+export const WEBSITE_PROJECTS = PROJECTS.filter((p) => p.category === 'Website');
+export const GOVERNMENT_PROJECTS = PROJECTS.filter((p) => p.category === 'Government system');
+export const APP_PROJECTS = PROJECTS.filter((p) => !WEBSITE_PROJECTS.includes(p) && !GOVERNMENT_PROJECTS.includes(p));

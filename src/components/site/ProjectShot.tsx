@@ -1,7 +1,7 @@
 import type { WorkProject } from '../../data/projects';
 
-/** Column widths for the project grid, in the order of FEATURED_PROJECTS. Every row adds up to 12. */
-export const WORK_SPANS = ['wide', 'w7', 'w5', 'w5', 'w7', 'wide', 'w7', 'w5', 'w5', 'w7', 'w7', 'w5'];
+/** Column widths for the app grid, in the order of APP_PROJECTS. Every row adds up to 12. */
+export const WORK_SPANS = ['wide', 'w7', 'w5', 'w5', 'w7', 'wide', 'w7', 'w5', 'w5', 'w7'];
 
 /** The project's own screen, or its steps when there is no screen we can show. */
 export default function ProjectShot({ project: p, eager = false }: { project: WorkProject; eager?: boolean }) {

@@ -83,18 +83,6 @@
       "destination": "/api/guide-pdf?slug=gpt-63-astra-approval-gate"
     },
     {
-      "source": "/demos/family-dental/",
-      "destination": "https://family-dental-clinic-3d-website-wit.vercel.app/"
-    },
-    {
-      "source": "/demos/family-dental/:path*/",
-      "destination": "https://family-dental-clinic-3d-website-wit.vercel.app/:path*/"
-    },
-    {
-      "source": "/demos/family-dental/:path*",
-      "destination": "https://family-dental-clinic-3d-website-wit.vercel.app/:path*"
-    },
-    {
       "source": "/demos/family-dental-classic/",
       "destination": "https://flourishing-figolla-d8bb17.netlify.app/"
     },
@@ -105,30 +93,6 @@
     {
       "source": "/demos/family-dental-classic/:path*",
       "destination": "https://flourishing-figolla-d8bb17.netlify.app/:path*"
-    },
-    {
-      "source": "/demos/sinma-3d/",
-      "destination": "https://hair-saloon-3d.vercel.app/"
-    },
-    {
-      "source": "/demos/sinma-3d/:path*/",
-      "destination": "https://hair-saloon-3d.vercel.app/:path*/"
-    },
-    {
-      "source": "/demos/sinma-3d/:path*",
-      "destination": "https://hair-saloon-3d.vercel.app/:path*"
-    },
-    {
-      "source": "/demos/sinma-classic/",
-      "destination": "https://hair-saloon-simple-classic.vercel.app/"
-    },
-    {
-      "source": "/demos/sinma-classic/:path*/",
-      "destination": "https://hair-saloon-simple-classic.vercel.app/:path*/"
-    },
-    {
-      "source": "/demos/sinma-classic/:path*",
-      "destination": "https://hair-saloon-simple-classic.vercel.app/:path*"
     },
     {
       "source": "/demos/greater-heights/",

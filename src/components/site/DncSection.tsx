@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { FLAGSHIP_PROJECTS } from '../../data/projects';
+import { GOVERNMENT_PROJECTS, PROJECTS } from '../../data/projects';
 import Words from './Words';
 
 const STEPS = [
@@ -20,8 +20,8 @@ const ABILITIES = [
   'Nightly backups',
 ];
 
-/** The District Nerve Center, shown with its real screens (sample data only) and the two districts it runs in. */
-export default function DncSection({ link = true }: { link?: boolean }) {
+/** The District Nerve Center, shown with its real screens (sample data only) and the two districts it runs in. `short` is the homepage version. */
+export default function DncSection({ link = true, short = false }: { link?: boolean; short?: boolean }) {
   return (
     <section className="nerve band" id="district-nerve-center" aria-labelledby="dnc-h">
       <div className="in">
@@ -33,19 +33,24 @@ export default function DncSection({ link = true }: { link?: boolean }) {
           <img className="nv-wide" src="/work/dnc-stage.webp" width={1500} height={938} loading="lazy" decoding="async" alt="District Nerve Center launch screen for Dir Lower, with the district administration seal and a round Launch button" />
           <img className="nv-phone" src="/work/dnc-phone.webp" width={560} height={1212} loading="lazy" decoding="async" alt="Reporting a flood on a phone: pick what happened, how serious it is and where" />
         </figure>
-        <ol className="nv-flow" aria-label="How a case moves through the system">
+        {!short && <ol className="nv-flow" aria-label="How a case moves through the system">
           {STEPS.map((s) => <li key={s.title} data-up><h3>{s.title}</h3><p>{s.text}</p></li>)}
-        </ol>
+        </ol>}
         <div className="nv-two">
-          {FLAGSHIP_PROJECTS.map((p) => (
+          {GOVERNMENT_PROJECTS.map((p) => (
             <article key={p.slug} id={p.slug} data-up>
               <p className="nv-status">{p.status}</p>
               <h3>{p.title.replace('District Nerve Center ', '')}</h3>
-              <p>{p.description}</p>
+              <p>{short ? p.summary : p.description}</p>
             </article>
           ))}
         </div>
-        <div className="nv-more">
+        {short ? (
+          <div className="row nv-go">
+            <Link className="btn" to="/work#district-nerve-center">See how it works</Link>
+            <Link className="btn alt" to="/work">See all {PROJECTS.length} projects</Link>
+          </div>
+        ) : <div className="nv-more">
           <img src="/work/dnc-report.webp" width={1300} height={812} loading="lazy" decoding="async" data-up="" alt="Control room report form with emergency types such as fire, flood, medical and road accident" />
           <div>
             <h3>Everything the district office needs, in one place</h3>
@@ -55,7 +60,7 @@ export default function DncSection({ link = true }: { link?: boolean }) {
               {link && <Link className="btn alt" to="/services/government-systems">Systems for government</Link>}
             </div>
           </div>
-        </div>
+        </div>}
         <p className="nv-note">Screens are from the Dir Lower system and show sample data only.</p>
       </div>
     </section>

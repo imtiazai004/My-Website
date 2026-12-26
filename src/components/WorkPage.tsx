@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom';
-import { FEATURED_PROJECTS, PROJECTS } from '../data/projects';
+import { APP_PROJECTS, PROJECTS, WEBSITE_PROJECTS } from '../data/projects';
 import { DEMO_APPS } from '../data/demos';
 import { BUSINESS, FOUNDER_JSONLD, ORGANIZATION_JSONLD } from '../config/business';
 import { usePageSeo } from '../lib/seo';
 import PageHero from './site/PageHero';
+import BookingShowcase from './site/BookingShowcase';
 import DncSection from './site/DncSection';
 import ProjectShot, { WORK_SPANS } from './site/ProjectShot';
 import Words from './site/Words';
@@ -44,8 +45,8 @@ const JSON_LD = {
 
 export default function WorkPage() {
   usePageSeo({
-    title: `${PROJECTS.length} Projects: AI Apps, Websites & Office Systems | ${BUSINESS.brandName}`,
-    description: `${PROJECTS.length} real projects by ${BUSINESS.brandName}: District Nerve Center for Bajaur and Dir Lower, SellOps, SmartEdu, clinic websites and AI tools.`,
+    title: `${PROJECTS.length} Projects: Booking Websites, Government Systems & Apps | ${BUSINESS.brandName}`,
+    description: `${PROJECTS.length} real projects by ${BUSINESS.brandName}: salon and clinic websites with booking, the District Nerve Center, SellOps and more.`,
     canonical: CANONICAL,
     jsonLd: JSON_LD,
   });
@@ -54,16 +55,33 @@ export default function WorkPage() {
     <main id="main" className="hp">
       <PageHero
         title="Our work, and where each project stands"
-        lead={`${PROJECTS.length} projects built by ${BUSINESS.brandName}, from the emergency systems of two districts to seller dashboards, school software, AI tools and websites. Each one says whether it is live, in use, completed or a hackathon build. App screens show sample data.`}
+        lead={`${PROJECTS.length} projects built by ${BUSINESS.brandName}, from websites with booking systems to the emergency systems of two districts, seller dashboards and AI tools. Each one says whether it is live, in use, completed or a hackathon build. App screens show sample data.`}
       />
+      <section className="band" aria-labelledby="web-h">
+        <div className="in">
+          <h2 id="web-h" style={{ marginBottom: 36 }}><Words>Websites and booking systems</Words></h2>
+          <BookingShowcase full />
+          <div className="trio">
+            {WEBSITE_PROJECTS.slice(1).map((p) => (
+              <article key={p.slug} id={p.slug}>
+                <ProjectShot project={p} />
+                <h3>{p.title}</h3>
+                <p>{p.description}</p>
+                <a className="lnk" href={p.links!.live}>Open the website</a>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
       <DncSection />
-      <section className="band" aria-label="All projects">
+      <section className="band" aria-labelledby="apps-h">
+        <h2 id="apps-h" className="in" style={{ marginBottom: 36, maxWidth: 1240 }}><Words>Software, apps and AI tools</Words></h2>
         <div className="in work">
-          {FEATURED_PROJECTS.map((p, i) => (
+          {APP_PROJECTS.map((p, i) => (
             <article key={p.slug} id={p.slug} className={WORK_SPANS[i]}>
               <ProjectShot project={p} />
               <p className="meta">{p.category}, {p.status.toLowerCase()}</p>
-              <h2 className="sec-h" style={{ marginBottom: 0 }}>{p.title}</h2>
+              <h3>{p.title}</h3>
               <p>{p.description}</p>
               <p className="meta" style={{ marginTop: 10 }}>Built with {p.tags.join(', ')}</p>
               {p.links?.live ? <a className="lnk" href={p.links.live}>Open it live</a> : <a className="lnk" href="#contact">Ask for a walkthrough</a>}

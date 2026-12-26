@@ -14,7 +14,7 @@ import ProjectShot from './site/ProjectShot';
 import Words from './site/Words';
 
 const RELATED_WORK: Record<string, string[]> = {
-  websites: ['family-dental-3d', 'sinma-hair-beauty'],
+  websites: ['greater-heights-hair', 'family-dental-3d', 'sinma-hair-beauty', 'family-dental-classic'],
   'custom-apps': ['sellops', 'smart-education'],
   automation: ['school-finance-system', 'profitflow'],
 };

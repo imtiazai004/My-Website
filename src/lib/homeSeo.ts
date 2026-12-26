@@ -1,6 +1,6 @@
 import { BUSINESS, FOUNDER_JSONLD, ORGANIZATION_JSONLD } from '../config/business';
 import { SERVICES } from '../data/services';
-import { FEATURED_PROJECTS, FLAGSHIP_PROJECTS } from '../data/projects';
+import { GOVERNMENT_PROJECTS, WEBSITE_PROJECTS } from '../data/projects';
 import { DEMO_APPS } from '../data/demos';
 
 export const HOME_SEO = {
@@ -44,7 +44,7 @@ export const HOME_JSONLD = {
       '@type': 'ItemList',
       name: 'Featured work',
       url: `${BUSINESS.websiteUrl}/work`,
-      itemListElement: [...FLAGSHIP_PROJECTS, ...FEATURED_PROJECTS].map((p, i) => ({
+      itemListElement: [...WEBSITE_PROJECTS, ...GOVERNMENT_PROJECTS].map((p, i) => ({
         '@type': 'ListItem',
         position: i + 1,
         url: `${BUSINESS.websiteUrl}/work#${p.slug}`,
