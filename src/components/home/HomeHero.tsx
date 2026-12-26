@@ -22,14 +22,14 @@ export default function HomeHero() {
     const ease = 'cubic-bezier(.16,1,.3,1)';
     const running: Animation[] = [];
     const play = (el: Element, frames: Keyframe[], duration: number, delay: number, easing = ease) =>
-      running.push(el.animate(frames, { duration, delay, easing, fill: 'backwards' }));
+{
+      const a = el.animate(frames, { duration, delay, easing, fill: 'backwards' });
+      running.push(a);
+      return a;
+    };
     const part = (name: string) => show.current!.querySelector<HTMLElement>(`.kh-${name}`)!;
 
-    title.current!.querySelectorAll('.kh-l > span').forEach((l, i) => play(l, [{ transform: 'translateY(110%)' }, { transform: 'none' }], 1200, 100 + i * 130));
-    play(part('site'), [{ opacity: 0, transform: 'translateY(90px)' }, { opacity: 1, transform: 'none' }], 1200, 350);
-    play(part('dash'), [{ opacity: 0, transform: 'translate(40px,70px)' }, { opacity: 1, transform: 'none' }], 1200, 750);
-
-    // The booking: press, fly, land. The request already waiting moves down to make room.
+    // Measured before anything moves.
     const site = part('site').getBoundingClientRect(), slot = part('new').getBoundingClientRect(), chip = part('chip');
     const from = { x: site.left + site.width * 0.887, y: site.top + site.height * 0.043 };
     const to = { x: slot.left + slot.width / 2, y: slot.top + slot.height / 2 };
@@ -37,18 +37,41 @@ export default function HomeHero() {
     chip.style.top = `${from.y - show.current!.getBoundingClientRect().top}px`;
     const at = (x: number, y: number, more = '') => `translate(-50%,-50%) translate(${x}px,${y}px) ${more}`;
     const x = to.x - from.x, y = to.y - from.y;
-    play(part('tap'), [{ opacity: 0.9, transform: 'translate(-50%,-50%) scale(.2)' }, { opacity: 0, transform: 'translate(-50%,-50%) scale(1)' }], 700, 2100, 'ease-out');
-    play(chip, [
-      { opacity: 0, transform: at(0, 0, 'scale(.6)') },
-      { opacity: 1, transform: at(x * -0.05, y * 0.12, 'scale(1)'), offset: 0.18 },
-      { opacity: 1, transform: at(x * 0.25, y * 0.62, 'rotate(-3deg)'), offset: 0.62 },
-      { opacity: 1, transform: at(x, y), offset: 0.94 },
-      { opacity: 0, transform: at(x, y, 'scale(1.06)') },
-    ], 1500, 2200, 'cubic-bezier(.5,0,.25,1)');
-    play(part('new'), [{ opacity: 0, transform: 'scale(.94)' }, { opacity: 1, transform: 'none' }], 500, 3600);
-    play(part('next-one'), [{ transform: `translateY(${slot.top - part('next-one').getBoundingClientRect().top}px)` }, { transform: 'none' }], 600, 3350);
+    const drop = slot.top - part('next-one').getBoundingClientRect().top;
+    // Swings out to the right so it never crosses the face; a phone has no room for that.
+    const swing = window.innerWidth > 760 ? -0.35 : 0.3;
+
+    title.current!.querySelectorAll('.kh-l > span').forEach((l, i) => play(l, [{ transform: 'translateY(110%)' }, { transform: 'none' }], 1200, 100 + i * 130));
+    play(part('site'), [{ opacity: 0, transform: 'translateY(90px)' }, { opacity: 1, transform: 'none' }], 1200, 350);
+    play(part('dash'), [{ opacity: 0, transform: 'translate(40px,70px)' }, { opacity: 1, transform: 'none' }], 1200, 750);
+
+    // The booking: press, fly, land. The request already waiting moves down to make room.
+    // It waits, paused on its first frame, until the dashboard is really on the screen.
+    const booking = [
+      play(part('tap'), [{ opacity: 0.9, transform: 'translate(-50%,-50%) scale(.2)' }, { opacity: 0, transform: 'translate(-50%,-50%) scale(1)' }], 700, 0, 'ease-out'),
+      play(chip, [
+        { opacity: 0, transform: at(0, 0, 'scale(.6)') },
+        { opacity: 1, transform: at(x * swing * 0.4, y * 0.14), offset: 0.18 },
+        { opacity: 1, transform: at(x * swing, y * 0.62), offset: 0.62 },
+        { opacity: 1, transform: at(x, y), offset: 0.94 },
+        { opacity: 0, transform: at(x, y, 'scale(1.06)') },
+      ], 1500, 100, 'cubic-bezier(.5,0,.25,1)'),
+      play(part('new'), [{ opacity: 0, transform: 'scale(.94)' }, { opacity: 1, transform: 'none' }], 500, 1500),
+      play(part('next-one'), [{ transform: `translateY(${drop}px)` }, { transform: 'none' }], 600, 1250),
+    ];
+    booking.forEach((a) => a.pause());
+    const began = performance.now();
+    let wait = 0;
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      wait = window.setTimeout(() => booking.forEach((a) => a.play()), Math.max(300, 2100 - (performance.now() - began)));
+    }, { threshold: 0.7 });
+    io.observe(part('dash'));
     return () => {
       stop();
+      io.disconnect();
+      clearTimeout(wait);
       running.forEach((a) => a.cancel());
     };
   }, []);

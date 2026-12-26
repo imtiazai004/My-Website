@@ -431,7 +431,7 @@ summary::after{transition:rotate .4s}[open] summary::after{rotate:180deg}
 .kh-bg canvas{position:sticky;top:0;display:block;width:100%;height:100vh;height:100lvh;opacity:0;transition:opacity 1.2s}
 .kh-bg canvas.on{opacity:1}
 .kh-top{overflow-x:clip;padding:clamp(94px,13vh,140px) var(--g) clamp(40px,7vh,88px)}
-.kh-top .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(22px,3.8vh,44px) clamp(28px,4vw,64px);align-items:start}
+.kh-top .in{display:grid;grid-template-columns:minmax(0,1fr) min(63.5%,max(500px,(100svh - 338px)*1.64));gap:clamp(22px,3.8vh,44px) clamp(28px,4vw,64px);align-items:start}
 .hp .kh-big{grid-column:1/-1;font-family:"Unbounded",var(--font-sans);font-weight:700;letter-spacing:-.05em;color:var(--ink);font-size:min(7.7vw,106px,12.6vh);line-height:1.06;max-width:none}
 .kh-l{display:block;overflow:clip;overflow-clip-margin:.02em;padding-bottom:.14em;margin:0 0 -.14em -.02em;white-space:nowrap}
 .kh-l>span{display:block}.kh-l br{display:none}
@@ -453,6 +453,7 @@ summary::after{transition:rotate .4s}[open] summary::after{rotate:180deg}
 .site-head{transition:background .3s,border-color .3s}
 body:has(.kh):not(.moved):not(:has(.drawer)) .site-head{background:none;border-color:transparent}
 body:has(.kh):not(.past) .site-head .btn{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+@media(max-width:1000px){.kh-top .in{grid-template-columns:minmax(0,1fr) 62%}}
 @media(max-width:760px){
 .kh-top{padding-top:100px}
 .kh-top .in{grid-template-columns:minmax(0,1fr);row-gap:22px}

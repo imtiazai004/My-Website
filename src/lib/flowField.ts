@@ -32,7 +32,7 @@ void main(){
 }`;
 
 export function startFlowField(canvas: HTMLCanvasElement, still: boolean): () => void {
-  const gl = canvas.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'low-power' });
+  const gl = canvas.getContext('webgl', { antialias: false, powerPreference: 'low-power' });
   if (!gl) return () => {};
   const program = gl.createProgram()!;
   for (const [type, source] of [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, FRAG]] as const) {
