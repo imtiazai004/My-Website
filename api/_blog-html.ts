@@ -8,6 +8,8 @@
 // client bundle via firebase-applet-config.json) — the API key is a browser
 // key, not a secret. The posts collection is publicly readable by design.
 
+import { REMOVED_POSTS } from './_removed.js';
+
 // Related-link data: the client template (src/components/BlogPostPage.tsx)
 // renders the same "Keep reading" block for humans — keep the two in sync.
 import { GUIDES } from '../src/data/guides.js';
@@ -44,16 +46,6 @@ export interface BlogPost {
   published: boolean;
   createdAt: string | null;
   updatedAt: string | null;
-}
-
-export interface BlueprintDoc {
-  id: string;
-  title: string;
-  description: string;
-  category: string;
-  content: string;
-  tags: string[];
-  createdAt: string | null;
 }
 
 // ---------- Firestore REST decoding ----------
@@ -100,6 +92,7 @@ async function runQuery(structuredQuery: object): Promise<any[]> {
 }
 
 export async function fetchPost(slug: string): Promise<BlogPost | null> {
+  if (REMOVED_POSTS.has(slug)) return null;
   const url = `${BASE}/posts/${encodeURIComponent(slug)}?key=${KEY}`;
   const res = await fetch(url);
   if (res.ok) {
@@ -118,34 +111,6 @@ export async function fetchPost(slug: string): Promise<BlogPost | null> {
   if (!row) return null;
   const post = parsePost(row.document.name, row.document.fields || {});
   return post.published ? post : null;
-}
-
-function parseBlueprint(name: string, fields: any): BlueprintDoc {
-  return {
-    id: name.split('/').pop() || '',
-    title: str(fields.title),
-    description: str(fields.description),
-    category: str(fields.category),
-    content: str(fields.content),
-    tags: tagList(fields.tags),
-    createdAt: fields.createdAt?.timestampValue ?? null,
-  };
-}
-
-export async function fetchBlueprints(): Promise<BlueprintDoc[]> {
-  const rows = await runQuery({
-    from: [{ collectionId: 'blueprints' }],
-    orderBy: [{ field: { fieldPath: 'createdAt' }, direction: 'DESCENDING' }],
-  });
-  return rows.filter((r: any) => r.document).map((r: any) => parseBlueprint(r.document.name, r.document.fields || {}));
-}
-
-export async function fetchBlueprint(id: string): Promise<BlueprintDoc | null> {
-  const res = await fetch(`${BASE}/blueprints/${encodeURIComponent(id)}?key=${KEY}`);
-  if (res.status === 404) return null;
-  if (!res.ok) throw new Error(`Firestore get failed: ${res.status}`);
-  const doc = await res.json();
-  return parseBlueprint(doc.name, doc.fields || {});
 }
 
 export async function fetchPublishedPosts(): Promise<BlogPost[]> {
@@ -173,7 +138,7 @@ export async function fetchPublishedPosts(): Promise<BlogPost[]> {
   for (const row of rows) {
     if (!row.document) continue;
     const post = parsePost(row.document.name, row.document.fields || {});
-    if (post.published) posts.push(post);
+    if (post.published && !REMOVED_POSTS.has(post.slug)) posts.push(post);
   }
   return posts;
 }
@@ -411,44 +376,6 @@ export function postHtml(
 }
 
 const CTA = `<aside class="demo-link"><p>Want this for your business? Try our <a href="${SITE}/demos">live demos</a>, see <a href="${SITE}/work">what we have built</a>, or message us on WhatsApp: <a href="https://wa.me/447462086661">+44 7462 086661</a> or <a href="https://wa.me/923005863032">+92 300 5863032</a>.</p></aside>`;
-
-export function blueprintHtml(bp: BlueprintDoc): string {
-  const canonical = `${SITE}/blueprint-library/${bp.id}`;
-  const date = bp.createdAt ? new Date(bp.createdAt).toISOString().split('T')[0] : undefined;
-  return shell({
-    title: `${bp.title} | Blueprint Library — ${BRAND}`,
-    description: bp.description,
-    canonical,
-    ogType: 'article',
-    image: `${SITE}/og-image.jpg`,
-    jsonLd: {
-      '@context': 'https://schema.org',
-      '@type': 'HowTo',
-      name: bp.title,
-      description: bp.description,
-      url: canonical,
-      ...(date ? { datePublished: date } : {}),
-      author: { '@type': 'Person', '@id': `${SITE}/#founder`, name: 'Imtiaz Ahmad', url: `${SITE}/about` },
-      publisher: { '@type': 'Organization', '@id': `${SITE}/#organization`, name: BRAND },
-    },
-    body: `<main><article><div class="tags"><span class="tag">${escapeHtml(bp.category)}</span></div><h1>${escapeHtml(bp.title)}</h1><p><strong>${escapeHtml(bp.description)}</strong></p>${renderMarkdown(bp.content)}</article>${CTA}</main>`,
-  });
-}
-
-export function blueprintListHtml(items: BlueprintDoc[]): string {
-  const cards = items
-    .map((b) => `<div class="post-card"><h2><a href="${SITE}/blueprint-library/${b.id}">${escapeHtml(b.title)}</a></h2><p>${escapeHtml(b.description)}</p></div>`)
-    .join('\n');
-  return shell({
-    title: `Blueprint Library — Free Build Blueprints | ${BRAND}`,
-    description: 'Free step-by-step blueprints for building websites, tools and AI apps with coding agents. Read online or download.',
-    canonical: `${SITE}/blueprint-library`,
-    ogType: 'website',
-    image: `${SITE}/og-image.jpg`,
-    jsonLd: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Blueprint Library', url: `${SITE}/blueprint-library` },
-    body: `<main><h1>Blueprint Library</h1><p>Free step-by-step blueprints for building websites, tools and AI apps with coding agents.</p>${cards || '<p>New blueprints are published regularly.</p>'}</main>`,
-  });
-}
 
 export function listHtml(posts: BlogPost[]): string {
   const cards = posts

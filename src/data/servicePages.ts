@@ -50,7 +50,7 @@ export const SERVICE_PAGES: Record<string, ServicePageCopy> = {
     h1: 'E-commerce and TikTok Shop tools',
     answer: 'We build tools that confirm cash-on-delivery orders on WhatsApp before they ship, fulfil TikTok Shop orders automatically and bring several shops into one dashboard. The aim is fewer refused parcels and faster dispatch.',
     includes: ['WhatsApp confirmation for every cash-on-delivery order', 'TikTok Shop orders pulled in, labelled and tracked', 'One dashboard for several shops', 'Order-status replies for customers', 'Profit view after fees and returns'],
-    demos: ['codconfirm', 'tikfulfill', 'shopconsole', 'profitlens', 'shopshield', 'sourcepilot'],
+    demos: ['codconfirm', 'tikfulfill', 'shopconsole', 'profitlens'],
     faqs: [
       { q: 'How does COD confirmation reduce refused parcels?', a: 'The customer gets a WhatsApp message to confirm, change or cancel the order before you pack it. Fake and impulse orders are caught before you pay for shipping.' },
       { q: 'Who is this for?', a: 'Online sellers taking cash-on-delivery orders, and TikTok Shop sellers and agencies.' },

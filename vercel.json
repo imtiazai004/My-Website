@@ -1,9 +1,398 @@
 {
-  "git": { "deploymentEnabled": { "redesign-2026": false } },
+  "git": {
+    "deploymentEnabled": {
+      "redesign-2026": false
+    }
+  },
   "redirects": [
     {
+      "source": "/blog/software-singularity-faster-to-build-than-plan-648-points",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog/anthropic-shadow-company-agents-10x-staff-73-million-views",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog/dont-pay-claude-api-rates-821-points-cost-per-task",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog/two-ai-agents-ran-business-year-5550-to-73596-vending-bench",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog/wordpress-ai-design-agent-miles",
+      "destination": "/services/websites",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ai-agents-hacked-100-websites",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ai-marketing-team-15-specialists-hike",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ai-marketing-agent-waits-for-your-yes",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ai-agents-run-your-ads-inmobi-accelerate",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ai-gift-wins-the-meeting-daymaker",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ai-sourcing-agent-finds-your-supplier-accio",
+      "destination": "/services/ecommerce",
+      "permanent": true
+    },
+    {
+      "source": "/blog/your-customers-ai-can-now-pay-you",
+      "destination": "/services/ecommerce",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ai-agents-buy-from-your-store",
+      "destination": "/services/ecommerce",
+      "permanent": true
+    },
+    {
+      "source": "/blog/personal-ai-agent-runs-your-business",
+      "destination": "/services/ai-assistants",
+      "permanent": true
+    },
+    {
+      "source": "/blog/always-on-ai-agent-overnight-tasks",
+      "destination": "/services/ai-assistants",
+      "permanent": true
+    },
+    {
+      "source": "/blog/n8n-workflows-save-43-hours",
+      "destination": "/services/automation",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ai-agent-money-moves-need-your-approval",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog/show-once-automation-repetitive-tasks",
+      "destination": "/services/automation",
+      "permanent": true
+    },
+    {
+      "source": "/blog/blogai-automation-ecommerce-repetitive-tasks",
+      "destination": "/services/ecommerce",
+      "permanent": true
+    },
+    {
+      "source": "/guides/client-website-prompt-pack",
+      "destination": "/services/websites",
+      "permanent": true
+    },
+    {
+      "source": "/guides/client-website-prompt-pack.pdf",
+      "destination": "/services/websites",
+      "permanent": true
+    },
+    {
+      "source": "/guides/sevenrooms-auto-renewal-trap",
+      "destination": "/services/automation",
+      "permanent": true
+    },
+    {
+      "source": "/guides/sevenrooms-auto-renewal-trap.pdf",
+      "destination": "/services/automation",
+      "permanent": true
+    },
+    {
+      "source": "/guides/ecommerce-ai-tools",
+      "destination": "/services/ecommerce",
+      "permanent": true
+    },
+    {
+      "source": "/guides/ecommerce-ai-tools.pdf",
+      "destination": "/services/ecommerce",
+      "permanent": true
+    },
+    {
+      "source": "/guides/gpt-63-astra-approval-gate",
+      "destination": "/services/ai-assistants",
+      "permanent": true
+    },
+    {
+      "source": "/guides/gpt-63-astra-approval-gate.pdf",
+      "destination": "/services/ai-assistants",
+      "permanent": true
+    },
+    {
+      "source": "/guides/agent-hardening-guide",
+      "destination": "/services/ai-assistants",
+      "permanent": true
+    },
+    {
+      "source": "/guides/agent-hardening-guide.pdf",
+      "destination": "/services/ai-assistants",
+      "permanent": true
+    },
+    {
+      "source": "/guides/ai-agent-safety-audit",
+      "destination": "/services/ai-assistants",
+      "permanent": true
+    },
+    {
+      "source": "/guides/ai-agent-safety-audit.pdf",
+      "destination": "/services/ai-assistants",
+      "permanent": true
+    },
+    {
+      "source": "/guides/build-your-own-ai-seller-copilot",
+      "destination": "/services/ecommerce",
+      "permanent": true
+    },
+    {
+      "source": "/guides/build-your-own-ai-seller-copilot.pdf",
+      "destination": "/services/ecommerce",
+      "permanent": true
+    },
+    {
+      "source": "/guides/show-once-automation-repetitive-tasks",
+      "destination": "/services/automation",
+      "permanent": true
+    },
+    {
+      "source": "/guides/show-once-automation-repetitive-tasks.pdf",
+      "destination": "/services/automation",
+      "permanent": true
+    },
+    {
+      "source": "/demos/adpilot",
+      "destination": "/demos",
+      "permanent": true
+    },
+    {
+      "source": "/demos/adpilot/(.*)",
+      "destination": "/demos",
+      "permanent": true
+    },
+    {
+      "source": "/demos/sourcepilot",
+      "destination": "/demos",
+      "permanent": true
+    },
+    {
+      "source": "/demos/sourcepilot/(.*)",
+      "destination": "/demos",
+      "permanent": true
+    },
+    {
+      "source": "/demos/giftpilot",
+      "destination": "/demos",
+      "permanent": true
+    },
+    {
+      "source": "/demos/giftpilot/(.*)",
+      "destination": "/demos",
+      "permanent": true
+    },
+    {
+      "source": "/demos/marketpilot",
+      "destination": "/demos",
+      "permanent": true
+    },
+    {
+      "source": "/demos/marketpilot/(.*)",
+      "destination": "/demos",
+      "permanent": true
+    },
+    {
+      "source": "/demos/marketcrew",
+      "destination": "/demos",
+      "permanent": true
+    },
+    {
+      "source": "/demos/marketcrew/(.*)",
+      "destination": "/demos",
+      "permanent": true
+    },
+    {
+      "source": "/demos/designdesk",
+      "destination": "/demos",
+      "permanent": true
+    },
+    {
+      "source": "/demos/designdesk/(.*)",
+      "destination": "/demos",
+      "permanent": true
+    },
+    {
+      "source": "/demos/agentcheckout",
+      "destination": "/demos",
+      "permanent": true
+    },
+    {
+      "source": "/demos/agentcheckout/(.*)",
+      "destination": "/demos",
+      "permanent": true
+    },
+    {
+      "source": "/demos/shopyear",
+      "destination": "/demos",
+      "permanent": true
+    },
+    {
+      "source": "/demos/shopyear/(.*)",
+      "destination": "/demos",
+      "permanent": true
+    },
+    {
+      "source": "/demos/costperjob",
+      "destination": "/demos",
+      "permanent": true
+    },
+    {
+      "source": "/demos/costperjob/(.*)",
+      "destination": "/demos",
+      "permanent": true
+    },
+    {
+      "source": "/demos/agentfleet",
+      "destination": "/demos",
+      "permanent": true
+    },
+    {
+      "source": "/demos/agentfleet/(.*)",
+      "destination": "/demos",
+      "permanent": true
+    },
+    {
+      "source": "/demos/planrace",
+      "destination": "/demos",
+      "permanent": true
+    },
+    {
+      "source": "/demos/planrace/(.*)",
+      "destination": "/demos",
+      "permanent": true
+    },
+    {
+      "source": "/demos/approvaldesk",
+      "destination": "/demos",
+      "permanent": true
+    },
+    {
+      "source": "/demos/approvaldesk/(.*)",
+      "destination": "/demos",
+      "permanent": true
+    },
+    {
+      "source": "/demos/clawdesk",
+      "destination": "/demos",
+      "permanent": true
+    },
+    {
+      "source": "/demos/clawdesk/(.*)",
+      "destination": "/demos",
+      "permanent": true
+    },
+    {
+      "source": "/demos/dotdesk",
+      "destination": "/demos",
+      "permanent": true
+    },
+    {
+      "source": "/demos/dotdesk/(.*)",
+      "destination": "/demos",
+      "permanent": true
+    },
+    {
+      "source": "/demos/flowdesk",
+      "destination": "/demos",
+      "permanent": true
+    },
+    {
+      "source": "/demos/flowdesk/(.*)",
+      "destination": "/demos",
+      "permanent": true
+    },
+    {
+      "source": "/demos/shopagent",
+      "destination": "/demos",
+      "permanent": true
+    },
+    {
+      "source": "/demos/shopagent/(.*)",
+      "destination": "/demos",
+      "permanent": true
+    },
+    {
+      "source": "/demos/shopshield",
+      "destination": "/demos",
+      "permanent": true
+    },
+    {
+      "source": "/demos/shopshield/(.*)",
+      "destination": "/demos",
+      "permanent": true
+    },
+    {
+      "source": "/demos/showonce",
+      "destination": "/demos",
+      "permanent": true
+    },
+    {
+      "source": "/demos/showonce/(.*)",
+      "destination": "/demos",
+      "permanent": true
+    },
+    {
+      "source": "/demos/sinma-classic",
+      "destination": "/demos/sinma-3d/",
+      "permanent": true
+    },
+    {
+      "source": "/demos/sinma-classic/(.*)",
+      "destination": "/demos/sinma-3d/",
+      "permanent": true
+    },
+    {
+      "source": "/source",
+      "destination": "/guides",
+      "permanent": true
+    },
+    {
+      "source": "/source/(.*)",
+      "destination": "/guides",
+      "permanent": true
+    },
+    {
+      "source": "/blueprint-library",
+      "destination": "/guides",
+      "permanent": true
+    },
+    {
+      "source": "/blueprint-library/(.*)",
+      "destination": "/guides",
+      "permanent": true
+    },
+    {
       "source": "/blog/claude-api-cost-per-task-same-token-price",
-      "destination": "/blog/dont-pay-claude-api-rates-821-points-cost-per-task",
+      "destination": "/blog",
       "permanent": true
     },
     {
@@ -43,11 +432,6 @@
       "permanent": false
     },
     {
-      "source": "/demos/sinma-classic",
-      "destination": "/demos/sinma-classic/",
-      "permanent": false
-    },
-    {
       "source": "/demos/greater-heights",
       "destination": "/demos/greater-heights/",
       "permanent": false
@@ -75,14 +459,6 @@
     }
   ],
   "rewrites": [
-    {
-      "source": "/guides/sevenrooms-auto-renewal-trap.pdf",
-      "destination": "/api/guide-pdf?slug=sevenrooms-auto-renewal-trap"
-    },
-    {
-      "source": "/guides/gpt-63-astra-approval-gate.pdf",
-      "destination": "/api/guide-pdf?slug=gpt-63-astra-approval-gate"
-    },
     {
       "source": "/demos/family-dental-classic/",
       "destination": "https://flourishing-figolla-d8bb17.netlify.app/"

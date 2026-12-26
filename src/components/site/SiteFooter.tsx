@@ -22,8 +22,6 @@ export default function SiteFooter() {
               <li><Link to="/demos">Live demos</Link></li>
               <li><Link to="/guides">Free guides</Link></li>
               <li><Link to="/blog">Blog</Link></li>
-              <li><Link to="/blueprint-library">Blueprints</Link></li>
-              <li><Link to="/source">Downloads</Link></li>
               <li><Link to="/compare/agency-vs-freelancer">Agency vs freelancer</Link></li>
             </ul>
           </nav>

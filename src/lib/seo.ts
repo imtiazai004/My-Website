@@ -45,7 +45,6 @@ const SECTION_NAMES: Record<string, string> = {
   demos: 'Live demos',
   guides: 'Guides',
   blog: 'Blog',
-  'blueprint-library': 'Blueprint library',
   about: 'About',
 };
 

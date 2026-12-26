@@ -14,30 +14,19 @@ const BlogPage = lazy(() => import('./components/BlogPage'));
 const BlogPostPage = lazy(() => import('./components/BlogPostPage'));
 const SubmitTestimonial = lazy(() => import('./components/SubmitTestimonial'));
 const ChatWidget = lazy(() => import('./components/ChatWidget'));
-const BlueprintLibrary = lazy(() => import('./components/BlueprintLibrary'));
-const BlueprintDetail = lazy(() => import('./components/BlueprintDetail'));
 const TermsAndConditions = lazy(() => import('./components/TermsAndConditions'));
 const WebsitePrivacyPolicy = lazy(() => import('./components/WebsitePrivacyPolicy'));
 const AgencyVsFreelancer = lazy(() => import('./components/AgencyVsFreelancer'));
 const TikFulfillGuidePage = lazy(() => import('./components/TikFulfillGuidePage'));
 const GuidesLibraryPage = lazy(() => import('./components/GuidesLibraryPage'));
-const SellerCopilotGuidePage = lazy(() => import('./components/SellerCopilotGuidePage'));
-const AgentSafetyAuditGuidePage = lazy(() => import('./components/AgentSafetyAuditGuidePage'));
 const TikTokShopOutreachSellerGuidePage = lazy(() => import('./components/TikTokShopOutreachSellerGuidePage'));
-const PromptPackGuidePage = lazy(() => import('./components/PromptPackGuidePage'));
 const SellerRadarPart1GuidePage = lazy(() => import('./components/SellerRadarPart1GuidePage'));
 const ClaimbackGuidePage = lazy(() => import('./components/ClaimbackGuidePage'));
 const MorningBriefingGuidePage = lazy(() => import('./components/MorningBriefingGuidePage'));
-const AgentHardeningGuidePage = lazy(() => import('./components/AgentHardeningGuidePage'));
 const FeeStackCalculatorGuidePage = lazy(() => import('./components/FeeStackCalculatorGuidePage'));
 const CompetitorPriceWatchGuidePage = lazy(() => import('./components/CompetitorPriceWatchGuidePage'));
 const AccountHealthGuidePage = lazy(() => import('./components/AccountHealthGuidePage'));
-const ShowOnceGuidePage = lazy(() => import('./components/ShowOnceGuidePage'));
 const AmazonReturnRuleGuidePage = lazy(() => import('./components/AmazonReturnRuleGuidePage'));
-const EcommerceAiToolsGuidePage = lazy(() => import('./components/EcommerceAiToolsGuidePage'));
-const AstraApprovalGateGuidePage = lazy(() => import('./components/AstraApprovalGateGuidePage'));
-const SevenRoomsGuidePage = lazy(() => import('./components/SevenRoomsGuidePage'));
-const SourcePage = lazy(() => import('./components/SourcePage'));
 const DemosPage = lazy(() => import('./components/DemosPage'));
 const WorkPage = lazy(() => import('./components/WorkPage'));
 const NotFound = lazy(() => import('./components/NotFound'));
@@ -116,28 +105,17 @@ export default function App() {
           <Route path="/compare/agency-vs-freelancer" element={page(<AgencyVsFreelancer />)} />
           <Route path="/guides" element={page(<GuidesLibraryPage />)} />
           <Route path="/guides/tikfulfill-build-guide" element={page(<TikFulfillGuidePage />)} />
-          <Route path="/guides/build-your-own-ai-seller-copilot" element={page(<SellerCopilotGuidePage />)} />
-          <Route path="/guides/ai-agent-safety-audit" element={page(<AgentSafetyAuditGuidePage />)} />
           <Route path="/guides/tiktok-shop-outreach-seller-guide" element={page(<TikTokShopOutreachSellerGuidePage />)} />
-          <Route path="/guides/client-website-prompt-pack" element={page(<PromptPackGuidePage />)} />
           <Route path="/guides/sellerradar-part-1" element={page(<SellerRadarPart1GuidePage />)} />
           <Route path="/guides/claimback" element={page(<ClaimbackGuidePage />)} />
           <Route path="/guides/morning-briefing-agent" element={page(<MorningBriefingGuidePage />)} />
-          <Route path="/guides/agent-hardening-guide" element={page(<AgentHardeningGuidePage />)} />
           <Route path="/guides/fee-stack-calculator" element={page(<FeeStackCalculatorGuidePage />)} />
           <Route path="/guides/competitor-price-watch" element={page(<CompetitorPriceWatchGuidePage />)} />
           <Route path="/guides/account-health" element={page(<AccountHealthGuidePage />)} />
-          <Route path="/guides/show-once-automation-repetitive-tasks" element={page(<ShowOnceGuidePage />)} />
           <Route path="/guides/amazon-return-rule" element={page(<AmazonReturnRuleGuidePage />)} />
-          <Route path="/guides/ecommerce-ai-tools" element={page(<EcommerceAiToolsGuidePage />)} />
-          <Route path="/guides/gpt-63-astra-approval-gate" element={page(<AstraApprovalGateGuidePage />)} />
-          <Route path="/guides/sevenrooms-auto-renewal-trap" element={page(<SevenRoomsGuidePage />)} />
-          <Route path="/source" element={page(<SourcePage />)} />
           <Route path="/blog" element={page(<BlogPage />)} />
           <Route path="/blog/:slug" element={page(<BlogPostPage />)} />
           <Route path="/submit-testimonial" element={page(<SubmitTestimonial />)} />
-          <Route path="/blueprint-library" element={page(<BlueprintLibrary />)} />
-          <Route path="/blueprint-library/:id" element={page(<BlueprintDetail />)} />
           <Route path="*" element={page(<NotFound />)} />
         </Routes>
       </SiteFrame>

@@ -1,6 +1,7 @@
 import { collection, query, orderBy, onSnapshot, doc, setDoc, deleteDoc, Timestamp, addDoc, serverTimestamp, limit, getDoc, where } from 'firebase/firestore';
 import { app, db, handleFirestoreError, logFirestoreError } from '../lib/firebase';
 import { Project, Testimonial, Skill, FAQ, SectionSettings, BlogPost, Blueprint } from '../types';
+import { REMOVED_POSTS } from '../../api/_removed';
 import { DEFAULT_SECTION_SETTINGS } from '../constants';
 
 export const subscribeToProjects = (callback: (projects: Project[]) => void) => {
@@ -265,7 +266,7 @@ const currentLinks = (text = '') => text
   .replaceAll('https://github.com/imtiazai004/Soft-Clipper/releases/latest/download/Soft-Clipper.zip', 'https://softclipper.pro/');
 
 export const subscribeToPublishedPosts = (callback: (posts: BlogPost[]) => void) => {
-  return subscribeToPosts((posts) => callback(posts.filter(p => p.published)
+  return subscribeToPosts((posts) => callback(posts.filter(p => p.published && !REMOVED_POSTS.has(p.slug))
     .map(p => ({ ...p, content: currentLinks(p.content), coverImage: currentLinks(p.coverImage) }))));
 };
 

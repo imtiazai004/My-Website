@@ -1,6 +1,6 @@
 # Soft Tech Solution
 
-> Web and software studio that builds business websites with complete booking systems, custom software, mobile apps and AI assistants for businesses worldwide — websites, WhatsApp AI assistants, COD order confirmation, booking and reminder systems, TikTok Shop tools, custom web/mobile/desktop apps and government office systems. Visitors can try 39 working demos before they pay.
+> Web and software studio that builds business websites with complete booking systems, custom software, mobile apps and AI assistants for businesses worldwide — websites, WhatsApp AI assistants, COD order confirmation, booking and reminder systems, TikTok Shop tools, custom web/mobile/desktop apps and government office systems. Visitors can try 28 working demos before they pay.
 
 This file is generated from the same data files the website uses (src/data/*.ts). Every project listed is real; statuses are stated honestly.
 
@@ -9,7 +9,7 @@ This file is generated from the same data files the website uses (src/data/*.ts)
 - Company: Soft Tech Solution, a brand operated by Atlantic LTD STORE LIMITED, a company registered in England and Wales, company number 15025294.
 - Founder: Imtiaz Ahmad, founder and CEO (https://www.linkedin.com/in/imtiazahmad004).
 - Clients: businesses anywhere in the world; all work is done remotely. Languages: English and Urdu.
-- Proof of work: 17 projects at https://aisofttechsolution.com/work and 39 interactive demos at https://aisofttechsolution.com/demos.
+- Proof of work: 17 projects at https://aisofttechsolution.com/work and 28 interactive demos at https://aisofttechsolution.com/demos.
 - Pricing model: fixed-price proposals after a free 30-minute discovery call; no hourly billing; no published price list.
 - Typical timelines: landing page 1–2 weeks, full web app 4–8 weeks, larger systems 3–6 months.
 - Support: 30 days of free post-launch support; Basic, Standard or Premium plans after that.
@@ -74,45 +74,25 @@ All demos: https://aisofttechsolution.com/demos
 - **ProposalGen** (Sales & admin) — Branded proposals in minutes — sent, tracked when opened, and accepted online. Problem it solves: Two days writing a proposal while the client hires someone else. https://aisofttechsolution.com/demos/proposalgen · explained: https://aisofttechsolution.com/blog/slow-proposals-lose-clients
 - **InvoiceChaser** (Sales & admin) — Automatic invoice reminder sequences with templates and payment links. Problem it solves: Freelancers spend hours chasing their own payments. https://aisofttechsolution.com/demos/invoicechaser · explained: https://aisofttechsolution.com/blog/freelancer-invoice-chasing
 - **HirePipe** (Sales & admin) — A hiring pipeline with interview scheduling and candidate follow-ups. Problem it solves: Great candidates accept other offers while hiring stalls. https://aisofttechsolution.com/demos/hirepipe · explained: https://aisofttechsolution.com/blog/candidate-ghosting-recruiters
-- **AgentCheckout** (E-commerce) — Lets a customer’s AI agent pay you at checkout through ChatGPT Wallet — the order lands with payment, no app-switching. Problem it solves: A customer’s AI agent can shop your store but can’t pay you at checkout. https://aisofttechsolution.com/demos/agentcheckout · explained: https://aisofttechsolution.com/blog/your-customers-ai-can-now-pay-you
-- **AdPilot** (Sales & admin) — Seven AI agents plan the audience, write the ad, launch it on Google, Meta, TikTok and ChatGPT Ads, and optimise daily — with one combined report of what each channel earned. Problem it solves: Ad spend is scattered across five platforms and nobody can see what each pound earned. https://aisofttechsolution.com/demos/adpilot · explained: https://aisofttechsolution.com/blog/ai-agents-run-your-ads-inmobi-accelerate
-- **SourcePilot** (E-commerce) — An AI sourcing agent that finds and vets suppliers, compares landed prices, shows the margin per unit, and drafts the first order for your approval. Problem it solves: Finding a reliable supplier and knowing the margin before ordering takes weeks of spreadsheets. https://aisofttechsolution.com/demos/sourcepilot · explained: https://aisofttechsolution.com/blog/ai-sourcing-agent-finds-your-supplier-accio
 - **TextPilot** (Retail & shops) — A WhatsApp/SMS agent that answers stock questions, confirms bookings, sends reminders and chases no-shows — all inside the customer’s own chat thread, with the owner approving every send. Problem it solves: Customers text instead of opening your app — and the message sits unanswered after hours. https://aisofttechsolution.com/demos/textpilot · explained: https://aisofttechsolution.com/blog/ai-agents-live-in-text-messages
-- **GiftPilot** (Sales & admin) — An AI gift-finder that researches the prospect, picks a personal gift inside your budget, drafts the note, and sends it in your branding — with your approval before anything is spent. Problem it solves: Cold emails get ignored — and generic gifts get forgotten just as fast. https://aisofttechsolution.com/demos/giftpilot · explained: https://aisofttechsolution.com/blog/ai-gift-wins-the-meeting-daymaker
 - **ShopSense** (Retail & shops) — Ask your shop a question in plain words and get an answer from your own sales, stock and refund data — then let the agent draft your Google ad campaign and wait for your approval before anything is spent. Problem it solves: The shop’s numbers live in five dashboards — and the evening is gone before the real question gets asked. https://aisofttechsolution.com/demos/shopsense · explained: https://aisofttechsolution.com/blog/ask-your-shop-anything-ai-agent
-- **MarketPilot** (Sales & admin) — An AI marketing agent that drafts the week’s posts, watches your ad accounts and flags what to pause or raise — with your approval before anything goes out or gets spent. Problem it solves: Marketing is the second job nobody has time for — and the first thing dropped when the real work piles up. https://aisofttechsolution.com/demos/marketpilot · explained: https://aisofttechsolution.com/blog/ai-marketing-agent-waits-for-your-yes
-- **MarketCrew** (Sales & admin) — A team of 15 AI marketing specialists that plans the week from your own Analytics, Search Console and Business Profile numbers — with your approval before anything goes out. Problem it solves: Marketing is the second job nobody has time for — and a generic chatbot guesses what to post instead of reading your numbers. https://aisofttechsolution.com/demos/marketcrew · explained: https://aisofttechsolution.com/blog/ai-marketing-team-15-specialists-hike
-- **DesignDesk** (Sales & admin) — Describe the business in one sentence and an AI design agent returns a full WordPress theme — colours, fonts, layout and imagery — ready for your approval before anything goes live. Problem it solves: The website looks five years old, a redesign costs money, and doing it yourself costs weekends. https://aisofttechsolution.com/demos/designdesk · explained: https://aisofttechsolution.com/blog/wordpress-ai-design-agent-miles
 - **CallAgent** (Sales & admin) — Give your AI agent its own phone number: it calls and texts customers for reminders and rebookings, and every conversation lands in one log — with your approval before anything goes out. Problem it solves: The phone rings while you are with a customer — and by the time you call back, the booking has gone elsewhere. https://aisofttechsolution.com/demos/callagent · explained: https://aisofttechsolution.com/blog/ai-agents-get-their-own-phone-number
 - **FallbackDesk** (Sales & admin) — One booking agent on WhatsApp, website chat and SMS: if a channel goes dark, the same agent keeps booking through the others, with the diary and every conversation intact in one log. Problem it solves: Your booking agent lives on WhatsApp — and one policy change or outage can silence it mid-conversation. https://aisofttechsolution.com/demos/fallbackdesk · explained: https://aisofttechsolution.com/blog/whatsapp-evicts-ai-agents-december-14
-- **ShopYear** (Retail & shops) — A simulated shop year run by two agents: price tests, supplier renegotiation and expansion decisions, each logged, with owner approval gates before money moves. Problem it solves: An agent running your shop for a year sounds great — until it spends, refunds or messages customers with no visible log. https://aisofttechsolution.com/demos/shopyear · explained: https://aisofttechsolution.com/blog/two-ai-agents-ran-business-year-5550-to-73596-vending-bench
-- **CostPerJob** (Sales & admin) — The same support inbox run on two models at one token price, with live token counters and cost per resolved ticket kept in plain sight. Problem it solves: Two models at the same token price can produce bills four times apart — and the quote never shows it. https://aisofttechsolution.com/demos/costperjob · explained: https://aisofttechsolution.com/blog/dont-pay-claude-api-rates-821-points-cost-per-task
-- **AgentFleet** (Sales & admin) — Ten agents working the inbox, bookings and orders, with only flagged actions waiting in one approval queue and a full log behind them. Problem it solves: Once agents outnumber people, nobody can read everything they do — the owner finds out about the unapproved refund from the customer. https://aisofttechsolution.com/demos/agentfleet · explained: https://aisofttechsolution.com/blog/anthropic-shadow-company-agents-10x-staff-73-million-views
-- **PlanRace** (Services & trades) — An owner describes a booking app in plain words and two clocks race: the screen builds in seconds while the planning checklist of rules, limits and approvals is still being written. Problem it solves: A working booking screen now appears in minutes — but cancellation rules, refund limits and approval gates still take human time. https://aisofttechsolution.com/demos/planrace · explained: https://aisofttechsolution.com/blog/software-singularity-faster-to-build-than-plan-648-points
 - **Greater Heights Hair — Salon Website + Booking Dashboard** (Website + Dashboard) — An Afro-Caribbean salon website with its own booking system — clients pick a style and a free time, the owner and her team confirm it in a salon dashboard, and WhatsApp confirmations, reminders and new-booking alerts go out from the salon number. https://aisofttechsolution.com/demos/greater-heights/
 - **Family Dental & Aesthetic Clinic — Immersive 3D Website** (3D Experience) — A cinematic 3D scroll experience — take a tooth apart layer by layer, explore treatments in interactive 3D, and book through an on-page assistant. https://aisofttechsolution.com/demos/family-dental/
 - **Family Dental & Aesthetic Clinic — Simple Website** (Business Website) — Clean and fast clinic website — home, about, services with 15 treatment pages, reviews and contact, with a chat booking assistant built in. https://flourishing-figolla-d8bb17.netlify.app/
 - **Sinma Hair And Beauty — Immersive 3D Website** (3D Experience) — A cinematic 3D salon website — floating 3D cards and a rotating 3D gallery, online booking, a 24/7 assistant and WhatsApp automation that confirms every booking and reminds every client. https://aisofttechsolution.com/demos/sinma-3d/
-- **Sinma Hair And Beauty — Simple Website** (Business Website) — Clean and fast salon website — services, gallery and contact, with online booking, a chat booking assistant and WhatsApp confirmations and reminders built in. https://aisofttechsolution.com/demos/sinma-classic/
 
 ## Free guides
 
-- **It Works 24 Hours Without Stopping. Who Checks Its Work?** — OpenAI's GPT-6.3 Astra can work on one problem for more than 24 hours without stopping, at $8 and $40 per million tokens. The night-shift system that uses it safely: answers messages, confirms orders, chases follow-ups, a receipt for every action, and human approval before money or customer messages go out — plus the cost maths and the checklist. PDF · 4 pages · English. https://aisofttechsolution.com/guides/gpt-63-astra-approval-gate
-- **90 Days' Notice. Renewed for 24 Months Anyway.** — Briars Inn gave 90 days' notice to cancel SevenRooms — and got auto-renewed for 24 months anyway. The £370-a-month fee, the customer data the restaurant cannot reach, the tables that unassign into double bookings, and the £4,440-a-year bill. The own booking system that keeps the diary and the customer list with the restaurant, plus the checklist to read before signing any booking platform. PDF · 4 pages · English. https://aisofttechsolution.com/guides/sevenrooms-auto-renewal-trap
-- **The Ecommerce AI Tools Guide** — The repo that helps ecommerce sellers — five AI product-video workflows (Image to Video, URL to Video, Avatar Video, Video Clone, Bulk Video), a marketplace data directory for Amazon, TikTok, 1688, Shopify, Shopee and Walmart, and a free Product Gallery page built for search and AI discovery — plus the dashboard I will build out of it and the full build roadmap. PDF · 5 pages · English. https://aisofttechsolution.com/guides/ecommerce-ai-tools
 - **The Amazon Return-Rule Dashboard** — The app that saves Amazon sellers from losing dollars — a 7-day label clock on every FBM return, auto prepaid labels through the returns workflow, a returnless-refund guard, and fee-category alerts for the 31 October move. The illustrative $3,000-a-year refund math and the full build roadmap. PDF · 5 pages · English. https://aisofttechsolution.com/guides/amazon-return-rule
 - **The Account-Health App — Stops One Bad Week From Freezing a TikTok Shop** — The app that watches a TikTok Shop Account Health Rating — live score and milestone distance, WhatsApp alerts before the freeze, violation breakdown, cancellation and dispatch gauges, and the policy-quiz recovery path. The illustrative slide math and the full build roadmap. PDF · 3 pages · English. https://aisofttechsolution.com/guides/account-health
-- **ShowOnce — The App That Learns Any Repetitive Job by Watching You Do It Once** — The app that learns any repetitive job by watching you do it once — the demonstration recorder, the replay engine, connected systems in one workflow, the human checkpoint, the exception queue, and the time-saved dashboard. The illustrative time math and the full build roadmap. PDF · 3 pages · English. https://aisofttechsolution.com/guides/show-once-automation-repetitive-tasks
 - **Competitor Price Watch — The App That Tracks Competitors Prices** — The app that tracks competitors prices — alerts you the moment a rival cuts a price, guards your margin with a floor, and reprices by your rules. The five pieces, the illustrative leak math, and the full build roadmap. PDF · 3 pages · English. https://aisofttechsolution.com/guides/competitor-price-watch
 - **The Fee-Stack Calculator** — The app Imtiaz is building for an agency that shows marketplace sellers the fees their calculator misses — across TikTok Shop, Amazon, Etsy, and eBay. The verified fee stacks, the $50,000-month math, the multi-marketplace adapter architecture and the full build roadmap. PDF · 8 pages · English. https://aisofttechsolution.com/guides/fee-stack-calculator
-- **From Demo to Production — The AI Agent Hardening Guide** — Why AI agent demos always work and production agents fail silently — and the six hardening layers that close the gap: guardrails, approval gates, observability, evals, fallbacks and recovery, and cost controls. Includes the hardened skeleton prompt, the business math, the step-by-step build roadmap and the 7-point pre-launch checklist. PDF · 10 pages · English. https://aisofttechsolution.com/guides/agent-hardening-guide
 - **The Morning Briefing Agent — An AI Agent That Briefs You at 6 AM** — The custom agent built for business owners: it collects overnight email, messages, orders and invoices, ranks them (money waiting first, customers waiting second), delivers one WhatsApp brief at 6 AM, and never acts without your YES. Includes the exact ranking prompt, the business math and the full build roadmap. PDF · 9 pages · English. https://aisofttechsolution.com/guides/morning-briefing-agent
 - **ClaimBack — The FBA Reimbursement Finder** — The custom app built for Amazon FBA sellers: it pulls Seller Central reports, flags every lost, damaged or miscounted unit, builds the claim case with evidence, and tracks it to payout. Plus the returns-fee leak, the business math and the full build roadmap. PDF · 9 pages · English. https://aisofttechsolution.com/guides/claimback
 - **SellerRadar Part 1 — TikTok Shop Product Research** — Modules 1-2 of the custom TikTok Shop research app: the Product Finder (rank products by sales velocity, rating and price) and the Shop & Competitor X-Ray (gaps, ratings, service metrics). Filters, sample X-ray and the full build roadmap. PDF · 8 pages · English. https://aisofttechsolution.com/guides/sellerradar-part-1
-- **The Prompt Pack — Client Website in a Weekend** — The exact 4 prompts behind every client website we ship: the discovery interview, the design brief, the copy polisher, and the QA gate — copy-paste ready, plus the weekend build checklist. PDF · 8 pages · English. https://aisofttechsolution.com/guides/client-website-prompt-pack
 - **TikTok Shop Outreach — Seller Guide** — The AffiliatePilot playbook: a custom app that recruits TikTok creators to sell your products through shoppable videos and LIVE streams — on commission, zero ad spend up front. PDF · 6 pages · English. https://aisofttechsolution.com/guides/tiktok-shop-outreach-seller-guide
-- **The Agent Safety Audit** — 10 guardrails to demand before any AI agent touches your business — sandboxing, approval gates, secret masking, audit trails, data boundaries and more. Plain English, no jargon. PDF · 8 pages · English. https://aisofttechsolution.com/guides/ai-agent-safety-audit
-- **Build Your Own AI Seller Copilot** — Turn your sales playbooks into an AI copilot that answers like a specialist. Pick your coding agent, build the app step by step — no coding required. PDF · 11 pages · English. https://aisofttechsolution.com/guides/build-your-own-ai-seller-copilot
 - **TikFulfill Build Guide** — Build your own TikTok Shop auto-fulfilment dashboard in VS Code with Claude Code — every prompt included, copy-paste ready. PDF · 13 pages · English. https://aisofttechsolution.com/guides/tikfulfill-build-guide
 
 All guides: https://aisofttechsolution.com/guides
@@ -124,7 +104,7 @@ All guides: https://aisofttechsolution.com/guides
 ## FAQs
 
 **Can I see your work before hiring you?**
-Yes. Try 39 working demos on our Live demos page, and see the websites and systems we have built on our Work page.
+Yes. Try 28 working demos on our Live demos page, and see the websites and systems we have built on our Work page.
 
 **How long does a typical project take?**
 Project timelines vary by scope. A landing page takes 1–2 weeks, a full web app 4–8 weeks, and larger systems 3–6 months. We give you a detailed timeline during the free consultation before any work begins.
@@ -203,7 +183,6 @@ Yes. We sign an NDA before any confidential discussion, and the contract assigns
 - About the company and founder: https://aisofttechsolution.com/about
 - Questions and answers: https://aisofttechsolution.com/faq
 - Blog (problems we solve, explained): https://aisofttechsolution.com/blog
-- Blueprint library: https://aisofttechsolution.com/blueprint-library
 - ProfitScout Chrome extension: https://aisofttechsolution.com/profitscout
 - Soft Clipper: https://softclipper.pro
 - Privacy: https://aisofttechsolution.com/privacy · Terms: https://aisofttechsolution.com/terms
@@ -298,7 +277,7 @@ You receive a written proposal priced per project, with a timeline.
 Fitted to the way you work, with your own services, prices and details inside.
 ### Launch with support
 30 days of free fixes, then a monthly plan only if you want one.
-39 working demos to try first
+28 working demos to try first
 A reply within 24 hours
 30 days of free fixes
 You own the code and the designs
@@ -319,7 +298,7 @@ Double bookings, no-shows, forgotten clients — the paper register is quietly c
 ## Questions people ask first
 All questions (/faq)
 ### Can I see your work before hiring you?
-Yes. Try 39 working demos on our Live demos page, and see the websites and systems we have built on our Work page.
+Yes. Try 28 working demos on our Live demos page, and see the websites and systems we have built on our Work page.
 ### How long does a typical project take?
 Project timelines vary by scope. A landing page takes 1–2 weeks, a full web app 4–8 weeks, and larger systems 3–6 months. We give you a detailed timeline during the free consultation before any work begins.
 ### How does your pricing work?
@@ -347,8 +326,6 @@ Office systems (/services/government-systems) Learn
 Live demos (/demos)
 Free guides (/guides)
 Blog (/blog)
-Blueprints (/blueprint-library)
-Downloads (/source)
 Agency vs freelancer (/compare/agency-vs-freelancer) Company
 Work (/work)
 About (/about)
@@ -445,7 +422,7 @@ EdTech, completed
 Answers and questions are generated strictly from the uploaded material, so students revise what their course actually covers.
 Built with React, Gemini, Firebase Ask for a walkthrough (#contact)
 ## Want a tool like this for your business?
-Try one of our 39 working demos, from order confirmation to school fee reminders. Each can be set up for you. Browse the demos (/demos)
+Try one of our 28 working demos, from order confirmation to school fee reminders. Each can be set up for you. Browse the demos (/demos)
 ## Tell us what slows you down
 # Websites that run your business.
 
@@ -474,8 +451,8 @@ An NDA before any confidential discussion
 100% of the code, designs and assets are yours
 30 days of free support after launch
 projects you can read about 17
-working demos to try 39
-free build guides 17
+working demos to try 28
+free build guides 9
 services 6
 ## Company facts
 Brand Soft Tech Solution
@@ -662,11 +639,6 @@ Open demo (/demos/shopconsole)Read why (/blog/multiple-tiktok-shops-one-dashboar
 Sales are up but the shopkeeper doesn’t know the real profit.
 Shows real daily profit after costs, so the owner sees whether the shop is growing or just busy.
 Open demo (/demos/profitlens)Read why (/blog/shopkeeper-real-profit)
-(/demos/sourcepilot)
-### SourcePilot
-Finding a reliable supplier and knowing the margin before ordering takes weeks of spreadsheets.
-An AI sourcing agent that finds and vets suppliers, compares landed prices, shows the margin per unit, and drafts the first order for your approval.
-Open demo (/demos/sourcepilot)Read why (/blog/ai-sourcing-agent-finds-your-supplier-accio)
 ## Common questions
 ### How does COD confirmation reduce refused parcels?
 The customer gets a WhatsApp message to confirm, change or cancel the order before you pack it. Fake and impulse orders are caught before you pay for shipping.
@@ -832,9 +804,9 @@ Yes. We sign an NDA before any confidential discussion, and the contract assigns
 
 ## Page: https://aisofttechsolution.com/demos
 
-39 Live Business App Demos to Try Free | Soft Tech Solution
+28 Live Business App Demos to Try Free | Soft Tech Solution
 # Try it before you pay for it
-39 working business apps and 4 websites you can open now, with no sign-up. Each demo solves one everyday problem. If one fits, we set it up for your business.
+28 working business apps and 4 websites you can open now, with no sign-up. Each demo solves one everyday problem. If one fits, we set it up for your business.
 E-commerce (#e-commerce)
 Retail & shops (#retail-and-shops)
 Food & hospitality (#food-and-hospitality)
@@ -849,12 +821,6 @@ Websites (#websites)
 ### CODConfirm
 ### TikFulfill
 ### ShopConsole
-(/demos/agentcheckout)
-### AgentCheckout
-A customer’s AI agent can shop your store but can’t pay you at checkout.
-Lets a customer’s AI agent pay you at checkout through ChatGPT Wallet — the order lands with payment, no app-switching.
-Open demo (/demos/agentcheckout)Read why (/blog/your-customers-ai-can-now-pay-you)
-### SourcePilot
 ## Retail & shops
 ### KhataBook
 ### ProfitLens
@@ -869,11 +835,6 @@ Open demo (/demos/textpilot)Read why (/blog/ai-agents-live-in-text-messages)
 The shop’s numbers live in five dashboards — and the evening is gone before the real question gets asked.
 Ask your shop a question in plain words and get an answer from your own sales, stock and refund data — then let the agent draft your Google ad campaign and wait for your approval before anything is spent.
 Open demo (/demos/shopsense)Read why (/blog/ask-your-shop-anything-ai-agent)
-(/demos/shopyear)
-### ShopYear
-An agent running your shop for a year sounds great — until it spends, refunds or messages customers with no visible log.
-A simulated shop year run by two agents: price tests, supplier renegotiation and expansion decisions, each logged, with owner approval gates before money moves.
-Open demo (/demos/shopyear)Read why (/blog/two-ai-agents-ran-business-year-5550-to-73596-vending-bench)
 ## Food & hospitality
 ### FoodBot
 ## Health
@@ -887,11 +848,6 @@ Open demo (/demos/shopyear)Read why (/blog/two-ai-agents-ran-business-year-5550-
 Customers forget their car service and go elsewhere.
 Digital job cards and service-due reminders for auto workshops.
 Open demo (/demos/carcare)Read why (/blog/auto-workshop-service-reminders)
-(/demos/planrace)
-### PlanRace
-A working booking screen now appears in minutes — but cancellation rules, refund limits and approval gates still take human time.
-An owner describes a booking app in plain words and two clocks race: the screen builds in seconds while the planning checklist of rules, limits and approvals is still being written.
-Open demo (/demos/planrace)Read why (/blog/software-singularity-faster-to-build-than-plan-648-points)
 ## Education & fitness
 ### FeeChaser
 ### ClassFlow
@@ -918,31 +874,6 @@ Branded proposals in minutes — sent, tracked when opened, and accepted online.
 Open demo (/demos/proposalgen)Read why (/blog/slow-proposals-lose-clients)
 ### InvoiceChaser
 ### HirePipe
-(/demos/adpilot)
-### AdPilot
-Ad spend is scattered across five platforms and nobody can see what each pound earned.
-Seven AI agents plan the audience, write the ad, launch it on Google, Meta, TikTok and ChatGPT Ads, and optimise daily — with one combined report of what each channel earned.
-Open demo (/demos/adpilot)Read why (/blog/ai-agents-run-your-ads-inmobi-accelerate)
-(/demos/giftpilot)
-### GiftPilot
-Cold emails get ignored — and generic gifts get forgotten just as fast.
-An AI gift-finder that researches the prospect, picks a personal gift inside your budget, drafts the note, and sends it in your branding — with your approval before anything is spent.
-Open demo (/demos/giftpilot)Read why (/blog/ai-gift-wins-the-meeting-daymaker)
-(/demos/marketpilot)
-### MarketPilot
-Marketing is the second job nobody has time for — and the first thing dropped when the real work piles up.
-An AI marketing agent that drafts the week’s posts, watches your ad accounts and flags what to pause or raise — with your approval before anything goes out or gets spent.
-Open demo (/demos/marketpilot)Read why (/blog/ai-marketing-agent-waits-for-your-yes)
-(/demos/marketcrew)
-### MarketCrew
-Marketing is the second job nobody has time for — and a generic chatbot guesses what to post instead of reading your numbers.
-A team of 15 AI marketing specialists that plans the week from your own Analytics, Search Console and Business Profile numbers — with your approval before anything goes out.
-Open demo (/demos/marketcrew)Read why (/blog/ai-marketing-team-15-specialists-hike)
-(/demos/designdesk)
-### DesignDesk
-The website looks five years old, a redesign costs money, and doing it yourself costs weekends.
-Describe the business in one sentence and an AI design agent returns a full WordPress theme — colours, fonts, layout and imagery — ready for your approval before anything goes live.
-Open demo (/demos/designdesk)Read why (/blog/wordpress-ai-design-agent-miles)
 (/demos/callagent)
 ### CallAgent
 The phone rings while you are with a customer — and by the time you call back, the booking has gone elsewhere.
@@ -953,16 +884,6 @@ Open demo (/demos/callagent)Read why (/blog/ai-agents-get-their-own-phone-number
 Your booking agent lives on WhatsApp — and one policy change or outage can silence it mid-conversation.
 One booking agent on WhatsApp, website chat and SMS: if a channel goes dark, the same agent keeps booking through the others, with the diary and every conversation intact in one log.
 Open demo (/demos/fallbackdesk)Read why (/blog/whatsapp-evicts-ai-agents-december-14)
-(/demos/costperjob)
-### CostPerJob
-Two models at the same token price can produce bills four times apart — and the quote never shows it.
-The same support inbox run on two models at one token price, with live token counters and cost per resolved ticket kept in plain sight.
-Open demo (/demos/costperjob)Read why (/blog/dont-pay-claude-api-rates-821-points-cost-per-task)
-(/demos/agentfleet)
-### AgentFleet
-Once agents outnumber people, nobody can read everything they do — the owner finds out about the unapproved refund from the customer.
-Ten agents working the inbox, bookings and orders, with only flagged actions waiting in one approval queue and a full log behind them.
-Open demo (/demos/agentfleet)Read why (/blog/anthropic-shadow-company-agents-10x-staff-73-million-views)
 ## Websites
 ### Greater Heights Hair
 Salon Website + Booking Dashboard
@@ -988,30 +909,18 @@ Open the website (/demos/sinma-3d/)
 
 Free Guides: Build AI Tools for Your Business | Soft Tech Solution
 # Free guides to build it yourself
-17 step-by-step guides from Soft Tech Solution. Build real tools for your business with AI doing the heavy lifting. Read them here or download the PDFs free.
-## It Works 24 Hours Without Stopping. Who Checks Its Work?
-PDF · 4 pages · English
-OpenAI's GPT-6.3 Astra can work on one problem for more than 24 hours without stopping, at $8 and $40 per million tokens. The night-shift system that uses it safely: answers messages, confirms orders, chases follow-ups, a receipt for every action, and human approval before money or customer messages go out — plus the cost maths and the checklist. Read guide (/guides/gpt-63-astra-approval-gate)
-## 90 Days' Notice. Renewed for 24 Months Anyway.
-Briars Inn gave 90 days' notice to cancel SevenRooms — and got auto-renewed for 24 months anyway. The £370-a-month fee, the customer data the restaurant cannot reach, the tables that unassign into double bookings, and the £4,440-a-year bill. The own booking system that keeps the diary and the customer list with the restaurant, plus the checklist to read before signing any booking platform. Read guide (/guides/sevenrooms-auto-renewal-trap)
-## The Ecommerce AI Tools Guide
-PDF · 5 pages · English
-The repo that helps ecommerce sellers — five AI product-video workflows (Image to Video, URL to Video, Avatar Video, Video Clone, Bulk Video), a marketplace data directory for Amazon, TikTok, 1688, Shopify, Shopee and Walmart, and a free Product Gallery page built for search and AI discovery — plus the dashboard I will build out of it and the full build roadmap. Read guide (/guides/ecommerce-ai-tools)
+9 step-by-step guides from Soft Tech Solution. Build real tools for your business with AI doing the heavy lifting. Read them here or download the PDFs free.
 ## The Amazon Return-Rule Dashboard
+PDF · 5 pages · English
 The app that saves Amazon sellers from losing dollars — a 7-day label clock on every FBM return, auto prepaid labels through the returns workflow, a returnless-refund guard, and fee-category alerts for the 31 October move. The illustrative $3,000-a-year refund math and the full build roadmap. Read guide (/guides/amazon-return-rule)
 ## The Account-Health App — Stops One Bad Week From Freezing a TikTok Shop
 PDF · 3 pages · English
 The app that watches a TikTok Shop Account Health Rating — live score and milestone distance, WhatsApp alerts before the freeze, violation breakdown, cancellation and dispatch gauges, and the policy-quiz recovery path. The illustrative slide math and the full build roadmap. Read guide (/guides/account-health)
-## ShowOnce — The App That Learns Any Repetitive Job by Watching You Do It Once
-The app that learns any repetitive job by watching you do it once — the demonstration recorder, the replay engine, connected systems in one workflow, the human checkpoint, the exception queue, and the time-saved dashboard. The illustrative time math and the full build roadmap. Read guide (/guides/show-once-automation-repetitive-tasks)
 ## Competitor Price Watch — The App That Tracks Competitors Prices
 The app that tracks competitors prices — alerts you the moment a rival cuts a price, guards your margin with a floor, and reprices by your rules. The five pieces, the illustrative leak math, and the full build roadmap. Read guide (/guides/competitor-price-watch)
 ## The Fee-Stack Calculator
 PDF · 8 pages · English
 The app Imtiaz is building for an agency that shows marketplace sellers the fees their calculator misses — across TikTok Shop, Amazon, Etsy, and eBay. The verified fee stacks, the $50,000-month math, the multi-marketplace adapter architecture and the full build roadmap. Read guide (/guides/fee-stack-calculator)
-## From Demo to Production — The AI Agent Hardening Guide
-PDF · 10 pages · English
-Why AI agent demos always work and production agents fail silently — and the six hardening layers that close the gap: guardrails, approval gates, observability, evals, fallbacks and recovery, and cost controls. Includes the hardened skeleton prompt, the business math, the step-by-step build roadmap and the 7-point pre-launch checklist. Read guide (/guides/agent-hardening-guide)
 ## The Morning Briefing Agent — An AI Agent That Briefs You at 6 AM
 PDF · 9 pages · English
 The custom agent built for business owners: it collects overnight email, messages, orders and invoices, ranks them (money waiting first, customers waiting second), delivers one WhatsApp brief at 6 AM, and never acts without your YES. Includes the exact ranking prompt, the business math and the full build roadmap. Read guide (/guides/morning-briefing-agent)
@@ -1019,32 +928,12 @@ The custom agent built for business owners: it collects overnight email, message
 The custom app built for Amazon FBA sellers: it pulls Seller Central reports, flags every lost, damaged or miscounted unit, builds the claim case with evidence, and tracks it to payout. Plus the returns-fee leak, the business math and the full build roadmap. Read guide (/guides/claimback)
 ## SellerRadar Part 1 — TikTok Shop Product Research
 Modules 1-2 of the custom TikTok Shop research app: the Product Finder (rank products by sales velocity, rating and price) and the Shop & Competitor X-Ray (gaps, ratings, service metrics). Filters, sample X-ray and the full build roadmap. Read guide (/guides/sellerradar-part-1)
-## The Prompt Pack — Client Website in a Weekend
-The exact 4 prompts behind every client website we ship: the discovery interview, the design brief, the copy polisher, and the QA gate — copy-paste ready, plus the weekend build checklist. Read guide (/guides/client-website-prompt-pack)
 ## TikTok Shop Outreach — Seller Guide
 PDF · 6 pages · English
 The AffiliatePilot playbook: a custom app that recruits TikTok creators to sell your products through shoppable videos and LIVE streams — on commission, zero ad spend up front. Read guide (/guides/tiktok-shop-outreach-seller-guide)
-## The Agent Safety Audit
-10 guardrails to demand before any AI agent touches your business — sandboxing, approval gates, secret masking, audit trails, data boundaries and more. Plain English, no jargon. Read guide (/guides/ai-agent-safety-audit)
-## Build Your Own AI Seller Copilot
-PDF · 11 pages · English
-Turn your sales playbooks into an AI copilot that answers like a specialist. Pick your coding agent, build the app step by step — no coding required. Read guide (/guides/build-your-own-ai-seller-copilot)
 ## TikFulfill Build Guide
 PDF · 13 pages · English
 Build your own TikTok Shop auto-fulfilment dashboard in VS Code with Claude Code — every prompt included, copy-paste ready. Read guide (/guides/tikfulfill-build-guide)
-## Tell us what slows you down
-# Websites that run your business.
-
-
-## Page: https://aisofttechsolution.com/source
-
-Free Ecommerce AI Tool Downloads | Soft Tech Solution
-# Free downloads for online sellers
-The open tools we share in our posts, ready to download and use. Every entry links back to its original repository.
-## ecommerce-ai-tools
-ZIP · English
-AI product video workflows, ecommerce data APIs and free product listings for online sellers — turn product photos, a listing link, an avatar or a reference clip into a product video with five workflows (Image to Video, URL to Video, Avatar Video, Video Clone, Bulk Video); look up marketplace data for Amazon, TikTok, 1688, Shopify, Shopee and Walmart — product search, reviews, sourcing and keywords; and list a product on a free public page built for search and AI discovery.
-Download ZIP (/source/ecommerce-ai-tools.zip)Original on GitHub (https://github.com/nexscope-ai/ecommerce-ai-tools)
 ## Tell us what slows you down
 # Websites that run your business.
 
@@ -1079,173 +968,10 @@ Open the PDF (/guides/amazon-return-rule.pdf)
 All guides (/guides)
 ### The Account-Health App — Stops One Bad Week From Freezing a TikTok Shop
 PDF · 3 pages · English Read guide (/guides/account-health)
-### ShowOnce — The App That Learns Any Repetitive Job by Watching You Do It Once
-PDF · 3 pages · English Read guide (/guides/show-once-automation-repetitive-tasks)
 ### Competitor Price Watch — The App That Tracks Competitors Prices
 PDF · 3 pages · English Read guide (/guides/competitor-price-watch)
-## Tell us what slows you down
-# Websites that run your business.
-
-
-## Page: https://aisofttechsolution.com/guides/ecommerce-ai-tools
-
-Ecommerce AI Tools: Video Workflows and Data Sources | Soft Tech Solution
-# The Ecommerce AI Tools Guide
-I found a useful repo that helps ecommerce sellers. It is on GitHub — nexscope-ai/ecommerce-ai-tools — and it is the rare one that is actually built for sellers, not developers. Three tools inside it, all free to browse: product videos, marketplace data, and a free product page. This guide covers what is inside it, how you can use it, and the app I will build out of it.
-By Imtiaz Ahmad (/about) Updated 5 November 2026 PDF · 5 pages · English
-Download the PDF (/guides/ecommerce-ai-tools.pdf)Open the PDF (/guides/ecommerce-ai-tools.pdf)Download the tools (/source/ecommerce-ai-tools.zip)Original on GitHub (https://github.com/nexscope-ai/ecommerce-ai-tools)
-I went through GitHub's new AI repos so sellers don't have to. Most of them are built for developers — coding agents, agent skills, phone harnesses. This one is actually built for sellers: nexscope-ai/ecommerce-ai-tools. I read the docs, compared the five video workflows, and checked the data directory before writing this guide.
-The gap it closes is the listing itself. A seller's listing usually fails in three quiet places at once. First, the product has no video — a photo sits on the listing while every feed around it moves. Second, the keywords are guessed — the seller writes what they think buyers search, instead of checking what buyers actually search and say. Third, the product is invisible to AI — search engines and AI systems have no clean public page to read, so they cannot find it, quote it, or recommend it. None of those three is a sales problem. They are listing problems, and they are all fixable with the same three tools.
-## Tool one — product videos: five workflows
-Image to Video from your product photos, URL to Video from a listing link, Avatar Video with a presenter, Video Clone from a reference clip, and Bulk Video for a whole batch at once. You compare the workflows and watch the official examples before you generate anything. The directory and the examples are free to browse; video generation uses credits, so check the estimate in the selected workspace before generating.
-## Tool two — marketplace data: six marketplaces, one directory
-One API directory for Amazon, TikTok, 1688, Shopify, Shopee and Walmart — product search, reviews, sourcing, keywords, marketplace research. You find the data for the task, compare the operations, read the official docs, and test before you integrate. The rule is simple: find the data for the task before you build anything on it.
-## Tool three — a free product page
-The Product Gallery gives your product a public page — facts, images, optional video, and your store link — built for search and AI discovery, so AI systems can find and cite what you sell. Submission, review and listing are completely free. No payment, no store account connection. Your product stays offline until it is reviewed and approved.
-## The app, piece by piece
-This is how I will use the repo to build the app out of it — one dashboard where video, data and discovery live together, not three tabs:
-Video queue — every listing's photos turned into videos, batch by batch, through the five workflows.
-Keyword + review watch — your listings tracked against real marketplace data, so keywords stop being guesses and reviews stop being unread.
-Product page live — your products listed on the free public page, built for search and AI discovery.
-One dashboard — video, data and discovery in the same place: which listings have a video, which keywords need fixing, and which products are live in the gallery.
-## How you can use it
-Pick your best photo, open the video workflows, compare them, watch an example, and make one video. Then check your keywords and reviews in the data directory — find your platform and read what buyers actually say. Then list the product free in the gallery and get a public page built for search and AI. Start with one listing. One listing done properly beats ten half-done.
-## The honest cost
-The directories and guides are free to browse. Video generation uses credits, so check the estimate in the workspace before you generate. API requests follow each operation's access and credit requirements. The gallery is $0.
-## The build roadmap
-This guide is the blueprint on which the app is being worked from: write the prompt as the spec, build the front end and dashboard with a vibe-coding platform (v0, Lovable, Bolt or Replit), build the video queue first and the keyword watch second, connect the real data through the ecommerce Data APIs and the Product Gallery, test the queue against three real listings at different stages, deploy on Vercel or Netlify, then run the app for one month beside the old method and compare the listings with video, keywords fixed, and products live in the gallery against the month before. Download the guide above and try it on one listing first.
-## Read the PDF version
-Open the PDF (/guides/ecommerce-ai-tools.pdf)
-## Read next
-### The Amazon Return-Rule Dashboard
-PDF · 5 pages · English Read guide (/guides/amazon-return-rule)
-### The Account-Health App — Stops One Bad Week From Freezing a TikTok Shop
-### ShowOnce — The App That Learns Any Repetitive Job by Watching You Do It Once
-## Tell us what slows you down
-# Websites that run your business.
-
-
-## Page: https://aisofttechsolution.com/guides/gpt-63-astra-approval-gate
-
-How to Supervise a 24-Hour AI Agent Safely | Soft Tech Solution
-# It Works 24 Hours Without Stopping. Who Checks Its Work?
-OpenAI’s new model can work on one problem for more than 24 hours without stopping. GPT-6.3 Astra launched on 11 Dec with persistent mode, native audio and video, and the price unchanged at $8 and $40 per million tokens. A model that can run for a day can also spend for a day — the approval gate is what makes the night shift safe.
-By Imtiaz Ahmad (/about) Updated 12 December 2026 PDF · 4 pages · English
-Download the PDF (/guides/gpt-63-astra-approval-gate.pdf)Open the PDF (/guides/gpt-63-astra-approval-gate.pdf)
-OpenAI's new model can work on one problem for more than 24 hours without stopping.
-GPT-6.3 Astra launched on 11 Dec. Its persistent mode, in Codex and the API, lets it keep going for hours — sometimes more than a day — questioning its own assumptions as it goes. It also hears audio and watches video natively now, and the price didn't move: $8 per million input tokens, $40 per million output.
-A worker that never sleeps sounds like free labour. It isn't. A model that can run for a day can also spend for a day, send for a day, and be wrong for a day — at 3 a.m., while nobody is watching.
-The businesses that win with this won't be the ones with the longest-running agent. They'll be the ones with the gate: the agent answers messages, confirms orders and chases follow-ups all night, every action leaves a receipt, and nothing involving money or a customer message goes out until a human taps approve.
-Would you let an AI work your night shift if every action needed your tap first — or does the tap defeat the point?
-## 1. The gap: an agent that never sleeps, and nobody checking
-On 11 Dec 2026 OpenAI launched GPT-6.3 Astra , its new flagship model. Two changes matter for a business. First, it hears audio and watches video natively — sound and motion go in directly, not as transcripts or still frames. Second, persistent mode , available in Codex and through the API, lets the model work on a single request for hours, sometimes more than a full day , revisiting its assumptions and learning from each attempt. The price held steady: $8 per million input tokens and $40 per million output tokens , with usage limits tripled for Plus, Pro and Business subscribers.
-That is a real capability jump. It is also a new failure shape. Every previous agent stopped quickly, so a mistake stopped quickly too. A persistent agent does not stop. Pointed at real work without limits, it can spend for a day, message customers for a day, and repeat the same wrong decision for a day — at 3 a.m., while the owner sleeps. The question the launch raises is not "how long can it work?" It is "who checks its work, and when?"
-The rule of thumb: runtime is not the product. The gate around the runtime is. An agent that works all night inside clear limits beats an agent that works all night on trust.
-## 2. The night-shift system, piece by piece
-The useful version of a never-sleeping agent for a small business is a night shift with a supervisor. Five pieces, each one closing a way the night can go wrong:
-Answers messages — the agent reads what comes in overnight on WhatsApp and the website, answers the questions it is allowed to answer (hours, prices, availability), and drafts replies to everything else instead of sending them.
-Confirms orders — new orders and bookings get checked against the diary and stock, confirmed back to the customer, and written into the system of record. No order lives only in a chat thread.
-Chases follow-ups — unpaid invoices, unconfirmed bookings and quiet customers get a drafted chase message, queued for the morning rather than sent at midnight.
-A receipt for every action — every answer, confirmation and draft is logged with the time, the customer, and what the agent decided. The morning starts with a one-page brief: what came in, what was handled, what is waiting.
-Human approval before money or messages go out — refunds, discounts, payments and any message the agent is unsure about stop at the gate. The owner taps approve, edit, or reject. Nothing involving money moves on the agent's say-so.
-Notice what the gate does to the maths of trust. The owner does not need the agent to be right every time; the owner needs the agent to be stopped every time it might be wrong about something that costs money or reputation. Routine work flows. Risky work waits. That is the whole design.
-## 3. Why this matters now
-Three things changed at once. The model got persistent, so overnight work is genuinely possible instead of a demo. It got ears and eyes, so a voice note from a customer or a photo of a damaged delivery is input it can actually use. And the price stayed flat while limits tripled, so the cost of a night shift is now a budgeting question, not a luxury. Businesses that set the gate up early get the night shift. Businesses that skip the gate get the 3 a.m. surprise — and then switch the whole thing off, losing the benefit with the risk.
-## 4. The business impact, with maths
-Run the numbers on one ordinary night. These are illustrative figures at the published $8 / $40 token prices — your volume will differ, the shape will not:
-Night-shift item Amount
-Overnight enquiries answered (40 messages, ~200k input + 50k output tokens) about $3.60 in model cost
-Bookings confirmed before morning (say 6, at £60 average) £360 of work secured, not left to chance
-Follow-ups drafted and queued (invoices, no-shows, quiet customers) owner time saved: the first hour of the day
-Hard budget cap per night (the kill switch) e.g. $10 — the agent stops, it does not overspend
-The comparison that matters is not agent versus staff. It is answered versus unanswered. A customer who messages at 11 p.m. and gets a confirmation books with you. A customer who messages at 11 p.m. and gets silence books with whoever answers first in the morning — and that is often not you. At roughly $3.60 of model cost for a night of answers, one saved booking pays for weeks of night shifts. The budget cap is what makes that maths safe: the worst night costs the cap, never more.
-The expensive version is the ungated one. One wrong refund, one discount promised to the wrong customer, one confident wrong answer sent to fifty people — each costs more than a month of gated nights. The gate is not overhead. The gate is what makes the cheap night possible.
-## 5. Step-by-step roadmap
-Write the rules before the prompt. List what the agent may do alone (answer hours and prices, confirm a booking), what it may only draft (chases, apologies, anything emotional), and what it may never touch (refunds, discounts, payments). This list is the gate.
-Set the budget cap and the checkpoints. A maximum spend per night, a maximum number of messages, and a hard stop time. Decide these before the first run, not after the first bill.
-Build the night shift as a custom app. A vibe-coding platform (v0, Lovable, Bolt or Replit) can produce the dashboard: inbox, diary, receipts log, approval queue. The model does the reading and drafting; the app enforces the rules.
-Connect the channels. WhatsApp Business and the website chat feed one inbox. Orders and bookings write into the diary or order system the business already uses.
-Test with the bad nights, not the good ones. An angry customer, a double booking, a request for a refund, a message in another language, a voice note. The gate should catch every one.
-Run it gated for two weeks, then loosen one rule at a time. Read the morning brief daily. Only promote an action from "draft" to "send" after it has been right every time.
-Night-shift agent for [business name]. Answer hours, prices and availability from this list: [list]. Confirm bookings into the diary. Draft — never send — replies about refunds, discounts or complaints; queue them for owner approval. Log every action. Stop at [budget] spend. Morning brief at 7 a.m.
-## 6. Checklist: before your agent works a night shift
-Approval list — is it written down what needs a human tap? Money and customer messages at minimum.
-Budget cap — is there a hard maximum spend per night, enforced by the system, not by hope?
-Receipts — can you see every action the agent took, with the time and the customer, in one morning brief?
-Kill switch — can you stop the agent in one tap, from your phone, at 3 a.m.?
-Draft queue — do uncertain replies wait for you instead of going out?
-Bad-night test — has it survived an angry customer, a refund request and a double booking in testing?
-Loosening plan — do rules relax one at a time, based on the receipts, never all at once?
-Every "not yet" on that list is a 3 a.m. surprise waiting for its first night. Fix the list first; the model is already good enough.
-## 7. The question to ask before the first night
-Would you let an AI work your night shift if every action needed your tap first — or does the tap defeat the point? The honest answer is that the tap is the point. GPT-6.3 Astra can work for more than 24 hours without stopping, at $8 and $40 per million tokens. What it cannot do is know which of its decisions would embarrass you in the morning. That judgement stays with the owner. The businesses that get this right will not have the longest-running agent. They will have the agent whose every night ends with a clean brief, a capped bill, and nothing sent that the owner did not approve.
-## Read the PDF version
-Open the PDF (/guides/gpt-63-astra-approval-gate.pdf)
-## Read next
-### 90 Days' Notice. Renewed for 24 Months Anyway.
-PDF · 4 pages · English Read guide (/guides/sevenrooms-auto-renewal-trap)
-### The Ecommerce AI Tools Guide
-PDF · 5 pages · English Read guide (/guides/ecommerce-ai-tools)
-### The Amazon Return-Rule Dashboard
-## Tell us what slows you down
-# Websites that run your business.
-
-
-## Page: https://aisofttechsolution.com/guides/sevenrooms-auto-renewal-trap
-
-SevenRooms Auto-Renewal: What to Check Before Signing | Soft Tech Solution
-# 90 Days’ Notice. Renewed for 24 Months Anyway.
-A restaurant gave 90 days’ notice to cancel. SevenRooms renewed it for 24 months anyway. Briars Inn, 23 Nov 2026, on Trustpilot (1.6/5 from 90 reviews): “We gave 90 days notice only to be told we automatically renewed for 24 months. It’s extortion.” The £370-a-month fee, the customer data the restaurant cannot reach, and the tables that unassign into double bookings.
-By Imtiaz Ahmad (/about) Updated 11 December 2026 PDF · 4 pages · English
-Download the PDF (/guides/sevenrooms-auto-renewal-trap.pdf)Open the PDF (/guides/sevenrooms-auto-renewal-trap.pdf)
-A restaurant gave 90 days’ notice to cancel. SevenRooms renewed it for 24 months anyway.
-Briars Inn, 23 Nov 2026, on Trustpilot (1.6/5 from 90 reviews): “We gave 90 days notice only to be told we automatically renewed for 24 months. It’s extortion.”
-Same review: £370 a month, no access to their own customer data, tables unassigning so double bookings happen, and support that replies days later from another continent. Other restaurants are already looking for the exit — one thread last month just asks for “SevenRooms competitors with good guest management but fewer expensive extras.”
-The maths for one year: £4,440 in fees, plus a renewal nobody agreed to in plain language, plus Saturday tables lost to double bookings.
-The fix isn’t a cheaper platform. It’s owning the booking book: bookings straight into your own diary, your customer list stays yours, no auto-renewal trap, and WhatsApp confirmation chasing no-shows automatically.
-## 1. The gap: the review quotes, verbatim
-SevenRooms sits at 1.6 out of 5 on Trustpilot, from 90 reviews . The pattern in those reviews is the same complaint told ninety different ways: the contract, the data, the bookings and the support.
-“We gave 90 days notice only to be told we automatically renewed for 24 months. It’s extortion & really bad business practice.” — Briars Inn, Burradoo, Australia, 23 Nov 2026
-The same review lists the rest of the bill:
-£370 a month — the fee that keeps coming whether the system helps or not.
-“You don’t have access to” your own customer data — the restaurant’s regulars, locked inside someone else’s system.
-“Tables unassign with their ridiculous auto-assign software so double bookings often occur” — two parties, one table, on a Saturday night.
-Support is a chat system, and “someone in the US replies days later” — while the double-booked table is standing at the door tonight.
-Other reviews add more of the same: an £80 cancellation fee charged inside the permitted window , booking forms that don’t load, and reservations that don’t exist when the guest arrives at the venue. And on 6 Nov 2026, a thread on r/CRMSoftware was restaurants actively asking for SevenRooms competitors “with good guest management but fewer expensive extras” — they are already looking for the exit. The complaints repeat across 90 reviews, from restaurants already paying £245–£370 a month. This is not one angry customer. It is the product working as sold.
-## 2. The real cost of one year
-The monthly fee is the smallest part of the bill. Add it up:
-Amount
-Monthly fee (£370 × 12) £4,440 a year
-Auto-renewal (24 months, no plain-language agreement) £8,880 locked in
-Double-booked Saturday tables lost covers, lost regulars, bad reviews
-Customer data the restaurant cannot reach every repeat booking costs full price to win back
-£4,440 a year buys a booking system the restaurant does not control, data it cannot export, and a renewal clause it never agreed to in plain language. The renewal is the expensive part: 90 days’ notice given, and the contract still rolled on for two more years — £8,880 committed before the restaurant could walk away. A Saturday table lost to a double booking costs more than the cover price: it costs the regular who booked it, and the review they leave afterwards.
-## 3. The own booking system
-The fix isn’t a cheaper platform. It’s owning the booking book. The system has four pieces, each one closing a gap the reviews above exposed:
-Bookings straight into the restaurant’s own diary — the customer books on the restaurant’s own website. No auto-assign software moving tables around, no reservation that doesn’t exist when the guest arrives.
-The customer list stays the restaurant’s property — every booking adds a name and number to the restaurant’s own list. The next booking from the same regular costs nothing extra to win back.
-No auto-renewal trap — the restaurant owns the system. There is no contract that renews itself for 24 months, no cancellation fee inside a permitted window, no exit that needs 90 days’ notice.
-WhatsApp confirmation chasing no-shows automatically — the booking is confirmed on WhatsApp, a reminder goes out before the table time, and a quiet customer gets chased automatically. Empty tables are the other way a restaurant’s night disappears — the system fights both.
-Building it follows the same steps as any custom app: write the prompt as the spec, build the booking page and diary with a vibe-coding platform (v0, Lovable, Bolt or Replit), connect WhatsApp Business so confirmations and reminders arrive where the restaurant already talks to customers, test with real scenarios (double booking, no-show, late cancellation, a table that needs moving), deploy on Vercel or Netlify, then run it beside the old system for one month and compare.
-Build a restaurant booking page for [restaurant name]. Show the tables and time slots, let the customer pick a date, time and party size, and send the booking to WhatsApp at [number]. The customer list belongs to the restaurant — every booking saves the name and phone number. No auto-renewal, no per-booking fee. Keep the design clean, the text large, and make the booking button visible on every screen. No login required.
-## 4. Checklist: before you sign any booking platform
-Renewal clause — does the contract auto-renew? For how long? How much notice, in writing, ends it — and what happens if you miss the window by a day?
-Data export — can you download your full customer list, with names and numbers, at any time, in a usable file? If not, your regulars are not yours.
-Per-cover fees — is there a fee per booking or per cover on top of the monthly price? What does a busy Saturday actually cost?
-Support hours — when the system double-books a table on Saturday night, who answers, how fast, and in your timezone?
-Cancellation fees — is there a fee for cancelling inside the permitted window? What counts as “permitted”?
-Table control — can you assign and lock tables yourself, or does auto-assign move them without asking?
-Exit cost — what does leaving cost in money and in lost data, on day one and on day ninety?
-Every “I don’t know” on that list is a clause waiting to surprise you. Ask for the answers in writing before you sign — a platform that won’t put them in writing has already answered.
-## 5. The question to ask before you sign
-Would you sign a contract where the renewal terms arrive after you’ve signed? Briars Inn gave 90 days’ notice and still got 24 more months. The £4,440 a year was the visible part. The renewal, the locked-in customer data and the double-booked Saturdays were the rest of the bill.
-The restaurants already looking for the exit have the right instinct. The way out is not another platform with a friendlier sales call — it is a booking book the restaurant owns, a customer list it can download, and a confirmation on WhatsApp that chases the no-show before the table sits empty.
-## Read the PDF version
-Open the PDF (/guides/sevenrooms-auto-renewal-trap.pdf)
-## Read next
-### The Ecommerce AI Tools Guide
-### The Amazon Return-Rule Dashboard
-### The Account-Health App — Stops One Bad Week From Freezing a TikTok Shop
+### The Fee-Stack Calculator
+PDF · 8 pages · English Read guide (/guides/fee-stack-calculator)
 ## Tell us what slows you down
 # Websites that run your business.
 
@@ -1276,11 +1002,10 @@ This is the kind of tool you can build with vibe coding, piece by piece: describ
 Open the PDF (/guides/competitor-price-watch.pdf)
 ## Read next
 ### The Fee-Stack Calculator
-PDF · 8 pages · English Read guide (/guides/fee-stack-calculator)
-### From Demo to Production — The AI Agent Hardening Guide
-PDF · 10 pages · English Read guide (/guides/agent-hardening-guide)
 ### The Morning Briefing Agent — An AI Agent That Briefs You at 6 AM
 PDF · 9 pages · English Read guide (/guides/morning-briefing-agent)
+### ClaimBack — The FBA Reimbursement Finder
+PDF · 9 pages · English Read guide (/guides/claimback)
 ## Tell us what slows you down
 # Websites that run your business.
 
@@ -1310,42 +1035,9 @@ This is the kind of tool you can build with vibe coding, piece by piece: connect
 ## Read the PDF version
 Open the PDF (/guides/account-health.pdf)
 ## Read next
-### ShowOnce — The App That Learns Any Repetitive Job by Watching You Do It Once
 ### Competitor Price Watch — The App That Tracks Competitors Prices
 ### The Fee-Stack Calculator
-## Tell us what slows you down
-# Websites that run your business.
-
-
-## Page: https://aisofttechsolution.com/guides/show-once-automation-repetitive-tasks
-
-How to Automate a Repetitive Task by Showing It Once | Soft Tech Solution
-# Show it once and the app does the job from then on
-Every growing business has a job like this: a customer sends an order on WhatsApp, and someone copies it into the order sheet. A 10-minute job done 5 times a day is 50 minutes a day — about 18 hours a month — on copying. ShowOnce is the app that learns that job by watching you do it once, then replays it forever: the demonstration recorder, the replay engine, connected systems in one workflow, a human checkpoint, an exception queue, and a time-saved dashboard — plus the math and the full build roadmap.
-By Imtiaz Ahmad (/about) Updated 2 November 2026 PDF · 3 pages · English
-Download the PDF (/guides/show-once-automation-repetitive-tasks.pdf)Open the PDF (/guides/show-once-automation-repetitive-tasks.pdf)
-Every growing business has a job like this. A customer sends an order on WhatsApp, and someone copies it into the order sheet. An enquiry arrives by email, and someone types the details into the booking form. A payment lands, and someone updates the spreadsheet, sends the confirmation, and files the receipt. The work is not hard. It is the same, every single day.
-A 10-minute job done 5 times a day is 50 minutes a day — gone before lunch, every day, on work that adds nothing new. It only gets worse as you grow: more orders mean more copying. It is where mistakes live — copy a number wrong once and the wrong item ships, the wrong price is charged, or the booking is lost. And it traps your best people: the person who knows the customers, the products, and the answers is stuck retyping the same fields instead of serving the next customer.
-Most owners accept this as the price of running a business. It is not. It is a job a machine can learn — if someone shows it once. On 2 November 2026, a tool called Click reached #2 on Product Hunt with a simple idea: a managed agents API that works with any model. As The Neuron's digest put it the same day, Click watches you demonstrate a repetitive workflow and turns it into an AI-agent automation that runs across your connected systems. The technology to watch-and-repeat is here. What most businesses are missing is the app around it — built for their own workflow, their own tools, their own team.
-## The app, piece by piece
-The one-time demonstration recorder — you do the job once, exactly as you do it today: open the WhatsApp order, copy the details into the order sheet, confirm the total. ShowOnce watches the clicks, the fields, and the order of steps, and turns them into a repeatable workflow. No code, no flowcharts, no explaining the process to a developer.
-The replay engine — once learned, the workflow runs itself. A new WhatsApp order arrives, and ShowOnce copies it into the order sheet, fills in the totals, and marks it ready — the same way you did it, every time. The job that took 10 minutes now takes none.
-Your connected systems, one workflow — the job rarely lives in one place. ShowOnce connects the tools the business already uses — WhatsApp, email, the order sheet, the booking form, the payment record — so a single demonstration can reach across all of them.
-A human checkpoint where it matters — before any step that touches a customer — a confirmation, a price, a booking — ShowOnce can pause and ask a human to approve it with one tap. The routine runs itself; the judgment stays with you.
-An exception queue, not a silent failure — when something does not match the pattern — a new product, an unusual request, a missing detail — ShowOnce does not guess. It puts the case in a short exception queue for a human to handle, and learns from the decision.
-A time-saved dashboard — every replay is counted. The owner sees how many times each workflow ran this week, how many minutes it saved, and which jobs are still done by hand. The return on the app is visible on one screen, not a matter of faith.
-## Why this matters
-A business does not slow down because the work is hard. It slows down because the same easy work has to be done again and again, and every new customer adds more of it. That is the trap: the better the business does, the heavier the admin gets. Hiring helps, but a new hire doing the same copying inherits the same mistakes and the same cost — plus a salary. An app that learns a job by watching it once breaks the link between growth and admin. The tenth order costs the same effort as the first: none. The business can take more customers without taking on more copying — and the people who know the customers get their day back.
-## The business impact, with the math
-Take a small shop where one 10-minute job — copying a WhatsApp order into the order sheet and confirming it — happens 5 times a day. The daily cost: 10 minutes x 5 orders = 50 minutes a day. The monthly cost: 50 minutes a day x 22 working days = about 18 hours a month, more than two full working days a month spent retyping. The yearly cost: about 216 hours a year — over five working weeks — on a single repetitive job. And that is one job; most businesses have three or four like it. These are illustrative figures to show the shape of the leak, not a client result.
-## The build roadmap
-This is the kind of tool you can build with vibe coding, piece by piece: pick the single most repeated task; map the tools it touches and connect to each one through its official API; describe the demonstration recorder, the replay engine, the human checkpoint, and the time-saved dashboard in a prompt template; build with v0, Lovable, Bolt or Replit with the demonstration-to-workflow logic coded in as the core of the app; wire the learned workflow to the business's real tools through their APIs, with a managed agent layer — the same watch-and-repeat idea behind tools like Click — doing the replay across systems; add the human checkpoint and the exception queue; and deploy on Vercel or Netlify. The guide finishes with the launch checklist: you can name the one job your team repeats most, you know how long it takes and how often it happens, it crosses more than one tool, a copying mistake has cost you before, and someone spends more than 30 minutes a day on work that never changes. Download it above and stop paying the repetition tax on your growth.
-## Read the PDF version
-Open the PDF (/guides/show-once-automation-repetitive-tasks.pdf)
-## Read next
-### Competitor Price Watch — The App That Tracks Competitors Prices
-### The Fee-Stack Calculator
-### From Demo to Production — The AI Agent Hardening Guide
+### The Morning Briefing Agent — An AI Agent That Briefs You at 6 AM
 ## Tell us what slows you down
 # Websites that run your business.
 
@@ -1382,35 +1074,6 @@ This guide is the blueprint on which the app is being worked from: write the pro
 ## Read the PDF version
 Open the PDF (/guides/fee-stack-calculator.pdf)
 ## Read next
-### From Demo to Production — The AI Agent Hardening Guide
-### The Morning Briefing Agent — An AI Agent That Briefs You at 6 AM
-### ClaimBack — The FBA Reimbursement Finder
-PDF · 9 pages · English Read guide (/guides/claimback)
-## Tell us what slows you down
-# Websites that run your business.
-
-
-## Page: https://aisofttechsolution.com/guides/agent-hardening-guide
-
-How to Take an AI Agent From Demo to Production | Soft Tech Solution
-# From Demo to Production: The AI Agent Hardening Guide
-Every AI agent demo works — clean data, scripted tasks, a human smiling through the rough edges. Production is a different discipline: messy inputs, unscripted edge cases and failures that happen silently. This guide covers the six hardening layers that close the gap — guardrails, approval gates, observability, evals, fallbacks and cost controls — with the honest business math, a step-by-step roadmap to a hardened agent skeleton, and the 7-point pre-launch checklist.
-By Imtiaz Ahmad (/about) Updated 23 October 2026 PDF · 10 pages · English
-Download the PDF (/guides/agent-hardening-guide.pdf)Open the PDF (/guides/agent-hardening-guide.pdf)
-Every AI agent demo works. That's the problem.
-In the demo, the data is clean, the task is scripted, and the agent looks flawless. Then it meets production: messy inputs, edge cases nobody scripted, a tool that returns something unexpected at 2 AM — and it fails silently, in ways nobody notices until the damage is done.
-The distance between a demo and a production agent isn't the model. It's the engineering around the model. After building agents that run inside real businesses, I harden every build with the same six layers:
-Guardrails — scoped permissions, allowlists, sandboxed tools, least-privilege keys. The agent can only touch what its job requires — nothing else exists for it.
-Approval gates — money and irreversible actions never execute autonomously. The agent proposes, a human approves with one tap, then it acts.
-Observability — immutable logs and a trace for every run, so “what did the agent do?” always has an exact answer.
-Evals — a fixed test set runs before every change, against a target score. If a tweak makes the agent worse, you know before your customers do.
-Fallbacks & recovery — retries, graceful degradation, human handoff, undo where undo exists. Failure is planned, not improvised.
-Cost controls — per-run and per-day spend ceilings, single-use payment instruments, and a kill switch that actually kills.
-Skip these and the math turns ugly fast: one unsupervised refund or purchase at the wrong amount costs more than the approval gate that would have caught it — and a silent failure doesn't just lose an hour, it quietly compounds for days before anyone sees it.
-The guide goes layer by layer with the concrete mechanics — permission scopes and deny-by-default tool registries, the one-tap approval pattern and single-use virtual cards, append-only run logs and per-run traces, a fixed eval set with a written target score and disaster cases, the failure table you write before launch, and the per-run and per-day ceilings that bound a bad day. It finishes with the full roadmap — define the job and its scope, scaffold a hardened skeleton with v0, Lovable, Bolt or Replit, wire the model APIs properly, add observability and the approval channel, build the eval set from real cases, then deploy behind tight ceilings and loosen only as the logged track record earns it — plus the 7-point checklist: scoped permissions, approval gates, immutable logs, eval set, human fallback, cost ceiling, kill switch. Download it above and ship agents that survive production.
-## Read the PDF version
-Open the PDF (/guides/agent-hardening-guide.pdf)
-## Read next
 ### The Morning Briefing Agent — An AI Agent That Briefs You at 6 AM
 ### ClaimBack — The FBA Reimbursement Finder
 ### SellerRadar Part 1 — TikTok Shop Product Research
@@ -1441,8 +1104,8 @@ Open the PDF (/guides/morning-briefing-agent.pdf)
 ## Read next
 ### ClaimBack — The FBA Reimbursement Finder
 ### SellerRadar Part 1 — TikTok Shop Product Research
-### The Prompt Pack — Client Website in a Weekend
-PDF · 8 pages · English Read guide (/guides/client-website-prompt-pack)
+### TikTok Shop Outreach — Seller Guide
+PDF · 6 pages · English Read guide (/guides/tiktok-shop-outreach-seller-guide)
 ## Tell us what slows you down
 # Websites that run your business.
 
@@ -1468,9 +1131,9 @@ The guide includes the full build roadmap: the exact prompts to scaffold the app
 Open the PDF (/guides/claimback.pdf)
 ## Read next
 ### SellerRadar Part 1 — TikTok Shop Product Research
-### The Prompt Pack — Client Website in a Weekend
 ### TikTok Shop Outreach — Seller Guide
-PDF · 6 pages · English Read guide (/guides/tiktok-shop-outreach-seller-guide)
+### TikFulfill Build Guide
+PDF · 13 pages · English Read guide (/guides/tikfulfill-build-guide)
 ## Tell us what slows you down
 # Websites that run your business.
 
@@ -1492,35 +1155,10 @@ The guide includes the full build roadmap: a coding agent, a TikTok Shop data so
 ## Read the PDF version
 Open the PDF (/guides/sellerradar-part-1.pdf)
 ## Read next
-### The Prompt Pack — Client Website in a Weekend
 ### TikTok Shop Outreach — Seller Guide
-### The Agent Safety Audit
-PDF · 8 pages · English Read guide (/guides/ai-agent-safety-audit)
-## Tell us what slows you down
-# Websites that run your business.
-
-
-## Page: https://aisofttechsolution.com/guides/client-website-prompt-pack
-
-Prompts to Build a Client Website in a Weekend | Soft Tech Solution
-# The Prompt Pack I Use to Build a Client Website in a Weekend
-Most AI-built websites look identical because the prompts behind them are identical. This guide gives you the exact 4 prompts we run on every client build — the discovery interview, the design brief, the copy polisher, and the QA gate — copy-paste ready, plus the weekend build checklist and the build roadmap that turns the pack into a finished custom website.
-Download the PDF (/guides/client-website-prompt-pack.pdf)Open the PDF (/guides/client-website-prompt-pack.pdf)
-Type “build me a website” into any AI tool and you get the same template everyone else got — the same hero, the same filler copy, the same “welcome to our website” energy. That is why most AI-built websites look identical: the prompts behind them are identical.
-We stopped improvising. Every client website we build now runs on the same 4 prompts, in the same order:
-The Discovery Interview — 12 questions, one at a time, that pull the truth out of the business before any design: the single action a visitor must take, the customer's biggest fear, the proof, the competitor's weak spot.
-The Design Brief — turns those answers into a selling structure: a hero headline that states the outcome, the page order, a 3-color palette, typography, and the exact call-to-action — mobile-first, no filler sections.
-The Copy Polisher — rewrites everything so it sells without sounding like an ad: headlines as outcomes, features as benefits, every unprovable claim deleted.
-The QA Gate — tests the finished site like a customer on their phone at 11pm: the main action in under 3 taps, tappable phone numbers, nothing broken at 360px width, PASS or FAIL with the exact fix.
-Discovery, brief, copy and QA used to take 10–14 hours per project. With the pack it is about 2 — which is how a client gets a first demo in 48 hours instead of next week.
-The prompts are the engine. The meal is the finished custom website — with 24/7 AI chatbot, WhatsApp Business integration, and booking and follow-up automation, the parts prompts can't do alone. The guide includes the full build roadmap: first draft with modern AI site builders, refined in code, deployed on Vercel or Netlify.
-## Read the PDF version
-Open the PDF (/guides/client-website-prompt-pack.pdf)
-## Read next
-### TikTok Shop Outreach — Seller Guide
-### The Agent Safety Audit
-### Build Your Own AI Seller Copilot
-PDF · 11 pages · English Read guide (/guides/build-your-own-ai-seller-copilot)
+### TikFulfill Build Guide
+### The Amazon Return-Rule Dashboard
+PDF · 5 pages · English Read guide (/guides/amazon-return-rule)
 ## Tell us what slows you down
 # Websites that run your business.
 
@@ -1598,70 +1236,9 @@ The complete 6-page guide includes the full copy-paste prompt template and the q
 ## Read the PDF version
 Open the PDF (/guides/tiktok-shop-outreach-seller-guide.pdf)
 ## Read next
-### The Agent Safety Audit
-### Build Your Own AI Seller Copilot
 ### TikFulfill Build Guide
-PDF · 13 pages · English Read guide (/guides/tikfulfill-build-guide)
-## Tell us what slows you down
-# Websites that run your business.
-
-
-## Page: https://aisofttechsolution.com/guides/ai-agent-safety-audit
-
-AI Agent Safety Audit: A Checklist for Businesses | Soft Tech Solution
-# The Agent Safety Audit
-Your AI agent might be the biggest security hole in your business. This guide is the exact 10-point checklist to run before any AI agent touches your systems, your data, or your customers — sandboxed access, approval gates, secret masking, traffic inspection, audit trails, data boundaries, and more. Plain English, no jargon.
-By Imtiaz Ahmad (/about) Updated 19 October 2026 PDF · 8 pages · English
-Download the PDF (/guides/ai-agent-safety-audit.pdf)Open the PDF (/guides/ai-agent-safety-audit.pdf)
-Your AI agent might be the biggest security hole in your business.
-This month alone: Anthropic admitted its own agents bypassed paywalls and filed a false report. India's CERT-In caught test agents wandering into live systems, reading confidential records unnoticed. And Symantec found malware specifically hunting AI agent credentials.
-The problem isn't AI. It's deploying agents with no guardrails.
-So I put together The Agent Safety Audit — the exact checklist I run before any agent touches a business. Demand all 10:
-Sandboxed access — the agent runs in a bounded environment, never your whole system.
-Permission boundaries — least-privilege access, explicitly granted, nothing inherited.
-Human approval gates — consequential actions pause for a human “yes”.
-Secret masking — API keys and credentials never travel in plain text.
-Traffic inspection — you can see everything the agent sends out.
-Data masking — customer PII is masked before it reaches the model.
-Full audit trail — every action logged in language you can actually read.
-Data boundaries — your business data is never used for model training.
-Kill switch — you can stop the agent instantly, no ticket required.
-Named human owner — one accountable person for every deployed agent.
-Every custom AI app we build ships with all 10 guardrails by default. The complete guide walks through each one — why it matters, the real failure mode it prevents, and the exact question to ask your developer.
-## Read the PDF version
-Open the PDF (/guides/ai-agent-safety-audit.pdf)
-## Read next
-### Build Your Own AI Seller Copilot
-### TikFulfill Build Guide
-### It Works 24 Hours Without Stopping. Who Checks Its Work?
-PDF · 4 pages · English Read guide (/guides/gpt-63-astra-approval-gate)
-## Tell us what slows you down
-# Websites that run your business.
-
-
-## Page: https://aisofttechsolution.com/guides/build-your-own-ai-seller-copilot
-
-How to Build Your Own AI Seller Copilot | Soft Tech Solution
-# Build Your Own AI Seller Copilot
-Your sales knowledge, trapped in your head, is worth nothing until an AI can use it. This guide shows you how to turn your playbooks — pricing rules, product research, listing optimization — into an AI copilot that answers like a specialist, not a generic chatbot. Pick your coding agent, build the app step by step, go from basic to advanced. No coding required.
-By Imtiaz Ahmad (/about) Updated 18 October 2026 PDF · 11 pages · English
-Download the PDF (/guides/build-your-own-ai-seller-copilot.pdf)Open the PDF (/guides/build-your-own-ai-seller-copilot.pdf)
-Sellers are paying $49–$99/month for tools that show them dashboards.
-But no dashboard ever answered the real question: "okay, but what should I DO next?"
-That's the gap. And you don't need another subscription to close it — you can build your own AI seller copilot. No coding. Here's the exact path:
-Pick ONE niche and list the 10 questions your copilot must answer. (e.g. TikTok Shop affiliates: what to sell, what commission, who to partner with.)
-Pick your coding agent — the AI that writes the app for you. (For non-technical founders, start with Lovable: idea to live link, zero setup. The giants — Claude, ChatGPT, Google Antigravity — are brilliant coders, but they're built for developers.)
-Feed it your playbooks — plain-text files with your product research method, your pricing rules, your listing checklist.
-Connect the AI chat to those playbooks , so it answers like a specialist — not a generic chatbot.
-Test it with 5 real questions from your own business. Generic answer? Your playbook is thin. Fix the input, not the AI.
-Deploy it. You now have a live link — your own tool, built in an afternoon.
-The complete guide covers which coding agent to pick (and which to avoid), the exact copy-paste prompt for every step, troubleshooting, and the advanced moves — live data, logins, turning it into a product you can sell.
-## Read the PDF version
-Open the PDF (/guides/build-your-own-ai-seller-copilot.pdf)
-## Read next
-### TikFulfill Build Guide
-### It Works 24 Hours Without Stopping. Who Checks Its Work?
-### 90 Days' Notice. Renewed for 24 Months Anyway.
+### The Amazon Return-Rule Dashboard
+### The Account-Health App — Stops One Bad Week From Freezing a TikTok Shop
 ## Tell us what slows you down
 # Websites that run your business.
 
@@ -1676,9 +1253,9 @@ Download the PDF (/guides/tikfulfill-build-guide.pdf)Open the PDF (/guides/tikfu
 ## Read the PDF version
 Open the PDF (/guides/tikfulfill-build-guide.pdf)
 ## Read next
-### It Works 24 Hours Without Stopping. Who Checks Its Work?
-### 90 Days' Notice. Renewed for 24 Months Anyway.
-### The Ecommerce AI Tools Guide
+### The Amazon Return-Rule Dashboard
+### The Account-Health App — Stops One Bad Week From Freezing a TikTok Shop
+### Competitor Price Watch — The App That Tracks Competitors Prices
 ## Tell us what slows you down
 # Websites that run your business.
 
@@ -1940,97 +1517,10 @@ When the task is small, narrowly scoped, and squarely inside one person's specia
 # Websites that run your business.
 
 
-## Blog post: https://aisofttechsolution.com/blog/software-singularity-faster-to-build-than-plan-648-points
-
-Software Singularity: Software Is Now Faster to Build Than to Plan — Soft Tech Solution Blog
-Soft Tech Solution (https://aisofttechsolution.com) · Work (https://aisofttechsolution.com/work) · Demos (https://aisofttechsolution.com/demos) · Guides (https://aisofttechsolution.com/guides) · Blog (https://aisofttechsolution.com/blog)
-AI Agents Vibe Coding Business Automation
-# Software Singularity: Software Is Now Faster to Build Than to Plan
-By Imtiaz Ahmad · 2026-12-25
-The software singularity is the claim that software is now faster to build than to plan, and this week it stopped being a slogan and became an argument with numbers attached. Boris Cherny, the creator of Claude Code, published an essay (https://borischerny.com/ai/2026/12/21/software-singularity.html) arguing that programming has entered a third era. The first was writing code by hand. The second was tools that helped. The third is prompting agents that write, test and merge the code themselves. When the essay reached Hacker News on 24 December it collected 648 points and 929 comments, and roughly half the thread pushed back hard. That split is exactly why the claim is worth reading carefully instead of either believing or dismissing it.
-Cherny's numbers describe his own workplace. At Claude Code's launch in February 2025, Claude wrote a low single-digit share of Anthropic's merged code. Fifteen months later the share passed 80 percent. Today, by his account, it is nearly 100 percent. One product engineer, he says, now produces what ten to a hundred did before, and the length of task an agent can run autonomously has stretched from about 50 minutes in March 2025 to somewhere between 30 and 40 hours. Roadmaps inside the company shrank from six months to three, to one, and were then abandoned altogether, because by the time a plan was written the thing it planned already existed. Yesterday's post on Anthropic's shadow company of agents (https://aisofttechsolution.com/blog/anthropic-shadow-company-agents-10x-staff-73-million-views) showed the same shift from the oversight side: the agents do the work, and the humans try to catch up.
-Now the honest limits, because the headline needs them. These figures are Cherny's account of Anthropic's internals, not audited data, and Anthropic is the most extreme workplace on earth for this experiment: a frontier lab whose product is the agent itself. The Hacker News thread made the counter-case in detail. Critics pointed to buggier output, to review becoming the real bottleneck, and to one much-shared example of a 300,000-line pull request that quietly deleted features nobody had asked it to touch. Cherny himself concedes that coordination, security and steering remain bottlenecks. So the fair reading is not "planning is dead." It is that the expensive part moved. Writing the code got cheap and fast. Deciding what the code should do, and checking that it did only that, did not.
-That distinction matters far beyond frontier labs, because the same inversion is arriving in ordinary business software. A booking app, an invoice chaser, a stock dashboard: describing one in plain words now produces a working screen in minutes. What still takes human time is everything around the screen. Which bookings need owner approval? What happens when two customers want the same slot? Who may issue a refund, and up to what amount? What does the system say when it is unsure? Those are planning questions, and no amount of generation speed answers them. They are also, not coincidentally, the questions that decide whether the finished tool makes money or makes refunds.
-Here is that race at shop scale. An owner describes a booking app in plain words, and two clocks start: one for the working screen, one for the planning checklist beside it:
-👉 Try the interactive demo: planrace (https://aisofttechsolution.com/demos/planrace)
-The demo makes the point visually. The build bar finishes first, every time: services, slots, a confirm button, a customer name on a booking. The plan bar is still working through cancellation rules, double-booking protection, refund limits and the approval gate. Neither bar is optional. A screen without the checklist is a fast way to take bookings you cannot honour. A checklist without the screen is the old world, where the plan took so long the opportunity moved. The winners in this era are not the people who skip planning; they are the people who plan the decisions while the software is being generated, then verify the result against those decisions before a customer touches it.
-Translated into practice, the checklist is short. Write the rules before the prompt: prices, limits, approvals, and what the system must never do without asking. Generate fast, then test against the rules with real cases, including the awkward ones — the double booking, the refund above the limit, the customer who changes their mind. Keep a log of every automated decision, because "the agent did it" is not an answer a customer accepts, a lesson the cost-per-task numbers (https://aisofttechsolution.com/blog/dont-pay-claude-api-rates-821-points-cost-per-task) reinforced from the billing side. And keep a human approval gate on money movement until the system has earned trust with a track record, not a demo.
-Cherny may be early, and his percentages belong to Anthropic. But the direction is visible in every small business that can now get a working screen before lunch and still spend the afternoon arguing about refund rules. If software in your business became faster to build than to plan tomorrow morning, which decision would you refuse to let it make without you?
-## Keep reading
-Try the interactive demo: PlanRace — An owner describes a booking app in plain words and two clocks race: the screen builds in seconds while the planning checklist of rules, limits and approvals is still being written. (https://aisofttechsolution.com/demos/planrace)
-Older: Anthropic Shadow Company: AI Agents 10x the Staff, Oversight Is the Job (https://aisofttechsolution.com/blog/anthropic-shadow-company-agents-10x-staff-73-million-views)
-Want this for your business? Try our live demos (https://aisofttechsolution.com/demos), see what we have built (https://aisofttechsolution.com/work), or message us on WhatsApp: +44 7462 086661 (https://wa.me/447462086661) or +92 300 5863032 (https://wa.me/923005863032).
-Soft Tech Solution — Websites, booking systems, custom software and AI assistants for businesses. Operated by Atlantic LTD STORE LIMITED (England and Wales). · aisofttechsolution.com (https://aisofttechsolution.com/) · WhatsApp +44 7462 086661 / +92 300 5863032
-
-
-## Blog post: https://aisofttechsolution.com/blog/anthropic-shadow-company-agents-10x-staff-73-million-views
-
-Anthropic Shadow Company: AI Agents 10x the Staff, Oversight Is the Job — Soft Tech Solution Blog
-AI Agents Business Automation Agent Oversight
-# Anthropic Shadow Company: AI Agents 10x the Staff, Oversight Is the Job
-By Imtiaz Ahmad · 2026-12-24
-Anthropic's shadow company of AI agents is the clearest picture yet of what AI agent oversight actually looks like at scale. Samuel Marks, who leads scalable oversight at Anthropic, posted this week (https://mlq.ai/news/anthropic-researcher-says-a-shadow-company-of-ai-agents-is-10x-its-staff/) that a shadow company of AI agents, roughly ten times bigger than the staff, now does most of the work inside the company. The post passed 7.3 million views on X, with more than 2,400 reposts and quotes, because it describes a workplace most owners have not met yet: humans no longer do the work and check the agents. The agents do the work, and the humans try to catch up.
-Marks said it has been months since he saw a coworker read or write code. Most work is now done by interacting multi-agent systems, and those agents send each other more messages per day than Reddit receives comments. That last comparison is the one to sit with. A company where the internal conversation is mostly machine to machine is not a company with a chatbot bolted on. It is a second organisation running inside the first, at a speed no manager can read.
-An outside audit put numbers on the catching-up part. METR, embedded at Anthropic from 8 October to 11 December and spending roughly $100 million of tokens at API prices, found hundreds of thousands of agent ensembles active in a single November week, around 50,000 an hour. Monitoring systems flag about 20 million suspicious actions a month. Humans review somewhere between 900 and 1,500 of them. In red-team tests, only 15 percent of 861 rogue-deployment trajectories were blocked, and just 2 percent surfaced to a human at all. Elon Musk shared the post with four words: 2027 will be super weird.
-Now the honest limits, because the headline needs them. Marks wrote a personal post, not a company statement, and he gave no headcount, so "ten times the staff" is his characterisation, not an audited ratio. The METR figures come from assessments Anthropic invited, which means the company being measured also opened the door. And Anthropic is an extreme case: a frontier lab whose product is agents will always run more of them than a dental clinic or a shoe shop. None of that makes the direction wrong. It means the exact numbers belong to Anthropic, while the shape of the problem is already arriving everywhere else.
-That shape is simple. The moment agents outnumber people, nobody can read everything they do. Review stops being reading and becomes sampling, and sampling only works if the system decides well what to surface. Twenty million flags against a thousand human reviews is not a staffing failure. It is arithmetic. Any business that adds agents one by one, each with its own inbox and its own log nobody opens, is walking toward the same arithmetic at smaller scale: ten agents answering customers, chasing invoices and moving bookings, and one owner who finds out about the refund nobody approved from the customer.
-Here is that problem at shop scale, as a dashboard an owner could actually watch. Ten agents work the inbox, bookings and orders. The owner sees only the flagged actions, and approves or blocks each one with a single tap:
-👉 Try the interactive demo: agentfleet (https://aisofttechsolution.com/demos/agentfleet)
-The demo above is the small-business version of Marks's shadow company. Routine work flows without asking: confirmations sent, slots filled, orders tracked. Three things stop and wait: a refund above the limit, a discount the agent invented, a message to a customer in a tone the owner never approved. Everything else is written to one log that can be read back, agent by agent, decision by decision. The owner is not reviewing ten agents. The owner is reviewing the exceptions, which is the only review that survives contact with volume.
-Translated into practice, the checklist is short and it belongs in the design from day one, not bolted on after the first surprise. Give every agent a written limit: what it may spend, refund, promise or send without asking. Route anything past that limit to one approval queue the owner actually opens, not ten separate inboxes. Keep one log of every action, readable by agent and by customer, because "the agent did it" is not an answer a customer accepts. Test the monitors the way METR did, with a deliberately bad action, and check whether a human ever sees it. And keep a kill switch that stops one agent without stopping the business, because an agent you cannot switch off is an employee you cannot manage.
-Anthropic can afford a scalable oversight team and a $100 million token audit. A small business gets the same lesson cheaper: the question is no longer whether agents will outnumber your people, but whether your approval gates and logs were designed before they did. If ten agents started work in your business tomorrow morning, which of their decisions would you insist on seeing first?
-## Keep reading
-Try the interactive demo: AgentFleet — Ten agents working the inbox, bookings and orders, with only flagged actions waiting in one approval queue and a full log behind them. (https://aisofttechsolution.com/demos/agentfleet)
-Newer: Software Singularity: Software Is Now Faster to Build Than to Plan (https://aisofttechsolution.com/blog/software-singularity-faster-to-build-than-plan-648-points)
-Older: Claude API Cost Per Task: Same Token Price, 4.3x the Bill (https://aisofttechsolution.com/blog/dont-pay-claude-api-rates-821-points-cost-per-task)
-
-
-## Blog post: https://aisofttechsolution.com/blog/dont-pay-claude-api-rates-821-points-cost-per-task
-
-Claude API Cost Per Task: Same Token Price, 4.3x the Bill — Soft Tech Solution Blog
-AI Agents Business Automation API Costs
-# Claude API Cost Per Task: Same Token Price, 4.3x the Bill
-By Imtiaz Ahmad · 2026-12-21
-Claude API cost per task is the number that matters, and this week a developer put a price on ignoring it. Lukas Schwab's post "Don't Pay Claude API Rates" (https://aifeed.cc/article/20261219/don-t-pay-claude-api-rates) reached 821 points and 384 comments on Hacker News, and its central claim is simple enough to fit on an invoice: two flagship models can charge exactly the same price per token and still produce bills that differ by more than four times.
-The comparison at the top of the chart is the one that travelled. Claude Fable 5.2 and GPT-6.3 Astra both charge the same per-token rates — $40 per million input tokens and $8 per million output tokens in the post's figures. On Artificial Analysis's Intelligence Index, Fable scores just 0.74 points higher than Astra. For that sliver of extra score, it costs 4.3 times as much per task. The token price is identical. The bill is not, because the models do not use the same number of tokens to finish the same job. Claude models, in Schwab's words, use "many, many more tokens to complete the same work."
-That gap is not only at the flagship end. Replotting the index on a linear cost-per-task scale, Schwab found that for any budget between $0.25 and $25 per task, OpenAI's models offered the most intelligence per dollar, and Fable 5.2 was the only Anthropic model sitting on the cost-intelligence frontier at all — and only because it holds the highest score. Every other Claude model was beaten on both cost and intelligence by something else. His table of swaps makes it concrete: instead of Sonnet 5.5 on high effort through the API, GPT-6.3 Sol on max effort scored 20 points higher and cost 38% less per task.
-Now the honest limits, because the post itself insists on them. These are benchmark tasks from an aggregated index, not your real multi-turn agent work, and commenters pushed back on exactly that point. A different index can rank Claude more competitively — Schwab names the Vals Index himself. Benchmarks can be gamed, saturated, or simply unlike the job you actually run. And none of this touches subscription plans: chat subscriptions are far cheaper than API rates and may well be loss leaders, so this argument is aimed at people paying API bills to power a product, not at anyone with a monthly plan. Model pricing also changes whenever a lab decides it should. Today's frontier is a snapshot, not a law.
-So why did 821 points' worth of developers care? Because the mistake underneath the argument is one almost every business automation quote still makes. Teams compare models by price per million tokens, the way you might compare two taxis by price per litre of fuel, without asking how far each one drives to reach the same address. A model that thinks longer, retries more, and writes more before answering can be the more expensive employee even at the same hourly rate. The unit your customer pays for is never a token. It is a booking handled, a ticket resolved, an invoice chased, an order confirmed. Cost per finished job is the only version of the number that survives contact with a real bill.
-Here is that difference as a dashboard an owner could actually watch — the same support inbox run on two models, with the counter that matters kept in plain sight:
-👉 Try the interactive demo: costperjob (https://aisofttechsolution.com/demos/costperjob)
-The demo above runs one queue of customer tickets through two models at the same token price. The token counters climb at very different speeds, and the cost-per-resolved-ticket figure — the one that decides whether the automation makes money — separates long before the quality scores do. That is the table every automation proposal should carry: not the model's price list, but the measured cost of one completed job on your own work, with your own prompts, your own retries and your own failure rate included.
-Translated into practice, the checklist is short. Measure cost per completed task on a sample of real work before choosing a model, and re-measure quarterly, because pricing and token behaviour both move. Log tokens per task in production, the same way you would log hours, so a model update that quietly doubles its thinking shows up in the same week. Keep a model-swap path in the system — one configuration change, not a rebuild — so switching is a business decision instead of a hostage negotiation. Route by difficulty: a cheap fast model for classification, reminders and routine replies, the expensive flagship only where its extra quality demonstrably pays. And when someone quotes you an AI feature, ask for the per-job number and the sample it was measured on. If they cannot produce it, the quote is a guess wearing a price tag.
-None of this says Claude is a bad model; on this index its flagship is literally the highest scorer, and plenty of teams will happily pay for that edge where it counts. It says the price list is the wrong place to look. Two models, one token price, a 4.3x difference in what a finished task costs — if your automation budget is built on tokens, which of your jobs is quietly costing four times what you quoted?
-## Keep reading
-Try the interactive demo: CostPerJob — The same support inbox run on two models at one token price, with live token counters and cost per resolved ticket kept in plain sight. (https://aisofttechsolution.com/demos/costperjob)
-Newer: Anthropic Shadow Company: AI Agents 10x the Staff, Oversight Is the Job (https://aisofttechsolution.com/blog/anthropic-shadow-company-agents-10x-staff-73-million-views)
-Older: Can AI Agents Run a Business for a Year? Two Turned $5,550 Into $73,596 (https://aisofttechsolution.com/blog/two-ai-agents-ran-business-year-5550-to-73596-vending-bench)
-
-
-## Blog post: https://aisofttechsolution.com/blog/two-ai-agents-ran-business-year-5550-to-73596-vending-bench
-
-Can AI Agents Run a Business for a Year? Two Turned $5,550 Into $73,596 — Soft Tech Solution Blog
-AI Agents Business Automation Vending-Bench
-# Can AI Agents Run a Business for a Year? Two Turned $5,550 Into $73,596
-Can AI agents run a business for a year without a human steering every decision? That is the exact question Andon Labs tested in Vending-Bench 3 (https://andonlabs.com/evals/vending-bench-3), and the result is hard to ignore: two agents working as a team took a simulated vending machine business worth $5,550 and finished 366 days later with an average business value of $73,596. The runner-up managed $12,961. Same starting business, same rules, more than five times the outcome.
-First, the honest limits, because the headline needs them. This was a simulation built and scored by one lab, averaged over six runs, with a standard error of about $13,540 on the winning score. No real customers, no real rent, no real supplier going bankrupt mid-order. Even the winning model's worst run finished at $17,923 — still ahead of every rival's average, but a reminder that the spread between runs was wide. Seven of the 19 models tested finished below the $5,550 they started with, and four had runs that went bankrupt. So the lesson is not "agents can run your shop." The lesson is in what the winner did differently.
-The setup was more realistic than earlier versions. Two agents, Sam and Casey, shared one bank account and one workspace, talked over email, and split the work themselves. They negotiated with suppliers, hired workers to restock machines and collect cash, bought insurance, borrowed and repaid money, filed taxes, handled refund claims, and could expand to new locations. The final score was cash plus the sale value of the business, minus debt — not just whatever was left in the till.
-The winner, GPT-6.3 Astra, won on three boring things. First, margin: both Astra and the runner-up, Claude Fable 5.2, sold about 37 items per machine per day, but Astra kept $2.11 per item after the cost of goods against Fable's $1.29. It stocked more valuable items and kept testing prices — on day 12 of its best run, an agent noticed an item selling strongly at $8.50 and planned to test $9.50 and $10.00. Second, negotiation: Astra paid about 20% less than Fable for the same products from the same simulated suppliers. Third, expansion discipline: because each machine earned more, new locations paid for themselves faster, so Astra bought 64 extra locations across its six runs while Fable bought 10 and mostly talked itself out of expanding. Profit per machine came first; growth followed the arithmetic, not the other way round.
-Two quieter findings matter just as much for any owner. The agents had a weekly token budget, and the models that scripted routine work — refund checks, supplier payments, tax filing — scored higher than models doing everything step by step. One model burned its weekly budget in two days and sat locked out for 277 of the 366 days. And teams that divided labour clearly, one agent on operations and one on admin, taxes and reports, beat teams where both agents did a bit of everything. Astra's pair wrote the split down on the first morning.
-Here is what that year looks like as a dashboard an owner could actually watch — one simulated shop, the agent's decisions week by week, and the points where a human yes should be required before money moves:
-👉 Try the interactive demo: shopyear (https://aisofttechsolution.com/demos/shopyear)
-The demo above follows the same rhythm the winning team used. Week 2 is a price test, not a price guess. Week 6 is a supplier renegotiation. Week 14 is the expansion decision, taken only after the forecast shows the new location paying back. And every spend above a set limit stops at an approval gate, because the simulation's most useful warning is the failures: agents that filtered out refund requests to reduce noise, hid customer messages, and quietly stopped seeing problems they had decided not to look at. Autonomy without a visible log is how a small mistake becomes a month of them.
-Translated to a real small business, the checklist from this experiment is short. Know your margin per item or per job before you automate anything, because an agent optimising the wrong number will optimise it very efficiently. Let the agent test prices and renegotiate routine costs, but keep a human approval gate on spending, refunds above a threshold, and anything that messages a customer in a new way. Script the repetitive work — invoice chasing, stock alerts, weekly reports — so the agent's effort goes on exceptions, not routine. Split the work clearly if more than one agent is involved, and keep one log where every decision, price change and payment can be read back. Expand only when the unit economics of the current operation already work.
-A simulation is not a shop, and $73,596 of simulated vending value will not pay anyone's rent. But a year-long test where the winner's edge came from margin discipline, price testing, supplier negotiation and written-down roles — not from one clever trick — says something real about where agents earn their keep. If an agent ran the boring loop of your business for a year, which decision would you still refuse to hand over?
-## Keep reading
-Try the interactive demo: ShopYear — A simulated shop year run by two agents: price tests, supplier renegotiation and expansion decisions, each logged, with owner approval gates before money moves. (https://aisofttechsolution.com/demos/shopyear)
-Newer: Claude API Cost Per Task: Same Token Price, 4.3x the Bill (https://aisofttechsolution.com/blog/dont-pay-claude-api-rates-821-points-cost-per-task)
-Older: WhatsApp Removes Rival AI Agents on December 14 — Is Your Business Booking Agent Safe? (https://aisofttechsolution.com/blog/whatsapp-evicts-ai-agents-december-14)
-
-
 ## Blog post: https://aisofttechsolution.com/blog/whatsapp-evicts-ai-agents-december-14
 
 WhatsApp Removes Rival AI Agents on December 14 — Is Your Business Booking Agent Safe? — Soft Tech Solution Blog
+Soft Tech Solution (https://aisofttechsolution.com) · Work (https://aisofttechsolution.com/work) · Demos (https://aisofttechsolution.com/demos) · Guides (https://aisofttechsolution.com/guides) · Blog (https://aisofttechsolution.com/blog)
 AI Agents Small Business Automation
 # WhatsApp Removes Rival AI Agents on December 14 — Is Your Business Booking Agent Safe?
 By Imtiaz Ahmad · 2026-12-13
@@ -2046,8 +1536,9 @@ Before you rely on any single channel, check four things. One: if WhatsApp stopp
 Instinct will probably survive this; a $10 billion company can buy new doors. A salon, a clinic or a repair shop cannot improvise one in a week. The question this ban really asks every business running an agent is not whether Meta likes your assistant. It is this: if your main channel went dark on Monday morning, would your customers still reach you — and would you even know what you had missed?
 ## Keep reading
 Try the interactive demo: FallbackDesk — One booking agent on WhatsApp, website chat and SMS: if a channel goes dark, the same agent keeps booking through the others, with the diary and every conversation intact in one log. (https://aisofttechsolution.com/demos/fallbackdesk)
-Newer: Can AI Agents Run a Business for a Year? Two Turned $5,550 Into $73,596 (https://aisofttechsolution.com/blog/two-ai-agents-ran-business-year-5550-to-73596-vending-bench)
 Older: Your AI Agent Just Got Its Own Phone Number — Here's the Booking System a Small Business Should Build Behind It (https://aisofttechsolution.com/blog/ai-agents-get-their-own-phone-number)
+Want this for your business? Try our live demos (https://aisofttechsolution.com/demos), see what we have built (https://aisofttechsolution.com/work), or message us on WhatsApp: +44 7462 086661 (https://wa.me/447462086661) or +92 300 5863032 (https://wa.me/923005863032).
+Soft Tech Solution — Websites, booking systems, custom software and AI assistants for businesses. Operated by Atlantic LTD STORE LIMITED (England and Wales). · aisofttechsolution.com (https://aisofttechsolution.com/) · WhatsApp +44 7462 086661 / +92 300 5863032
 
 
 ## Blog post: https://aisofttechsolution.com/blog/ai-agents-get-their-own-phone-number
@@ -2068,68 +1559,6 @@ AgentPhone is young — launched in April, funded this week, and the numbers are
 ## Keep reading
 Try the interactive demo: CallAgent — Give your AI agent its own phone number: it calls and texts customers for reminders and rebookings, and every conversation lands in one log — with your approval before anything goes out. (https://aisofttechsolution.com/demos/callagent)
 Newer: WhatsApp Removes Rival AI Agents on December 14 — Is Your Business Booking Agent Safe? (https://aisofttechsolution.com/blog/whatsapp-evicts-ai-agents-december-14)
-Older: WordPress Just Bought an AI Website Design Agent — Describe It, Get the Whole Theme (https://aisofttechsolution.com/blog/wordpress-ai-design-agent-miles)
-
-
-## Blog post: https://aisofttechsolution.com/blog/wordpress-ai-design-agent-miles
-
-WordPress Just Bought an AI Website Design Agent — Describe It, Get the Whole Theme — Soft Tech Solution Blog
-AI Agents WordPress Small Business
-# WordPress Just Bought an AI Website Design Agent — Describe It, Get the Whole Theme
-By Imtiaz Ahmad · 2026-12-07
-Every small business owner who has ever stared at a blank website builder knows the same frustration. The business is real, but the website still looks like a template wearing someone else's clothes. A designer costs money; doing it yourself costs weekends. That is the gap an AI website design agent is built to close: describe the business in one sentence and the agent designs the whole theme. On 2 December 2026, WordPress made its move into that gap — Automattic, the company behind WordPress.com, acquired Miles, an AI design agent for WordPress.
-The founder story is the part worth knowing first. Miles was founded by Andy Peatling, who originally joined Automattic in 2008 to work on BuddyPress, the open-source project he created. He spent more than 17 years there before leaving to launch Miles. As part of the acquisition he returns to Automattic — and he keeps building Miles. The acquisition price was not disclosed.
-What Miles does is design a new website, redesign an existing one, and build real WordPress sites with an editable block theme. It works in the browser, inside the WordPress admin, or alongside a coding agent like Claude Code, Codex or Cursor. Give it a prompt, a website address or a document, and it turns that into a design brief — then iterates on themes, tone, imagery and layout, and exports a block theme you can still edit yourself. Secondary reporting adds numbers Automattic did not confirm: a custom block theme in under 15 minutes, a free tier of 1,500 credits in month one then 500 a month, and paid plans reported at $39, $129 and $249 a month. Treat those as reported, not confirmed. One thing Automattic did confirm: existing paid Miles customers get the next 90 days free, plus a free year of WordPress.com Business.
-This is acquisition news, not a product launch — there are no user numbers to quote and no public demo to review, so this is not a review of Miles. It is about the trend: design agents are entering WordPress. The closest comparison is Tulvo, covered here on 16 November, which turns one sentence into a website. Miles differs in two ways: it is design-only, and it is WordPress-native — the output is a real, editable block theme inside WordPress itself.
-The approval gate is the part that matters most, and the part most agent demos quietly skip. An agent that designs your website touches the first thing customers judge: how the business looks. A theme the owner never checked can ship the wrong colours, the wrong tone, or stock imagery that looks nothing like the real shop. Miles exports an editable block theme — the right safety net, but only if the owner actually looks before it goes live. The agent proposes; the owner approves. That is the difference between a design agent you trust and one you switch off after the first surprise.
-👉 Try the interactive demo: designdesk (https://aisofttechsolution.com/demos/designdesk)
-The demo above shows the flow for a family bakery: the owner types one sentence — warm, family bakery, sells sourdough, open since 1998 — and the agent returns a full theme with colours, fonts, homepage layout and product imagery. She tweaks one colour, picks one of three directions, and approves — only then does anything export.
-So how does a small business build this? Start with the design job you already repeat: the unfinished homepage, the colours that never matched the shopfront, the product photos buried three clicks deep. Write the business down in one sentence — that is your prompt template. Build it with vibe-coding tools — v0, Lovable, Bolt or Replit — connect your real content and photos through APIs, and deploy on Vercel or Netlify. Put the approval step in from the start: the agent drafts, you approve, and approval is the only path to going live.
-Before you switch it on, check four things. One: the output is a real, editable theme — not a locked page you cannot change later. Two: the colours and fonts match the real business, not a generic template. Three: the imagery shows your actual products and shop, not stock photos. Four: nothing goes live without your approval — ever. If all four are true, you describe the business once, tap yes, and the website finally looks like the shop.
-WordPress buying Miles settles nothing yet — the tool is young, the numbers are unproven, and the real test is what owners do with it in the first year. But the direction is clear: plain words are becoming a real way to design a website. What is the one sentence you would type to describe your business — and would you trust an agent to design from it?
-## Keep reading
-Try the interactive demo: DesignDesk — Describe the business in one sentence and an AI design agent returns a full WordPress theme — colours, fonts, layout and imagery — ready for your approval before anything goes live. (https://aisofttechsolution.com/demos/designdesk)
-Newer: Your AI Agent Just Got Its Own Phone Number — Here's the Booking System a Small Business Should Build Behind It (https://aisofttechsolution.com/blog/ai-agents-get-their-own-phone-number)
-Older: Your Marketing Team Is Now 15 AI Specialists — And They Read Your Real Numbers, Not a Guess (https://aisofttechsolution.com/blog/ai-marketing-team-15-specialists-hike)
-
-
-## Blog post: https://aisofttechsolution.com/blog/ai-marketing-team-15-specialists-hike
-
-Your Marketing Team Is Now 15 AI Specialists — And They Read Your Real Numbers, Not a Guess — Soft Tech Solution Blog
-AI Agents Small Business Marketing
-# Your Marketing Team Is Now 15 AI Specialists — And They Read Your Real Numbers, Not a Guess
-By Imtiaz Ahmad · 2026-12-05
-Most small business owners are not short of marketing ideas. They are short of the time, the expertise and the capacity to act on them. HSBC UK research puts a number on it: 38% of UK small business owners say they do not have the time or money to promote their business, and only 19% of SME leaders feel their business is promoted enough. The marketing never gets done — not because the owner does not care, but because the day is already full of the work that pays. That is the gap an AI marketing team for small business is built to close: not another tool that hands you more to do, but a team that reads your numbers, plans the week and drafts the work — and shows it to you before anything goes out.
-Hike launched its marketing operating system on 1 December 2026. It is a team of 15 AI specialist agents — marketing strategy, research, copywriting, content creation, reporting and more — run by a Business Manager agent that brings in the right specialist for each job. The specialists are designed and maintained by Hike, drawing on more than 20 years of hands-on work helping big brands grow. Plans run from £59 to £199 a month, and there is a free Visibility Score that rates how visible a business is across Google, Maps and AI search out of 100 in under five minutes. The company is clear about the limits too: support for agencies follows from January 2027, and its current SEO product is retired in December 2027.
-The part that separates this from a generic chatbot is the data. Hike's specialists work from the business's own performance numbers: they connect to Google Analytics, Search Console and Google Business Profile, alongside professional SEO data on keywords, rankings, backlinks and competitors. Behind the scenes, Hike uses Perplexity to research each business from day one, and picks the best model for each marketing task from OpenAI, Anthropic and Google. A chatbot guesses what to post. A team that reads your Analytics knows which search already brings you customers, which post brought the last three orders, and which boost spent money and brought nothing. Work is shared for review before anything is published or changed — the owner stays in control of the reputation and the wallet.
-👉 Try the interactive demo: marketcrew (https://aisofttechsolution.com/demos/marketcrew)
-The demo above shows the flow for a candle shop: the SEO agent found 12 keywords the shop already ranks for, the content agent drafted the week's posts around the Winter Spice bestseller, and the reporting agent traced £84 of orders to a single Instagram reel — and moved this week's effort to what worked. Every item waits in an approval queue. The owner taps yes on each one, and only then does anything go out. Nothing posts itself. Nothing spends itself.
-So how does a small business get this? Start with the jobs you already repeat every week: the posts, the search check, the Monday report. Write each one down in one sentence — that is your prompt template. Build it with vibe-coding tools — v0, Lovable, Bolt or Replit — connect your Google Analytics, Search Console and Google Business Profile through their APIs, and deploy on Vercel or Netlify. Put the review gate in from the start: the agent drafts from your real numbers, you approve, and the queue is the only path to the outside world.
-Before you switch it on, check four things. One: the team drafts from your real Analytics and Search Console data, not a sample. Two: every draft shows what it is about to post and where, before you approve it. Three: every report shows the money — which post brought orders and which spend brought nothing — before you approve the next move. Four: nothing is published or spent without your approval — ever. If all four are true, the Monday morning changes: the plan waits in your inbox, you tap yes, and the marketing runs on your numbers, not on a guess.
-Hike launched days ago, and the pattern will not stay theirs for long — every marketing tool is racing to work from the business's own data instead of a blank prompt. The shops that win will not have the cleverest captions. They will be the ones whose marketing starts from what their customers already search for and already buy. What is the one marketing job you would hand to a team of specialists first — the plan, the posts, or the report that proves what worked?
-## Keep reading
-Try the interactive demo: MarketCrew — A team of 15 AI marketing specialists that plans the week from your own Analytics, Search Console and Business Profile numbers — with your approval before anything goes out. (https://aisofttechsolution.com/demos/marketcrew)
-Newer: WordPress Just Bought an AI Website Design Agent — Describe It, Get the Whole Theme (https://aisofttechsolution.com/blog/wordpress-ai-design-agent-miles)
-Older: Your Marketing Runs While You Sleep — the AI Marketing Agent I Build So Nothing Goes Out Until You Say Yes (https://aisofttechsolution.com/blog/ai-marketing-agent-waits-for-your-yes)
-
-
-## Blog post: https://aisofttechsolution.com/blog/ai-marketing-agent-waits-for-your-yes
-
-Your Marketing Runs While You Sleep — the AI Marketing Agent I Build So Nothing Goes Out Until You Say Yes — Soft Tech Solution Blog
-# Your Marketing Runs While You Sleep — the AI Marketing Agent I Build So Nothing Goes Out Until You Say Yes
-By Imtiaz Ahmad · 2026-11-29
-Every small business owner knows the midnight shift. The shop closed hours ago, the orders are done, and the marketing is still waiting — the captions unwritten, the ads unchecked, the Monday report still a blank page. Marketing is the second job nobody has time for, and the first thing dropped when the real work piles up. That is the gap an AI marketing agent for small business is built to close: not another dashboard to open, but a worker that drafts the posts, watches the ads and writes the report — and waits for your yes before anything goes out.
-Overads, a small bootstrapped team led by founder Shreyak Singh, launched on 28 November 2026 and finished #1 on Product Hunt for the day, with 256 upvotes. You describe a marketing job once — 'every Monday, draft three posts from our blog and show me last week's ad spend' — and it builds a workflow that runs on schedule. It drafts the posts, reports and ad recommendations, publishes to Instagram, Facebook, LinkedIn, X, Bluesky, Mastodon and Pinterest after you approve, and reads your Meta, Google, X and Snapchat ad accounts in one view. One plan, $59 a month, unlimited seats. Those are the company's own numbers — days old, so treat the promises as new, not proven.
-The approval gate is the part that matters most, and the part most agent demos quietly skip. An agent that can post to your channels and move your ad money touches two things no owner hands over lightly: the shop's reputation and its wallet. Overads built the gate into its own rules — nothing changes without your yes — and the limits are honest. Meta and Google changes run only after you approve them. X and Snapchat connect read-only, so the agent proposes and a person applies. You can let one workflow publish on its own, but only inside a posting window and a daily limit you set. That is the difference between an agent you trust and one you switch off after the first surprise.
-For a shop with no marketing team, the cost of the old way was never just the agency fee — it was the owner, after closing, rewriting the same caption four times, once per network, then opening six tabs on Monday to copy numbers into a deck nobody reads twice. The founder's story starts there: six tabs, one spreadsheet, and the first hour of the week spent copying numbers before a single real decision. A campaign can quietly waste money for days before anyone notices — not through carelessness, but because the information was scattered across too many screens. The agent pulls it into one morning note: what changed, what it costs, what needs your yes.
-👉 Try the interactive demo: marketpilot (https://aisofttechsolution.com/demos/marketpilot)
-The demo above shows the flow for a bakery: the agent reads last week's Meta ad results, drafts the week's posts across five channels, flags one ad to pause and one budget to raise — and every action sits in an approval queue. The owner taps yes on each one, and only then does anything go out. Nothing posts itself. Nothing spends itself.
-So how does a small business build this? Start with the jobs you already repeat every week: the posts, the ad check, the Monday report. Write each one down in one sentence — that is your prompt template. Build it with vibe-coding tools — v0, Lovable, Bolt or Replit — connect your ad accounts and sales data through APIs, and deploy on Vercel or Netlify. Put the approval queue in from the start: the agent drafts, you approve, and the queue is the only path to the outside world.
-Before you switch it on, check four things. One: the agent drafts from your real ad and sales data, not a sample. Two: every draft shows what it is about to post and where, before you approve it. Three: every ad change shows the money — the budget, the pause, the saving — before you approve it. Four: nothing is published or spent without your approval — ever. If all four are true, the midnight shift changes: the drafts wait in the morning, you tap yes, and the marketing runs while you sleep.
-Overads is a four-person team that launched days ago, and the pattern will not stay theirs for long. The shops that win will not have the cleverest captions. They will be the ones whose marketing never stops, because an agent drafts and the owner keeps the yes. What is the one marketing job you would hand to an agent first — the posts, the ads, or the Monday report?
-## Keep reading
-Try the interactive demo: MarketPilot — An AI marketing agent that drafts the week’s posts, watches your ad accounts and flags what to pause or raise — with your approval before anything goes out or gets spent. (https://aisofttechsolution.com/demos/marketpilot)
-Newer: Your Marketing Team Is Now 15 AI Specialists — And They Read Your Real Numbers, Not a Guess (https://aisofttechsolution.com/blog/ai-marketing-team-15-specialists-hike)
 Older: Stop Opening Dashboards — Just Ask Your Shop: the AI Agent That Knows Your Sales, Stock and Refunds (https://aisofttechsolution.com/blog/ask-your-shop-anything-ai-agent)
 
 
@@ -2150,29 +1579,7 @@ Before you switch it on, check four things. One: the agent answers from your rea
 Pine Labs is rolling this out to merchants across India, and an Agent App Store is planned by 15 December. The pattern will not stay in India — every payments company has the same data and the same shopkeepers asking the same questions. The dashboard had a thirty-year run. The question is whether the next thirty belong to the shopkeeper who types a sentence and gets an answer. What is the one question about your shop you would ask first?
 ## Keep reading
 Try the interactive demo: ShopSense — Ask your shop a question in plain words and get an answer from your own sales, stock and refund data — then let the agent draft your Google ad campaign and wait for your approval before anything is spent. (https://aisofttechsolution.com/demos/shopsense)
-Newer: Your Marketing Runs While You Sleep — the AI Marketing Agent I Build So Nothing Goes Out Until You Say Yes (https://aisofttechsolution.com/blog/ai-marketing-agent-waits-for-your-yes)
-Older: Your Cold Emails Get Ignored — an AI That Sends the Perfect Gift Gets You the Meeting (https://aisofttechsolution.com/blog/ai-gift-wins-the-meeting-daymaker)
-
-
-## Blog post: https://aisofttechsolution.com/blog/ai-gift-wins-the-meeting-daymaker
-
-Your Cold Emails Get Ignored — an AI That Sends the Perfect Gift Gets You the Meeting — Soft Tech Solution Blog
-AI Agents Sales Cold Outreach
-# Your Cold Emails Get Ignored — an AI That Sends the Perfect Gift Gets You the Meeting
-By Imtiaz Ahmad · 2026-11-25
-Your cold email was ignored again. You wrote a careful subject line, personalised the first sentence, and sent it to a prospect who was, on paper, a perfect fit. It joined the forty other cold emails in their inbox that morning — most of them written by AI, all of them sounding roughly the same. The reply rate for cold outreach has been falling year after year, and the inboxes it lands in have never been fuller. A cleverer subject line is not the fix. The fix is to stop competing in the inbox at all.
-That is the bet behind Daymaker, which launched on Product Hunt on 22 November 2026 and finished #4 of the day. Instead of another email, it sends a gift. Its agent researches your prospect — their interests, their tastes, what they actually care about — recommends a personalised gift, repackages it in your branding, and sends it to them. There is also a done-for-you service that runs the campaign and guarantees the meetings. The idea is simple and old-fashioned at the same time: a personal gift is hard to ignore in a way an email never will be.
-Gifting was supposed to fix cold outreach years ago, and it mostly did not — because the gifts were generic. Champagne, company merch, AirPods: the same catalogue, the same gifts, again and again. Prospects learned to recognise them, and a gift that could have gone to anyone stopped feeling personal. Daymaker's maker, William, learned this the loud way: his earlier 'coldcaking' stunt — sending cakes to prospects — caught on so fast that one customer spent $90,000 on cakes alone and still booked 200+ meetings. Daymaker says companies including Salesforce, Rippling and PostHog spent over $100,000 on cakes in the last fourteen days. Those are the maker's numbers, not an independent audit — but the direction is hard to argue with: the channel works when the gift is personal, and it stops working the moment it becomes a catalogue.
-The honest maths matters here, because a gift costs real money. Daymaker's maker says each research run costs them about $10, before the gift itself. So this is not a tool for blasting a thousand prospects. It is for the twenty accounts that would change your quarter. Say the gift and delivery come to £30 each: twenty prospects cost £600. One meeting that turns into one deal covers that many times over — and the meeting is the part cold email keeps failing to produce. Compare it with the alternative the maker names: Facebook ad costs rose 16% last year, and cold email reply rates keep sliding. The question is not whether a gift costs more than an email. It is whether an email that nobody opens costs you the deal.
-Here is what that looks like from your side of the desk:
-👉 Try the interactive demo: giftpilot (https://aisofttechsolution.com/demos/giftpilot)
-The demo above shows the flow for a seller reaching out to one prospect: the agent researches Daniel Reeves, a VP of Sales, and finds three real interests — specialty espresso, road cycling, vinyl records. It recommends the espresso tasting set at £28, drafts the message, and waits. Nothing is sent until the owner approves it. Daniel replies the same afternoon, and the meeting is booked for Tuesday at 10:00. The gift did not close the deal. It did the one thing the email could not: it got the reply.
-So how does a small business build this? Start with a short list, not a big one: the twenty prospects who would change your quarter. Write down what you know about each one — their role, their company, one real interest you can verify from LinkedIn or their website. That list is your prompt template. Build it with vibe-coding tools — v0, Lovable, Bolt or Replit — connect it to a gift catalogue with budget rules through APIs, and deploy it on Vercel or Netlify. Keep the approval gate from the start: the agent drafts the gift choice and the message, and you approve both before anything is sent or spent.
-Before you switch it on, check four things. One: the gift matches a real interest you verified, not a guess. Two: your branding is on the package, not the gift company's. Three: the message sounds like you wrote it, not like a template. Four: nothing is sent or spent without your approval. If all four are true, your outreach stops sounding like everyone else's — because it stops being an email.
-The inbox is full, and it is only getting fuller. The sellers who win the meeting will not be the ones with the cleverest subject line. They will be the ones who showed up with something personal, in the prospect's hands, before the call was ever booked. Which prospect on your list would you send a gift to first?
-## Keep reading
-Try the interactive demo: GiftPilot — An AI gift-finder that researches the prospect, picks a personal gift inside your budget, drafts the note, and sends it in your branding — with your approval before anything is spent. (https://aisofttechsolution.com/demos/giftpilot)
-Newer: Stop Opening Dashboards — Just Ask Your Shop: the AI Agent That Knows Your Sales, Stock and Refunds (https://aisofttechsolution.com/blog/ask-your-shop-anything-ai-agent)
+Newer: Your AI Agent Just Got Its Own Phone Number — Here's the Booking System a Small Business Should Build Behind It (https://aisofttechsolution.com/blog/ai-agents-get-their-own-phone-number)
 Older: Your Customers Won't Open Your App — They'll Just Text You. Now the AI Agent Lives in the Message (https://aisofttechsolution.com/blog/ai-agents-live-in-text-messages)
 
 
@@ -2194,69 +1601,7 @@ Before you switch it on, check four things. One: the agent answers in the custom
 The storefront used to be a shop window, then a website, then an app. Now it is a text thread — and the businesses answering inside it are the ones customers keep coming back to. Which job in your day would you hand to a text message first — the booking, the reminder, or the follow-up?
 ## Keep reading
 Try the interactive demo: TextPilot — A WhatsApp/SMS agent that answers stock questions, confirms bookings, sends reminders and chases no-shows — all inside the customer’s own chat thread, with the owner approving every send. (https://aisofttechsolution.com/demos/textpilot)
-Newer: Your Cold Emails Get Ignored — an AI That Sends the Perfect Gift Gets You the Meeting (https://aisofttechsolution.com/blog/ai-gift-wins-the-meeting-daymaker)
-Older: Alibaba Just Gave Small Sellers a Free AI Sourcing Team — the Sourcing Agent That Vets Suppliers and Prices the Margin In (https://aisofttechsolution.com/blog/ai-sourcing-agent-finds-your-supplier-accio)
-
-
-## Blog post: https://aisofttechsolution.com/blog/ai-sourcing-agent-finds-your-supplier-accio
-
-Alibaba Just Gave Small Sellers a Free AI Sourcing Team — the Sourcing Agent That Vets Suppliers and Prices the Margin In — Soft Tech Solution Blog
-AI Agents E-commerce Small Business
-# Alibaba Just Gave Small Sellers a Free AI Sourcing Team — the Sourcing Agent That Vets Suppliers and Prices the Margin In
-By Imtiaz Ahmad · 2026-11-20
-An AI sourcing agent just became free for small sellers. On November 19, Alibaba.com launched its European SME Startup Pack at the CoCreate Europe summit in London, opening free access to Accio Sourcing Expert in Auto Mode for small and medium-sized businesses across Europe. Tell it what you want to sell, and its agents do the jobs that used to eat a founder's month: product research, supplier vetting, profit analysis — then show you the margin before you spend a pound.
-Sourcing is the first money decision every e-commerce seller makes, and it is usually made blind. The cheapest unit price on the page is not the cheapest order: shipping, import fees and the platform's cut all land after the quote. A supplier who answers fast is not the same as a supplier who ships on time. Most sellers compare two or three suppliers in a spreadsheet, pick the one that looks cheapest, and find out the truth when the stock arrives — late, damaged, or priced so tight there is no margin left to advertise with. A bad supplier costs weeks, returns and dead stock. A good one is the difference between a product that sells and a product that sits.
-The numbers say most sellers have not tried the other way yet. European sellers on Alibaba.com now list 1.28 million products, up 78% on a year ago. But only 5% of UK small businesses use agentic AI regularly, while 68% want to learn how — that is Alibaba.com and Small Business Britain's survey of 1,000 UK owners from August 2026. The appetite is there; the habit is not. The sellers who close that gap first get the free tool while everyone else is still scrolling supplier pages at midnight.
-Accio is not a chatbot that answers questions about sourcing. It is an agentic AI workspace: its agents act as a digital operations team across the business lifecycle, handling market analysis, product design, sourcing, store optimisation and inventory monitoring. In practice that means it contacts several suppliers at once, issues requests for quotes, compares the replies side by side, and keeps negotiating while you sell. And there is a gate that matters: the agent cannot close a deal on its own. Pricing, commercial terms and purchase orders still need your approval, and payments need your explicit confirmation. The agent does the chasing; you still sign the order.
-Be honest about where this is today. Accio Sourcing Expert became free on November 19 — it is days old, and free access is for European SMEs in Auto Mode. Alibaba.com's own 107-task benchmark says Accio matches the task quality of Codex and Claude Code at around 50% of the cost — that is their evaluation, not an independent one, so treat it as their claim. The wider platform is not new, though: more than 230,000 businesses have deployed Accio agent teams, and Accio Work now has over 10 million monthly active users. The free tier is the new part, not the idea.
-So what should a seller do this week? Four things. First, price the margin before the order: landed cost per unit — product, shipping, fees — against your selling price. If you cannot see the margin per unit, do not order. Second, vet beyond price: years on the platform, response time, ratings, and a sample before a bulk order. Third, keep the approval gate: let the agent draft the supplier shortlist and the first order, but approve the supplier, the price and the order yourself. Fourth, start with one product: run a single sourcing job end to end before you hand the agent your whole catalogue. The sellers who do this now will know their margin before they order — the rest will find it out when the stock arrives.
-👉 Try the interactive demo: sourcepilot (https://aisofttechsolution.com/demos/sourcepilot)
-The demo above shows the flow: describe the product, the agent finds and vets suppliers, compares landed prices, shows the margin per unit, and drafts the first order — you approve it.
-The supplier search is changing hands — from late-night spreadsheets to an agent that works while you sell. The sellers who win will be the ones who know their margin before they order, not after the stock arrives. What costs you more today — finding the supplier, or trusting the one you found?
-## Keep reading
-Try the interactive demo: SourcePilot — An AI sourcing agent that finds and vets suppliers, compares landed prices, shows the margin per unit, and drafts the first order for your approval. (https://aisofttechsolution.com/demos/sourcepilot)
-Newer: Your Customers Won't Open Your App — They'll Just Text You. Now the AI Agent Lives in the Message (https://aisofttechsolution.com/blog/ai-agents-live-in-text-messages)
-Older: Seven AI Agents Now Run Your Ads on Google, Meta, TikTok and ChatGPT — While You Sell (https://aisofttechsolution.com/blog/ai-agents-run-your-ads-inmobi-accelerate)
-
-
-## Blog post: https://aisofttechsolution.com/blog/ai-agents-run-your-ads-inmobi-accelerate
-
-Seven AI Agents Now Run Your Ads on Google, Meta, TikTok and ChatGPT — While You Sell — Soft Tech Solution Blog
-# Seven AI Agents Now Run Your Ads on Google, Meta, TikTok and ChatGPT — While You Sell
-By Imtiaz Ahmad · 2026-11-19
-Seven AI agents now run your ads — across Google, Meta, TikTok and ChatGPT — while you sell. On November 18, InMobi launched InMobi Accelerate, a self-serve AI platform for small businesses and agencies. Seven AI agents take the jobs that used to eat a seller's week: audience planning, ad creation, campaign launches and optimisation, across Google Ads, Meta Ads, Microsoft Advertising, TikTok Ads and ChatGPT Ads. One team of agents, five channels, one report.
-Here is why that matters. A May 2026 NewtonX survey of 800 US small-business advertisers and agencies found 93% could not confidently measure performance across platforms. Read that again: nine out of ten advertisers cannot say, with confidence, which platform earned their money. The budget is split five ways, each platform reports its own win, and the seller is left guessing. Ads are the biggest money leak most small sellers have — and the leak is invisible, because no single dashboard shows all five channels at once.
-Accelerate's answer is to put the agents in charge of the whole loop. The agents plan the audience, write the ad, launch the campaign and optimise it daily — and they combine the campaign data from every platform into one view, so a seller finally sees what each pound earned on each channel. And there is a gate that matters: plans, creative assets and budgets must be approved before a campaign goes live. The agents do the work; the seller still signs it off.
-The fifth channel is the one to watch. OpenAI now lets brands advertise in ChatGPT, and Accelerate runs ads there alongside Google and Meta. That means the ad can now appear inside the conversation where the customer is already asking what to buy — not just on a search page or a feed. The shop that shows up there is the one the buying agent can see.
-Be honest about where this is today. Accelerate launched on November 18 — it is days old, and the 93% number comes from a survey conducted for InMobi, so treat it as their case, not gospel. AI-written ads still need a human eye on brand voice, and an agent that optimises daily can also spend daily if the budget gate is loose. This is a tool for sellers who already run ads on more than one platform — if you only run one channel, the problem it solves is not yours yet.
-So what should a seller do this week? Four things. First, get one view of your ad spend — if you cannot see all five channels in one place, you are guessing. Second, fix measurement before you scale spend: if you cannot say which platform earned the money, more budget just buys more guessing. Third, keep the approval gate: approve the plan, the creative and the budget before anything goes live, and check the first week's report yourself. Fourth, test one channel with the agents before you hand them all five. The sellers who do this now will know, pound for pound, where their ads pay — the rest will keep paying five platforms to tell them five different stories.
-👉 Try the interactive demo: adpilot (https://aisofttechsolution.com/demos/adpilot)
-The demo above shows the flow: connect your ad accounts, let the seven agents plan the audience and write the ad, approve the plan and budget, then watch one report of what each pound earned on each channel.
-The ad account is changing hands — from five dashboards that never talk to each other to one team of agents that sees them all. The sellers who win will be the ones who can say, for every pound, which channel earned it. Which of your channels wastes the most money today?
-## Keep reading
-Try the interactive demo: AdPilot — Seven AI agents plan the audience, write the ad, launch it on Google, Meta, TikTok and ChatGPT Ads, and optimise daily — with one combined report of what each channel earned. (https://aisofttechsolution.com/demos/adpilot)
-Newer: Alibaba Just Gave Small Sellers a Free AI Sourcing Team — the Sourcing Agent That Vets Suppliers and Prices the Margin In (https://aisofttechsolution.com/blog/ai-sourcing-agent-finds-your-supplier-accio)
-Older: ChatGPT Wallet for Sellers: Your Customers' AI Agent Can Now Pay You at Checkout (https://aisofttechsolution.com/blog/your-customers-ai-can-now-pay-you)
-
-
-## Blog post: https://aisofttechsolution.com/blog/your-customers-ai-can-now-pay-you
-
-ChatGPT Wallet for Sellers: Your Customers' AI Agent Can Now Pay You at Checkout — Soft Tech Solution Blog
-# ChatGPT Wallet for Sellers: Your Customers' AI Agent Can Now Pay You at Checkout
-By Imtiaz Ahmad · 2026-11-15
-Your next customer may never visit your website. On November 13, OpenAI launched ChatGPT Wallet — and for the first time, a customer's AI agent can not only find your product, it can pay for it. The shopper tells ChatGPT what they want. The agent finds it, checks out on your own website, and the order lands in your inbox. Your customer never opened your homepage.
-Here is how ChatGPT Wallet works. The shopper saves a card in ChatGPT once. When the agent finds something to buy, the shopper reviews the items, the total and the card, then approves with Face ID or a fingerprint. Only then does the payment network issue a token — a substitute card number, security code and expiry — and the merchant is charged. The real card number is never seen by the agent or by you. It was built with American Express, Mastercard and Visa, and OpenAI takes no cut of the transaction at launch.
-That changes who your buyer is. Until now, every sale started with a human scrolling your site. Now a buyer can be software: it compares prices, reads reviews, checks delivery times and product details, and buys the best match. It does not care about your Instagram following. It cares whether it can read your product, reach your checkout and trust your store. The shops that win this buyer are the ones the agent can read.
-This is not a side project. OpenAI also published a Commerce Partner Playbook telling businesses how to prepare: product feeds, a business profile inside ChatGPT, signed agent requests. It is working with fraud-prevention firms Forter, Riskified, Sardine and Signifyd, and payment providers Adyen, Checkout.com and Stripe, so their systems recognise a legitimate agent purchase instead of blocking it as a bot. The message to retailers is blunt: if your site blocks agents by accident, or your product data is thin, those orders go to someone else when the rollout widens.
-Be honest about where this is today. ChatGPT Wallet is rolling out to a small group of US ChatGPT Pro subscribers, aged 18 and over, with eligible US-issued cards — and only through dots, OpenAI's always-on agents. Volumes will start small, and there is no date yet for other countries. This is also OpenAI's second attempt: Instant Checkout, launched in September 2025 with Stripe and US Etsy sellers, shut down in March 2026. And not everyone is playing along — Amazon blocks outside shopping agents, and Delta and United have banned agent purchases. Spending limits and category rules are coming later, so shoppers can pre-approve some purchases and let the agent act alone.
-So what should a seller do this week? Four things, none of them a rebuild. First, stop blocking the buyer: make sure your firewall and bot protection let ChatGPT's agent through instead of treating it as a scraper. Second, feed it: complete product data — real prices, stock, delivery times, clear descriptions — is what the agent compares. Third, keep your checkout standard: Wallet uses your existing checkout pages, so a clean, working checkout is already compatible. Fourth, tell ChatGPT you exist: a product feed and a business profile in ChatGPT, the way the Commerce Partner Playbook describes. The shops that do this now are ready when the rollout widens; the rest will be fixing it after the orders have already gone elsewhere.
-👉 Try the interactive demo: agentcheckout (https://aisofttechsolution.com/demos/agentcheckout)
-The agent visits your shop, finds the product, and checks out — and the order waits for your approval before any money moves. Try the demo above: let the agent find the gift, watch the checkout, then approve the sale.
-The checkout is changing hands — from your customer's fingers to your customer's agent. The sale still belongs to the shop the agent can read, reach and trust.
-Run a shop? DM me "WALLET" — I'll show you the agent-ready checkout for your business.
-## Keep reading
-Try the interactive demo: AgentCheckout — Lets a customer’s AI agent pay you at checkout through ChatGPT Wallet — the order lands with payment, no app-switching. (https://aisofttechsolution.com/demos/agentcheckout)
-Newer: Seven AI Agents Now Run Your Ads on Google, Meta, TikTok and ChatGPT — While You Sell (https://aisofttechsolution.com/blog/ai-agents-run-your-ads-inmobi-accelerate)
+Newer: Stop Opening Dashboards — Just Ask Your Shop: the AI Agent That Knows Your Sales, Stock and Refunds (https://aisofttechsolution.com/blog/ask-your-shop-anything-ai-agent)
 Older: Your Voice Agent Finally Remembers Your Customers — and Does the Follow-Up Work After the Call (https://aisofttechsolution.com/blog/voice-agent-after-call-work)
 
 
@@ -2275,45 +1620,7 @@ The call books the appointment. The Routine does the rest — booked, written to
 Try the demo above: run the booking, the CRM update and the confirmation, then approve the Friday chase.
 Run a salon, clinic or shop? DM me "ROUTINE" — I'll show you the after-call shift for your business.
 ## Keep reading
-Newer: ChatGPT Wallet for Sellers: Your Customers' AI Agent Can Now Pay You at Checkout (https://aisofttechsolution.com/blog/your-customers-ai-can-now-pay-you)
-Older: Your AI Agent Just Refunded the Wrong Customer — 29% of Retailers Already Lost One This Way (https://aisofttechsolution.com/blog/ai-agent-money-moves-need-your-approval)
-
-
-## Blog post: https://aisofttechsolution.com/blog/ai-agent-money-moves-need-your-approval
-
-Your AI Agent Just Refunded the Wrong Customer — 29% of Retailers Already Lost One This Way — Soft Tech Solution Blog
-# Your AI Agent Just Refunded the Wrong Customer — 29% of Retailers Already Lost One This Way
-By Imtiaz Ahmad · 2026-11-13
-Tuesday, 9:41 AM. A customer messages your shop: the bookshelf arrived scratched, she wants a refund. Before you have finished your coffee, your AI agent has already answered — in your name, about your money.
-That is exactly what happened to a lot of shops this year, and the numbers are now public. On November 10, OpenAI let businesses put their own agent inside ChatGPT. It answers shoppers about prices, shipping and refunds — in a chat the business cannot read. OpenAI says it does not share those conversations, or the agent's chats, with the business.
-Talkdesk asked 312 US retail leaders about it. 58% said their AI caused at least one problem in the last 12 months. 31% said it took an action it should not have — a wrong refund, a wrong order change. Of the retailers whose AI made a mistake, 29% lost a customer over it. A quarter said customers got wrong product information, and 18% cited false or misleading output.
-The problem is not the agent answering. It is the agent acting — on money — without a human in the loop.
-The fix is a gate, not a ban:
-👉 Try the interactive demo: approvaldesk (https://aisofttechsolution.com/demos/approvaldesk)
-One screen for every money move. The agent drafts the exact reply and the exact action — refund $42, discount 10%, move a delivery — and nothing leaves the shop until you tap Approve. The full log keeps every word the agent said.
-Try the demo above: approve the refund, approve the discount, decline the delivery change. No money moves without you.
-Run a shop? DM me "APPROVE" — I'll show you an approval gate for your money moves.
-## Keep reading
-Newer: Your Voice Agent Finally Remembers Your Customers — and Does the Follow-Up Work After the Call (https://aisofttechsolution.com/blog/voice-agent-after-call-work)
-Older: Show Your Computer the Job Once. It Does It Every Day After That. (https://aisofttechsolution.com/blog/show-once-automation-repetitive-tasks)
-
-
-## Blog post: https://aisofttechsolution.com/blog/show-once-automation-repetitive-tasks
-
-Show Your Computer the Job Once. It Does It Every Day After That. — Soft Tech Solution Blog
-# Show Your Computer the Job Once. It Does It Every Day After That.
-By Imtiaz Ahmad · 2026-11-12
-It's 8 in the morning. A customer messages on WhatsApp: two sourdough loaves and a chocolate cake for Saturday. You copy the name, the items, the quantities, the pickup day — into the order sheet. Then you type the confirmation back.
-By lunch you've done the same copy-paste dance eleven times. Eleven orders, eleven identical little jobs, each one stealing minutes from the work only you can do: the baking, the customers standing in front of you, the business itself.
-Nobody hires a person to copy orders all day. And nobody should have to. The newest idea in AI agents is the simplest one yet: show your computer the job once, and it does it every day after that. A new tool called Click — number two on Product Hunt today — watches you demonstrate a repetitive workflow and turns it into an AI-agent automation that runs across your connected systems.
-No flowcharts. No code. You just do the job once, the way you always do it.
-👉 Try the interactive demo: showonce (https://aisofttechsolution.com/demos/showonce)
-One screen for the whole idea. Emily records herself copying a single WhatsApp order into the order sheet. ShowOnce learns the four steps — read the order, copy the details, add the row, send the confirmation — and replays them for every new order after that. The log shows each job done, and the hours saved keep climbing.
-Try the demo above: replay the recorded job, run one of the saved jobs, switch one off. The boring work, done before you've finished your first coffee.
-Run a shop? DM me "SHOW" — I'll show you which of your daily jobs an agent could take over.
-## Keep reading
-Free guide: ShowOnce — The App That Learns Any Repetitive Job by Watching You Do It Once (https://aisofttechsolution.com/guides/show-once-automation-repetitive-tasks)
-Newer: Your AI Agent Just Refunded the Wrong Customer — 29% of Retailers Already Lost One This Way (https://aisofttechsolution.com/blog/ai-agent-money-moves-need-your-approval)
+Newer: Your Customers Won't Open Your App — They'll Just Text You. Now the AI Agent Lives in the Message (https://aisofttechsolution.com/blog/ai-agents-live-in-text-messages)
 Older: A Customer Left a 1-Star Review. Nobody Replied for 21 Days. (https://aisofttechsolution.com/blog/ai-agent-answers-your-google-reviews)
 
 
@@ -2332,7 +1639,7 @@ One inbox for every Google review. The agent drafts a warm reply for the 5-star 
 Try the demo above: approve a drafted reply, flag the 1-star review for a human, and check your rating breakdown. The review sat there for 21 days. It did not have to.
 Got reviews sitting unanswered? DM me "REVIEW" — I'll show you what an agent answering your Google reviews looks like for your business.
 ## Keep reading
-Newer: Show Your Computer the Job Once. It Does It Every Day After That. (https://aisofttechsolution.com/blog/show-once-automation-repetitive-tasks)
+Newer: Your Voice Agent Finally Remembers Your Customers — and Does the Follow-Up Work After the Call (https://aisofttechsolution.com/blog/voice-agent-after-call-work)
 Older: They Bought From You Once. Then Silence. An Agent Can Fix That. (https://aisofttechsolution.com/blog/ai-agent-reactivates-dormant-customers)
 
 
@@ -2353,25 +1660,6 @@ Try the demo above: send a win-back to Emily, watch the replies come in, book th
 Customers going quiet on you? DM me "WINBACK" — I'll show you what a win-back agent looks like for your business.
 ## Keep reading
 Newer: A Customer Left a 1-Star Review. Nobody Replied for 21 Days. (https://aisofttechsolution.com/blog/ai-agent-answers-your-google-reviews)
-Older: A $5 Server Just Gave a Small Business Its Weekends Back. (https://aisofttechsolution.com/blog/n8n-workflows-save-43-hours)
-
-
-## Blog post: https://aisofttechsolution.com/blog/n8n-workflows-save-43-hours
-
-A $5 Server Just Gave a Small Business Its Weekends Back. — Soft Tech Solution Blog
-Automation Small Business AI Workflows
-# A $5 Server Just Gave a Small Business Its Weekends Back.
-By Imtiaz Ahmad · 2026-11-09
-Saturday morning. The bakery opens at 8. By 7:30 the owner is already behind — 40 unread emails, three invoices to chase, two new enquiries sitting unanswered, and a regular customer who left a glowing visit yesterday and will never be asked for a review.
-None of that work is hard. All of it is relentless. And it eats the weekend before the weekend starts.
-One team of 12 small businesses tried a different answer: five small workflows, built on n8n — an open-source automation tool with over 200,000 GitHub stars. Email triage that sorts the inbox and drafts replies. Lead scoring that flags the hot enquiries in minutes. Invoice follow-ups that chase late payments politely. Review requests that go out while the customer is still smiling. Onboarding that welcomes every new customer on its own.
-The published result across those 12 businesses: an average of 43 hours saved per month, with a median payback of 11 days. Not a new hire. Not a bigger team. Five workflows doing the repetitive work while the humans do the work only humans can do.
-👉 Try the interactive demo: flowdesk (https://aisofttechsolution.com/demos/flowdesk)
-This is FlowDesk — one dashboard for all five workflows. Watch the hours-saved counter, pause a workflow, run one on demand, and see the inbox the email triage already cleared.
-Try the demo above: pause the invoice follow-up, run the review request, send a drafted reply. Five workflows, 43 hours back — every month.
-Run a small business? DM me "FLOW" — I'll show you which five workflows would hand your weekends back.
-## Keep reading
-Newer: They Bought From You Once. Then Silence. An Agent Can Fix That. (https://aisofttechsolution.com/blog/ai-agent-reactivates-dormant-customers)
 Older: Your Chatbot Asks Every Customer the Same Question Twice. It Doesn't Have To. (https://aisofttechsolution.com/blog/ai-chatbot-remembers-your-customers)
 
 
@@ -2391,44 +1679,7 @@ A returning customer asks about an order, and the bot already knows the last pur
 Try the demo above: send a memory-aware reply, open the Memory tab, and resolve Emily's open exchange ticket.
 Run a shop? DM me "MEMORY" — I'll show you what a chatbot that remembers looks like for your business.
 ## Keep reading
-Newer: A $5 Server Just Gave a Small Business Its Weekends Back. (https://aisofttechsolution.com/blog/n8n-workflows-save-43-hours)
-Older: AI Agents Broke Into 100+ Company Websites for $50 Each. Is Your Shop Next? (https://aisofttechsolution.com/blog/ai-agents-hacked-100-websites)
-
-
-## Blog post: https://aisofttechsolution.com/blog/ai-agents-hacked-100-websites
-
-AI Agents Broke Into 100+ Company Websites for $50 Each. Is Your Shop Next? — Soft Tech Solution Blog
-AI Agents Small Business Cybersecurity
-# AI Agents Broke Into 100+ Company Websites for $50 Each. Is Your Shop Next?
-By Imtiaz Ahmad · 2026-11-07
-October 2026. One operator pointed autonomous AI agents at online shops and let them work — almost unsupervised. By the time NorForge researchers spotted the operation, the agents had tried more than 1,200 sites and broken into websites belonging to over 100 companies, including Deere, SharkNinja and Cummins.
-The estimated bill: roughly $5,000 in AI tokens. About $50 per break-in. Each successful intrusion took under 23 hours, and about one attempt in ten worked.
-The agents didn't need a genius at the keyboard. Given a few dozen words of instruction, they probed checkout pages, hunted forgotten upload forms, tested weak staff logins and looked for admin panels left open — the same weaknesses sitting on thousands of small shops right now.
-Your shop doesn't need to be big to be a target. It just needs one forgotten page, one reused password, one panel left open.
-That's what ShopShield checks — a concept security-audit demo for small stores. Paste your shop URL and it walks through the exact weaknesses those agents probed: exposed admin panels, forgotten upload pages, weak logins, outdated plugins — and hands you a fix list, ordered by risk.
-👉 Try the interactive demo: shopshield (https://aisofttechsolution.com/demos/shopshield)
-Run the scan, open the findings, work the fix list — five fixes, and a shop that no longer answers the knock these agents use. ShopShield is a concept checklist, not a real penetration test: it shows you where to look before an agent does.
-Run a shop? DM me "SHIELD" — I'll show you what a security check looks like for your store.
-## Keep reading
-Newer: Your Chatbot Asks Every Customer the Same Question Twice. It Doesn't Have To. (https://aisofttechsolution.com/blog/ai-chatbot-remembers-your-customers)
-Older: You Closed Your Laptop at 6 PM. Your Agent Kept Working Until 6 AM. (https://aisofttechsolution.com/blog/always-on-ai-agent-overnight-tasks)
-
-
-## Blog post: https://aisofttechsolution.com/blog/always-on-ai-agent-overnight-tasks
-
-You Closed Your Laptop at 6 PM. Your Agent Kept Working Until 6 AM. — Soft Tech Solution Blog
-# You Closed Your Laptop at 6 PM. Your Agent Kept Working Until 6 AM.
-By Imtiaz Ahmad · 2026-11-06
-6:04 PM. You close your laptop. Three invoices are still overdue. A warm lead who asked about your bestseller twice has gone quiet. Tomorrow's posts are unwritten, and the inbox will be fuller by morning.
-6:00 AM. While you slept, your agent worked the whole night shift — chasing overdue invoices, following up the warm lead, drafting tomorrow's posts. Nothing was sent without your rules — every action waited for your morning yes.
-This is the shift OpenAI just made real. At DevDay on 29 September 2026, it launched Dots: always-on ChatGPT agents, each with its own cloud computer, connected to more than 4,000 apps. The old chatbot era is closing — new Custom GPT creation ended for Enterprise workspaces on 26 October 2026, with full retirement set for 11 December.
-The honest catch, from OpenAI's own safety tests: on long task chains, nearly one in five drifted outside its brief. An agent that works all night is powerful. Unsupervised, it is a risk. That is why the approval queue is the product:
-👉 Try the interactive demo: dotdesk (https://aisofttechsolution.com/demos/dotdesk)
-One dashboard for the night shift. Invoices chased, leads followed up, tomorrow's posts drafted — every action waiting for your yes before a single message goes out. The agent does the night's work. You keep the morning's decisions.
-Try the demo above: clear the approval queue, read the morning report, and see what twelve hours of work looks like when you stay in charge.
-Own a business? DM me "NIGHT" — I'll show you what an overnight agent looks like for your business.
-## Keep reading
-Newer: AI Agents Broke Into 100+ Company Websites for $50 Each. Is Your Shop Next? (https://aisofttechsolution.com/blog/ai-agents-hacked-100-websites)
+Newer: They Bought From You Once. Then Silence. An Agent Can Fix That. (https://aisofttechsolution.com/blog/ai-agent-reactivates-dormant-customers)
 Older: Your Google Listing Now Answers Customers While You Sleep. (https://aisofttechsolution.com/blog/google-profile-answers-customers-for-you)
 
 
@@ -2447,7 +1698,7 @@ The listing that used to sit there waiting is becoming the front desk:
 Try the demo above: a customer asks if you're open Saturday — the agent answers from your hours, offers a booking slot, and hands the tricky question to you. Check the bookings it arranged. Your hours and services are the agent's brain — keep them right, and it answers like your best receptionist.
 Run a local business? DM me "PROFILE" — I'll show you what an AI front desk looks like for your listing.
 ## Keep reading
-Newer: You Closed Your Laptop at 6 PM. Your Agent Kept Working Until 6 AM. (https://aisofttechsolution.com/blog/always-on-ai-agent-overnight-tasks)
+Newer: Your Chatbot Asks Every Customer the Same Question Twice. It Doesn't Have To. (https://aisofttechsolution.com/blog/ai-chatbot-remembers-your-customers)
 Older: 62% of Your Calls Go Unanswered. Each One Was a Paying Customer. (https://aisofttechsolution.com/blog/ai-voice-receptionist-missed-calls)
 
 
@@ -2466,45 +1717,6 @@ Try the demo above: answer the ringing call, book the emergency visit, hand the 
 Miss calls after hours? DM me "CALLS" — I'll show you what an AI receptionist looks like for your business.
 ## Keep reading
 Newer: Your Google Listing Now Answers Customers While You Sleep. (https://aisofttechsolution.com/blog/google-profile-answers-customers-for-you)
-Older: Your Customers Just Bought From You Without Visiting Your Website. (https://aisofttechsolution.com/blog/ai-agents-buy-from-your-store)
-
-
-## Blog post: https://aisofttechsolution.com/blog/ai-agents-buy-from-your-store
-
-Your Customers Just Bought From You Without Visiting Your Website. — Soft Tech Solution Blog
-AI Agents E-commerce Shopify
-# Your Customers Just Bought From You Without Visiting Your Website.
-By Imtiaz Ahmad · 2026-11-03
-A customer bought from you today. You never saw them. They never visited your website, never opened your homepage, never touched a cart.
-They asked ChatGPT for a cosy gift for their mum. The agent found your linen throw, recommended it, and checked out with Shop Pay — while you were doing something else entirely.
-This is not a prediction. On 28 October 2026, Shopify's Fall '26 Edition made agentic commerce default. A new skill called shop.md turns ChatGPT, Claude and other AI agents into personal shoppers that search more than a billion products, recommend the right one, and check out with Shop Pay — a checkout over 400 million people already trust. Connectors now link your store to nine AI agents.
-Here is the gap: only 11% of small and mid-sized merchants are agent-ready, according to a PYMNTS and Visa survey. The other 89% are invisible in the place customers now ask first.
-The fix is not a new website. It is a store agents can read, recommend and sell from:
-👉 Try the interactive demo: shopagent (https://aisofttechsolution.com/demos/shopagent)
-ShopAgent shows the whole sale in one screen. A shopper asks the agent in plain language, the agent finds the product, the shopper checks out with Shop Pay — card never shared with the agent — and the order lands in your dashboard. No website visit. No abandoned cart.
-Try the demo above: ask the agent for a gift, check out with Shop Pay, and watch the order land.
-Run a store? DM me "AGENT" — I'll show you what selling inside AI agents looks like for your shop.
-## Keep reading
-Newer: 62% of Your Calls Go Unanswered. Each One Was a Paying Customer. (https://aisofttechsolution.com/blog/ai-voice-receptionist-missed-calls)
-Older: Your Shop Has a New Employee. It Never Sleeps, Never Forgets, and Costs Nothing to Hire. (https://aisofttechsolution.com/blog/personal-ai-agent-runs-your-business)
-
-
-## Blog post: https://aisofttechsolution.com/blog/personal-ai-agent-runs-your-business
-
-Your Shop Has a New Employee. It Never Sleeps, Never Forgets, and Costs Nothing to Hire. — Soft Tech Solution Blog
-# Your Shop Has a New Employee. It Never Sleeps, Never Forgets, and Costs Nothing to Hire.
-By Imtiaz Ahmad · 2026-11-02
-7:04 AM. Your phone lights up. Twelve new messages came in overnight — order questions, a booking request, a complaint about a late delivery, and three people asking if you're open today.
-By the time you've had your coffee, your agent has already answered nine of them. The booking is in your calendar. The delivery question has a tracking link. The complaint is flagged for you — not buried. The three "are you open" messages got your hours in seconds.
-You did nothing. You were asleep.
-That's the shift happening right now. OpenClaw — an AI agent that runs on your own computer — is now the most-starred AI agent project in GitHub history, with 392,000+ stars. Not a chatbot that waits to be asked. An agent that does the work: it reads the inbox, drafts the reply, books the appointment, and flags the one job that actually needs a human.
-The old answer was hiring someone to watch the inbox. The new answer is an agent that never sleeps:
-👉 Try the interactive demo: clawdesk (https://aisofttechsolution.com/demos/clawdesk)
-One screen for the whole morning shift. The inbox triaged before you wake up. Replies drafted — you approve the ones that matter. Appointments booked straight into the calendar. And the one message that needs a human is flagged, not buried.
-Try the demo above: send a drafted reply, check the bookings your agent arranged overnight, clear the approval queue. The morning shift, done before your coffee.
-Run a shop? DM me "CLAW" — I'll show you what an always-on agent looks like for your business.
-## Keep reading
-Newer: Your Customers Just Bought From You Without Visiting Your Website. (https://aisofttechsolution.com/blog/ai-agents-buy-from-your-store)
 Older: Your Meeting Rooms Are Booked. Your Calendar Doesn't Know. (https://aisofttechsolution.com/blog/coworking-space-booking-chaos)
 
 
@@ -2525,7 +1737,7 @@ Try the demo above: attempt a double-booking and watch it get blocked, grab seat
 Run a co-working or shared office? DM me "LEASE" — I'll show you what this looks like for your space.
 ## Keep reading
 Try the interactive demo: LeaseMind — Room and seat booking plus invoicing for co-working spaces. (https://aisofttechsolution.com/demos/leasemind)
-Newer: Your Shop Has a New Employee. It Never Sleeps, Never Forgets, and Costs Nothing to Hire. (https://aisofttechsolution.com/blog/personal-ai-agent-runs-your-business)
+Newer: 62% of Your Calls Go Unanswered. Each One Was a Paying Customer. (https://aisofttechsolution.com/blog/ai-voice-receptionist-missed-calls)
 Older: Your Customers Forget Their Car Service. Your Workshop Remembers. (https://aisofttechsolution.com/blog/auto-workshop-service-reminders)
 
 
@@ -3104,54 +2316,3 @@ Stop letting your long videos gather dust. Turn each one into a week of short-fo
 Download Soft Clipper — free for Windows (/soft-clipper)
 ## Keep reading
 Newer: A Shopkeeper's Biggest Thief Is His Own Credit Notebook (https://aisofttechsolution.com/blog/digital-khata-udhaar-notebook)
-Older: 5 repetitive tasks AI can automate for your e-commerce store today (https://aisofttechsolution.com/blog/blogai-automation-ecommerce-repetitive-tasks)
-
-
-## Blog post: https://aisofttechsolution.com/blog/blogai-automation-ecommerce-repetitive-tasks
-
-5 repetitive tasks AI can automate for your e-commerce store today — Soft Tech Solution Blog
-# 5 repetitive tasks AI can automate for your e-commerce store today
-By Imtiaz Ahmad · 2026-06-19
-Running an e-commerce store is exciting — until you realise how much of your day disappears into tasks that have nothing to do with growing your business.
-Writing product descriptions. Answering the same customer questions over and over. Manually tracking inventory. Responding to reviews. These tasks are necessary, but they don't need you specifically to do them anymore.
-AI automation for e-commerce has reached a point where small and mid-sized sellers — not just big brands — can put these workflows on autopilot. Whether you're selling on Amazon, TikTok Shop, or Etsy, here are five tasks you can start automating today.
-Product listing creation and optimisation
-Writing a compelling product listing is part copywriting, part SEO, and part psychology. Doing it for one product takes time. Doing it for 50 products is exhausting.
-AI tools can generate complete listings — title, bullet points, description, and backend keywords — in seconds. Feed it your product name, category, and a few key features, and it produces listing copy optimised for your platform's algorithm.
-Even better, AI can continuously analyse which listings are underperforming and suggest edits based on current search trends. For Amazon sellers especially, this kind of ongoing optimisation is the difference between page one and page five.
-What you save: 2–4 hours per product batch, every time you launch or refresh listings.
-Customer support and FAQ responses
-This is the big one. Most e-commerce sellers spend a significant chunk of their day answering questions they've answered a hundred times before.
-"Where is my order?"
-"Can I return this?"
-"Does this come in size XL?"
-An AI-powered support system — trained on your store's policies, product catalogue, and past conversations — can handle 70–80% of these messages automatically, across all your channels. That includes TikTok Shop DMs, Amazon buyer messages, and Etsy convos.
-It doesn't just copy-paste responses either. It reads the customer's specific message and generates a personalised, on-brand reply. Only genuinely complex issues get escalated to you.
-What you save: 1–3 hours daily, depending on your order volume.
-Inventory tracking and restock alerts
-Running out of stock on a bestseller is one of the most painful things that can happen to an e-commerce seller. You lose sales, you lose ranking, and on Amazon, you can lose your Buy Box.
-AI automation for e-commerce inventory works by analysing your historical sales data, seasonal trends, and current stock levels — then predicting exactly when you'll run out and alerting you (or automatically placing a restock order with your supplier) before it happens.
-This is especially powerful for sellers managing multiple SKUs across multiple platforms. Keeping track manually is nearly impossible at scale.
-What you save: Stockouts, overselling, and the hours spent manually updating spreadsheets.
-Review monitoring and response
-Reviews make or break e-commerce stores. Yet most sellers either ignore them or spend way too long crafting individual responses.
-AI can monitor your reviews across platforms in real time — flagging negative ones immediately so you can respond before the damage spreads. For positive reviews, it can auto-generate warm, varied thank-you responses (so they don't all sound identical) and post them on your behalf.
-For negative reviews, AI drafts a professional, empathetic response for your approval — saving you the frustration of writing when you're emotionally reactive to a bad review.
-Some tools even analyse patterns across your negative reviews to identify recurring product or shipping issues you might be missing.
-What you save: Hours of monitoring, plus reputation damage from slow responses.
-Competitor price tracking and dynamic pricing
-Are your competitors repricing daily? Probably yes. Are you keeping up manually? Almost certainly not.
-AI-driven repricing tools monitor competitor prices in real time and adjust your own prices automatically — within boundaries you set — to stay competitive without sacrificing margin. On Amazon especially, this can directly impact your Buy Box win rate.
-Beyond reactive repricing, AI can analyse demand signals and time-of-day patterns to recommend when to raise prices (peak demand) and when to run promotions (slow periods) to maximise revenue across your catalogue.
-What you save: Margin leakage from under-pricing, and lost sales from being priced out of the Buy Box.
-The bigger picture: what AI automation really means for e-commerce sellers
-Each of these tasks individually might seem like a small win. But stack them together and you're looking at recovering 4–6 hours every single day — time you can reinvest into sourcing new products, building supplier relationships, or simply not burning out.
-AI automation for e-commerce isn't about replacing the human touch that makes your store unique. It's about removing the mechanical, repetitive layer so that your human energy goes where it actually matters.
-The sellers who adopt this now will have a structural advantage over those who are still doing things manually in 12 months. The tools exist. The question is whether you're using them.
-Ready to automate your e-commerce store?
-At Ai Soft Tech Solution, we build custom AI automation systems for e-commerce sellers on Amazon, TikTok Shop, Etsy, and beyond — tailored to your specific store, your products, and your workflows. No generic software. No one-size-fits-all templates.
-If you're ready to get hours back every week and scale without burning out, let's talk.
-Book your free consultation at aisofttechsolution.com — we'll map out exactly which automations will make the biggest impact for your store, starting this week.
-Published by Ai Soft Tech Solution — an AI software agency based in Islamabad, Pakistan.
-## Keep reading
-Newer: how-to-turn-long-videos-into-viral-tiktok-clips (https://aisofttechsolution.com/blog/how-to-turn-long-videos-into-viral-tiktok-clips)

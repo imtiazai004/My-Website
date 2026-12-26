@@ -11,9 +11,9 @@ const DEMO_NAMES = new Set([
   'shopconsole', 'expiryguard',
   'rentguard', 'viewbook', 'feechaser', 'classflow', 'jobtrack',
   'hallbook', 'scriptrefill', 'hirepipe', 'carcare', 'leasemind',
-  'clawdesk', 'shopagent', 'voicefront', 'profilebot', 'dotdesk',
-  'shopshield', 'memocare', 'flowdesk', 'winback', 'reviewdesk',
-  'showonce', 'approvaldesk', 'aftercall', 'agentcheckout', 'adpilot', 'sourcepilot', 'textpilot', 'giftpilot', 'shopsense', 'marketpilot', 'marketcrew', 'designdesk', 'callagent', 'fallbackdesk', 'shopyear', 'costperjob', 'agentfleet', 'planrace',
+  'voicefront', 'profilebot',
+  'memocare', 'winback', 'reviewdesk',
+  'aftercall', 'textpilot', 'shopsense', 'callagent', 'fallbackdesk',
 ]);
 
 function escapeHtml(s: string): string {

@@ -4,7 +4,7 @@ import { next, rewrite } from '@vercel/functions';
 // execute JavaScript, and this site is a client-rendered SPA — so for bots we
 // serve real HTML instead of the empty app shell:
 //   • static routes  → build-time snapshots in public/prerendered/ (prerender.mjs)
-//   • blog/blueprints → server-rendered from Firestore by the /api/*-prerender routes
+//   • blog → server-rendered from Firestore by the /api/*-prerender routes
 //   • unknown paths  → a real 404 status (the SPA can only send 200)
 // Google and Bing are included: the snapshot is the same page their renderer
 // would produce, and it is cheaper for them to fetch.
@@ -54,23 +54,14 @@ const STATIC_SNAPSHOTS: Record<string, string> = {
   '/services/government-systems': '/prerendered/services-government-systems.html',
   '/demos': '/prerendered/demos.html',
   '/guides': '/prerendered/guides.html',
-  '/source': '/prerendered/source.html',
   '/guides/amazon-return-rule': '/prerendered/guides-amazon-return-rule.html',
-  '/guides/ecommerce-ai-tools': '/prerendered/guides-ecommerce-ai-tools.html',
-  '/guides/gpt-63-astra-approval-gate': '/prerendered/guides-gpt-63-astra-approval-gate.html',
-  '/guides/sevenrooms-auto-renewal-trap': '/prerendered/guides-sevenrooms-auto-renewal-trap.html',
   '/guides/competitor-price-watch': '/prerendered/guides-competitor-price-watch.html',
   '/guides/account-health': '/prerendered/guides-account-health.html',
-  '/guides/show-once-automation-repetitive-tasks': '/prerendered/guides-show-once-automation-repetitive-tasks.html',
   '/guides/fee-stack-calculator': '/prerendered/guides-fee-stack-calculator.html',
-  '/guides/agent-hardening-guide': '/prerendered/guides-agent-hardening-guide.html',
   '/guides/morning-briefing-agent': '/prerendered/guides-morning-briefing-agent.html',
   '/guides/claimback': '/prerendered/guides-claimback.html',
   '/guides/sellerradar-part-1': '/prerendered/guides-sellerradar-part-1.html',
-  '/guides/client-website-prompt-pack': '/prerendered/guides-client-website-prompt-pack.html',
   '/guides/tiktok-shop-outreach-seller-guide': '/prerendered/guides-tiktok-shop-outreach-seller-guide.html',
-  '/guides/ai-agent-safety-audit': '/prerendered/guides-ai-agent-safety-audit.html',
-  '/guides/build-your-own-ai-seller-copilot': '/prerendered/guides-build-your-own-ai-seller-copilot.html',
   '/guides/tikfulfill-build-guide': '/prerendered/guides-tikfulfill-build-guide.html',
   '/profitscout': '/prerendered/profitscout.html',
   '/privacy': '/prerendered/privacy.html',
@@ -102,7 +93,7 @@ export const config = {
 export default function middleware(request: Request) {
   const url = new URL(request.url);
 
-  // Dynamic sitemap for everyone: blog and blueprint URLs come live from Firestore.
+  // Dynamic sitemap for everyone: blog URLs come live from Firestore.
   if (url.pathname === '/sitemap.xml') {
     return rewrite(new URL('/api/sitemap', request.url));
   }
@@ -119,9 +110,6 @@ export default function middleware(request: Request) {
   const post = path.match(/^\/blog\/([A-Za-z0-9_-]{1,128})$/);
   if (post) return rewrite(new URL(`/api/blog-prerender?slug=${post[1]}`, request.url));
 
-  if (path === '/blueprint-library') return rewrite(new URL('/api/blueprint-list-prerender', request.url));
-  const bp = path.match(/^\/blueprint-library\/([A-Za-z0-9_-]{1,128})$/);
-  if (bp) return rewrite(new URL(`/api/blueprint-prerender?id=${bp[1]}`, request.url));
 
   if (isPassThrough(path)) return next();
 

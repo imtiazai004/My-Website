@@ -58,7 +58,6 @@ L.push('## Other pages', '');
 L.push(`- About the company and founder: ${SITE}/about`);
 L.push(`- Questions and answers: ${SITE}/faq`);
 L.push(`- Blog (problems we solve, explained): ${SITE}/blog`);
-L.push(`- Blueprint library: ${SITE}/blueprint-library`);
 L.push(`- ProfitScout Chrome extension: ${SITE}/profitscout`);
 L.push(`- Soft Clipper: https://softclipper.pro`);
 L.push(`- Privacy: ${SITE}/privacy · Terms: ${SITE}/terms`);
