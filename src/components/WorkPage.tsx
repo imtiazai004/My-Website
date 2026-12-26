@@ -55,7 +55,7 @@ export default function WorkPage() {
     <main id="main" className="hp">
       <PageHero
         title="Our work, and where each project stands"
-        lead={`${PROJECTS.length} projects built by ${BUSINESS.brandName}, from websites with booking systems to the emergency systems of two districts, seller dashboards and AI tools. Each one says whether it is live, in use, completed or a hackathon build. App screens show sample data.`}
+        lead={`${PROJECTS.length} projects built by ${BUSINESS.brandName}, from websites with booking systems to the emergency systems of three districts, seller dashboards and AI tools. Each one says whether it is live, in use, completed or a hackathon build. App screens show sample data.`}
       />
       <section className="band" aria-labelledby="web-h">
         <div className="in">

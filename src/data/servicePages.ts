@@ -88,7 +88,7 @@ export const SERVICE_PAGES: Record<string, ServicePageCopy> = {
     title: 'Government and Office Case Tracking Systems',
     description: 'Case tracking for district and government offices: every case logged once, sent to the right officer on WhatsApp and escalated if nobody responds.',
     h1: 'Government and office systems',
-    answer: 'We build coordination and tracking systems for district offices. Every case is logged once, sent to the right officer on WhatsApp and tracked until it is closed. Our District Nerve Center runs in two districts of Khyber Pakhtunkhwa, Bajaur and Dir Lower.',
+    answer: 'We build coordination and tracking systems for district offices. Every case is logged once, sent to the right officer on WhatsApp and tracked until it is closed. We built the District Nerve Center for three districts of Khyber Pakhtunkhwa: Bajaur, Dir Lower and Bannu.',
     includes: ['Every case logged once with a clear owner', 'WhatsApp alerts to the responsible officer', 'Automatic escalation when nobody responds in time', 'One command view of all open cases', 'Response-time reports to download'],
     demos: [],
     faqs: [

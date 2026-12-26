@@ -1,4 +1,5 @@
 {
+  "git": { "deploymentEnabled": { "redesign-2026": false } },
   "redirects": [
     {
       "source": "/blog/claude-api-cost-per-task-same-token-price",

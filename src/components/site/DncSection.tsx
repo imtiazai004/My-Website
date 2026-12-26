@@ -27,7 +27,7 @@ export default function DncSection({ link = true, short = false }: { link?: bool
       <div className="in">
         <div className="nv-head">
           <h2 id="dnc-h"><Words>District Nerve Center</Words></h2>
-          <p data-up>The system two districts of Khyber Pakhtunkhwa use to handle emergencies. One control room, one record, and an officer who has to answer.</p>
+          <p data-up>The emergency system we built for three districts of Khyber Pakhtunkhwa. One control room, one record, and an officer who has to answer.</p>
         </div>
         <figure className="nv-stage">
           <img className="nv-wide" src="/work/dnc-home.webp" width={1700} height={796} loading="lazy" decoding="async" alt="District Nerve Center home screen for Dir Lower: emergencies started today, officers who responded, cases resolved and the state of each open emergency" />
@@ -40,7 +40,7 @@ export default function DncSection({ link = true, short = false }: { link?: bool
           {GOVERNMENT_PROJECTS.map((p) => (
             <article key={p.slug} id={p.slug} data-up>
               <p className="nv-status">{p.status}</p>
-              <h3>{p.title.replace(/^District (Nerve Center )?/, '')}</h3>
+              <h3>{p.title.replace('District Nerve Center ', '')}</h3>
               <p>{short ? p.summary : p.description}</p>
             </article>
           ))}
