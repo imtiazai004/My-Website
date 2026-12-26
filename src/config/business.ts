@@ -15,7 +15,7 @@ export const BUSINESS = {
   },
   social: {
     linkedin: 'https://www.linkedin.com/in/imtiazahmad004',
-    x: 'https://x.com/imtiazahmadPTI',
+    facebook: 'https://www.facebook.com/share/1ELxeBqWEC/',
     linkedinCompany: 'https://www.linkedin.com/company/ai-soft-tech-solution',
   },
 } as const;
@@ -23,9 +23,15 @@ export const BUSINESS = {
 /** The founder — used for author bylines and Person structured data. */
 export const FOUNDER = {
   name: 'Imtiaz Ahmad',
-  jobTitle: 'Founder & Lead Engineer',
+  jobTitle: 'Founder & CEO',
+  photo: '/imtiaz-ahmad.webp',
   url: BUSINESS.social.linkedin,
-  sameAs: [BUSINESS.social.linkedin, BUSINESS.social.x],
+  /** The only public profiles shown, as the owner asked. */
+  profiles: [
+    { label: 'LinkedIn', href: BUSINESS.social.linkedin },
+    { label: 'Facebook', href: BUSINESS.social.facebook },
+  ],
+  sameAs: [BUSINESS.social.linkedin, BUSINESS.social.facebook],
 } as const;
 
 export const FOOTER_DISCLOSURE = `${BUSINESS.brandName} is operated by ${BUSINESS.legalCompanyName}, a company registered in England and Wales${
@@ -42,7 +48,8 @@ export const FOUNDER_JSONLD = {
   '@id': `${BUSINESS.websiteUrl}/#founder`,
   name: FOUNDER.name,
   jobTitle: FOUNDER.jobTitle,
-  url: FOUNDER.url,
+  image: `${BUSINESS.websiteUrl}${FOUNDER.photo}`,
+  url: `${BUSINESS.websiteUrl}/about`,
   sameAs: [...FOUNDER.sameAs],
   worksFor: { '@id': `${BUSINESS.websiteUrl}/#organization` },
 };
@@ -58,5 +65,5 @@ export const ORGANIZATION_JSONLD = {
   email: BUSINESS.supportEmail,
   founder: { '@id': `${BUSINESS.websiteUrl}/#founder` },
   address: { '@type': 'PostalAddress', addressCountry: BUSINESS.registeredCountry },
-  sameAs: [BUSINESS.social.linkedinCompany, BUSINESS.social.linkedin, BUSINESS.social.x],
+  sameAs: [BUSINESS.social.linkedinCompany, BUSINESS.social.linkedin],
 };

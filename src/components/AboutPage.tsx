@@ -5,6 +5,7 @@ import { GUIDES } from '../data/guides';
 import { PROJECTS } from '../data/projects';
 import { SERVICES } from '../data/services';
 import { usePageSeo } from '../lib/seo';
+import FounderCard from './site/FounderCard';
 import PageHero from './site/PageHero';
 import Words from './site/Words';
 
@@ -38,15 +39,17 @@ export default function AboutPage() {
         title="A small studio that ships real products"
         lead={`${BUSINESS.brandName} is a web and software studio founded by ${FOUNDER.name}. We build websites, booking systems, custom software and AI assistants for online sellers, shops, clinics, schools and government offices, anywhere in the world.`}
       />
+      <FounderCard full>
+        <p>{FOUNDER.name} founded {BUSINESS.brandName} and leads every project, from the first call to the launch: booking websites for salons and clinics, the District Nerve Center for government control rooms, and our own products.</p>
+      </FounderCard>
       <section className="band">
         <div className="in split">
           <div>
             <h2 style={{ marginBottom: 24 }}><Words>You talk to the people who build</Words></h2>
-            <p>{FOUNDER.name} leads every project as founder and lead engineer. There are no account managers in between, so what you describe on the first call is what gets built.</p>
+            <p>There are no account managers in between, so what you describe on the first call is what gets built.</p>
             <p style={{ marginTop: 16 }}>We also build and sell our own software, such as <a className="lnk" href="https://softclipper.pro" style={{ padding: 0 }}>Soft Clipper</a>, a desktop app that turns long videos into short clips. Your project gets the same care as our own product.</p>
             <div className="row" style={{ marginTop: 28 }}>
-              <a className="btn" href={FOUNDER.url} target="_blank" rel="noopener noreferrer">{FOUNDER.name} on LinkedIn</a>
-              <Link className="btn alt" to="/work">See our work</Link>
+              <Link className="btn" to="/work">See our work</Link>
             </div>
           </div>
           <div className="panel dark" data-up>

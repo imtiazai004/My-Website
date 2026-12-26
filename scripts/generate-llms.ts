@@ -15,7 +15,7 @@ L.push(`> Web and software studio that builds business websites with complete bo
 L.push('This file is generated from the same data files the website uses (src/data/*.ts). Every project listed is real; statuses are stated honestly.', '');
 L.push('## Facts', '');
 L.push('- Company: Soft Tech Solution, a brand operated by Atlantic LTD STORE LIMITED, a company registered in England and Wales, company number 15025294.');
-L.push('- Founder: Imtiaz Ahmad, founder and lead engineer (https://www.linkedin.com/in/imtiazahmad004).');
+L.push('- Founder: Imtiaz Ahmad, founder and CEO (https://www.linkedin.com/in/imtiazahmad004).');
 L.push('- Clients: businesses anywhere in the world; all work is done remotely. Languages: English and Urdu.');
 L.push(`- Proof of work: ${PROJECTS.length} projects at ${SITE}/work and ${DEMO_APPS.length} interactive demos at ${SITE}/demos.`);
 L.push('- Pricing model: fixed-price proposals after a free 30-minute discovery call; no hourly billing; no published price list.');

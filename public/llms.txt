@@ -7,7 +7,7 @@ This file is generated from the same data files the website uses (src/data/*.ts)
 ## Facts
 
 - Company: Soft Tech Solution, a brand operated by Atlantic LTD STORE LIMITED, a company registered in England and Wales, company number 15025294.
-- Founder: Imtiaz Ahmad, founder and lead engineer (https://www.linkedin.com/in/imtiazahmad004).
+- Founder: Imtiaz Ahmad, founder and CEO (https://www.linkedin.com/in/imtiazahmad004).
 - Clients: businesses anywhere in the world; all work is done remotely. Languages: English and Urdu.
 - Proof of work: 17 projects at https://aisofttechsolution.com/work and 39 interactive demos at https://aisofttechsolution.com/demos.
 - Pricing model: fixed-price proposals after a free 30-minute discovery call; no hourly billing; no published price list.

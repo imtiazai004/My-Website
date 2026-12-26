@@ -446,8 +446,8 @@ background:radial-gradient(48vw 34vw at 50% 22%,#2c74ff,#2c74ff00 72%),radial-gr
 .kh-row span{display:flex;justify-content:space-between;align-items:center;gap:10px;height:36px;padding:3px 6px 0;font-size:12.5px;color:#4a5578;white-space:nowrap}
 .kh-row b{color:var(--ink);font-size:14px}
 @media(hover:hover){.kh-row a:hover{translate:0 -12px;box-shadow:0 0 0 1px #fff,0 46px 60px -26px #020c4a,0 10px 22px -8px #020c4a99}}
-body:has(.kh):not(.moved) .site-head{color:#fff}
-body:has(.kh):not(.moved) .logo img{filter:brightness(0) invert(1)}
+body:has(.kh):not(.moved):not(:has(.drawer)) .site-head{color:#fff}
+body:has(.kh):not(.moved):not(:has(.drawer)) .logo img{filter:brightness(0) invert(1)}
 body:has(.kh):not(.moved) .burger{color:var(--ink)}
 .site-head{transition:background .3s,border-color .3s}
 body:has(.kh):not(.moved):not(:has(.drawer)) .site-head{background:none;border-color:transparent}
@@ -539,3 +539,13 @@ body:has(.kh):not(.past) .cw-btn{opacity:0;visibility:hidden}
 .hp .msgs{height:236px;min-height:0;overflow:hidden;align-content:end;padding:14px 0 12px}.hp .msgs p{font-size:15px}
 .gh-dash{animation:none}
 }
+
+/* Founder: portrait, role and public profiles */
+.fc{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);background:#f4f6fb;border:1px solid var(--line);border-radius:32px;overflow:hidden}
+.fc-id{position:relative;min-height:440px;background:#141518}
+.fc-id img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.fc-say{padding:clamp(24px,4vw,60px);display:grid;gap:18px;align-content:center;justify-items:start}
+.fc-say p{max-width:52ch}
+.fc-say .fc-role{font-weight:700;color:var(--blue)}
+.fc-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+@media(max-width:760px){.fc{grid-template-columns:minmax(0,1fr);border-radius:26px}.fc-id{min-height:0;aspect-ratio:1/1}}

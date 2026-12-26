@@ -34,7 +34,6 @@ export default function SiteFooter() {
               <li><Link to="/about">About</Link></li>
               <li><Link to="/faq">Questions</Link></li>
               <li><a href={BUSINESS.social.linkedinCompany} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-              <li><a href={BUSINESS.social.x} target="_blank" rel="noopener noreferrer">X</a></li>
               <li><Link to="/privacy">Privacy policy</Link></li>
               <li><Link to="/terms">Terms</Link></li>
             </ul>

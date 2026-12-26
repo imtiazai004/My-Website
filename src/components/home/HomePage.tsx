@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { FOUNDER } from '../../config/business';
 import { DEFAULT_SECTION_SETTINGS, FAQS } from '../../constants';
 import { DEMO_APPS } from '../../data/demos';
 import { PROJECTS, WEBSITE_PROJECTS } from '../../data/projects';
@@ -11,6 +12,7 @@ import type { BlogPost, SectionSettings, Testimonial } from '../../types';
 import Faqs from '../site/Faqs';
 import BookingShowcase from '../site/BookingShowcase';
 import DncSection from '../site/DncSection';
+import FounderCard from '../site/FounderCard';
 import ProjectShot from '../site/ProjectShot';
 import Words from '../site/Words';
 import HomeHero from './HomeHero';
@@ -176,6 +178,10 @@ export default function HomePage() {
           </div>
         </section>
       )}
+
+      <FounderCard>
+        <p>{FOUNDER.name} leads every project. You talk to the person responsible for the work, from the first call to the launch.</p>
+      </FounderCard>
     </main>
   );
 }
