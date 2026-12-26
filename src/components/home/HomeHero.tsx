@@ -4,8 +4,8 @@ import { startFlowField } from '../../lib/flowField';
 import { prefersStill } from '../../lib/motion';
 import Words from '../site/Words';
 
-/** Real projects, each shown whole, one after another beside the headline. */
-const SCREENS = ['greater-heights', 'greater-heights-dashboard', 'dental', 'dnc-home', 'sinma'].map((name) => `/work/${name}.webp`);
+/** Real projects, one after another beside the headline. The dashboards are close-ups, so their text can be read. */
+const SCREENS = ['greater-heights', 'screen-bookings', 'dental', 'screen-district', 'sinma'].map((name) => `/work/${name}.webp`);
 
 export default function HomeHero() {
   const canvas = useRef<HTMLCanvasElement>(null);

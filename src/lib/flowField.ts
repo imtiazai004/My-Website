@@ -13,7 +13,7 @@ void main(){
   float a=r.x/r.y,tall=step(a,1.);
   float y=u.y;
   float warp=(n(vec2(y*1.7+t*.10,t*.13))-.5)*.20+(n(vec2(u.x*2.+4.,y*2.6-t*.12))-.5)*.10;
-  float mid=mix(.86,1.0,tall)+sin((y-.5)*5.4+t*.16)*mix(.10,.12,tall)+(y-.5)*mix(.16,.06,tall)+m.x*.05;
+  float mid=mix(.95,1.08,tall)+sin((y-.5)*5.4+t*.16)*mix(.10,.12,tall)+(y-.5)*mix(.16,.06,tall)+m.x*.05;
   float d=u.x-mid-warp-m.y*.03*sin(y*4.);
   float w=mix(.25,.44,tall)*(.82+.36*n(vec2(t*.09,y*1.5)));
   float k=(d+w*.5)/w;
