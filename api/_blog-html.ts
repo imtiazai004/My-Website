@@ -260,8 +260,8 @@ export function renderMarkdown(md: string): string {
       continue;
     }
 
-    if (/^>\s?/.test(line)) {
-      out.push(`<blockquote>${inline(line.replace(/^>\s?/, ''))}</blockquote>`);
+    if (/^&gt;\s?/.test(line)) {
+      out.push(`<blockquote>${inline(line.replace(/^&gt;\s?/, ''))}</blockquote>`);
       i++;
       continue;
     }

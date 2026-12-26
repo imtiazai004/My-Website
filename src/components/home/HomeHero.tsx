@@ -1,5 +1,6 @@
 import { useEffect, useRef, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
+import { workSrcSet } from '../../lib/images';
 import { prefersStill } from '../../lib/motion';
 
 /** Different kinds of work at one equal size, light and dark in turn, so no single client stands for the agency. */
@@ -100,7 +101,7 @@ export default function HomeHero() {
           {CARDS.map((c, i) => (
             <div key={c.slug} style={{ '--i': (i > 6 ? i - CARDS.length : i) - 2 } as CSSProperties}>
               <Link to={`/work#${c.slug}`} tabIndex={-1}>
-                <img src={`/work/card-${c.image}.webp`} alt="" width="720" height="432" decoding="async" draggable={false} />
+                <img src={`/work/card-${c.image}.webp`} srcSet={workSrcSet(`/work/card-${c.image}.webp`, 720, [540])} sizes="(max-width: 760px) 70vw, 350px" alt="" width="720" height="432" decoding="async" draggable={false} />
                 <span><b>{c.name}</b>{c.kind}</span>
               </Link>
             </div>

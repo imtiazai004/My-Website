@@ -1,4 +1,5 @@
 import { PROJECTS } from '../../data/projects';
+import { WORK_SIZES, workSrcSet } from '../../lib/images';
 
 /** Greater Heights Hair: the public website and the booking dashboard behind it, side by side. */
 export default function BookingShowcase({ heading: H = 'h3', full = false }: { heading?: 'h2' | 'h3'; full?: boolean }) {
@@ -20,11 +21,11 @@ export default function BookingShowcase({ heading: H = 'h3', full = false }: { h
       </div>
       <div className="gh-s">
         <figure className="gh-site">
-          <img src={p.image} alt={p.imageAlt} width={1400} height={884} loading="lazy" decoding="async" />
+          <img src={p.image} srcSet={workSrcSet(p.image!, 1400)} sizes={WORK_SIZES} alt={p.imageAlt} width={1400} height={884} loading="lazy" decoding="async" />
           <figcaption>What clients see: styles, prices and free times</figcaption>
         </figure>
         <figure className="gh-dash">
-          <img src="/work/greater-heights-dashboard.webp" alt="Salon dashboard with booking requests to confirm and the day's appointments, filled with sample data" width={1300} height={812} loading="lazy" decoding="async" />
+          <img src="/work/greater-heights-dashboard.webp" srcSet={workSrcSet('/work/greater-heights-dashboard.webp', 1300)} sizes={WORK_SIZES} alt="Salon dashboard with booking requests to confirm and the day's appointments, filled with sample data" width={1300} height={812} loading="lazy" decoding="async" />
           <figcaption>What the salon sees: requests to confirm, calendar and earnings (sample data)</figcaption>
         </figure>
         <img className="gh-phone" src="/work/greater-heights-phone.webp" alt="Booking on a phone: choose a service, then a day, then your details" width={560} height={1212} loading="lazy" decoding="async" />

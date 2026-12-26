@@ -5,8 +5,10 @@ import { DEMO_APPS } from '../../data/demos';
 import { PROJECTS, WEBSITE_PROJECTS } from '../../data/projects';
 import { SERVICES, type Service } from '../../data/services';
 import { HOME_JSONLD, HOME_SEO } from '../../lib/homeSeo';
+import { whenIdle } from '../../lib/idle';
 import { readingTime } from '../../lib/markdown';
 import { usePageSeo } from '../../lib/seo';
+import { subscribeToPublishedPosts, subscribeToTestimonials } from '../../services/contentService';
 import type { BlogPost, SectionSettings, Testimonial } from '../../types';
 import Faqs from '../site/Faqs';
 import BookingShowcase from '../site/BookingShowcase';
@@ -47,23 +49,19 @@ export default function HomePage() {
   const [posts, setPosts] = useState<BlogPost[]>([]);
   usePageSeo({ ...HOME_SEO, jsonLd: HOME_JSONLD });
 
-  // Firebase is loaded after first paint, so it never blocks the hero.
+  useEffect(() => subscribeToTestimonials((all) => setReviews(all.filter((r) => !REVIEWS_ON_HOLD.test(`${r.name} ${r.role}`)))), []);
+  useEffect(() => subscribeToPublishedPosts((all) => setPosts(OWNER_POSTS.flatMap((slug) => all.find((p) => p.slug === slug) ?? []))), []);
+
+  // Firebase waits until the page is idle, so it never competes with the hero.
   useEffect(() => {
-    const stops: (() => void)[] = [];
-    let cancelled = false;
-    import('../../services/dataService').then((db) => {
-      if (cancelled) return;
+    let stop = () => {};
+    let left = false;
+    const cancel = whenIdle(() => import('../../services/dataService').then((db) => {
+      if (left) return;
       db.trackActivity('PAGE_VIEW');
-      stops.push(
-        db.subscribeToSectionSettings((s) => setSections({ ...DEFAULT_SECTION_SETTINGS, ...s })),
-        db.subscribeToTestimonials((all) => setReviews(all.filter((r) => !REVIEWS_ON_HOLD.test(`${r.name} ${r.role}`)))),
-        db.subscribeToPublishedPosts((all) => setPosts(OWNER_POSTS.flatMap((slug) => all.find((p) => p.slug === slug) ?? []).slice(0, 3)))
-      );
-    });
-    return () => {
-      cancelled = true;
-      stops.forEach((stop) => stop());
-    };
+      stop = db.subscribeToSectionSettings((s) => setSections({ ...DEFAULT_SECTION_SETTINGS, ...s }));
+    }));
+    return () => { left = true; cancel(); stop(); };
   }, []);
 
   // Family Dental leads: a client people can look up, whose website is shown just above.

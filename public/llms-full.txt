@@ -289,12 +289,12 @@ Founder & CEO, Soft Tech Solution
 Talk to Imtiaz (https://wa.me/447462086661)More about Imtiaz (/about)
 ## For salons, clinics and shops
 All articles (/blog)
-### An Empty Chair Earns Zero
-Double bookings, no-shows, forgotten clients — the paper register is quietly costing salons real money every week. Short read (/blog/salon-empty-chair)
-### Do Your Patients Wait for You — or Do You Waste Their Time?
-Paper tokens, a packed waiting room, staff shouting names — patients sit for hours with no idea when their turn will come. Short read (/blog/clinic-patient-token-queues)
-### Missed the Call at Rush Hour? The Order Went to Your Competitor
-One phone line, a busy counter, peak hours — restaurants lose orders every single day. A WhatsApp AI bot takes orders 24/7. Short read (/blog/whatsapp-ai-restaurant-ordering)
+### How to Reduce No-Shows in a Salon: 7 Steps That Work
+Salon clients miss appointments because they forget, cannot cancel easily or lose nothing by staying away. Seven steps to fix each cause, with a booking demo you can try. 4 min read (/blog/salon-empty-chair)
+### How to Reduce Patient Waiting Time in a Clinic: Digital Tokens Explained
+Patients get angry when they do not know how long they will wait. How a digital token system works, how to start one in a small clinic, and what to measure. 3 min read (/blog/clinic-patient-token-queues)
+### How to Take Restaurant Orders on WhatsApp Automatically
+How a WhatsApp ordering bot takes a restaurant order from menu to kitchen, what it needs before it can start, what it costs to run and when you do not need one. 4 min read (/blog/whatsapp-ai-restaurant-ordering)
 ## Questions people ask first
 All questions (/faq)
 ### Can I see your work before hiring you?
@@ -424,7 +424,6 @@ Built with React, Gemini, Firebase Ask for a walkthrough (#contact)
 ## Want a tool like this for your business?
 Try one of our 28 working demos, from order confirmation to school fee reminders. Each can be set up for you. Browse the demos (/demos)
 ## Tell us what slows you down
-# Websites that run your business.
 
 
 ## Page: https://aisofttechsolution.com/about
@@ -464,7 +463,6 @@ Languages English and Urdu
 Pricing Fixed price per project, in writing, after a free 30-minute call
 Reply time Within 24 hours
 ## Tell us what slows you down
-# Websites that run your business.
 
 
 ## Page: https://aisofttechsolution.com/faq
@@ -489,7 +487,6 @@ Yes. We sign NDAs before any confidential discussion and full IP assignment agre
 ## Why does AI SOFT TECH SOLUTION appear on my bank statement?
 AI SOFT TECH SOLUTION is our payment statement descriptor. Payments for Soft Tech Solution are processed by Atlantic LTD STORE LIMITED. Soft Tech Solution is operated by Atlantic LTD STORE LIMITED.
 ## Tell us what slows you down
-# Websites that run your business.
 
 
 ## Page: https://aisofttechsolution.com/services/ai-assistants
@@ -540,7 +537,6 @@ Custom web, mobile & desktop apps (/services/custom-apps)
 E-commerce & TikTok Shop tools (/services/ecommerce)
 Government & office systems (/services/government-systems)
 ## Tell us what slows you down
-# Websites that run your business.
 
 
 ## Page: https://aisofttechsolution.com/services/automation
@@ -600,7 +596,6 @@ A full web app usually takes 4 to 8 weeks. You get a detailed timeline before wo
 ### Other services
 WhatsApp & website AI assistants (/services/ai-assistants)
 ## Tell us what slows you down
-# Websites that run your business.
 
 
 ## Page: https://aisofttechsolution.com/services/ecommerce
@@ -646,7 +641,6 @@ The customer gets a WhatsApp message to confirm, change or cancel the order befo
 ### How much does it cost?
 ### Other services
 ## Tell us what slows you down
-# Websites that run your business.
 
 
 ## Page: https://aisofttechsolution.com/services/custom-apps
@@ -705,7 +699,6 @@ Yes. We start with a technical review to find the risks, then repair or extend t
 ### How much does a custom app cost?
 ### Other services
 ## Tell us what slows you down
-# Websites that run your business.
 
 
 ## Page: https://aisofttechsolution.com/services/websites
@@ -761,7 +754,6 @@ It is heavier than a simple site. That is why we also build a lighter classic ve
 ### How much does a website cost?
 ### Other services
 ## Tell us what slows you down
-# Websites that run your business.
 
 
 ## Page: https://aisofttechsolution.com/services/government-systems
@@ -799,7 +791,6 @@ Larger systems take 3 to 6 months. You get a detailed timeline before work begin
 Yes. We sign an NDA before any confidential discussion, and the contract assigns 100% of the code and designs to you.
 ### Other services
 ## Tell us what slows you down
-# Websites that run your business.
 
 
 ## Page: https://aisofttechsolution.com/demos
@@ -902,7 +893,6 @@ Open the website (https://flourishing-figolla-d8bb17.netlify.app/)
 A cinematic 3D salon website — floating 3D cards and a rotating 3D gallery, online booking, a 24/7 assistant and WhatsApp automation that confirms every booking and reminds every client.
 Open the website (/demos/sinma-3d/)
 ## Tell us what slows you down
-# Websites that run your business.
 
 
 ## Page: https://aisofttechsolution.com/guides
@@ -935,7 +925,6 @@ The AffiliatePilot playbook: a custom app that recruits TikTok creators to sell 
 PDF · 13 pages · English
 Build your own TikTok Shop auto-fulfilment dashboard in VS Code with Claude Code — every prompt included, copy-paste ready. Read guide (/guides/tikfulfill-build-guide)
 ## Tell us what slows you down
-# Websites that run your business.
 
 
 ## Page: https://aisofttechsolution.com/guides/amazon-return-rule
@@ -973,7 +962,6 @@ PDF · 3 pages · English Read guide (/guides/competitor-price-watch)
 ### The Fee-Stack Calculator
 PDF · 8 pages · English Read guide (/guides/fee-stack-calculator)
 ## Tell us what slows you down
-# Websites that run your business.
 
 
 ## Page: https://aisofttechsolution.com/guides/competitor-price-watch
@@ -1007,7 +995,6 @@ PDF · 9 pages · English Read guide (/guides/morning-briefing-agent)
 ### ClaimBack — The FBA Reimbursement Finder
 PDF · 9 pages · English Read guide (/guides/claimback)
 ## Tell us what slows you down
-# Websites that run your business.
 
 
 ## Page: https://aisofttechsolution.com/guides/account-health
@@ -1039,7 +1026,6 @@ Open the PDF (/guides/account-health.pdf)
 ### The Fee-Stack Calculator
 ### The Morning Briefing Agent — An AI Agent That Briefs You at 6 AM
 ## Tell us what slows you down
-# Websites that run your business.
 
 
 ## Page: https://aisofttechsolution.com/guides/fee-stack-calculator
@@ -1079,7 +1065,6 @@ Open the PDF (/guides/fee-stack-calculator.pdf)
 ### SellerRadar Part 1 — TikTok Shop Product Research
 PDF · 8 pages · English Read guide (/guides/sellerradar-part-1)
 ## Tell us what slows you down
-# Websites that run your business.
 
 
 ## Page: https://aisofttechsolution.com/guides/morning-briefing-agent
@@ -1107,7 +1092,6 @@ Open the PDF (/guides/morning-briefing-agent.pdf)
 ### TikTok Shop Outreach — Seller Guide
 PDF · 6 pages · English Read guide (/guides/tiktok-shop-outreach-seller-guide)
 ## Tell us what slows you down
-# Websites that run your business.
 
 
 ## Page: https://aisofttechsolution.com/guides/claimback
@@ -1135,7 +1119,6 @@ Open the PDF (/guides/claimback.pdf)
 ### TikFulfill Build Guide
 PDF · 13 pages · English Read guide (/guides/tikfulfill-build-guide)
 ## Tell us what slows you down
-# Websites that run your business.
 
 
 ## Page: https://aisofttechsolution.com/guides/sellerradar-part-1
@@ -1160,7 +1143,6 @@ Open the PDF (/guides/sellerradar-part-1.pdf)
 ### The Amazon Return-Rule Dashboard
 PDF · 5 pages · English Read guide (/guides/amazon-return-rule)
 ## Tell us what slows you down
-# Websites that run your business.
 
 
 ## Page: https://aisofttechsolution.com/guides/tiktok-shop-outreach-seller-guide
@@ -1240,7 +1222,6 @@ Open the PDF (/guides/tiktok-shop-outreach-seller-guide.pdf)
 ### The Amazon Return-Rule Dashboard
 ### The Account-Health App — Stops One Bad Week From Freezing a TikTok Shop
 ## Tell us what slows you down
-# Websites that run your business.
 
 
 ## Page: https://aisofttechsolution.com/guides/tikfulfill-build-guide
@@ -1257,7 +1238,6 @@ Open the PDF (/guides/tikfulfill-build-guide.pdf)
 ### The Account-Health App — Stops One Bad Week From Freezing a TikTok Shop
 ### Competitor Price Watch — The App That Tracks Competitors Prices
 ## Tell us what slows you down
-# Websites that run your business.
 
 
 ## Page: https://aisofttechsolution.com/profitscout
@@ -1396,7 +1376,7 @@ Yes — ProfitScout supports 6 sourcing platforms including Alibaba, AliExpress,
 Privacy Policy | Soft Tech Solution
 # Privacy Policy
 This policy explains how information is handled when you visit Soft Tech Solution or contact us about our services — including what we collect through the contact form, how Firebase and Vercel process it on our behalf, and who to contact with questions.
-Last updated: July 27, 2026
+Last updated: December 27, 2026
 ## 1. Business operator and responsibility
 For the purposes of this Privacy Policy, Soft Tech Solution is operated by Atlantic LTD STORE LIMITED.
 Atlantic LTD STORE LIMITED is responsible for operating the Soft Tech Solution platform and handling personal information in accordance with this Privacy Policy.
@@ -1410,7 +1390,7 @@ Information you choose to provide when discussing or commissioning a project.
 ## 3. How we use information
 We use information to respond to enquiries, provide and improve our services, maintain website security and reliability, understand website usage, and keep appropriate business records.
 ## 4. Service providers
-The website uses service providers, including Firebase for website data and contact submissions and Vercel for hosting and analytics. These providers may process technical or submitted information as needed to provide their services to us.
+The website uses service providers, including Firebase for website data and contact submissions, Vercel for hosting and analytics, and Resend to notify us by email when you send a message. These providers may process technical or submitted information as needed to provide their services to us.
 ## 5. Retention and security
 We retain information only for as long as reasonably needed for the purpose for which it was collected, our business records, or applicable legal requirements. We use reasonable technical and organisational measures to protect information, but no online service can guarantee absolute security.
 ## 6. Your choices
@@ -1419,7 +1399,6 @@ You may contact us to ask about personal information you have submitted, request
 We may update this policy when our website, services, or information-handling practices change. The latest version will be published on this page with its updated date.
 ## 8. Contact
 Privacy questions can be sent to info@aisofttechsolution.com (mailto:info@aisofttechsolution.com).
-# Websites that run your business.
 
 
 ## Page: https://aisofttechsolution.com/terms
@@ -1427,7 +1406,6 @@ Privacy questions can be sent to info@aisofttechsolution.com (mailto:info@aisoft
 Terms & Conditions | Soft Tech Solution
 # Terms & Conditions
 These Terms explain who operates Soft Tech Solution and the basis on which we provide our website and services, including cancellations, refunds, and who owns the finished work.
-Last updated: December 27, 2026
 ## 1. Who we are
 Soft Tech Solution is a trading and customer-facing brand operated by Atlantic LTD STORE LIMITED, a company registered in England and Wales. In these Terms, “Soft Tech Solution”, “we”, “us”, and “our” refer to Atlantic LTD STORE LIMITED.
 ## 2. Scope of these Terms
@@ -1446,7 +1424,6 @@ You are responsible for providing accurate information, timely feedback, necessa
 You own 100% of the code, designs and assets we produce for you. The assignment is written into your project contract. Third-party software, open-source components, fonts, media, and platform services remain subject to their own licence terms.
 ## 8. Contact
 Questions about these Terms or a purchase can be sent to info@aisofttechsolution.com (mailto:info@aisofttechsolution.com).
-# Websites that run your business.
 
 
 ## Page: https://aisofttechsolution.com/profitscout-privacy
@@ -1516,7 +1493,6 @@ It is a small, founder-led studio, not a large agency with account managers. Imt
 ### When does hiring a freelancer make more sense?
 When the task is small, narrowly scoped, and squarely inside one person's specialty — a quick script, a single bug fix, a one-off design tweak. For that kind of work, a good freelancer is often the faster, cheaper choice.
 ## Tell us what slows you down
-# Websites that run your business.
 
 
 ## Blog post: https://aisofttechsolution.com/blog/whatsapp-evicts-ai-agents-december-14
@@ -1701,22 +1677,66 @@ Try the demo above: a customer asks if you're open Saturday — the agent answer
 Run a local business? Message me "PROFILE" on WhatsApp — I'll show you what an AI front desk looks like for your listing.
 ## Keep reading
 Newer: Your Chatbot Asks Every Customer the Same Question Twice. It Doesn't Have To. (https://aisofttechsolution.com/blog/ai-chatbot-remembers-your-customers)
-Older: 62% of Your Calls Go Unanswered. Each One Was a Paying Customer. (https://aisofttechsolution.com/blog/ai-voice-receptionist-missed-calls)
+Older: AI Receptionist for Small Business: How to Stop Losing Missed Calls (https://aisofttechsolution.com/blog/ai-voice-receptionist-missed-calls)
 
 
 ## Blog post: https://aisofttechsolution.com/blog/ai-voice-receptionist-missed-calls
 
-62% of Your Calls Go Unanswered. Each One Was a Paying Customer. — Soft Tech Solution Blog
+AI Receptionist for Small Business: How to Stop Losing Missed Calls — Soft Tech Solution Blog
 AI Voice Small Business Automation
-# 62% of Your Calls Go Unanswered. Each One Was a Paying Customer.
+# AI Receptionist for Small Business: How to Stop Losing Missed Calls
 By Imtiaz Ahmad · 2026-11-04
-7:12 PM. The phone rings at a heating company. The technician is on a job, the office is closed, and the call goes to voicemail. The caller doesn't leave a message — they call the next company on Google.
-That call was a furnace replacement. Industry studies put the number at 62% — nearly two-thirds of calls to small businesses go unanswered. And these are not tyre-kickers: Invoca's 2025 analysis of over 60 million calls found home-service phone leads convert at 46%. A missed call costs around $1,200 on average, and an HVAC replacement call can run to $3,500 or more.
-Voice AI is now the fastest-growing buying category in small business. Twilio's voice AI revenue grew over 60% year over year in its latest quarter — because answering the phone is finally something software can do well.
-The fix is an AI receptionist: it answers in seconds, qualifies the caller, books straight into the calendar, and hands the urgent jobs to a human — with a transcript and a summary for every call.
+## Short answer
+An AI receptionist answers your business phone when nobody can. It greets the caller, answers common questions, books an appointment into your calendar and passes urgent calls to a person, with a written summary of every call. It suits businesses that miss calls while working or after closing. If you miss only a few, call forwarding or an automatic text may be enough.
+## How many calls do small businesses miss?
+More than most owners think. The phone company Quo studied 38.9 million calls to small businesses (https://www.quo.com/blog/business-call-answer-rate/) between August and October 2026:
+47% of the calls that rang through to a person were not answered.
+Only 15% of callers left a voicemail.
+Only 18% of first-time callers tried again.
+These are Quo's own customers, so your figure will be different. Your phone's call log will show it: count last month's missed calls and see how many you called back.
+Phone calls are also worth answering. Invoca, which analyses business calls, reports that 45% of phone leads in home services (https://www.invoca.com/blog/lead-conversion-rate-benchmarks) become customers on the call.
+## What are your options?
+Call forwarding. Send missed calls to a second person. Free or cheap, and right when somebody can always pick up.
+An automatic text. "Sorry we missed you. Reply here and we will help." Simple, and good for customers who like to write.
+An answering service. Real people answer for you. Friendly, but they may not see your calendar, and you pay for their time.
+An AI receptionist. Answers every call at once, books into your calendar and never closes. It needs setting up and regular checking.
+Start with the simplest option that solves your problem.
+## What happens on a call?
+The assistant answers, says the name of your business and tells the caller it is an automatic assistant.
+It asks what the caller needs.
+It answers simple questions, such as hours, areas and standard prices.
+It offers free times and books one.
+It passes urgent calls to a person straight away.
+You get a summary, the caller's number and the full text of the call.
+This demo follows a heating company after hours. Answer the ringing call, then open the bookings and transcripts:
 👉 Try the interactive demo: voicefront (https://aisofttechsolution.com/demos/voicefront)
-Try the demo above: answer the ringing call, book the emergency visit, hand the urgent job to a human, then check the bookings and transcripts your receptionist made after hours.
-Miss calls after hours? Message me "CALLS" on WhatsApp — I'll show you what an AI receptionist looks like for your business.
+## Which calls should reach a person?
+Write this list before anything else, because it matters more than the voice:
+Danger: gas, fire, flooding, medical emergencies.
+Complaints and angry customers.
+Large or unusual jobs.
+Anyone who asks for a human.
+The assistant should never try to solve an emergency. It should give the right number and alert you.
+## How to test it before it answers customers
+Call it yourself twenty times with real questions.
+Ask someone with a different accent, and someone in a noisy street, to do the same.
+Interrupt it, change your mind and ask two things at once.
+Check that each booking appears correctly in the calendar.
+Start with after-hours calls only, and read every summary for two weeks.
+## What should you ask a supplier?
+What do I pay each month, and what does each minute cost?
+Where are recordings kept, and for how long?
+Do callers have to be told that they are recorded? The rules depend on your country.
+What happens when the service is down?
+Can I keep my number and leave whenever I want?
+## Common questions
+### Will callers know it is AI?
+They should. Say so in the first sentence. Most people care more about getting an answer and a time than about who gives it.
+### Can it book into my existing calendar?
+Usually, if the calendar can be connected to other software. Check this first, because an assistant that only takes messages solves half the problem.
+### Is it better than a WhatsApp assistant?
+It depends on how your customers reach you. If they call, start with the phone. If they write, start with a WhatsApp AI assistant (/blog/ai-assistant-whatsapp-website-any-business).
+Miss calls after hours? Message me "CALLS" on WhatsApp and I will show you what this looks like for your business.
 ## Keep reading
 Newer: Your Google Listing Now Answers Customers While You Sleep. (https://aisofttechsolution.com/blog/google-profile-answers-customers-for-you)
 Older: Your Meeting Rooms Are Booked. Your Calendar Doesn't Know. (https://aisofttechsolution.com/blog/coworking-space-booking-chaos)
@@ -1739,7 +1759,7 @@ Try the demo above: attempt a double-booking and watch it get blocked, grab seat
 Run a co-working or shared office? Message me "LEASE" on WhatsApp — I'll show you what this looks like for your space.
 ## Keep reading
 Try the interactive demo: LeaseMind — Room and seat booking plus invoicing for co-working spaces. (https://aisofttechsolution.com/demos/leasemind)
-Newer: 62% of Your Calls Go Unanswered. Each One Was a Paying Customer. (https://aisofttechsolution.com/blog/ai-voice-receptionist-missed-calls)
+Newer: AI Receptionist for Small Business: How to Stop Losing Missed Calls (https://aisofttechsolution.com/blog/ai-voice-receptionist-missed-calls)
 Older: Your Customers Forget Their Car Service. Your Workshop Remembers. (https://aisofttechsolution.com/blog/auto-workshop-service-reminders)
 
 
@@ -1914,7 +1934,7 @@ Cash on delivery is still how most Pakistani shoppers pay online. One e-commerce
 Most refusals are not fraud. They are impulse orders, wrong addresses and people who forgot they ordered. A short confirmation catches almost all of them before you pay a courier.
 ## Step 1: Send the confirmation within minutes
 The customer is most likely to reply while the order is fresh. A good message has the name, product, amount and two clear choices:
-> Assalam o Alaikum Ayesha! You ordered a Lawn Suit for Rs 2,450 (Cash on Delivery). Reply YES to confirm or NO to cancel.
+Assalam o Alaikum Ayesha! You ordered a Lawn Suit for Rs 2,450 (Cash on Delivery). Reply YES to confirm or NO to cancel.
 Send it in Urdu as well for customers who prefer it.
 ## Step 2: Remind before you give up
 If there is no reply, send a reminder after about an hour, another after a few hours, and a final one the next day. Many customers simply miss the first message.
@@ -2073,23 +2093,56 @@ Freelancer or agency? Message me "PROPOSAL" on WhatsApp — I will show you the 
 ## Keep reading
 Try the interactive demo: ProposalGen — Branded proposals in minutes — sent, tracked when opened, and accepted online. (https://aisofttechsolution.com/demos/proposalgen)
 Newer: Is Your Shop Running — or Just Spinning? (https://aisofttechsolution.com/blog/shopkeeper-real-profit)
-Older: Do Your Patients Wait for You — or Do You Waste Their Time? (https://aisofttechsolution.com/blog/clinic-patient-token-queues)
+Older: How to Reduce Patient Waiting Time in a Clinic: Digital Tokens Explained (https://aisofttechsolution.com/blog/clinic-patient-token-queues)
 
 
 ## Blog post: https://aisofttechsolution.com/blog/clinic-patient-token-queues
 
-Do Your Patients Wait for You — or Do You Waste Their Time? — Soft Tech Solution Blog
+How to Reduce Patient Waiting Time in a Clinic: Digital Tokens Explained — Soft Tech Solution Blog
 Clinics Healthcare Automation
-# Do Your Patients Wait for You — or Do You Waste Their Time?
+# How to Reduce Patient Waiting Time in a Clinic: Digital Tokens Explained
 By Imtiaz Ahmad · 2026-10-13
-The morning at a typical clinic: paper tokens, a packed waiting room, staff shouting names across the room. Patients sit for hours with no idea when their turn will come.
-The paper token gets lost. A patient steps out for tea and misses their turn. Others get tired of waiting and leave without being seen — that is your revenue walking out the door.
-The fix is a digital token system:
+## Short answer
+To reduce waiting time in a clinic, give each patient a digital token, show the live queue on their phone, and send a WhatsApp message when their turn is near. Patients can then wait outside or at home, the reception stays calm, and the clinic can see its real waiting time and fix it.
+## Why do patients wait so long?
+The usual reasons have little to do with the doctor being slow:
+Everybody arrives at opening time, because a paper token rewards whoever comes first.
+Nobody knows the length of the queue until they are standing in it.
+A patient steps out for tea, misses their turn, and the order has to be argued again.
+Appointments and walk-ins share one line with no clear rule.
+Nobody measures the wait, so nobody can say whether it is getting better.
+## How does a digital token system work?
+Check in. The patient gets a token at reception, or from a link or QR code on their own phone.
+Watch the queue. Their phone shows the number being served, how many people are ahead and an estimated wait.
+Get called. A WhatsApp message arrives when they are next, with the room number.
+See the doctor. The doctor presses one button to call the next patient, or skips someone who is not there.
+Look at the day. The clinic sees patients seen, the average wait and how many are still waiting.
+Try both screens here. Take a token as a patient, then switch to the doctor and call the next one:
 👉 Try the interactive demo: clinictoken (https://aisofttechsolution.com/demos/clinictoken)
-The patient checks in and gets a token on their phone — live position in the queue and the real waiting time. When the turn is near, a WhatsApp alert arrives: you are next. The doctor presses one button — call next. No shouting, no confusion, no lost tokens.
-And for the first time, the clinic sees its own numbers: average wait, busiest hours, and how many patients left without being seen. You cannot fix what you cannot see.
-Your patients' time is worth as much as yours. Stop wasting both.
-Run a clinic? Message me "TOKEN" on WhatsApp — I will show you what this looks like in your waiting room.
+## Tokens or appointments: which one is right?
+Tokens suit walk-in clinics and general OPD, where people arrive without booking.
+Appointments suit dentists, specialists and anything with a fixed length.
+Both together suit most growing clinics. Keep fixed times for booked patients and fill the spaces between them with tokens. Tell patients the rule, so that nobody feels skipped.
+## How to start in a small clinic
+Measure for one week. Write down when each patient arrives and when they go in. This is the number you will improve.
+Pick one doctor or one room. Run tokens there first and keep paper as a backup.
+Keep a person at reception. Some patients have no smartphone. Staff can issue a token for them and call the number aloud.
+Decide the exceptions. Emergencies, elderly patients and small children may need to go first. Agree this before the first busy morning.
+Compare after two weeks. Look at the average wait and at how many patients left without being seen.
+## Do reminders help with booked patients?
+Yes. A Cochrane review of eight trials (https://pubmed.ncbi.nlm.nih.gov/24310741/) found that text message reminders raised attendance at healthcare appointments from 67.8% to 78.6%. They worked about as well as phone calls, and in two of the studies they cost less for each patient who attended.
+## What about patient privacy?
+Show token numbers on the public screen, not names or conditions. Collect only what the queue needs, which is a name and a phone number. Keep medical details out of WhatsApp messages: "Token A-11, please come to Room 2" is enough.
+## Common questions
+### Do patients need to install an app?
+No. A token can open in the phone's browser from a link, and the alert arrives on WhatsApp.
+### What happens when the internet goes down?
+Agree a fallback before you start. The simplest one is to keep calling numbers from the last list on the reception screen until the connection returns.
+### Can it handle more than one doctor?
+Yes. Each doctor or room has its own queue, and the reception sees all of them.
+### How much does a clinic token system cost?
+It depends on the number of doctors, the screens and the messages you need. We give a written fixed price after a free 30-minute call. You can read more on our booking and reminder systems page (/services/automation).
+Run a clinic? Message me "TOKEN" on WhatsApp and I will show you what this looks like in your waiting room.
 ## Keep reading
 Try the interactive demo: ClinicToken — Digital patient tokens with live queue status, so patients arrive when it is nearly their turn. (https://aisofttechsolution.com/demos/clinictoken)
 Newer: While You Were Writing the Proposal, the Client Hired Someone Else (https://aisofttechsolution.com/blog/slow-proposals-lose-clients)
@@ -2111,7 +2164,7 @@ New leads are expensive. Old leads are free.
 Agency or service business? Message me "LEADS" on WhatsApp.
 ## Keep reading
 Try the interactive demo: LeadCRM — A simple CRM that keeps every lead, conversation and follow-up in one place. (https://aisofttechsolution.com/demos/leadcrm)
-Newer: Do Your Patients Wait for You — or Do You Waste Their Time? (https://aisofttechsolution.com/blog/clinic-patient-token-queues)
+Newer: How to Reduce Patient Waiting Time in a Clinic: Digital Tokens Explained (https://aisofttechsolution.com/blog/clinic-patient-token-queues)
 Older: A Freelancer's Biggest Unpaid Job: Asking for His Own Money (https://aisofttechsolution.com/blog/freelancer-invoice-chasing)
 
 
@@ -2131,42 +2184,114 @@ Freelancer? Tell me in the comments — what was your most overdue payment ever?
 ## Keep reading
 Try the interactive demo: InvoiceChaser — Automatic invoice reminder sequences with templates and payment links. (https://aisofttechsolution.com/demos/invoicechaser)
 Newer: There's Money Buried in Your Cold Leads (https://aisofttechsolution.com/blog/cold-leads-buried-money)
-Older: The Biggest Enemy of Pakistani Online Sellers: The Unconfirmed COD Order (https://aisofttechsolution.com/blog/unconfirmed-cod-orders)
+Older: How to Reduce COD Returns in Pakistan: 8 Practical Steps (https://aisofttechsolution.com/blog/unconfirmed-cod-orders)
 
 
 ## Blog post: https://aisofttechsolution.com/blog/unconfirmed-cod-orders
 
-The Biggest Enemy of Pakistani Online Sellers: The Unconfirmed COD Order — Soft Tech Solution Blog
+How to Reduce COD Returns in Pakistan: 8 Practical Steps — Soft Tech Solution Blog
 E-commerce Pakistan Automation
-# The Biggest Enemy of Pakistani Online Sellers: The Unconfirmed COD Order
+# How to Reduce COD Returns in Pakistan: 8 Practical Steps
 By Imtiaz Ahmad · 2026-10-06
-The order arrives. It ships without confirmation. The customer refuses it at the door.
-Now the courier charges both ways are yours. The stock sits in transit for days. It comes back damaged. One unconfirmed COD order costs money, time, and stock — all three.
-The fix is confirmation before dispatch, done by machine:
-The moment an order arrives, an automatic WhatsApp goes out: reply YES to confirm. No reply in an hour triggers a reminder, then another. What isn't confirmed never ships. Duplicate and suspicious orders get flagged before they cost you anything.
-COD isn't a trust problem. It's a confirmation problem. And confirmation is a machine's job.
-Selling on Instagram, Facebook, or WhatsApp? Message me "COD" on WhatsApp — I'll walk you through the full system.
+## Short answer
+To reduce COD returns, confirm every order on WhatsApp before you ship it, check the address, hold suspicious orders, dispatch quickly and tell the customer when the parcel is coming. Then offer a small reward for paying in advance. Confirmation comes first, because it stops bad orders before you pay a courier.
+## How common are COD returns?
+DHL's guide for Pakistani sellers (https://www.dhl.com/discover/en-pk/e-commerce-advice/e-commerce-best-practice/subscription-marketing/how-pakistani-e-commerce-sellers-can-reduce-cod-returns) puts the national return rate for cash-on-delivery parcels at 18 to 20%, or about 1 in 5. The same guide says that nearly 70% of online shoppers in Pakistan prefer COD, so refusing to offer it is rarely an option.
+## What does one refused parcel cost?
+Courier charge out + courier charge back + packing + damage + the days your stock could not be sold
+Add this up for your own shop. Compare it with the profit on one delivered order, and you will see how many good orders it takes to pay for one refusal.
+## Why do customers refuse parcels?
+They ordered on impulse and changed their mind.
+They forgot, because the parcel took too long.
+The address or phone number was wrong.
+Nobody was at home with the cash.
+The product looked different from the photo.
+The order was never real.
+Each step below removes one of these reasons.
+## 1. Confirm every order before dispatch
+Send a WhatsApp message within minutes, with the product, the amount and two choices: YES to confirm, NO to cancel. Remind people who do not answer, and do not ship until they do. We have written the full method, with the message to copy, in how to confirm COD orders on WhatsApp (/blog/confirm-cod-orders-whatsapp-pakistan).
+## 2. Check the address in the same message
+Ask for the house number, the street, the area and a nearby landmark. A courier cannot deliver to "near the mosque, Peshawar".
+## 3. Hold suspicious orders
+Look for several orders from one number within minutes, a very large first order, or a number that has refused before. Call these customers, or ask for part of the payment in advance.
+## 4. Dispatch the same day or the next
+The longer a parcel takes, the easier it is to forget or regret. Fast dispatch is one of the cheapest ways to cut refusals.
+## 5. Tell the customer when to expect it
+Send one message when the parcel leaves and one on delivery day with the amount to keep ready. Many refusals happen because nobody at home had the cash.
+## 6. Show the product as it is
+Use real photos, give sizes in centimetres and inches, and mention the fabric or material. A customer who knows what is coming has less reason to send it back.
+## 7. Reward customers who pay first
+DHL suggests a 5 to 10% discount, cashback or free delivery for prepaid orders. Even a small move from COD to prepaid lowers your returns, because people rarely refuse what they have already paid for.
+## 8. Track the numbers every week
+Watch three figures: confirmed orders, delivered orders and refused orders. Break them down by city, product and courier. One product or one area often causes far more returns than the rest.
+## Let the system do the repeating
+Steps 1, 2 and 3 are the same work for every order, so a machine does them well. In this demo you can create an order, reply as the customer and watch the seller's dashboard change:
+## Common questions
+### What is RTO?
+RTO means return to origin. It is a parcel that goes back to the seller because the customer refused it or could not be reached.
+### Should I stop offering COD?
+Usually not, because many customers would leave. Limit it instead: no COD for customers who refused before, and part payment for very expensive orders.
+### Is a phone call better than WhatsApp?
+A call works, but it needs a person for every order and many people do not pick up unknown numbers. Use WhatsApp for everyone and calls for those who do not reply.
+### Can this work with my Shopify or Instagram orders?
+Yes, as long as the name, number, address and product reach one place. See our e-commerce tools (/services/ecommerce).
+Selling on Instagram, Facebook or your own store? Message me "COD" on WhatsApp and I will take you through the full system.
 ## Keep reading
 Try the interactive demo: CODConfirm — Confirms every COD order on WhatsApp before it ships, so fake and impulse orders never leave the warehouse. (https://aisofttechsolution.com/demos/codconfirm)
 Newer: A Freelancer's Biggest Unpaid Job: Asking for His Own Money (https://aisofttechsolution.com/blog/freelancer-invoice-chasing)
-Older: An Empty Chair Earns Zero (https://aisofttechsolution.com/blog/salon-empty-chair)
+Older: How to Reduce No-Shows in a Salon: 7 Steps That Work (https://aisofttechsolution.com/blog/salon-empty-chair)
 
 
 ## Blog post: https://aisofttechsolution.com/blog/salon-empty-chair
 
-An Empty Chair Earns Zero — Soft Tech Solution Blog
+How to Reduce No-Shows in a Salon: 7 Steps That Work — Soft Tech Solution Blog
 Small Business Salons Automation
-# An Empty Chair Earns Zero
+# How to Reduce No-Shows in a Salon: 7 Steps That Work
 By Imtiaz Ahmad · 2026-10-05
-The salon register: double-booked slots lead to walkouts. No reminders means clients forget — and an empty chair earns zero for an hour that never comes back. No client history means nobody knows what she got last time, so the upsell opportunity dies quietly.
-The fix is a booking system that does the remembering for you:
+## Short answer
+To reduce no-shows in a salon, send a reminder the day before and again about two hours before, make it easy to move an appointment, take a small deposit for long services, and keep a waitlist to fill the gaps. Reminders come first, because most missed appointments are simply forgotten.
+## What does a no-show cost your salon?
+An empty chair earns nothing, and that hour cannot be sold again. Work out your own figure with this sum:
+Missed appointments in a week × your average price × 52 = what no-shows cost you in a year
+For example, a salon that misses 4 appointments a week at an average of $40 loses 4 × 40 × 52 = $8,320 in a year. Use your own numbers, because the answer decides how much effort the problem deserves.
+## 1. Send two reminders, not one
+Send the first reminder 24 hours before, so there is still time to offer the slot to someone else. Send the second about 2 hours before, for people who are busy that day.
+The best evidence comes from healthcare, where missed appointments have been studied for years. A Cochrane review of eight trials (https://pubmed.ncbi.nlm.nih.gov/24310741/) found that 67.8% of patients attended with no reminder and 78.6% attended after a text message. Salons are different from clinics, but people forget in the same way.
+A good reminder is short:
+Hi Sara, your Signature Facial is tomorrow at 3:30 PM with Mahnoor. Reply 1 to confirm or 2 to change the time.
+## 2. Make changing the time easier than not turning up
+Some clients stay away because calling to cancel feels awkward. Give them a link or a one-word reply that moves the booking. A cancelled slot you know about can be sold. A silent one cannot.
+## 3. Take a deposit for long or expensive services
+Bridal work, colour and braiding can block a chair for hours. A small deposit, taken off the final bill, makes the booking serious. Leave short services without a deposit, so that new clients are not put off.
+## 4. Write a cancellation policy people can understand
+Two sentences are enough: how much notice you need, and what happens to the deposit without it. Show it before the client confirms, not after they miss the appointment.
+## 5. Keep a waitlist
+When somebody cancels, the slot should be offered straight away to a client who wanted that time. Without a list, the owner has to remember who asked, and usually cannot.
+## 6. Stop double bookings at the source
+A paper register or a chat thread lets two people hold the same time. One of them walks out, and that costs you the client as well as the hour. A booking system locks the slot the moment it is taken.
+## 7. Watch who misses appointments
+A few clients often cause most of the gaps. When you can see a client's history, you can ask only those people for a deposit and leave your regulars alone.
+## See how it works
+This demo shows both sides: the client choosing a service, a stylist and a time, and the owner seeing the day's appointments and each client's history.
 👉 Try the interactive demo: salonbook (https://aisofttechsolution.com/demos/salonbook)
-Slots lock, so double booking becomes impossible. WhatsApp reminders go out automatically — 24 hours and 2 hours before. Client history is saved, so repeat visits get personal: "you had a hair spa last time, it's due."
-The cure for an empty chair isn't new clients. It's reminding the old ones.
-Run a salon or parlour? Message me "CHAIR" on WhatsApp.
+For a finished example, open the Greater Heights Hair website (/demos/greater-heights/). Clients pick a style and a free time, and the salon confirms it from its own dashboard.
+## Paper, a booking app or your own system?
+A paper register or WhatsApp chat costs nothing and is fine for one chair and a few bookings a day.
+A ready-made booking app is quick to start and usually has a monthly fee. You work within its design and its rules.
+Your own system sits on your own website, follows your services, staff and deposit rules, and keeps the client list with you. It takes longer to build and makes sense once bookings are a daily job.
+## Common questions
+### How many reminders should a salon send?
+Two is a good start: one the day before and one about two hours before. More than that begins to annoy regular clients.
+### Should I charge a no-show fee?
+A deposit is easier. It is agreed before the visit, so you never have to chase anyone for money afterwards.
+### Can reminders go out on WhatsApp automatically?
+Yes. Automatic reminders use the WhatsApp Business Platform with a message template approved by Meta, and Meta charges for each message delivered.
+### How long does a salon booking system take to build?
+A full web app usually takes us 4 to 8 weeks. You get a written fixed price and a timeline before any work starts. More details are on our booking systems page (/services/automation).
+Run a salon or parlour? Message me "CHAIR" on WhatsApp and I will show you how this would look with your own services.
 ## Keep reading
 Try the interactive demo: SalonBook — Salon booking with locked slots, automatic WhatsApp reminders and client history. (https://aisofttechsolution.com/demos/salonbook)
-Newer: The Biggest Enemy of Pakistani Online Sellers: The Unconfirmed COD Order (https://aisofttechsolution.com/blog/unconfirmed-cod-orders)
+Newer: How to Reduce COD Returns in Pakistan: 8 Practical Steps (https://aisofttechsolution.com/blog/unconfirmed-cod-orders)
 Older: The Most Expensive Sentence in E-commerce: 'Where Is My Order?' (https://aisofttechsolution.com/blog/wismo-most-expensive-sentence)
 
 
@@ -2186,25 +2311,66 @@ Support isn't about putting out fires. It's about preventing them.
 Run an online store? Message me on WhatsApp — I'll tell you how many of your tickets can be automated.
 ## Keep reading
 Try the interactive demo: SupportAI — An AI support agent connected to order and courier data that gives real tracking answers instantly. (https://aisofttechsolution.com/demos/supportai)
-Newer: An Empty Chair Earns Zero (https://aisofttechsolution.com/blog/salon-empty-chair)
-Older: The Customer Who Messaged at Midnight Bought From Someone Else (https://aisofttechsolution.com/blog/ai-assistant-whatsapp-website-any-business)
+Newer: How to Reduce No-Shows in a Salon: 7 Steps That Work (https://aisofttechsolution.com/blog/salon-empty-chair)
+Older: WhatsApp AI Assistant for Business: How It Works, Cost and Setup (https://aisofttechsolution.com/blog/ai-assistant-whatsapp-website-any-business)
 
 
 ## Blog post: https://aisofttechsolution.com/blog/ai-assistant-whatsapp-website-any-business
 
-The Customer Who Messaged at Midnight Bought From Someone Else — Soft Tech Solution Blog
+WhatsApp AI Assistant for Business: How It Works, Cost and Setup — Soft Tech Solution Blog
 AI Chatbots WhatsApp Business Automation
-# The Customer Who Messaged at Midnight Bought From Someone Else
+# WhatsApp AI Assistant for Business: How It Works, Cost and Setup
 By Imtiaz Ahmad · 2026-10-03
-11:47 PM. A customer messages your WhatsApp: "Are you open tomorrow? I need an appointment."
-No reply. Your phone is on silent and you're asleep. By 9 AM, they've booked with someone else.
-This isn't a restaurant problem or a salon problem. It's an every-business problem. Restaurants lose orders. Salons lose bookings. Clinics lose appointments. Shops lose sales. The customer who messages after hours buys from whoever replies first.
-The old answer was staying glued to your phone. The new answer is an AI assistant that never sleeps:
+## Short answer
+A WhatsApp AI assistant is software that answers customers on your business number from your own prices, timings and policies. It can take bookings and orders at any hour and passes the chat to a person when it should not answer alone. You need a business number, clear written information and someone to take the difficult chats.
+## What can it do?
+Answer the questions you get every day: prices, opening hours, location and delivery areas.
+Take a booking or an order and repeat the details back.
+Send confirmations and reminders.
+Reply in the customer's language. Ours answer in English or Urdu.
+Work on WhatsApp and as a chat on your website, from the same information.
+## What should it not do?
+Give medical, legal or financial advice.
+Agree to discounts or refunds you have not approved.
+Guess when it does not know. The right answer is "I will ask a colleague".
+Pretend to be a person.
+Try one before you read further. Change the type of business, then switch between WhatsApp and the website:
 👉 Try the interactive demo: bizbot (https://aisofttechsolution.com/demos/bizbot)
-One assistant, two places it meets your customers. On WhatsApp — where they already message you. And on your website — as a chat widget we install for you, so the midnight visitor browsing your site gets answers instantly instead of bouncing away.
-It answers FAQs, shares your menu, services and prices, takes bookings and orders, and confirms the details — 24/7, in English or Urdu. Ten customers at once. Zero missed messages.
-Try the demo above: switch the business type, then flip between WhatsApp and Website to see both channels.
-Want this on your WhatsApp and website? Message me "BOT" on WhatsApp — I'll show you what it looks like for your business.
+## The app or the Business Platform?
+The WhatsApp Business app is free and runs on your phone. It has a catalogue, quick replies and an away message. It suits a small business where one person can answer most messages.
+The WhatsApp Business Platform, often called the API, is what connects software to WhatsApp. An assistant that holds real conversations, checks your calendar and saves orders needs this one.
+## What does a WhatsApp AI assistant cost?
+There are three costs, and a clear quotation shows each of them:
+Setup. Preparing your information, building the conversation and connecting your calendar, orders or website.
+WhatsApp messages. Since 1 October 2026 Meta charges for each message delivered (https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/non-template-messages/), including replies inside the 24-hour window. The rate depends on the country. Messages from customers to you are not charged.
+The AI service, which is paid by how much text it reads and writes.
+We price the setup per project. After a free 30-minute call you get a written fixed price, so you know it before any work starts.
+## How to set one up in six steps
+Collect 30 real questions from your chats. These show what customers ask, which is often different from what owners expect.
+Write the answers once: prices, hours, areas, policies and exceptions.
+Choose one job to start with. Bookings or orders, not everything together.
+Decide who takes over, when, and how quickly.
+Test it with difficult messages: spelling mistakes, voice notes, angry customers and two questions in one line.
+Read the chats every week and correct the answers that were weak.
+## Does WhatsApp allow AI assistants?
+A business may use one to serve its own customers. What Meta has restricted is general-purpose assistants that do anything for anyone. We explain the difference in our article on the December 2026 change (/blog/whatsapp-evicts-ai-agents-december-14).
+You also need permission before you start a conversation, and an approved template when you write first or after 24 hours of silence.
+## Mistakes that annoy customers
+Hiding the way to reach a person.
+Long messages that nobody reads on a phone.
+Asking for details the customer has already given.
+Old prices, because nobody updated the assistant.
+## Common questions
+### Which businesses gain the most?
+Those with many similar questions and customers who write after hours: salons, clinics, restaurants, shops and repair services.
+### Can I keep my current WhatsApp number?
+Often yes, but it depends on how the number is used today. Check this before you print it anywhere new.
+### How long does it take?
+It depends on what it must connect to. Answering questions is quick to prepare. Booking into a live calendar takes longer. You get a timeline with the proposal.
+### What happens to my customers' data?
+Ask where chats are stored, who can read them and how to delete them. Collect only what the booking or order needs.
+See what is included in our assistants (/services/ai-assistants), or start with restaurant ordering on WhatsApp (/blog/whatsapp-ai-restaurant-ordering).
+Want this on your WhatsApp and website? Message me "BOT" on WhatsApp and I will show you what it looks like for your business.
 ## Keep reading
 Try the interactive demo: BizBot — An AI assistant for any business that answers on WhatsApp and the website 24/7, in English or Urdu. (https://aisofttechsolution.com/demos/bizbot)
 Newer: The Most Expensive Sentence in E-commerce: 'Where Is My Order?' (https://aisofttechsolution.com/blog/wismo-most-expensive-sentence)
@@ -2224,22 +2390,62 @@ TikTok Shop seller? Message me "SPIKE" on WhatsApp — I'll review your fulfillm
 ## Keep reading
 Try the interactive demo: TikFulfill — Automatic TikTok Shop fulfilment: orders pulled in, labels printed and dispatch tracked against the deadline. (https://aisofttechsolution.com/demos/tikfulfill)
 Free guide: TikFulfill Build Guide (https://aisofttechsolution.com/guides/tikfulfill-build-guide)
-Newer: The Customer Who Messaged at Midnight Bought From Someone Else (https://aisofttechsolution.com/blog/ai-assistant-whatsapp-website-any-business)
-Older: Missed the Call at Rush Hour? The Order Went to Your Competitor (https://aisofttechsolution.com/blog/whatsapp-ai-restaurant-ordering)
+Newer: WhatsApp AI Assistant for Business: How It Works, Cost and Setup (https://aisofttechsolution.com/blog/ai-assistant-whatsapp-website-any-business)
+Older: How to Take Restaurant Orders on WhatsApp Automatically (https://aisofttechsolution.com/blog/whatsapp-ai-restaurant-ordering)
 
 
 ## Blog post: https://aisofttechsolution.com/blog/whatsapp-ai-restaurant-ordering
 
-Missed the Call at Rush Hour? The Order Went to Your Competitor — Soft Tech Solution Blog
+How to Take Restaurant Orders on WhatsApp Automatically — Soft Tech Solution Blog
 Restaurants AI Chatbots Automation
-# Missed the Call at Rush Hour? The Order Went to Your Competitor
-One phone line. A busy counter. Peak hours.
-Calls get missed. Items get written down wrong. Customers hang up on hold and order from somewhere else. Every missed call is a lost order, and every wrong order is a remake plus a refund.
-Now imagine a WhatsApp AI bot taking orders on your number, 24/7:
+# How to Take Restaurant Orders on WhatsApp Automatically
+## Short answer
+To take restaurant orders on WhatsApp automatically, connect your number to the WhatsApp Business Platform and add an ordering assistant that shows the menu, asks for size and extras, takes the address, repeats the total and sends the confirmed order to the kitchen. A person takes over when a customer asks for something unusual.
+## What goes wrong with phone orders?
+At rush hour one phone line meets a busy counter. Calls are missed, items are written down wrong, and customers on hold order from somewhere else. A wrong order costs you twice, because you cook it again and often refund it too.
+Chat fixes two of these problems at once. Many customers can order at the same time, and every order is in writing.
+## How does a WhatsApp ordering bot work?
+The customer writes "menu" or simply says what they want.
+The assistant shows your dishes with prices.
+It asks the right questions: size, spice level and extras.
+It takes the address, or offers the one used last time.
+It repeats the order and total and waits for the customer to confirm.
+The kitchen gets it, complete and readable, on a screen or a printer.
+The customer gets updates while the food is prepared and delivered.
+Try it as a customer. Order something, change the spice level and check out:
 👉 Try the interactive demo: foodbot (https://aisofttechsolution.com/demos/foodbot)
-The customer types "menu," picks items, customizes them, and checks out — the order goes straight to the kitchen with a confirmation and ETA. Ten customers at once. Zero missed calls. Zero wrong items.
-AI doesn't mean robots. It means your counter is never busy.
-Run a restaurant or dhaba? Message me "ORDER" on WhatsApp — I'll show you how this looks on your menu.
+## What do you need before you start?
+A clean menu. Every item with its price, sizes and extras. Most delays come from a menu that only exists in someone's head.
+Delivery areas and charges, written as clear rules.
+Opening hours, including the time you stop taking orders.
+A phone number for the business. Check first how the number you use today can be connected.
+One person who takes over complaints, large orders and allergy questions.
+## What does it cost to run?
+There are three parts:
+Building and connecting it to your menu and kitchen.
+WhatsApp messages. Since 1 October 2026 Meta charges for each message delivered (https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/non-template-messages/) on the Business Platform, including replies inside the 24-hour window. The rate depends on the country, so a bot that says everything in four messages costs less than one that needs twelve.
+The AI service that reads what customers type.
+Ask any supplier to show these three separately.
+## When do you not need a bot?
+If you get a handful of orders a day, the free WhatsApp Business app is enough. It has a product catalogue, quick replies and an away message. Start there and move to automatic ordering when messages wait unanswered at busy times.
+## WhatsApp or a delivery app?
+They do different jobs. A delivery app brings people who do not know you yet and takes a commission. WhatsApp serves the people who already have your number, and the customer list stays with you. Many restaurants use both and invite regulars to order directly.
+## Mistakes to avoid
+Letting the assistant guess about allergies. It should pass the question to a person every time.
+No way to reach a human. Customers forgive a bot that hands over quickly.
+Prices in two places. The menu in the chat must be the same one the counter uses.
+Skipping the final confirmation. Repeating the order and total is what prevents wrong deliveries.
+## Common questions
+### Can it take orders in more than one language?
+Yes. The assistants we build reply in English or Urdu, and other languages can be discussed for your area.
+### Can customers pay in the chat?
+They can pay cash on delivery, or open a payment link sent in the chat. What is possible depends on your country and payment provider.
+### Does it work for table bookings too?
+Yes. The same assistant can take a name, a time and the number of guests.
+### Will it replace my staff?
+No. It takes over repeated typing and phone calls, so staff can look after the food and the people in front of them.
+Read more about WhatsApp and website assistants (/services/ai-assistants).
+Run a restaurant or takeaway? Message me "ORDER" on WhatsApp and I will show you how this looks with your menu.
 ## Keep reading
 Try the interactive demo: FoodBot — A WhatsApp ordering bot that takes the menu order, confirms it and sends it to the kitchen. (https://aisofttechsolution.com/demos/foodbot)
 Newer: Going Viral on TikTok Shop Can Be a Punishment, Not a Celebration (https://aisofttechsolution.com/blog/tiktok-shop-dispatch-penalty)
@@ -2261,7 +2467,7 @@ Your money belongs in a system, not in a notebook.
 Run a shop? Message me "KHATA" on WhatsApp — I'll show you what this looks like with your own customers.
 ## Keep reading
 Try the interactive demo: KhataBook — A digital khata for shopkeepers that records credit and sends polite WhatsApp payment reminders. (https://aisofttechsolution.com/demos/khatabook)
-Newer: Missed the Call at Rush Hour? The Order Went to Your Competitor (https://aisofttechsolution.com/blog/whatsapp-ai-restaurant-ordering)
+Newer: How to Take Restaurant Orders on WhatsApp Automatically (https://aisofttechsolution.com/blog/whatsapp-ai-restaurant-ordering)
 Older: How to Turn Long Videos Into Viral TikTok Clips (https://aisofttechsolution.com/blog/how-to-turn-long-videos-into-viral-tiktok-clips)
 
 

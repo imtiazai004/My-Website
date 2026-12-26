@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { subscribeToPublishedPosts, trackActivity } from '../services/dataService';
+import { subscribeToPublishedPosts } from '../services/contentService';
 import type { BlogPost } from '../types';
+import { trackPageView } from '../lib/idle';
 import { usePageSeo } from '../lib/seo';
 import { formatPostDate } from '../lib/dates';
 import { readingTime } from '../lib/markdown';
@@ -30,10 +31,8 @@ export default function BlogPage() {
     jsonLd: JSON_LD,
   });
 
-  useEffect(() => {
-    trackActivity('PAGE_VIEW', { page: 'blog' });
-    return subscribeToPublishedPosts(setPosts);
-  }, []);
+  useEffect(() => trackPageView({ page: 'blog' }), []);
+  useEffect(() => subscribeToPublishedPosts(setPosts), []);
 
   const [first, ...rest] = posts ?? [];
 
@@ -42,7 +41,7 @@ export default function BlogPage() {
       <PageHero title="AI and automation, explained with working examples" lead="Practical articles on AI agents, WhatsApp automation and tools for online sellers and small businesses. Many come with a demo you can open and try." />
       <section className="band" aria-label="Articles">
         <div className="in">
-          {!posts && <p role="status">Loading articles</p>}
+          {!posts && <p className="list-wait" role="status">Loading articles</p>}
           {posts?.length === 0 && <p>No articles yet. Please check back soon.</p>}
           {first && (
             <Link className="lead-post" to={`/blog/${first.slug}`}>

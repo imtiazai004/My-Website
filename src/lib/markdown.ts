@@ -87,9 +87,9 @@ export function renderMarkdown(md: string): string {
     if (h) { const lvl = h[1].length; out.push(`<h${lvl}>${inline(h[2])}</h${lvl}>`); i++; continue; }
 
     // blockquote (one or more consecutive > lines)
-    if (/^>\s?/.test(line)) {
+    if (/^&gt;\s?/.test(line)) {
       const buf: string[] = [];
-      while (i < lines.length && /^>\s?/.test(lines[i])) { buf.push(lines[i].replace(/^>\s?/, '')); i++; }
+      while (i < lines.length && /^&gt;\s?/.test(lines[i])) { buf.push(lines[i].replace(/^&gt;\s?/, '')); i++; }
       out.push(`<blockquote>${inline(buf.join(' '))}</blockquote>`);
       continue;
     }
@@ -120,7 +120,7 @@ export function renderMarkdown(md: string): string {
       !/^\s*$/.test(lines[i]) &&
       !/^```/.test(lines[i]) &&
       !/^#{1,4}\s/.test(lines[i]) &&
-      !/^>\s?/.test(lines[i]) &&
+      !/^&gt;\s?/.test(lines[i]) &&
       !/^\s*[-*]\s+/.test(lines[i]) &&
       !/^\s*\d+\.\s+/.test(lines[i])
     ) { para.push(lines[i]); i++; }

@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { MessageCircle, X } from 'lucide-react';
-import { sendContactMessage } from '../services/dataService';
 
 type Message = { role: 'user' | 'assistant'; content: string };
 
@@ -75,6 +74,7 @@ export default function ChatWidget() {
     if (!leadForm.email.trim()) return;
     setLeadSaving(true);
     try {
+      const { sendContactMessage } = await import('../services/dataService');
       await sendContactMessage(
         leadForm.email.trim(),
         `[Chat Lead] Name: ${leadForm.name || 'Not provided'} — Interested visitor from AI chat widget.`

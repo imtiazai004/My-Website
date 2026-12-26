@@ -2,7 +2,9 @@
  * Corrections applied to articles when they are shown. The originals in Firestore stay as
  * written. Applied in _blog-html.ts, for the website and the crawler pages alike.
  */
-interface Editable { slug: string; title: string; excerpt: string; content: string; coverImage: string }
+import { KEY_ARTICLES, REWRITTEN } from './_key-articles.js';
+
+interface Editable { slug: string; title: string; excerpt: string; content: string; coverImage: string; updatedAt: string | null }
 
 const CLIPPER_POST = 'how-to-turn-long-videos-into-viral-tiktok-clips';
 
@@ -26,6 +28,8 @@ const everywhere = (text = '') => text
   .replace(/\bDM me( "[A-Z]+")?/g, 'Message me$1 on WhatsApp');
 
 export function editPost<T extends Editable>(post: T): T {
+  const full = KEY_ARTICLES[post.slug];
+  if (full && (post.updatedAt ?? '') < REWRITTEN) return { ...post, ...full, updatedAt: REWRITTEN };
   const fixed = { ...post, excerpt: everywhere(post.excerpt), content: everywhere(post.content), coverImage: everywhere(post.coverImage) };
   if (post.slug !== CLIPPER_POST) return fixed;
   const paid = (text: string) => CLIPPER_EDITS.reduce((t, [from, to]) => t.replaceAll(from, to), text);

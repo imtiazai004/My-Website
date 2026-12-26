@@ -28,6 +28,8 @@ export interface WorkProject {
   tags: string[];
   /** Real screenshot in /public/work, if one exists. */
   image?: string;
+  /** The picture's own width in pixels, when it is not 1100. */
+  imageWidth?: number;
   imageAlt?: string;
   /** App screens keep their left side when the frame is narrower than the picture. */
   keepLeft?: boolean;
@@ -55,6 +57,7 @@ export const PROJECTS: WorkProject[] = [
     tags: ['Booking system', 'Salon dashboard', 'Netlify Functions', 'WhatsApp'],
     links: { live: '/demos/greater-heights/' },
     image: '/work/greater-heights.webp',
+    imageWidth: 1400,
     imageAlt: 'Greater Heights Hair website: a woman with braided hair beside the headline and a Book an appointment button',
     gradient: 'from-amber-500 to-rose-900',
     icon: 'scissors',
@@ -125,6 +128,7 @@ export const PROJECTS: WorkProject[] = [
     category: 'Government system',
     status: 'Live',
     image: '/work/dnc-home.webp',
+    imageWidth: 1700,
     imageAlt: 'District Nerve Center home screen for Dir Lower, with sample data',
     tags: ['TypeScript', 'Node.js', 'PostgreSQL', 'WhatsApp alerts'],
     gradient: 'from-sky-600 to-indigo-700',
@@ -151,6 +155,7 @@ export const PROJECTS: WorkProject[] = [
     status: 'Completed',
     tags: ['Next.js', 'PostgreSQL (Neon)', 'Better Auth', 'Claude API'],
     image: '/work/sellops.webp',
+    imageWidth: 1500,
     imageAlt: 'SellOps TikTok Shop dashboard with revenue, creators, invoices and payroll, filled with sample data',
     keepLeft: true,
     gradient: 'from-fuchsia-600 to-purple-700',
@@ -166,6 +171,7 @@ export const PROJECTS: WorkProject[] = [
     status: 'Completed',
     tags: ['React', 'Firebase', 'Gemini'],
     image: '/work/smartedu.webp',
+    imageWidth: 1300,
     imageAlt: 'SmartEdu finance overview with fee revenue by class, filled with sample data',
     keepLeft: true,
     gradient: 'from-sky-500 to-blue-700',
@@ -181,6 +187,7 @@ export const PROJECTS: WorkProject[] = [
     status: 'Completed',
     tags: ['Python', 'Streamlit', 'Gemini', 'OCR'],
     image: '/work/composer.webp',
+    imageWidth: 1300,
     imageAlt: 'Composer with a sample invoice uploaded and ready to be turned into text',
     keepLeft: true,
     gradient: 'from-indigo-500 to-violet-600',
@@ -195,6 +202,7 @@ export const PROJECTS: WorkProject[] = [
     status: 'Completed',
     tags: ['React', 'Gemini TTS'],
     image: '/work/voxgen.webp',
+    imageWidth: 1300,
     imageAlt: 'VoxGen screen with a list of voices and a text box ready to be read aloud',
     keepLeft: true,
     gradient: 'from-pink-500 to-fuchsia-600',
@@ -210,6 +218,7 @@ export const PROJECTS: WorkProject[] = [
     status: 'Completed',
     tags: ['React', 'Express', 'SQLite', 'Gemini'],
     image: '/work/profitflow.webp',
+    imageWidth: 1300,
     imageAlt: 'ProfitFlow dashboard with income, expenses and net profit, filled with sample data',
     keepLeft: true,
     gradient: 'from-lime-500 to-emerald-600',
@@ -252,6 +261,7 @@ export const PROJECTS: WorkProject[] = [
     status: 'Completed',
     tags: ['React', 'Express', 'Gemini'],
     image: '/work/niche.webp',
+    imageWidth: 1300,
     imageAlt: 'Niche Researcher dashboard with a view chart and hot categories, filled with sample data',
     keepLeft: true,
     gradient: 'from-red-500 to-rose-700',
@@ -267,6 +277,7 @@ export const PROJECTS: WorkProject[] = [
     status: 'Hackathon build',
     tags: ['Node.js', 'Multi-agent', 'Web Speech API', 'Leaflet'],
     image: '/work/fixr.webp',
+    imageWidth: 620,
     imageAlt: 'Fixr AI app home screen with a voice button and home services',
     gradient: 'from-violet-600 to-blue-700',
     icon: 'bot',

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { GOVERNMENT_PROJECTS } from '../../data/projects';
+import { WORK_SIZES, workSrcSet } from '../../lib/images';
 import Words from './Words';
 
 const STEPS = [
@@ -30,7 +31,7 @@ export default function DncSection({ link = true, short = false }: { link?: bool
           <p data-up>The emergency system we built for three districts of Khyber Pakhtunkhwa. One control room, one record, and an officer who has to answer.</p>
         </div>
         <figure className="nv-stage">
-          <img className="nv-wide" src="/work/dnc-home.webp" width={1700} height={796} loading="lazy" decoding="async" alt="District Nerve Center home screen for Dir Lower: emergencies started today, officers who responded, cases resolved and the state of each open emergency" />
+          <img className="nv-wide" src="/work/dnc-home.webp" srcSet={workSrcSet('/work/dnc-home.webp', 1700)} sizes={WORK_SIZES} width={1700} height={796} loading="lazy" decoding="async" alt="District Nerve Center home screen for Dir Lower: emergencies started today, officers who responded, cases resolved and the state of each open emergency" />
           <img className="nv-phone" src="/work/dnc-phone.webp" width={560} height={1212} loading="lazy" decoding="async" alt="The same home screen on a phone, with each open emergency marked as responded or still waiting" />
         </figure>
         {!short && <ol className="nv-flow" aria-label="How a case moves through the system">
@@ -51,7 +52,7 @@ export default function DncSection({ link = true, short = false }: { link?: bool
             <Link className="btn alt" to="/services/government-systems">Systems for government</Link>
           </div>
         ) : <div className="nv-more">
-          <img src="/work/dnc-report.webp" width={1300} height={812} loading="lazy" decoding="async" data-up="" alt="Control room report form with emergency types such as fire, flood, medical and road accident" />
+          <img src="/work/dnc-report.webp" srcSet={workSrcSet('/work/dnc-report.webp', 1300)} sizes={WORK_SIZES} width={1300} height={812} loading="lazy" decoding="async" data-up="" alt="Control room report form with emergency types such as fire, flood, medical and road accident" />
           <div>
             <h3>Everything the district office needs, in one place</h3>
             <ul>{ABILITIES.map((a) => <li key={a}>{a}</li>)}</ul>

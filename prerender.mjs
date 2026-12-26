@@ -56,6 +56,8 @@ function stripClientScripts(html) {
   // don't execute JS, and the hashed bundle names would only add diff noise.
   html = html.replace(/<script\b(?![^>]*application\/ld\+json)[^>]*>[\s\S]*?<\/script>\s*/gi, '');
   html = html.replace(/<link\b[^>]*rel="(?:stylesheet|modulepreload)"[^>]*>\s*/gi, '');
+  // The homepage opening kept in index.html for first paint (vite.config.ts) belongs to no snapshot.
+  html = html.replace(/<template id="first">[\s\S]*?<\/template>\s*/, '');
   return html;
 }
 
@@ -70,10 +72,11 @@ for (const [route, filename] of Object.entries(routes)) {
   const canonical = (html.match(/<link rel="canonical" href="([^"]+)"/) || [])[1];
   const expected = 'https://aisofttechsolution.com' + (route === '/' ? '/' : route);
   if (canonical !== expected) problems.push(`${route}: canonical is ${canonical}, expected ${expected}`);
-  if (!/<h1[\s>]/.test(html)) problems.push(`${route}: no <h1>`);
   if (/>0\+<|>0%</.test(html)) problems.push(`${route}: a stat rendered as 0`);
 
   html = stripClientScripts(html);
+  const headings = html.match(/<h1[\s>]/g)?.length ?? 0;
+  if (headings !== 1) problems.push(`${route}: ${headings} <h1> headings, expected 1`);
   const banner =
     '<!-- Prerendered static snapshot for search and AI crawlers that do not execute JavaScript.\n' +
     '     Generated from the live SPA build; served only to bot user-agents via middleware.ts.\n' +

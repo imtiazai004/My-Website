@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { subscribeToPublishedPosts, trackActivity } from '../services/dataService';
+import { subscribeToPublishedPosts } from '../services/contentService';
 import type { BlogPost } from '../types';
+import { trackPageView } from '../lib/idle';
 import { usePageSeo } from '../lib/seo';
 import { formatPostDate, toDate } from '../lib/dates';
 import { renderMarkdown, readingTime } from '../lib/markdown';
@@ -27,7 +28,7 @@ export default function BlogPostPage() {
   const canonical = `${BUSINESS.websiteUrl}/blog/${post?.slug ?? slug}`;
 
   useEffect(() => {
-    if (post) trackActivity('PAGE_VIEW', { page: 'blog-post', slug: post.slug });
+    if (post) return trackPageView({ page: 'blog-post', slug: post.slug });
   }, [post]);
 
   const byFounder = post?.author === FOUNDER.name;
@@ -74,7 +75,7 @@ export default function BlogPostPage() {
   );
   const demoApp = useMemo(() => DEMO_APPS.find((d) => d.post === slug), [slug]);
 
-  if (!posts) return <main id="main" className="hp"><PageHero title="Loading the article" lead="One moment." parent={{ to: '/blog', label: 'Blog' }} /></main>;
+  if (!posts) return <main id="main" className="page-wait" role="status" aria-label="Loading the article" />;
   if (!post) {
     return (
       <main id="main" className="hp">
