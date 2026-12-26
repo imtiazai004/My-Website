@@ -13,7 +13,7 @@ export default function WebsitePrivacyPolicy() {
     <LegalPageLayout
       title="Privacy Policy"
       description={`This policy explains how information is handled when you visit ${BUSINESS.brandName} or contact us about our services — including what we collect through the contact form, how Firebase and Vercel process it on our behalf, and who to contact with questions.`}
-      lastUpdated="July 27, 2026"
+      lastUpdated="December 27, 2026"
     >
       <LegalSection title="1. Business operator and responsibility" highlighted>
         <p>
@@ -46,8 +46,8 @@ export default function WebsitePrivacyPolicy() {
 
       <LegalSection title="4. Service providers">
         <p>
-          The website uses service providers, including Firebase for website data and contact submissions and
-          Vercel for hosting and analytics. These providers may process technical or submitted information as
+          The website uses service providers, including Firebase for website data and contact submissions,
+          Vercel for hosting and analytics, and Resend to notify us by email when you send a message. These providers may process technical or submitted information as
           needed to provide their services to us.
         </p>
       </LegalSection>

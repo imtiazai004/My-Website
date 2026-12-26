@@ -181,6 +181,13 @@ export const sendContactMessage = async (email: string, message: string) => {
   } catch (error) {
     handleFirestoreError(error, 'create', 'contacts');
   }
+  // The message is saved, so the visitor never waits for the owner's email alert or sees it fail.
+  fetch('/api/contact-alert', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email, message }),
+    keepalive: true,
+  }).catch(() => {});
 };
 
 export const subscribeToFAQs = (callback: (faqs: FAQ[]) => void) => {
