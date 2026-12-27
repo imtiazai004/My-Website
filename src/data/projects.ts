@@ -180,11 +180,11 @@ export const PROJECTS: WorkProject[] = [
   {
     slug: 'smart-education',
     title: 'SmartEdu',
-    summary: 'School management system with separate portals for admin, staff and guardians.',
+    summary: 'Prototype of a school management system, with a view for each role.',
     description:
-      'Admissions and onboarding, role-based operations, fee and finance records, staff directory and Gemini-powered analytics.',
+      'Student records, attendance, exam results, fees and a guardian view. AI reads paper lists and marks sheets, so nobody types them again.',
     category: 'Web app',
-    status: 'Completed',
+    status: 'Prototype',
     tags: ['React', 'Firebase', 'Gemini'],
     image: '/work/smartedu.webp',
     imageWidth: 1300,

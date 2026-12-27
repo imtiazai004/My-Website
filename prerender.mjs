@@ -22,6 +22,8 @@ const routes = {
   '/work/greater-heights-hair': 'work-greater-heights-hair.html',
   '/work/family-dental': 'work-family-dental.html',
   '/work/district-nerve-center': 'work-district-nerve-center.html',
+  '/work/sellops': 'work-sellops.html',
+  '/work/smartedu': 'work-smartedu.html',
   '/about': 'about.html',
   '/faq': 'faq.html',
   '/services/ai-assistants': 'services-ai-assistants.html',

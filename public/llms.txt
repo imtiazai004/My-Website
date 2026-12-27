@@ -53,7 +53,7 @@ Any business in any field. All industries: https://aisofttechsolution.com/indust
 - **District Nerve Center Bannu** (Government system; status: Government project) — Emergency system for District Bannu, where citizens can also report by WhatsApp. The control room logs each emergency and the officer is alerted on WhatsApp. Citizens can report by WhatsApp too, and the control room decides what happens with every report. Built with WhatsApp alerts.
 - **SellOps** (SaaS; status: Completed) — Operations dashboard for TikTok Shop agencies and Etsy sellers. Revenue tracking, creator management, invoicing and payroll for TikTok Shop agencies, plus AI niche research and listing generation for Etsy — in one login. Built with Next.js, PostgreSQL (Neon), Better Auth, Claude API.
 - **Multi-Channel P&L Dashboard** (Finance tool; status: Prototype) — Real profit across Shopify, Amazon, eBay and TikTok Shop on one screen. Shopify and Amazon connect directly; eBay and TikTok Shop work from the reports a seller can already download. Product costs, fees, refunds, shipping and ads are taken off, so the owner sees net profit by channel and by month. Built with Next.js, PostgreSQL, Shopify API, Amazon SP-API.
-- **SmartEdu** (Web app; status: Completed) — School management system with separate portals for admin, staff and guardians. Admissions and onboarding, role-based operations, fee and finance records, staff directory and Gemini-powered analytics. Built with React, Firebase, Gemini.
+- **SmartEdu** (Web app; status: Prototype) — Prototype of a school management system, with a view for each role. Student records, attendance, exam results, fees and a guardian view. AI reads paper lists and marks sheets, so nobody types them again. Built with React, Firebase, Gemini.
 - **WhatsApp Campaign Dashboard** (Business tool; status: Completed) — Sends approved WhatsApp messages and shows who received, read and answered them. Built on the official WhatsApp Cloud API. It sends approved templates at a set daily pace, collects every reply in one inbox and leaves real questions to a person. Anyone who writes STOP is taken off the list at once. Built with Node.js, Express, Supabase, WhatsApp Cloud API.
 - **Composer AI Document Scanner** (AI tool; status: Completed) — Extracts text from photos and scans in English and Urdu; installs as an app on phone or desktop. Upload one or many pages and get clean, editable text back. Uses Gemini with an EasyOCR fallback and runs as a progressive web app. Built with Python, Streamlit, Gemini, OCR.
 - **Dir Ride** (Mobile app; status: In development) — Bike taxi app for Timergara, where the customer offers a fare and the rider accepts or replies with a rate. Customers book a bike, follow the rider on the map and can call for help with an SOS button. Riders set their own rate and see each trip in a wallet. Parcels, shops, food and an admin panel are part of the same app. The screens come from the design prototype. Built with Flutter, Supabase, Next.js.
@@ -73,6 +73,8 @@ Any business in any field. All industries: https://aisofttechsolution.com/indust
 - **Greater Heights Hair: a salon website with its own booking system** — Greater Heights Hair is an Afro-Caribbean hair salon in Tooting, London. We built its website, the booking form and the dashboard behind it. A client picks a style, a day and a time without making an account, and the salon confirms it and runs the day from one place. https://aisofttechsolution.com/work/greater-heights-hair
 - **Family Dental: two websites for one dental clinic** — Family Dental & Aesthetic Clinic is a dental clinic on Nasir Bagh Road, Peshawar. We built it two websites: a 3D site that shows patients what happens inside a tooth, and a lighter classic site with a page for each of 15 treatments. On both, a booking assistant takes the appointment request. https://aisofttechsolution.com/work/family-dental
 - **District Nerve Center: emergency and complaint software for district offices** — AI Soft Tech Solution, led by founder Imtiaz Ahmad, designed and built the District Nerve Center software used by the district control rooms of Bajaur and Dir Lower in Khyber Pakhtunkhwa, Pakistan. It logs every emergency once, sends it to the responsible officer on WhatsApp and escalates it when nobody answers. The district administrations run the centers; we build the software. https://aisofttechsolution.com/work/district-nerve-center
+- **SellOps: one login for TikTok Shop agencies and Etsy sellers** — SellOps is a web app we designed and built for people who sell through TikTok Shop and Etsy. A TikTok Shop agency keeps its creators, revenue, invoices and payouts in one place. An Etsy seller gets product ideas and a complete listing draft written by AI, ready to check and edit. https://aisofttechsolution.com/work/sellops
+- **SmartEdu: a school management system prototype** — SmartEdu is a prototype we built to show how one system can run a school: student records, attendance, exam results, fees and a view for guardians. A school can click through it and say what to change before we build its own version. https://aisofttechsolution.com/work/smartedu
 
 ## Live demos
 
@@ -350,6 +352,30 @@ No. They receive cases on WhatsApp. The control room works in a web browser.
 
 **Is it only for government?** (https://aisofttechsolution.com/work/district-nerve-center)
 The same structure fits any organisation where a case must reach one person and be closed on time: utilities, hospitals, housing societies, large facilities.
+
+**Does SellOps connect to TikTok Shop by itself?** (https://aisofttechsolution.com/work/sellops)
+No. In this version the team enters revenue in the app. When a client needs sales to arrive automatically, we plan that connection as part of their project, because TikTok has to approve access.
+
+**Does it send the invoices?** (https://aisofttechsolution.com/work/sellops)
+It numbers them, keeps their status and shows what is unpaid. Sending happens outside the app. We can add email or WhatsApp sending in a version made for you.
+
+**Where do the Etsy demand scores come from?** (https://aisofttechsolution.com/work/sellops)
+They are estimates by the AI model, not figures from Etsy. Use them to choose what to look into, then check the real search results before you make a product.
+
+**Can you build the same thing for another kind of agency?** (https://aisofttechsolution.com/work/sellops)
+Yes. Any business that pays people a share of what they bring in has the same needs: sales teams, affiliates, talent agencies, resellers. We change the fields, the rules and the reports.
+
+**Can my school start using SmartEdu today?** (https://aisofttechsolution.com/work/smartedu)
+Not as it is. It is a prototype. We use it to agree on what your school needs, then build a version with your own database, accounts and access rules.
+
+**Which parts are still only a design?** (https://aisofttechsolution.com/work/smartedu)
+The finance totals and the salary screens show sample figures, and the messages are not sent to anyone. Transport, library and stock are in the menu but not built yet.
+
+**Can parents see their child’s results and fees?** (https://aisofttechsolution.com/work/smartedu)
+That is the plan for a finished version: each guardian signs in and sees only their own child. The prototype shows how those screens could look.
+
+**Can it work in Urdu or another language?** (https://aisofttechsolution.com/work/smartedu)
+Yes, in the version we build for you. We have already built a system with reports in English and Urdu for district offices in Pakistan.
 
 ## Other pages
 

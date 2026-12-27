@@ -26,6 +26,8 @@ export interface CaseStudy {
   shots: CaseShot[];
   shotsNote?: string;
   madeWith: string;
+  /** Replaces "led this project from the first call to the launch" where there was no launch. */
+  led?: string;
   quote?: { text: string; name: string; role: string };
   faqs: { q: string; a: string }[];
   open: { label: string; href: string }[];
@@ -188,6 +190,111 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     related: [
       { label: 'Government and office systems', to: '/services/government-systems' },
       { label: 'Custom apps and dashboards', to: '/services/custom-apps' },
+      { label: 'Every industry we work in', to: '/industries' },
+    ],
+  },
+  sellops: {
+    title: 'TikTok Shop Agency Software: Creators, Invoices, Payroll',
+    description: 'SellOps keeps a TikTok Shop agency’s creators, revenue, invoices and payouts in one login, with listing drafts for Etsy sellers. See the screens.',
+    h1: 'SellOps: one login for TikTok Shop agencies and Etsy sellers',
+    answer: 'SellOps is a web app we designed and built for people who sell through TikTok Shop and Etsy. A TikTok Shop agency keeps its creators, revenue, invoices and payouts in one place. An Etsy seller gets product ideas and a complete listing draft written by AI, ready to check and edit.',
+    facts: [
+      { label: 'For', value: 'TikTok Shop agencies and Etsy sellers' },
+      { label: 'What we built', value: 'Web app with accounts, dashboards and AI tools' },
+      { label: 'Whose it is', value: 'Our own product, not a client’s' },
+      { label: 'Still to come', value: 'Etsy listings manager, Amazon section' },
+    ],
+    problem: [
+      'An agency that works with many creators has to know four things at any moment: who sold what, what commission each one is on, which invoices are open and who is still waiting to be paid. In separate spreadsheets, those four answers stop matching.',
+      'SellOps ties all four to the same creator, so revenue, invoices and payouts always point at the same person.',
+    ],
+    built: [
+      { title: 'A list of creators', text: 'Name, username, category, commission rate and whether they are active, with notes and contact details.' },
+      { title: 'Revenue by creator', text: 'Every amount is saved with its date and creator, and the dashboard adds up the last 30 days.' },
+      { title: 'Invoices that number themselves', text: 'Each invoice gets the next number, a due date and a status: draft, sent or paid. The unpaid total stays at the top.' },
+      { title: 'Payouts by period', text: 'What each creator is owed for a pay period, what has been paid and what is pending.' },
+      { title: 'Product ideas for Etsy', text: 'Type a keyword and AI suggests niches with keywords, product ideas and its own estimate of demand and competition.' },
+      { title: 'Listing drafts for Etsy', text: 'AI writes the title, description, 13 tags and a suggested price, and keeps every draft in a library.' },
+    ],
+    stepsTitle: 'A month in a TikTok Shop agency',
+    steps: [
+      { title: 'Add the creators', text: 'Each one with a category and a commission rate.' },
+      { title: 'Record what they sell', text: 'Amount, date and creator. The dashboard updates by itself.' },
+      { title: 'Create the invoices', text: 'The number is filled in for you. Mark each one as sent, then as paid.' },
+      { title: 'Close the pay period', text: 'Enter each payout, mark it as paid, and see who is still waiting.' },
+    ],
+    shots: [
+      { src: '/work/sellops.webp', width: 1500, height: 938, alt: 'SellOps TikTok Shop dashboard with revenue, active creators, open invoices and pending payroll, sample data', caption: 'The agency dashboard' },
+      { src: '/work/sellops-invoices.webp', width: 1300, height: 812, alt: 'SellOps invoices with automatic numbers, due dates and draft, sent or paid status, sample data', caption: 'Invoices, with the unpaid total on top' },
+      { src: '/work/sellops-payroll.webp', width: 1300, height: 812, alt: 'SellOps payroll for one month with paid and pending payouts, sample data', caption: 'Payouts for one pay period' },
+    ],
+    shotsNote: 'All names and amounts on these screens are made up.',
+    madeWith: 'Next.js and TypeScript, with a PostgreSQL database on Neon. Every account sees only its own records. The Etsy tools use Claude, an AI model by Anthropic.',
+    led: 'designed and led this project',
+    faqs: [
+      { q: 'Does SellOps connect to TikTok Shop by itself?', a: 'No. In this version the team enters revenue in the app. When a client needs sales to arrive automatically, we plan that connection as part of their project, because TikTok has to approve access.' },
+      { q: 'Does it send the invoices?', a: 'It numbers them, keeps their status and shows what is unpaid. Sending happens outside the app. We can add email or WhatsApp sending in a version made for you.' },
+      { q: 'Where do the Etsy demand scores come from?', a: 'They are estimates by the AI model, not figures from Etsy. Use them to choose what to look into, then check the real search results before you make a product.' },
+      { q: 'Can you build the same thing for another kind of agency?', a: 'Yes. Any business that pays people a share of what they bring in has the same needs: sales teams, affiliates, talent agencies, resellers. We change the fields, the rules and the reports.' },
+    ],
+    open: [],
+    projects: ['sellops'],
+    related: [
+      { label: 'E-commerce and TikTok Shop tools', to: '/services/ecommerce' },
+      { label: 'Custom apps and dashboards', to: '/services/custom-apps' },
+      { label: 'Software for online stores and shops', to: '/industries/online-stores' },
+    ],
+  },
+  smartedu: {
+    title: 'School Management System Prototype: SmartEdu',
+    description: 'SmartEdu is our prototype of a school management system: students, attendance, exams, fees and a guardian view. See what works and what comes next.',
+    h1: 'SmartEdu: a school management system prototype',
+    answer: 'SmartEdu is a prototype we built to show how one system can run a school: student records, attendance, exam results, fees and a view for guardians. A school can click through it and say what to change before we build its own version.',
+    facts: [
+      { label: 'For', value: 'Schools, academies and colleges' },
+      { label: 'What we built', value: 'A prototype to click through' },
+      { label: 'Whose it is', value: 'Our own project, not a client’s' },
+      { label: 'Where it stands', value: 'Prototype, not in use at a school' },
+    ],
+    problem: [
+      'In many schools the admission register, the attendance sheet, the marks and the fee book are kept in different places by different people. A simple question from a parent then needs three of them.',
+      'It is hard to describe the right system on paper. A prototype lets the principal, the teachers and the accountant see the same screens and argue about details early, when changes are cheap.',
+    ],
+    built: [
+      { title: 'Student records', text: 'Admission, class, guardian and status, with a search and a separate step for students who leave.' },
+      { title: 'Attendance by class', text: 'Mark a class, see who is present or absent, and download the list as a PDF.' },
+      { title: 'Exam results', text: 'Enter marks by hand, or upload a marks sheet and let AI read it. Results download as a PDF.' },
+      { title: 'Student lists from a photo', text: 'Upload a paper list and AI turns it into student records, so nobody types them again.' },
+      { title: 'Fees and expenses', text: 'Record a fee with its payment method, record what the school spends, and look up a student’s payments.' },
+      { title: 'A view for each role', text: 'Head, teacher, accountant, guardian and student each see their own menu.' },
+    ],
+    stepsTitle: 'From prototype to your school',
+    steps: [
+      { title: 'You click through it', text: 'With your principal, a teacher and whoever collects the fees.' },
+      { title: 'You tell us what is different', text: 'Your classes, fee rules, exam terms, languages and reports.' },
+      { title: 'We build your version', text: 'With your own database, real accounts and strict access for each role.' },
+      { title: 'You start with one part', text: 'Usually fees or attendance. The rest follows once the staff is used to it.' },
+    ],
+    shots: [
+      { src: '/work/smartedu-exams.webp', width: 1300, height: 812, alt: 'SmartEdu exam results for one class with marks in maths, science and English, sample data', caption: 'Exam results for one class' },
+      { src: '/work/smartedu-students.webp', width: 1300, height: 812, alt: 'SmartEdu student directory with filters by class and tabs for admission, promotion and withdrawal, sample data', caption: 'The student directory' },
+      { src: '/work/smartedu-guardians.webp', width: 1300, height: 812, alt: 'SmartEdu guardian hub listing students and whether the guardian has signed, sample data', caption: 'What guardians have seen and signed' },
+    ],
+    shotsNote: 'All names and marks on these screens are made up.',
+    madeWith: 'React and TypeScript with a Firebase database. Google’s Gemini reads uploaded lists and marks sheets and writes comments on a student’s results.',
+    led: 'designed and led this prototype',
+    faqs: [
+      { q: 'Can my school start using SmartEdu today?', a: 'Not as it is. It is a prototype. We use it to agree on what your school needs, then build a version with your own database, accounts and access rules.' },
+      { q: 'Which parts are still only a design?', a: 'The finance totals and the salary screens show sample figures, and the messages are not sent to anyone. Transport, library and stock are in the menu but not built yet.' },
+      { q: 'Can parents see their child’s results and fees?', a: 'That is the plan for a finished version: each guardian signs in and sees only their own child. The prototype shows how those screens could look.' },
+      { q: 'Can it work in Urdu or another language?', a: 'Yes, in the version we build for you. We have already built a system with reports in English and Urdu for district offices in Pakistan.' },
+    ],
+    open: [],
+    projects: ['smart-education'],
+    related: [
+      { label: 'Custom apps and dashboards', to: '/services/custom-apps' },
+      { label: 'Booking, reminder and payment systems', to: '/services/automation' },
+      { label: 'District Nerve Center: a system in daily use', to: '/work/district-nerve-center' },
       { label: 'Every industry we work in', to: '/industries' },
     ],
   },

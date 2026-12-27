@@ -107,7 +107,7 @@ function CaseView({ slug }: { slug: string }) {
             <h3 style={{ marginBottom: 12 }}>How it is made</h3>
             <p>{c.madeWith}</p>
             <h3 style={{ margin: '32px 0 12px' }}>Who led it</h3>
-            <p><Link className="lnk" to="/about">{FOUNDER.name}</Link>, founder of {BUSINESS.brandName}, led this project from the first call to the launch.</p>
+            <p><Link className="lnk" to="/about">{FOUNDER.name}</Link>, founder of {BUSINESS.brandName}, {c.led ?? 'led this project from the first call to the launch'}.</p>
           </div>
         </div>
       </section>

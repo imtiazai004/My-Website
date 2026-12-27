@@ -42,7 +42,7 @@ export const INDUSTRIES: Industry[] = [
   { id: 'online-stores', name: 'Shops and online stores', page: true,
     problem: 'Refused parcels, late dispatch, expired stock and unclear profit.',
     build: 'Order confirmation, dispatch tools, stock tracking and a daily profit view.',
-    demos: ['codconfirm', 'tikfulfill', 'expiryguard', 'profitlens'], work: [{ label: 'SellOps', href: '/work#sellops' }] },
+    demos: ['codconfirm', 'tikfulfill', 'expiryguard', 'profitlens'], work: [{ label: 'SellOps', href: '/work/sellops' }] },
   { id: 'property', name: 'Property, venues and co-working',
     problem: 'Missed viewings, late rent and double-booked rooms.',
     build: 'Viewing schedules, rent reminders and calendars that lock a taken date.',
@@ -234,7 +234,7 @@ export const INDUSTRY_PAGES: Record<string, IndustryPageCopy> = {
       { problem: 'Sales went up and the bank balance did not', system: 'Real daily profit', detail: 'Product cost, fees, delivery, wages and rent come off before you see the number.' },
     ],
     includes: ['Product and category pages that search engines can read', 'Checkout with a payment provider that works in your country', 'Cash on delivery, if your customers expect it', 'One list of orders from your website and marketplaces', 'Stock, expiry and low-stock alerts', 'A profit view you can check on a phone'],
-    project: { to: '/work#sellops', image: '/work/sellops.webp', width: 1500, height: 938, alt: 'SellOps dashboard with revenue, creators, invoices and payroll, filled with sample data', title: 'A finished system for sellers: SellOps', text: 'One login for TikTok Shop agencies and Etsy sellers: revenue, creators, invoices and payroll on one side, product research and listing drafts on the other. The screen shows sample data.', link: 'See it in our projects' },
+    project: { to: '/work/sellops', image: '/work/sellops.webp', width: 1500, height: 938, alt: 'SellOps dashboard with revenue, creators, invoices and payroll, filled with sample data', title: 'A finished system for sellers: SellOps', text: 'One login for TikTok Shop agencies and Etsy sellers: revenue, creators, invoices and payroll on one side, product research and listing drafts on the other. The screen shows sample data.', link: 'See how it works' },
     demo: { slug: 'codconfirm', image: '/work/codconfirm.webp', title: 'Confirm an order before you pack it', text: 'CODConfirm is our own demo with sample data, not a client’s store. Create a cash-on-delivery order, answer as the customer and watch the seller’s screen change.' },
     steps: steps('You tell us what you sell, where you sell it and what goes wrong after the order.', 'You place test orders with your own products before the store goes live.'),
     related: [
