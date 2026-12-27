@@ -4,6 +4,7 @@ import { CASE_STUDIES } from '../data/caseStudies';
 import { WORK_SIZES, workSrcSet } from '../lib/images';
 import { usePageSeo } from '../lib/seo';
 import NotFound from './NotFound';
+import ClientQuote from './site/ClientQuote';
 import Faqs, { faqJsonLd } from './site/Faqs';
 import PageHero from './site/PageHero';
 import Words from './site/Words';
@@ -98,12 +99,7 @@ function CaseView({ slug }: { slug: string }) {
             <ol className="how">{c.steps.map((x) => <li key={x.title}><b>{x.title}</b><p>{x.text}</p></li>)}</ol>
           </div>
           <div>
-            {c.quote && (
-              <div className="case-said" data-up>
-                <blockquote>“{c.quote.text}”</blockquote>
-                <p><b>{c.quote.name}</b>, {c.quote.role}</p>
-              </div>
-            )}
+            {c.quote && <ClientQuote quote={c.quote} />}
             <h3 style={{ marginBottom: 12 }}>How it is made</h3>
             <p>{c.madeWith}</p>
             <h3 style={{ margin: '32px 0 12px' }}>Who led it</h3>

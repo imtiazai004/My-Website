@@ -1,10 +1,12 @@
 import { Link, useParams } from 'react-router-dom';
 import { BUSINESS } from '../config/business';
+import { CASE_STUDIES } from '../data/caseStudies';
 import { DEMO_APPS } from '../data/demos';
 import { INDUSTRIES, INDUSTRY_PAGES } from '../data/industries';
 import { WORK_SIZES, workSrcSet } from '../lib/images';
 import { usePageSeo } from '../lib/seo';
 import NotFound from './NotFound';
+import ClientQuote from './site/ClientQuote';
 import Faqs, { faqJsonLd } from './site/Faqs';
 import PageHero from './site/PageHero';
 import Words from './site/Words';
@@ -17,6 +19,7 @@ export default function IndustryPage() {
 function IndustryView({ id }: { id: string }) {
   const copy = INDUSTRY_PAGES[id];
   const canonical = `${BUSINESS.websiteUrl}/industries/${id}`;
+  const quote = copy.project && CASE_STUDIES[copy.project.to.replace('/work/', '')]?.quote;
   const demoUrl = `/demos/${copy.demo.slug}`;
 
   usePageSeo({
@@ -70,6 +73,7 @@ function IndustryView({ id }: { id: string }) {
             <div>
               <h2 id="project-h"><Words>{copy.project.title}</Words></h2>
               <p style={{ margin: '20px 0 26px' }}>{copy.project.text}</p>
+              {quote && <ClientQuote quote={quote} />}
               <div className="row"><Link className="btn blue" to={copy.project.to}>{copy.project.link}</Link></div>
             </div>
             <Link to={copy.project.to} aria-label={copy.project.link} data-up>

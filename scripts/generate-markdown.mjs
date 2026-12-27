@@ -56,6 +56,9 @@ for (const file of files) {
     failed.push(`${file}: no <main> or no canonical address`);
     continue;
   }
+  // The email and WhatsApp numbers sit below <main>. Legal pages have no such section.
+  const contact = doc.querySelector('#contact');
+  if (contact && !main.contains(contact)) main.appendChild(contact);
   for (const el of Array.from(main.querySelectorAll(SKIP))) el.remove();
   // Neighbours that CSS keeps apart ("Ghana Braids" and "from £50") need a space of their own.
   for (const el of Array.from(main.querySelectorAll('span, a, button, strong, b, small, em, time'))) {

@@ -2,10 +2,11 @@ import { Link, useParams } from 'react-router-dom';
 import { BUSINESS } from '../config/business';
 import { DEMO_APPS } from '../data/demos';
 import { PROJECTS } from '../data/projects';
-import { caseFor } from '../data/caseStudies';
+import { CASE_STUDIES, caseFor } from '../data/caseStudies';
 import { SERVICES } from '../data/services';
 import { SERVICE_PAGES } from '../data/servicePages';
 import { usePageSeo } from '../lib/seo';
+import ClientQuote from './site/ClientQuote';
 import DemoCard from './site/DemoCard';
 import Faqs, { faqJsonLd } from './site/Faqs';
 import NotFound from './NotFound';
@@ -35,6 +36,7 @@ function Service({ id }: { id: string }) {
   const canonical = `${BUSINESS.websiteUrl}/services/${id}`;
   const demos = copy.demos.flatMap((slug) => DEMO_APPS.find((d) => d.slug === slug) ?? []);
   const work = (RELATED_WORK[id] ?? []).flatMap((slug) => PROJECTS.find((p) => p.slug === slug) ?? []);
+  const quote = id === 'websites' ? CASE_STUDIES['family-dental'].quote : undefined;
 
   usePageSeo({
     title: `${copy.title} | ${BUSINESS.brandName}`,
@@ -104,6 +106,7 @@ function Service({ id }: { id: string }) {
                 ))}
               </div>
             )}
+            {quote && <div style={{ marginTop: 56, maxWidth: 860 }}><h3 style={{ marginBottom: 20 }}>What a client says</h3><ClientQuote quote={quote} /></div>}
           </div>
         </section>
       )}

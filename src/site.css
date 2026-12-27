@@ -228,6 +228,7 @@ summary::after{transition:rotate .4s}[open] summary::after{rotate:180deg}
 .shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,3vw,44px) clamp(16px,2vw,28px)}.shots figure{margin:0}.shots .big{grid-column:1/-1}.shots img{display:block;width:100%;height:auto;border-radius:clamp(12px,1.4vw,20px);box-shadow:0 0 0 1px var(--line)}.shots figcaption{margin-top:12px;color:var(--mute)}
 @media(max-width:620px){.shots{grid-template-columns:minmax(0,1fr)}}
 .case-said{margin:0 0 36px;padding:0 0 32px;border-bottom:2px solid var(--ink)}.case-said blockquote{margin:0 0 16px;font-size:clamp(20px,1.7vw,25px);line-height:1.4;font-weight:600}
+.case-said:last-child{margin:0;padding:0;border:0}
 .how{counter-reset:s}.how li{counter-increment:s;position:relative;padding:0 0 20px 46px}.how li:last-child{padding-bottom:0}
 .how li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
