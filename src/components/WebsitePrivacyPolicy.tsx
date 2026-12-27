@@ -32,6 +32,7 @@ export default function WebsitePrivacyPolicy() {
         <p>Depending on how you use the website, we may handle:</p>
         <ul className="list-disc space-y-2 pl-5">
           <li>Your email address and the message you submit through the contact form.</li>
+          <li>The page you were on when you sent the form or opened one of our WhatsApp links, so we know which page an enquiry came from. If you use WhatsApp, WhatsApp handles the messages you send there.</li>
           <li>Technical activity information such as the page visited, browser user agent, and screen size.</li>
           <li>Information you choose to provide when discussing or commissioning a project.</li>
         </ul>

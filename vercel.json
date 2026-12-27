@@ -458,6 +458,14 @@
       ]
     }
   ],
+  "headers": [
+    {
+      "source": "/demos/family-dental-classic/",
+      "headers": [
+        { "key": "Link", "value": "<https://aisofttechsolution.com/demos/family-dental-classic/>; rel=\"canonical\"" }
+      ]
+    }
+  ],
   "rewrites": [
     {
       "source": "/demos/family-dental-classic/",

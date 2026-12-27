@@ -6,6 +6,7 @@ import ContactBand from './components/site/ContactBand';
 import SiteFooter from './components/site/SiteFooter';
 import SiteHeader from './components/site/SiteHeader';
 import { startMotion } from './lib/motion';
+import { countWhatsAppClicks } from './lib/whatsapp';
 
 const AdminRoute = lazy(() => import('./components/AdminRoute'));
 const PrivacyPolicy = lazy(() => import('./components/PrivacyPolicy'));
@@ -69,6 +70,7 @@ function SiteFrame({ children }: { children: ReactNode }) {
   const isAdmin = pathname === ADMIN_PATH;
 
   useEffect(() => (isAdmin ? undefined : startMotion()), [isAdmin]);
+  useEffect(() => (isAdmin ? undefined : countWhatsAppClicks()), [isAdmin]);
 
   if (isAdmin) return children;
   return (

@@ -7,7 +7,9 @@ import { usePageSeo } from '../lib/seo';
 import { formatPostDate } from '../lib/dates';
 import { readingTime } from '../lib/markdown';
 import { BUSINESS } from '../config/business';
+import { SERVICES } from '../data/services';
 import PageHero from './site/PageHero';
+import Words from './site/Words';
 
 const JSON_LD = {
   '@context': 'https://schema.org',
@@ -62,6 +64,16 @@ export default function BlogPage() {
                 <h3><Link className="stretch" to={`/blog/${p.slug}`}>{p.title}</Link></h3>
                 <p className="clamp">{p.excerpt}</p>
               </article>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="band lite" aria-labelledby="services-h">
+        <div className="in">
+          <div className="head"><h2 id="services-h"><Words>What we build</Words></h2></div>
+          <div className="rows">
+            {SERVICES.map((s) => (
+              <Link key={s.id} to={`/services/${s.id}`} data-up><h3>{s.label}</h3><p>{s.tagline}</p><span className="go">See the service</span></Link>
             ))}
           </div>
         </div>

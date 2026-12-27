@@ -14,6 +14,7 @@ import { editPost } from './_post-edits.js';
 // Related-link data: the client template (src/components/BlogPostPage.tsx)
 // renders the same "Keep reading" block for humans — keep the two in sync.
 import { GUIDES } from '../src/data/guides.js';
+import { SERVICES } from '../src/data/services.js';
 import { DEMO_APPS } from '../src/data/demos.js';
 
 // Post slug -> guide twin where the guide slug differs from the post slug.
@@ -422,11 +423,18 @@ export function postHtml(
     ogType: 'article',
     image,
     jsonLd,
-    body: `<main><article>${tags}<h1>${escapeHtml(post.title)}</h1>${byline}${renderMarkdown(post.content)}</article>${relatedNav}${CTA}</main>`,
+    body: `<main><article>${tags}<h1>${escapeHtml(post.title)}</h1>${byline}${renderMarkdown(post.content)}</article>${relatedNav}${cta(post.slug)}</main>`,
   });
 }
 
-const CTA = `<aside class="demo-link"><p>Want this for your business? Try our <a href="${SITE}/demos">live demos</a>, see <a href="${SITE}/work">what we have built</a>, or message us on WhatsApp: <a href="https://wa.me/447462086661">+44 7462 086661</a> or <a href="https://wa.me/923005863032">+92 300 5863032</a>.</p></aside>`;
+/** Same first words as src/lib/whatsapp.ts, so a WhatsApp message says which article it came from. */
+const cta = (slug: string) => {
+  const text = encodeURIComponent(`Hi, I read this page: aisofttechsolution.com/blog/${slug}`);
+  return `<aside class="demo-link"><p>Want this for your business? Try our <a href="${SITE}/demos">live demos</a>, see <a href="${SITE}/work">what we have built</a>, or message us on WhatsApp: <a href="https://wa.me/447462086661?text=${text}">+44 7462 086661</a> or <a href="https://wa.me/923005863032?text=${text}">+92 300 5863032</a>.</p></aside>`;
+};
+
+/** The six services, as BlogPage.tsx lists them for visitors. */
+const SERVICE_LIST = `<nav><h2>What we build</h2><ul>${SERVICES.map((s) => `<li><a href="${SITE}/services/${s.id}">${escapeHtml(s.label)}</a>: ${escapeHtml(s.tagline)}</li>`).join('')}</ul></nav>`;
 
 export function listHtml(posts: BlogPost[]): string {
   const cards = posts
@@ -446,6 +454,6 @@ export function listHtml(posts: BlogPost[]): string {
       name: `${BRAND} Blog`,
       url: `${SITE}/blog`,
     },
-    body: `<main><h1>Blog</h1><p>Practical guides on AI, automation, and websites for growing businesses.</p>${cards}</main>`,
+    body: `<main><h1>Blog</h1><p>Practical guides on AI, automation, and websites for growing businesses.</p>${cards}${SERVICE_LIST}</main>`,
   });
 }

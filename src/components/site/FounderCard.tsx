@@ -1,7 +1,8 @@
 import { ArrowUpRight, Facebook, Linkedin } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { BUSINESS, FOUNDER } from '../../config/business';
 import { PROJECTS } from '../../data/projects';
+import { whatsappHref } from '../../lib/whatsapp';
 import Words from './Words';
 
 const ICONS = { LinkedIn: Linkedin, Facebook };
@@ -27,7 +28,10 @@ function Profiles() {
   );
 }
 
-const talk = <a className="btn" href={BUSINESS.whatsapp.uk.href} target="_blank" rel="noopener noreferrer">Talk to {FOUNDER.name.split(' ')[0]}</a>;
+function Talk() {
+  const { pathname } = useLocation();
+  return <a className="btn" href={whatsappHref('uk', pathname)} target="_blank" rel="noopener noreferrer">Talk to {FOUNDER.name.split(' ')[0]}</a>;
+}
 
 /** Homepage: the portrait's own dark background fills the whole band. */
 export function FounderBand() {
@@ -48,7 +52,7 @@ export function FounderBand() {
             </div>
             <Profiles />
           </div>
-          <div className="row" data-up>{talk}<Link className="lnk" to="/about">More about {FOUNDER.name.split(' ')[0]}</Link></div>
+          <div className="row" data-up><Talk /><Link className="lnk" to="/about">More about {FOUNDER.name.split(' ')[0]}</Link></div>
         </div>
       </div>
     </section>
@@ -65,7 +69,7 @@ export function FounderStory() {
           <h2 id="founder-h"><Words>{FOUNDER.name}</Words></h2>
           <p className="fs-role">{FOUNDER.jobTitle}, {BUSINESS.brandName}</p>
           <p>{FOUNDER.name} founded {BUSINESS.brandName} and leads every project, from the first call to the launch. There are no account managers in between, so what you describe on the first call is what gets built.</p>
-          <div className="row fs-go">{talk}<Profiles /></div>
+          <div className="row fs-go"><Talk /><Profiles /></div>
           <h3>Projects led by {FOUNDER.name.split(' ')[0]}</h3>
           <ul className="fs-work">
             {Object.keys(LED).flatMap((slug) => PROJECTS.find((p) => p.slug === slug) ?? []).map((p) => (

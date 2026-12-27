@@ -35,6 +35,9 @@ export default async function handler(req: any, res: any) {
     return res.status(400).json({ error: 'Invalid message' });
   }
 
+  // The page the visitor wrote from. Only a plain path is accepted.
+  const page = typeof req.body?.page === 'string' && /^\/[\w\-/]{0,150}$/.test(req.body.page) ? req.body.page : 'unknown';
+
   const key = process.env.RESEND_API_KEY;
   if (!key) {
     console.error('contact-alert: RESEND_API_KEY is not set');
@@ -52,7 +55,7 @@ export default async function handler(req: any, res: any) {
         to: [process.env.ALERT_EMAIL || DEFAULT_ALERT_EMAIL],
         reply_to: email,
         subject: `New website message from ${email}`,
-        text: `From: ${email}\n\n${message.slice(0, 5000)}\n\nReply to this email to answer them.\nAll messages: ${ADMIN_URL}`,
+        text: `From: ${email}\nPage: ${page}\n\n${message.slice(0, 5000)}\n\nReply to this email to answer them.\nAll messages: ${ADMIN_URL}`,
       }),
     });
     if (!mail.ok) console.error('contact-alert: Resend answered', mail.status, (await mail.text()).slice(0, 200));

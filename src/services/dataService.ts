@@ -1,4 +1,4 @@
-import { collection, query, orderBy, onSnapshot, doc, setDoc, deleteDoc, Timestamp, addDoc, serverTimestamp, limit, getDoc } from 'firebase/firestore';
+import { collection, query, where, orderBy, onSnapshot, doc, setDoc, deleteDoc, Timestamp, addDoc, serverTimestamp, limit, getDoc } from 'firebase/firestore';
 import { app, db, handleFirestoreError, logFirestoreError } from '../lib/firebase';
 import { Project, Testimonial, Skill, FAQ, SectionSettings, BlogPost, Blueprint } from '../types';
 import { DEFAULT_SECTION_SETTINGS } from '../constants';
@@ -148,12 +148,26 @@ export const subscribeToActivity = (callback: (logs: any[]) => void) => {
   });
 };
 
+/**
+ * Admin: WhatsApp clicks, up to 500. Asked for by type, because page views push them out of the
+ * last 100 events. Not in date order, which would need a composite index in Firestore.
+ */
+export const subscribeToWhatsAppClicks = (callback: (clicks: any[]) => void) => {
+  const q = query(collection(db, 'activity'), where('type', '==', 'WHATSAPP_CLICK'), limit(500));
+  return onSnapshot(q, (snapshot) => {
+    callback(snapshot.docs.map(d => ({ id: d.id, ...d.data() })));
+  }, (error) => { logFirestoreError(error, 'list', 'activity'); callback([]); });
+};
+
 export const sendContactMessage = async (email: string, message: string) => {
+  // Which page brought the enquiry: shown in the admin panel and the alert email.
+  const page = window.location.pathname.slice(0, 150);
   try {
     await addDoc(collection(db, 'contacts'), {
       email,
       message,
       status: 'new',
+      page,
       createdAt: serverTimestamp(),
     });
   } catch (error) {
@@ -163,7 +177,7 @@ export const sendContactMessage = async (email: string, message: string) => {
   fetch('/api/contact-alert', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email, message }),
+    body: JSON.stringify({ email, message, page }),
     keepalive: true,
   }).catch(() => {});
 };

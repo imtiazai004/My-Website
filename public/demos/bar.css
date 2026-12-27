@@ -1,0 +1,8 @@
+/* The bar above the agency's own demos. Added to each page by scripts/demo-bar.py. */
+html.sts-has-bar{padding-top:var(--sts-bar,44px)}
+.sts-bar{position:absolute;top:0;left:0;right:0;z-index:9999;box-sizing:border-box;min-height:44px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 18px;padding:8px 16px;background:#0a43f5;color:#fff;font:500 14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center}
+.sts-bar b{font-weight:600}
+.sts-bar a{color:#fff;text-decoration:underline;text-underline-offset:3px;padding:4px 0}
+.sts-bar a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media print{.sts-bar{display:none}html.sts-has-bar{padding-top:0}}
+@media (max-width:520px){.sts-bar{font-size:13px;padding:4px 12px;gap:0 18px}.sts-bar b{flex-basis:100%}}

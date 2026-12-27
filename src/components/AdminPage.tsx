@@ -15,7 +15,7 @@ import {
   subscribeToProjects, saveProject, deleteProject,
   subscribeToSkills, saveSkill, deleteSkill,
   subscribeToAllTestimonials, saveTestimonial, deleteTestimonial,
-  subscribeToActivity, subscribeToContacts,
+  subscribeToActivity, subscribeToContacts, subscribeToWhatsAppClicks,
   subscribeToFAQs, saveFAQ, deleteFAQ,
   subscribeToSectionSettings, saveSectionSettings,
   subscribeToPosts, savePost, deletePost,
@@ -64,7 +64,50 @@ function getDay(ts: any): string {
   return `${d.getMonth() + 1}/${d.getDate()}`;
 }
 
-function Analytics({ logs, contacts }: { logs: any[]; contacts: any[] }) {
+const LEAD_DAYS = 28;
+
+/** Which pages bring enquiries: messages and WhatsApp clicks of the last 28 days, per page. */
+function LeadsByPage({ clicks, contacts }: { clicks: any[]; contacts: any[] }) {
+  const since = Date.now() - LEAD_DAYS * 86_400_000;
+  const pages = new Map<string, { messages: number; clicks: number }>();
+  const count = (page: string, at: any, kind: 'messages' | 'clicks') => {
+    if (at?.toDate && at.toDate().getTime() < since) return;
+    const row = pages.get(page) ?? { messages: 0, clicks: 0 };
+    row[kind] += 1;
+    pages.set(page, row);
+  };
+  contacts.forEach(c => count(c.page || 'Page not recorded', c.createdAt, 'messages'));
+  clicks.forEach(c => count(c.path || 'Page not recorded', c.timestamp, 'clicks'));
+  const rows = [...pages].sort(([, a], [, b]) => b.messages - a.messages || b.clicks - a.clicks);
+
+  return (
+    <div className="p-6 bg-white/[0.03] border border-white/[0.06] rounded-2xl space-y-4">
+      <p className="text-[10px] font-mono text-white/30 uppercase tracking-widest">Leads by page, last {LEAD_DAYS} days</p>
+      {rows.length === 0 ? <p className="text-white/40 text-sm">No messages or WhatsApp clicks yet.</p> : (
+        <table className="w-full text-sm">
+          <thead>
+            <tr className="text-left text-[11px] text-white/40">
+              <th className="font-medium pb-2">Page</th>
+              <th className="font-medium pb-2 text-right">Messages</th>
+              <th className="font-medium pb-2 pl-4 text-right">WhatsApp clicks</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map(([page, n]) => (
+              <tr key={page} className="border-t border-white/[0.06]">
+                <td className="py-2 text-white/70 break-all">{page}</td>
+                <td className="py-2 text-right font-mono text-white">{n.messages}</td>
+                <td className="py-2 pl-4 text-right font-mono text-white">{n.clicks}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </div>
+  );
+}
+
+function Analytics({ logs, contacts, clicks }: { logs: any[]; contacts: any[]; clicks: any[] }) {
   const today = new Date();
   const todayStr = `${today.getMonth() + 1}/${today.getDate()}`;
 
@@ -101,6 +144,8 @@ function Analytics({ logs, contacts }: { logs: any[]; contacts: any[] }) {
           </div>
         ))}
       </div>
+
+      <LeadsByPage clicks={clicks} contacts={contacts} />
 
       {/* Bar chart — last 7 days */}
       <div className="p-6 bg-white/[0.03] border border-white/[0.06] rounded-2xl space-y-4">
@@ -175,6 +220,7 @@ export default function AdminPage() {
   const [sectionSettings, setSectionSettings] = useState<SectionSettings>(DEFAULT_SECTION_SETTINGS);
   const [activityLogs,    setActivityLogs]    = useState<any[]>([]);
   const [contacts,        setContacts]        = useState<any[]>([]);
+  const [whatsAppClicks,  setWhatsAppClicks]  = useState<any[]>([]);
 
   const [editingItem,  setEditingItem]  = useState<any | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -194,6 +240,7 @@ export default function AdminPage() {
       subscribeToSectionSettings(setSectionSettings),
       subscribeToActivity(setActivityLogs),
       subscribeToContacts(setContacts),
+      subscribeToWhatsAppClicks(setWhatsAppClicks),
     ];
     return () => unsubs.forEach(fn => fn());
   }, [isAdmin]);
@@ -367,7 +414,7 @@ export default function AdminPage() {
                     <h2 className="text-2xl font-display font-bold">Analytics Overview</h2>
                     <p className="text-white/30 text-sm mt-1">Live data from your website visitors and messages.</p>
                   </div>
-                  <Analytics logs={activityLogs} contacts={contacts} />
+                  <Analytics logs={activityLogs} contacts={contacts} clicks={whatsAppClicks} />
 
                   {/* Quick access */}
                   <div className="p-5 bg-white/[0.02] border border-white/[0.06] rounded-2xl space-y-3">
@@ -563,6 +610,7 @@ export default function AdminPage() {
                             <p className="text-brand-accent text-sm font-bold">{c.email}</p>
                             <p className="text-[10px] font-mono text-white/25 mt-0.5">
                               {c.createdAt?.toDate ? new Date(c.createdAt.toDate()).toLocaleString() : 'Recent'}
+                              {c.page && ` · from ${c.page}`}
                             </p>
                           </div>
                           <span className="shrink-0 px-2 py-0.5 bg-emerald-500/10 text-emerald-400 rounded-full text-[9px] font-bold uppercase tracking-widest border border-emerald-500/20">
@@ -592,7 +640,7 @@ export default function AdminPage() {
                           : <MousePointer2 className="w-4 h-4 text-brand-accent shrink-0" />}
                         <div className="flex-1 min-w-0">
                           <p className="text-[11px] font-bold text-white uppercase tracking-widest">{log.type}</p>
-                          <p className="text-[10px] text-white/25 font-mono truncate">{log.metadata?.screen} · {log.metadata?.userAgent?.slice(0, 60)}</p>
+                          <p className="text-[10px] text-white/25 font-mono truncate">{log.path} · {log.metadata?.screen} · {log.metadata?.userAgent?.slice(0, 60)}</p>
                         </div>
                         <span className="text-[9px] text-white/20 font-mono shrink-0">
                           {log.timestamp?.toDate ? new Date(log.timestamp.toDate()).toLocaleString() : '—'}

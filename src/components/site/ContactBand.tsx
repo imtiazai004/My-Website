@@ -1,9 +1,12 @@
 import { useRef, useState, type FormEvent } from 'react';
+import { useLocation } from 'react-router-dom';
 import { BUSINESS } from '../../config/business';
+import { whatsappHref } from '../../lib/whatsapp';
 import Words from './Words';
 
 /** Contact section shown at the end of every public page (id="contact"). */
 export default function ContactBand() {
+  const { pathname } = useLocation();
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
@@ -11,7 +14,7 @@ export default function ContactBand() {
   const [website, setWebsite] = useState('');
   const mountedAt = useRef(Date.now());
 
-  const wa = BUSINESS.whatsapp.uk.href + (message.trim() ? `?text=${encodeURIComponent(message.trim())}` : '');
+  const wa = whatsappHref('uk', pathname, message);
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
@@ -42,8 +45,8 @@ export default function ContactBand() {
             <p>We reply within 24 hours with the demo that fits, or a plan and a fixed price.</p>
             <ul>
               <li>Email: <a className="lnk" href={`mailto:${BUSINESS.supportEmail}`}>{BUSINESS.supportEmail}</a></li>
-              <li>WhatsApp: <a className="lnk" href={BUSINESS.whatsapp.uk.href}>{BUSINESS.whatsapp.uk.display}</a></li>
-              <li>WhatsApp: <a className="lnk" href={BUSINESS.whatsapp.pk.href}>{BUSINESS.whatsapp.pk.display}</a></li>
+              <li>WhatsApp: <a className="lnk" href={whatsappHref('uk', pathname)} target="_blank" rel="noopener noreferrer">{BUSINESS.whatsapp.uk.display}</a></li>
+              <li>WhatsApp: <a className="lnk" href={whatsappHref('pk', pathname)} target="_blank" rel="noopener noreferrer">{BUSINESS.whatsapp.pk.display}</a></li>
             </ul>
           </div>
           {status === 'sent' ? (
