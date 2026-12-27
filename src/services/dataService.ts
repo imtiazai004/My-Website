@@ -159,27 +159,31 @@ export const subscribeToWhatsAppClicks = (callback: (clicks: any[]) => void) => 
   }, (error) => { logFirestoreError(error, 'list', 'activity'); callback([]); });
 };
 
+/** How long a visitor waits for the database before we stop and offer WhatsApp instead. */
+const SAVE_TIMEOUT_MS = 10_000;
+
 export const sendContactMessage = async (email: string, message: string) => {
   // Which page brought the enquiry: shown in the admin panel and the alert email.
   const page = window.location.pathname.slice(0, 150);
+  const save = addDoc(collection(db, 'contacts'), { email, message, status: 'new', page, createdAt: serverTimestamp() });
+  // When the database cannot be reached, Firestore retries for ever instead of failing.
+  const giveUp = new Promise<never>((_, reject) => {
+    setTimeout(() => reject(new Error('The database did not answer in time')), SAVE_TIMEOUT_MS);
+  });
+  let failure: unknown;
   try {
-    await addDoc(collection(db, 'contacts'), {
-      email,
-      message,
-      status: 'new',
-      page,
-      createdAt: serverTimestamp(),
-    });
+    await Promise.race([save, giveUp]);
   } catch (error) {
-    handleFirestoreError(error, 'create', 'contacts');
+    failure = error;
   }
-  // The message is saved, so the visitor never waits for the owner's email alert or sees it fail.
-  fetch('/api/contact-alert', {
+  const alert = fetch('/api/contact-alert', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ email, message, page }),
     keepalive: true,
-  }).catch(() => {});
+  }).then((res) => res.json()).catch(() => null);
+  // Saved: the visitor never waits for the owner's email. Not saved: the email is what delivers it.
+  if (failure && !(await alert)?.sent) handleFirestoreError(failure, 'create', 'contacts');
 };
 
 export const subscribeToFAQs = (callback: (faqs: FAQ[]) => void) => {

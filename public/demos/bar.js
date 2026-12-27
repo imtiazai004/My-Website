@@ -17,28 +17,22 @@
   document.addEventListener('click', function (e) {
     var link = e.target.closest && e.target.closest('a[href*="wa.me/"]');
     if (!link) return;
-    var id = (Date.now().toString(36) + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2)).slice(0, 20);
     var text = function (value) { return { stringValue: value }; };
-    fetch('https://firestore.googleapis.com/v1/' + DB + ':commit?key=' + KEY, {
+    // A plain create, not a commit: it still works once the free daily reads are used up.
+    fetch('https://firestore.googleapis.com/v1/' + DB + '/activity?key=' + KEY, {
       method: 'POST',
       keepalive: true,
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ writes: [{
-        update: {
-          name: DB + '/activity/' + id,
-          fields: {
-            type: text('WHATSAPP_CLICK'),
-            path: text(location.pathname),
-            metadata: { mapValue: { fields: {
-              number: text(link.href.indexOf('923005863032') > 0 ? 'pk' : 'uk'),
-              userAgent: text(navigator.userAgent),
-              screen: text(innerWidth + 'x' + innerHeight)
-            } } }
-          }
-        },
-        currentDocument: { exists: false },
-        updateTransforms: [{ fieldPath: 'timestamp', setToServerValue: 'REQUEST_TIME' }]
-      }] })
+      body: JSON.stringify({ fields: {
+        type: text('WHATSAPP_CLICK'),
+        path: text(location.pathname),
+        timestamp: { timestampValue: new Date().toISOString() },
+        metadata: { mapValue: { fields: {
+          number: text(link.href.indexOf('923005863032') > 0 ? 'pk' : 'uk'),
+          userAgent: text(navigator.userAgent),
+          screen: text(innerWidth + 'x' + innerHeight)
+        } } }
+      } })
     }).catch(function () {});
   });
 })();

@@ -105,10 +105,24 @@ async function withSavedCopy<T>(file: 'posts' | 'reviews', read: () => Promise<T
 
 export async function fetchPost(slug: string): Promise<BlogPost | null> {
   if (REMOVED_POSTS.has(slug)) return null;
+  const known = (await fetchSharedPosts()).find((p) => p.slug === slug);
+  // Not in the shared copy: it may have been published within the last hour.
+  return known ?? readPost(slug).catch(() => null);
+}
+
+/**
+ * The published articles from the copy of /api/content that every visitor shares. Reading the
+ * whole list from Firestore for each article a crawler opens helps use up the free daily reads,
+ * and then the admin panel stops loading.
+ */
+export async function fetchSharedPosts(): Promise<BlogPost[]> {
   try {
-    return await readPost(slug);
-  } catch {
-    return (await fetchPublishedPosts()).find((p) => p.slug === slug) ?? null;
+    const res = await fetch(`${SITE}/api/content?kind=posts`);
+    if (!res.ok) throw new Error(`content failed: ${res.status}`);
+    return await res.json();
+  } catch (e) {
+    console.error('Shared posts failed, reading Firestore', e);
+    return fetchPublishedPosts();
   }
 }
 

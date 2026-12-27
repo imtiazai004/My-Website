@@ -67,7 +67,7 @@ export default function ContactBand() {
                 <button type="submit" className="btn" disabled={status === 'sending'}>{status === 'sending' ? 'Sending' : 'Send message'}</button>
                 <a className="btn alt" href={wa} target="_blank" rel="noopener noreferrer">Use WhatsApp</a>
               </div>
-              {status === 'error' && <p role="alert">Could not send. Please try again, or use WhatsApp.</p>}
+              {status === 'error' && <p role="alert">Could not send. Please press Use WhatsApp: your message is already filled in.</p>}
             </form>
           )}
         </div>

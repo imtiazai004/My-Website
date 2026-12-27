@@ -3,7 +3,7 @@
 // from Firestore and returns full HTML with SEO meta + BlogPosting JSON-LD,
 // so crawlers that don't execute JavaScript still see the real content.
 
-import { fetchPost, fetchPublishedPosts, postHtml } from './_blog-html.js';
+import { fetchPost, fetchSharedPosts, postHtml } from './_blog-html.js';
 
 export default async function handler(req: any, res: any) {
   const slug = String(req.query.slug || '').trim();
@@ -25,7 +25,7 @@ export default async function handler(req: any, res: any) {
       older: null,
     };
     try {
-      const all = await fetchPublishedPosts();
+      const all = await fetchSharedPosts();
       const idx = all.findIndex((p) => p.slug === slug);
       if (idx > 0) related.newer = { slug: all[idx - 1].slug, title: all[idx - 1].title };
       if (idx >= 0 && idx < all.length - 1) related.older = { slug: all[idx + 1].slug, title: all[idx + 1].title };

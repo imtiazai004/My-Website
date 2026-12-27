@@ -1,5 +1,5 @@
 // Published articles and approved reviews as JSON: /api/content?kind=posts|reviews
-// Every visitor shares the copy cached at the edge, so the database is read a few times
+// Every visitor shares the copy cached at the edge, so the database is read about once
 // an hour instead of once per visit (its free plan has a daily read limit).
 import { fetchPublishedPosts, fetchReviews } from './_blog-html.js';
 
@@ -11,7 +11,7 @@ export default async function handler(req: any, res: any) {
   }
   try {
     const items = kind === 'posts' ? await fetchPublishedPosts() : await fetchReviews();
-    res.setHeader('Cache-Control', 'public, s-maxage=600, stale-while-revalidate=86400');
+    res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
     res.status(200).json(items);
   } catch (e) {
     console.error('content failed', kind, e);

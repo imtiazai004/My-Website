@@ -3,7 +3,7 @@
 // src/data/guides.ts and src/data/demos.ts. Blog posts are
 // fetched live from Firestore, so new content appears automatically.
 
-import { fetchPublishedPosts } from './_blog-html.js';
+import { fetchSharedPosts } from './_blog-html.js';
 
 const SITE = 'https://aisofttechsolution.com';
 
@@ -91,7 +91,7 @@ export default async function handler(_req: any, res: any) {
   }
 
   // Firestore content: a failure here must not take the whole sitemap down.
-  const [posts] = await Promise.allSettled([fetchPublishedPosts()]);
+  const [posts] = await Promise.allSettled([fetchSharedPosts()]);
   if (posts.status === 'fulfilled') {
     for (const p of posts.value) {
       if (!/^[A-Za-z0-9_-]{1,128}$/.test(p.slug)) continue;
