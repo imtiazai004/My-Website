@@ -2,12 +2,11 @@
 // Called after the message is already saved, so a failed email never loses one.
 //
 // Vercel environment variables:
-//   RESEND_API_KEY  key of the Resend account. Without it no email is sent.
-//   ALERT_EMAIL     who gets the alert (default below). While mail goes out from Resend's
-//                   shared address, this must be the address the Resend account was made with.
-//   ALERT_FROM      optional sender, once the domain is verified at Resend.
+//   RESEND_API_KEY  added by the Resend integration in Vercel. Without it no email is sent.
+//   ALERT_EMAIL     who gets the alert (default below).
+//   ALERT_FROM      optional sender. The domain must be verified at Resend.
 const DEFAULT_ALERT_EMAIL = 'info@aisofttechsolution.com';
-const DEFAULT_FROM = 'AI Soft Tech Solution website <onboarding@resend.dev>';
+const DEFAULT_FROM = 'AI Soft Tech Solution website <website@aisofttechsolution.com>';
 const ADMIN_URL = 'https://aisofttechsolution.com/sts-x9k2m7p4-console';
 const ALLOWED_ORIGIN = /^https:\/\/(www\.)?aisofttechsolution\.com$/;
 
