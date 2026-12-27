@@ -4,6 +4,7 @@ import { PROJECTS } from '../src/data/projects';
 import { SERVICES } from '../src/data/services';
 import { DEMO_APPS, DEMOS } from '../src/data/demos';
 import { SERVICE_PAGES } from '../src/data/servicePages';
+import { CASE_STUDIES } from '../src/data/caseStudies';
 import { INDUSTRIES, INDUSTRY_PAGES } from '../src/data/industries';
 import { GUIDES } from '../src/data/guides';
 import { FAQS } from '../src/constants';
@@ -36,6 +37,8 @@ for (const p of PROJECTS) {
   const links = [p.links?.live && `live: ${abs(p.links.live)}`, p.links?.page && `page: ${abs(p.links.page)}`].filter(Boolean).join(' · ');
   L.push(`- **${p.title}** (${p.category}; status: ${p.status}) — ${p.summary} ${p.description} Built with ${p.tags.join(', ')}.${links ? ' ' + links : ''}`);
 }
+L.push('', '## How we built them', '');
+for (const [slug, c] of Object.entries(CASE_STUDIES)) L.push(`- **${c.h1}** — ${c.answer} ${SITE}/work/${slug}`);
 L.push('', '## Live demos', '');
 L.push(`All demos: ${SITE}/demos`, '');
 for (const d of DEMO_APPS) {
@@ -59,6 +62,9 @@ for (const [id, page] of Object.entries(SERVICE_PAGES)) {
 }
 for (const [id, page] of Object.entries(INDUSTRY_PAGES)) {
   for (const f of page.faqs) L.push(`**${f.q}** (${SITE}/industries/${id})`, f.a, '');
+}
+for (const [slug, c] of Object.entries(CASE_STUDIES)) {
+  for (const f of c.faqs) L.push(`**${f.q}** (${SITE}/work/${slug})`, f.a, '');
 }
 L.push('## Other pages', '');
 L.push(`- About the company and founder: ${SITE}/about`);

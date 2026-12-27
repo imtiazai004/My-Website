@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { DEFAULT_SECTION_SETTINGS, FAQS } from '../../constants';
 import { DEMO_APPS } from '../../data/demos';
+import { caseFor } from '../../data/caseStudies';
 import { PROJECTS, WEBSITE_PROJECTS } from '../../data/projects';
 import { SERVICES, type Service } from '../../data/services';
 import { HOME_JSONLD, HOME_SEO } from '../../lib/homeSeo';
@@ -85,7 +86,7 @@ export default function HomePage() {
                   <ProjectShot project={p} />
                   <h3 data-up>{p.title}</h3>
                   <p data-up>{p.summary}</p>
-                  <a className="lnk" href={p.links!.live}>Open the website</a>
+                  <a className="lnk" href={p.links!.live}>Open the website</a>{caseFor(p.slug) && <> <Link className="lnk" to={caseFor(p.slug)!} style={{ marginLeft: 18 }}>How we built it</Link></>}
                 </article>
               ))}
             </div>

@@ -1,6 +1,7 @@
 import { ArrowUpRight, Facebook, Linkedin } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { BUSINESS, FOUNDER } from '../../config/business';
+import { caseFor } from '../../data/caseStudies';
 import { PROJECTS } from '../../data/projects';
 import { whatsappHref } from '../../lib/whatsapp';
 import Words from './Words';
@@ -74,7 +75,7 @@ export function FounderStory() {
           <ul className="fs-work">
             {Object.keys(LED).flatMap((slug) => PROJECTS.find((p) => p.slug === slug) ?? []).map((p) => (
               <li key={p.slug}>
-                <Link to={`/work#${p.slug}`}>
+                <Link to={caseFor(p.slug) ?? `/work#${p.slug}`}>
                   <img src={p.image} alt="" width={120} height={76} loading="lazy" decoding="async" />
                   <span><b>{p.title}</b>{LED[p.slug]}</span>
                   <ArrowUpRight aria-hidden="true" />

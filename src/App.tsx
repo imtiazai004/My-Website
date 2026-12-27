@@ -33,6 +33,7 @@ const WorkPage = lazy(() => import('./components/WorkPage'));
 const NotFound = lazy(() => import('./components/NotFound'));
 const ServicePage = lazy(() => import('./components/ServicePage'));
 const IndustriesPage = lazy(() => import('./components/IndustriesPage'));
+const CasePage = lazy(() => import('./components/CasePage'));
 const IndustryPage = lazy(() => import('./components/IndustryPage'));
 const FaqPage = lazy(() => import('./components/FaqPage'));
 const AboutPage = lazy(() => import('./components/AboutPage'));
@@ -99,6 +100,7 @@ export default function App() {
           <Route path={ADMIN_PATH} element={page(<AdminRoute />)} />
           <Route path="/work" element={page(<WorkPage />)} />
           <Route path="/services/:id" element={page(<ServicePage />)} />
+          <Route path="/work/:slug" element={page(<CasePage />)} />
           <Route path="/industries" element={page(<IndustriesPage />)} />
           <Route path="/industries/:id" element={page(<IndustryPage />)} />
           <Route path="/about" element={page(<AboutPage />)} />

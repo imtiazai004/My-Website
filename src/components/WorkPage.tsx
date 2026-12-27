@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { APP_PROJECTS, PROJECTS, WEBSITE_PROJECTS } from '../data/projects';
+import { caseFor } from '../data/caseStudies';
 import { DEMO_APPS } from '../data/demos';
 import { BUSINESS, FOUNDER_JSONLD, ORGANIZATION_JSONLD } from '../config/business';
 import { usePageSeo } from '../lib/seo';
@@ -67,7 +68,7 @@ export default function WorkPage() {
                 <ProjectShot project={p} />
                 <h3>{p.title}</h3>
                 <p>{p.description}</p>
-                <a className="lnk" href={p.links!.live}>Open the website</a>
+                <a className="lnk" href={p.links!.live}>Open the website</a>{caseFor(p.slug) && <> <Link className="lnk" to={caseFor(p.slug)!} style={{ marginLeft: 18 }}>How we built it</Link></>}
               </article>
             ))}
           </div>

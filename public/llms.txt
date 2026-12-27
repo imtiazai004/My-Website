@@ -24,7 +24,7 @@ This file is generated from the same data files the website uses (src/data/*.ts)
 - **WhatsApp & website AI assistants** — An AI assistant trained on your prices, timings and policies answers customers on WhatsApp and your website, takes orders and bookings, and hands the conversation to a person when it should. For: Any business that loses customers to unanswered messages, from restaurants and online stores to home services, clinics and salons. Page: https://aisofttechsolution.com/services/ai-assistants Examples: BizBot demo (https://aisofttechsolution.com/demos/bizbot), FoodBot demo (https://aisofttechsolution.com/demos/foodbot), SupportAI demo (https://aisofttechsolution.com/demos/supportai).
 - **Custom web, mobile & desktop apps** — CRMs, digital khata and profit dashboards, school management and offline Windows tools — built for your workflow, with your data in your hands. For: Businesses in any industry that have outgrown notebooks, spreadsheets and WhatsApp groups. Page: https://aisofttechsolution.com/services/custom-apps Examples: KhataBook demo (https://aisofttechsolution.com/demos/khatabook), LeadCRM demo (https://aisofttechsolution.com/demos/leadcrm), All projects (https://aisofttechsolution.com/work).
 - **E-commerce & TikTok Shop tools** — COD order confirmation, automatic TikTok Shop fulfilment, one dashboard for several shops, order-status bots and product research — the tools online sellers need once orders start piling up. For: Online sellers taking cash-on-delivery orders, and TikTok Shop sellers and agencies. Page: https://aisofttechsolution.com/services/ecommerce Examples: CODConfirm demo (https://aisofttechsolution.com/demos/codconfirm), TikFulfill demo (https://aisofttechsolution.com/demos/tikfulfill), ShopConsole demo (https://aisofttechsolution.com/demos/shopconsole).
-- **Government & office systems** — Emergency coordination, file tracking and reporting systems for district offices — every case logged once, routed to the right officer, and tracked until it is closed. For: District administrations, control rooms and government departments. Page: https://aisofttechsolution.com/services/government-systems Examples: District Nerve Center (https://aisofttechsolution.com/work#district-nerve-center).
+- **Government & office systems** — Emergency coordination, file tracking and reporting systems for district offices — every case logged once, routed to the right officer, and tracked until it is closed. For: District administrations, control rooms and government departments. Page: https://aisofttechsolution.com/services/government-systems Examples: District Nerve Center (https://aisofttechsolution.com/work/district-nerve-center).
 
 ## Industries
 
@@ -61,6 +61,12 @@ Any business in any field. All industries: https://aisofttechsolution.com/indust
 - **Niche Researcher** (AI tool; status: Completed) — Finds similar YouTube channels and the topics trending in a niche over the last 24 hours. Scrapes channel data and uses Gemini to surface peak-performing videos, rising topics and look-alike creators. Built with React, Express, Gemini.
 - **Fixr AI** (AI agent; status: Hackathon build) — Voice-first booking agent for local services like AC repair, electricians and plumbers. Five cooperating agents (intent, discovery, ranking, booking, follow-up) turn a spoken request in English, Roman Urdu or Urdu into a confirmed booking, with a visible trace of every decision. Built for the Google Antigravity Hackathon 2026. Built with Node.js, Multi-agent, Web Speech API, Leaflet.
 - **NurseNotes** (EdTech; status: Completed) — Turns a nursing student’s own slides and notes into summaries, MCQs and a study plan. Answers and questions are generated strictly from the uploaded material, so students revise what their course actually covers. Built with React, Gemini, Firebase.
+
+## How we built them
+
+- **Greater Heights Hair: a salon website with its own booking system** — Greater Heights Hair is an Afro-Caribbean hair salon in Tooting, London. We built its website, the booking form and the dashboard behind it. A client picks a style, a day and a time without making an account, and the salon confirms it and runs the day from one place. https://aisofttechsolution.com/work/greater-heights-hair
+- **Family Dental: two websites for one dental clinic** — Family Dental & Aesthetic Clinic is a dental clinic on Nasir Bagh Road, Peshawar. We built it two websites: a 3D site that shows patients what happens inside a tooth, and a lighter classic site with a page for each of 15 treatments. On both, a booking assistant takes the appointment request. https://aisofttechsolution.com/work/family-dental
+- **District Nerve Center: emergency and complaint software for district offices** — Soft Tech Solution, led by founder Imtiaz Ahmad, designed and built the District Nerve Center software used by the district control rooms of Bajaur and Dir Lower in Khyber Pakhtunkhwa, Pakistan. It logs every emergency once, sends it to the responsible officer on WhatsApp and escalates it when nobody answers. The district administrations run the centers; we build the software. https://aisofttechsolution.com/work/district-nerve-center
 
 ## Live demos
 
@@ -209,6 +215,45 @@ Yes. They mark the visit as urgent and it goes to the top of your board. You dec
 
 **Does it work for plumbing or electrical work too?** (https://aisofttechsolution.com/industries/hvac)
 Yes. The same booking and job board works for any company that sends a team out. We change the services, the questions and the messages to fit yours.
+
+**Can clients book without making an account?** (https://aisofttechsolution.com/work/greater-heights-hair)
+Yes. A first name and a mobile number are enough, and nothing is paid online.
+
+**Does the salon approve each booking?** (https://aisofttechsolution.com/work/greater-heights-hair)
+Yes. Every request waits until someone at the salon confirms it, suggests another time or declines it.
+
+**Can the owner change prices without a developer?** (https://aisofttechsolution.com/work/greater-heights-hair)
+Yes. Prices, services, offers, opening hours and days off are all changed in the dashboard.
+
+**Can the same system work for another kind of business?** (https://aisofttechsolution.com/work/greater-heights-hair)
+Yes. Any business that sells time can use this structure: clinics, repair companies, studios, tutors. We change the services, the questions and the messages to fit.
+
+**Why does one clinic have two websites?** (https://aisofttechsolution.com/work/family-dental)
+The 3D version explains treatments in a way people remember, but it is heavier to load. The classic version opens faster and gives every treatment its own page. The clinic can use either one.
+
+**Can patients pick an exact time?** (https://aisofttechsolution.com/work/family-dental)
+They ask for a day and a time of day, and the clinic confirms the exact time on WhatsApp. For clinics that want patients to pick from free slots, we build a live calendar like the one on Greater Heights Hair.
+
+**Does the assistant give medical advice?** (https://aisofttechsolution.com/work/family-dental)
+It books visits and answers quick questions about the clinic. Medical questions belong with the dentist.
+
+**Do I need a 3D website for my clinic?** (https://aisofttechsolution.com/work/family-dental)
+Usually not. If patients mainly search for a treatment and call, the classic site does the job. 3D is worth it when you want to explain treatments visually and stand out.
+
+**Who built the District Nerve Center for Bajaur and Dir Lower?** (https://aisofttechsolution.com/work/district-nerve-center)
+The software was designed and built by Soft Tech Solution (AI Soft Tech Solution), led by founder Imtiaz Ahmad. The centers themselves are run by the district administrations.
+
+**Can another district get the same system?** (https://aisofttechsolution.com/work/district-nerve-center)
+Yes. Each district gets its own separate installation with its own departments, officers and data. It can start with emergencies and grow into complaints, projects and daily reports, as Dir Lower did.
+
+**Can we see it before deciding?** (https://aisofttechsolution.com/work/district-nerve-center)
+Yes. The live systems are private, so we show a walkthrough with sample data. Ask for one on WhatsApp or through the form below.
+
+**Do officers have to install an app?** (https://aisofttechsolution.com/work/district-nerve-center)
+No. They receive cases on WhatsApp. The control room works in a web browser.
+
+**Is it only for government?** (https://aisofttechsolution.com/work/district-nerve-center)
+The same structure fits any organisation where a case must reach one person and be closed on time: utilities, hospitals, housing societies, large facilities.
 
 ## Other pages
 

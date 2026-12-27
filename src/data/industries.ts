@@ -30,11 +30,11 @@ export const INDUSTRIES: Industry[] = [
   { id: 'salons', name: 'Salons, barbers and beauty',
     problem: 'Empty chairs from no-shows, and bookings spread over calls and messages.',
     build: 'A website where clients pick a service and a time, with a dashboard for the team.',
-    demos: ['salonbook'], work: [{ label: 'Greater Heights Hair', href: '/demos/greater-heights/' }, { label: 'Sinma', href: '/demos/sinma-3d/' }] },
+    demos: ['salonbook'], work: [{ label: 'Greater Heights Hair', href: '/work/greater-heights-hair' }, { label: 'Sinma', href: '/demos/sinma-3d/' }] },
   { id: 'health', name: 'Clinics, dentists and pharmacies',
     problem: 'Crowded waiting rooms, and patients who forget visits and refills.',
     build: 'Clinic websites, appointment booking, queue tokens and refill reminders.',
-    demos: ['clinictoken', 'scriptrefill'], work: [{ label: 'Family Dental', href: '/demos/family-dental/' }] },
+    demos: ['clinictoken', 'scriptrefill'], work: [{ label: 'Family Dental', href: '/work/family-dental' }] },
   { id: 'food', name: 'Restaurants, cafes and takeaways',
     problem: 'Orders are missed when the phone and WhatsApp are busy together.',
     build: 'WhatsApp ordering and an assistant that answers from your own menu.',
@@ -62,7 +62,7 @@ export const INDUSTRIES: Industry[] = [
   { id: 'government', name: 'Government and district offices',
     problem: 'Cases get lost between desks and nobody knows who owns them.',
     build: 'Case tracking with a clear owner, alerts and reports.',
-    demos: [], work: [{ label: 'District Nerve Center', href: '/services/government-systems' }] },
+    demos: [], work: [{ label: 'District Nerve Center', href: '/work/district-nerve-center' }] },
 ];
 
 export interface IndustryPageCopy {

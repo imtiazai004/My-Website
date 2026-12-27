@@ -44,6 +44,9 @@ const BOT_USER_AGENT = new RegExp(
 const STATIC_SNAPSHOTS: Record<string, string> = {
   '/': '/prerendered/home.html',
   '/work': '/prerendered/work.html',
+  '/work/greater-heights-hair': '/prerendered/work-greater-heights-hair.html',
+  '/work/family-dental': '/prerendered/work-family-dental.html',
+  '/work/district-nerve-center': '/prerendered/work-district-nerve-center.html',
   '/about': '/prerendered/about.html',
   '/faq': '/prerendered/faq.html',
   '/services/ai-assistants': '/prerendered/services-ai-assistants.html',

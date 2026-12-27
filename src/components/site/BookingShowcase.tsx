@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { PROJECTS } from '../../data/projects';
 import { WORK_SIZES, workSrcSet } from '../../lib/images';
 
@@ -15,7 +16,7 @@ export default function BookingShowcase({ heading: H = 'h3', full = false }: { h
           <p>{full ? p.description : p.summary}</p>
           <div className="row">
             <a className="btn" href={p.links!.live}>Open the website</a>
-            <a className="btn alt" href="#contact">Get one like this</a>
+            <Link className="btn alt" to="/work/greater-heights-hair">How we built it</Link>
           </div>
         </div>
       </div>

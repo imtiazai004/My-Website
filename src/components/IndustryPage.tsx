@@ -71,7 +71,7 @@ function IndustryView({ id }: { id: string }) {
             <h2 id="demo-h"><Words>{copy.demo.title}</Words></h2>
             <p style={{ margin: '20px 0 26px' }}>{copy.demo.text}</p>
             <div className="row"><a className="btn blue" href={demoUrl} target="_blank" rel="noopener">Open the demo</a></div>
-            <p style={{ marginTop: 26 }}>For a finished client project with booking and a dashboard, open the <a className="lnk" href="/demos/greater-heights/">Greater Heights Hair website</a>.</p>
+            <p style={{ marginTop: 26 }}>For a finished client project with booking and a dashboard, see <Link className="lnk" to="/work/greater-heights-hair">how we built Greater Heights Hair</Link>.</p>
           </div>
         </div>
       </section>

@@ -19,6 +19,9 @@ fs.mkdirSync(OUT_DIR, { recursive: true });
 const routes = {
   '/': 'home.html',
   '/work': 'work.html',
+  '/work/greater-heights-hair': 'work-greater-heights-hair.html',
+  '/work/family-dental': 'work-family-dental.html',
+  '/work/district-nerve-center': 'work-district-nerve-center.html',
   '/about': 'about.html',
   '/faq': 'faq.html',
   '/services/ai-assistants': 'services-ai-assistants.html',

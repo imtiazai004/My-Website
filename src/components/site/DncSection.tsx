@@ -48,7 +48,7 @@ export default function DncSection({ link = true, short = false }: { link?: bool
         </div>
         {short ? (
           <div className="row nv-go">
-            <Link className="btn" to="/work#district-nerve-center">See how it works</Link>
+            <Link className="btn" to="/work/district-nerve-center">See how it works</Link>
             <Link className="btn alt" to="/services/government-systems">Systems for government</Link>
           </div>
         ) : <div className="nv-more">
@@ -58,6 +58,7 @@ export default function DncSection({ link = true, short = false }: { link?: bool
             <ul>{ABILITIES.map((a) => <li key={a}>{a}</li>)}</ul>
             <div className="row">
               <a className="btn" href="#contact">Ask for a walkthrough</a>
+              <Link className="btn alt" to="/work/district-nerve-center">The full story</Link>
               {link && <Link className="btn alt" to="/services/government-systems">Systems for government</Link>}
             </div>
           </div>

@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router-dom';
 import { BUSINESS } from '../config/business';
 import { DEMO_APPS } from '../data/demos';
 import { PROJECTS } from '../data/projects';
+import { caseFor } from '../data/caseStudies';
 import { SERVICES } from '../data/services';
 import { SERVICE_PAGES } from '../data/servicePages';
 import { usePageSeo } from '../lib/seo';
@@ -97,6 +98,7 @@ function Service({ id }: { id: string }) {
                     <h3>{p.title}</h3>
                     <p style={{ marginTop: 8 }}>{p.description}</p>
                     {p.links?.live && <a className="lnk" href={p.links.live}>Open the website</a>}
+                    {caseFor(p.slug) && <> <Link className="lnk" to={caseFor(p.slug)!} style={{ marginLeft: 18 }}>How we built it</Link></>}
                   </article>
                 ))}
               </div>

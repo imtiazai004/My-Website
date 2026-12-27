@@ -12,6 +12,9 @@ type Entry = { loc: string; lastmod: string; changefreq: string; priority: strin
 const STATIC_PAGES: Entry[] = [
   { loc: '/', lastmod: '2026-12-26', changefreq: 'weekly', priority: '1.0' },
   { loc: '/work', lastmod: '2026-12-26', changefreq: 'monthly', priority: '0.9' },
+  { loc: '/work/greater-heights-hair', lastmod: '2026-12-27', changefreq: 'monthly', priority: '0.9' },
+  { loc: '/work/family-dental', lastmod: '2026-12-27', changefreq: 'monthly', priority: '0.9' },
+  { loc: '/work/district-nerve-center', lastmod: '2026-12-27', changefreq: 'monthly', priority: '0.9' },
   { loc: '/about', lastmod: '2026-12-26', changefreq: 'monthly', priority: '0.8' },
   { loc: '/faq', lastmod: '2026-12-26', changefreq: 'monthly', priority: '0.7' },
   { loc: '/services/ai-assistants', lastmod: '2026-12-26', changefreq: 'monthly', priority: '0.9' },

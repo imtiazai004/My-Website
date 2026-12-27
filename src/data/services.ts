@@ -120,7 +120,7 @@ export const SERVICES: Service[] = [
     description:
       'Emergency coordination, file tracking and reporting systems for district offices — every case logged once, routed to the right officer, and tracked until it is closed.',
     forWho: 'District administrations, control rooms and government departments.',
-    examples: [{ label: 'District Nerve Center', href: '/work#district-nerve-center' }],
+    examples: [{ label: 'District Nerve Center', href: '/work/district-nerve-center' }],
     tags: ['PostgreSQL', 'WhatsApp alerts', 'Audit trails'],
   },
 ];
