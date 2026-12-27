@@ -108,7 +108,15 @@ function Service({ id }: { id: string }) {
         </section>
       )}
 
-      <section className="band">
+      <section className="band" aria-labelledby="price-h">
+        <div className="in">
+          <div className="head"><h2 id="price-h"><Words>What decides the price</Words></h2><p>A small site and a full system are not the same work, so one price list would mislead you. You can start with the part you need most and add the rest later.</p></div>
+          <div className="rows two">{copy.price.map((x) => <div key={x.title} data-up><h3>{x.title}</h3><p>{x.text}</p></div>)}</div>
+          <p style={{ marginTop: 32 }}><a className="btn blue" href="#contact">Get your fixed price</a></p>
+        </div>
+      </section>
+
+      <section className="band" style={{ paddingTop: 0 }}>
         <div className="in faq">
           <div className="s"><h2><Words>Common questions</Words></h2></div>
           <Faqs items={copy.faqs} />

@@ -56,7 +56,6 @@ L.push('## FAQs', '');
 for (const f of FAQS) L.push(`**${f.question}**`, f.answer, '');
 for (const [id, page] of Object.entries(SERVICE_PAGES)) {
   for (const f of page.faqs) {
-    if (f.a.startsWith('We price per project')) continue; // same answer on every service, already covered above
     L.push(`**${f.q}** (${SITE}/services/${id})`, f.a, '');
   }
 }

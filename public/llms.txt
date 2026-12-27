@@ -168,11 +168,17 @@ Yes, it is one company. AI Soft Tech Solution is the full name, and Soft Tech So
 **Why does AI SOFT TECH SOLUTION appear on my bank statement?**
 AI SOFT TECH SOLUTION is our payment statement descriptor. Payments for AI Soft Tech Solution are processed by Atlantic LTD STORE LIMITED. AI Soft Tech Solution is operated by Atlantic LTD STORE LIMITED.
 
+**How much does a WhatsApp AI assistant cost?** (https://aisofttechsolution.com/services/ai-assistants)
+It depends on how much the assistant must know, what it has to do and whether it answers on WhatsApp, your website or both. You agree one written, fixed price before any work starts, after a free 30-minute call.
+
 **What does the assistant answer from?** (https://aisofttechsolution.com/services/ai-assistants)
 Only from the business information you give it: your menu or price list, opening hours, delivery areas and policies. When something is outside that, it passes the chat to a person.
 
 **Can I try one before I pay?** (https://aisofttechsolution.com/services/ai-assistants)
 Yes. BizBot, FoodBot and SupportAI are live demos you can open now, and we can show you which one is closest to your business.
+
+**How much does a booking system cost?** (https://aisofttechsolution.com/services/automation)
+It depends on how many people or rooms can be booked, which messages go out and what the system connects to. You agree one written, fixed price before any work starts, after a free 30-minute call.
 
 **Which businesses is this for?** (https://aisofttechsolution.com/services/automation)
 Any business that books time, sends a team out or collects regular payments. HVAC and plumbing companies, salons, clinics, pharmacies, schools, landlords and workshops are common examples.
@@ -186,11 +192,17 @@ The customer gets a WhatsApp message to confirm, change or cancel the order befo
 **Who is this for?** (https://aisofttechsolution.com/services/ecommerce)
 Online sellers taking cash-on-delivery orders, and TikTok Shop sellers and agencies.
 
+**How much do these tools cost?** (https://aisofttechsolution.com/services/ecommerce)
+It depends on how many shops, marketplaces and couriers we connect, and how much should run by itself. You can start with order confirmation alone. You agree one written, fixed price before any work starts, after a free 30-minute call.
+
 **How long does a custom app take?** (https://aisofttechsolution.com/services/custom-apps)
 A full web app usually takes 4 to 8 weeks and larger systems 3 to 6 months. You get a detailed timeline before work begins.
 
 **Can you work on an app someone else built?** (https://aisofttechsolution.com/services/custom-apps)
 Yes. We start with a technical review to find the risks, then repair or extend the existing code.
+
+**How much does a custom app cost?** (https://aisofttechsolution.com/services/custom-apps)
+It depends on how many people use it, whether it runs on the web, phones or Windows, and what has to be moved from your current system. You agree one written, fixed price before any work starts, after a free 30-minute call.
 
 **Does the website include a booking system?** (https://aisofttechsolution.com/services/websites)
 Yes, when you need one. Customers book a time on the site and get a WhatsApp confirmation, and we can add a dashboard where you manage bookings, clients and reminders. SalonBook is a live demo of that side.
@@ -200,6 +212,9 @@ A landing page takes 1 to 2 weeks. A larger site with booking takes longer, and 
 
 **Will a 3D website be slow?** (https://aisofttechsolution.com/services/websites)
 It is heavier than a simple site. That is why we also build a lighter classic version, as we did for Family Dental and Sinma, and help you choose.
+
+**How much does a website with a booking system cost?** (https://aisofttechsolution.com/services/websites)
+It depends on the number of pages, on whether you need a request form or live free times with a dashboard, and on the design. You agree one written, fixed price before any work starts, after a free 30-minute call.
 
 **Is there a system like this in use today?** (https://aisofttechsolution.com/services/government-systems)
 Yes. The District Nerve Center coordinates emergencies for the district control rooms of Bajaur and Dir Lower in Khyber Pakhtunkhwa. It is private, so ask us for a walkthrough.
