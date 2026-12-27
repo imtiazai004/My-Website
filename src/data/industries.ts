@@ -42,7 +42,7 @@ export const INDUSTRIES: Industry[] = [
   { id: 'online-stores', name: 'Shops and online stores', page: true,
     problem: 'Refused parcels, late dispatch, expired stock and unclear profit.',
     build: 'Order confirmation, dispatch tools, stock tracking and a daily profit view.',
-    demos: ['codconfirm', 'tikfulfill', 'expiryguard', 'profitlens'], work: [{ label: 'SellOps', href: '/work#sellops' }, { label: 'Multi-Channel P&L Dashboard', href: '/work#pnl-dashboard' }] },
+    demos: ['codconfirm', 'tikfulfill', 'expiryguard', 'profitlens'], work: [{ label: 'SellOps', href: '/work#sellops' }] },
   { id: 'property', name: 'Property, venues and co-working',
     problem: 'Missed viewings, late rent and double-booked rooms.',
     build: 'Viewing schedules, rent reminders and calendars that lock a taken date.',
@@ -239,6 +239,7 @@ export const INDUSTRY_PAGES: Record<string, IndustryPageCopy> = {
     steps: steps('You tell us what you sell, where you sell it and what goes wrong after the order.', 'You place test orders with your own products before the store goes live.'),
     related: [
       { label: 'E-commerce and TikTok Shop tools', to: '/services/ecommerce' },
+      { label: 'Our profit dashboard for Shopify, Amazon, eBay and TikTok Shop (prototype)', to: '/work#pnl-dashboard' },
       { label: 'How to reduce cash-on-delivery returns', to: '/blog/unconfirmed-cod-orders' },
       { label: 'Why customers keep asking “Where is my order?”', to: '/blog/wismo-most-expensive-sentence' },
       { label: 'Is your shop really making a profit?', to: '/blog/shopkeeper-real-profit' },
