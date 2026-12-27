@@ -91,20 +91,23 @@ const SEARCH_ENGINES = /Googlebot|GoogleOther|Google-InspectionTool|Bingbot|Duck
  */
 function wantsMarkdown(request: Request): boolean {
   if (SEARCH_ENGINES.test(request.headers.get('user-agent') || '')) return false;
-  const weight = (type: string): number => {
-    const part = (request.headers.get('accept') || '')
-      .toLowerCase()
-      .split(',')
-      .map((p) => p.trim())
-      .find((p) => p.split(';')[0].trim() === type);
-    if (!part) return 0;
-    const q = Number(part.match(/;\s*q=([\d.]+)/)?.[1] ?? 1);
-    return Number.isNaN(q) ? 0 : q;
+  const ranges = (request.headers.get('accept') || '').toLowerCase().split(',').map((part) => {
+    const [type, ...params] = part.split(';').map((x) => x.trim());
+    const q = params.find((x) => x.startsWith('q='));
+    return { type, q: q ? Number(q.slice(2)) || 0 : 1 };
+  });
+  const weight = (...types: string[]): number => {
+    for (const type of types) {
+      const range = ranges.find((r) => r.type === type);
+      if (range) return range.q;
+    }
+    return 0;
   };
-  const markdown = weight('text/markdown');
-  return markdown > 0 && markdown >= weight('text/html');
+  const markdown = weight('text/markdown'); // must be named: a plain "*/*" gets HTML
+  return markdown > 0 && markdown >= weight('text/html', 'text/*', '*/*');
 }
 
+const SITE = 'https://aisofttechsolution.com';
 const ADMIN_PATH = '/sts-x9k2m7p4-console';
 
 /** Real routes that bots should simply pass through to (no snapshot needed). */
@@ -118,6 +121,8 @@ function isPassThrough(p: string): boolean {
 }
 
 const NOT_FOUND_HTML = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Page not found | AI Soft Tech Solution</title><meta name="robots" content="noindex"></head><body><h1>Page not found</h1><p>This page does not exist. Try <a href="https://aisofttechsolution.com/">the homepage</a>, <a href="https://aisofttechsolution.com/work">our work</a> or <a href="https://aisofttechsolution.com/demos">live demos</a>.</p></body></html>`;
+
+const NOT_FOUND_MARKDOWN = `# Page not found\n\nThis page does not exist. Try [the homepage](${SITE}/), [our work](${SITE}/work) or [live demos](${SITE}/demos).\n`;
 
 export const config = {
   // Everything except API routes, build assets, snapshots and files with an
@@ -145,19 +150,31 @@ export default function middleware(request: Request) {
         : post && `/api/blog-prerender?slug=${post[1]}&format=md`;
     if (markdown) {
       return rewrite(new URL(markdown, request.url), {
-        headers: { 'Content-Type': 'text/markdown; charset=utf-8', Vary: 'Accept, User-Agent' },
+        headers: {
+          Vary: 'Accept',
+          // Articles set these two themselves, because a missing article must not claim an address.
+          ...(snapshot && { 'Content-Type': 'text/markdown; charset=utf-8', Link: `<${SITE}${path}>; rel="canonical"` }),
+        },
+      });
+    }
+    if (!isPassThrough(path)) {
+      return new Response(NOT_FOUND_MARKDOWN, {
+        status: 404,
+        headers: { 'Content-Type': 'text/markdown; charset=utf-8', 'X-Robots-Tag': 'noindex', Vary: 'Accept' },
       });
     }
   }
 
+  // The same address also answers with Markdown, so shared caches must keep the two apart.
+  const html = { headers: { Vary: 'Accept' } };
+
   const userAgent = request.headers.get('user-agent') || '';
-  if (!BOT_USER_AGENT.test(userAgent)) return next();
+  if (!BOT_USER_AGENT.test(userAgent)) return next(html);
 
-  if (snapshot) return rewrite(new URL(snapshot, request.url));
+  if (snapshot) return rewrite(new URL(snapshot, request.url), html);
 
-  if (path === '/blog') return rewrite(new URL('/api/blog-list-prerender', request.url));
-  if (post) return rewrite(new URL(`/api/blog-prerender?slug=${post[1]}`, request.url));
-
+  if (path === '/blog') return rewrite(new URL('/api/blog-list-prerender', request.url), html);
+  if (post) return rewrite(new URL(`/api/blog-prerender?slug=${post[1]}`, request.url), html);
 
   if (isPassThrough(path)) return next();
 

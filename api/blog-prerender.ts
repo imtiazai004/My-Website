@@ -34,6 +34,7 @@ export default async function handler(req: any, res: any) {
     }
     const markdown = req.query.format === 'md';
     res.setHeader('Content-Type', `text/${markdown ? 'markdown' : 'html'}; charset=utf-8`);
+    if (markdown) res.setHeader('Link', `<https://aisofttechsolution.com/blog/${slug}>; rel="canonical"`);
     res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
     res.status(200).send(markdown ? postMarkdown(post, related) : postHtml(post, related));
   } catch (e) {
