@@ -33,8 +33,8 @@ function ServiceVisual({ id }: { id: string }) {
 
 const demoOf = (s: Service) => s.examples.find((e) => e.href === `/demos/${SERVICE_DEMOS[s.id]}`);
 
-/** Articles for the owners of salons, clinics and shops, the fuller ones first. The rest stay on the blog. */
-const OWNER_POSTS = ['salon-empty-chair', 'clinic-patient-token-queues', 'whatsapp-ai-restaurant-ordering'];
+/** Articles for business owners, each from a different trade. The rest stay on the blog. */
+const OWNER_POSTS = ['ai-assistant-whatsapp-website-any-business', 'home-service-job-scheduling-chaos', 'salon-empty-chair'];
 
 /** What people ask before they buy. Every question is answered on /faq. */
 const BUYING_FAQS = ['9', '1', '4', '7', '3', '8'];
@@ -159,7 +159,7 @@ export default function HomePage() {
       {posts.length > 0 && (
         <section className="band" id="latest-articles" aria-labelledby="posts-h">
           <div className="in">
-            <div className="head"><h2 id="posts-h"><Words>For salons, clinics and shops</Words></h2><Link className="lnk" to="/blog">All articles</Link></div>
+            <div className="head"><h2 id="posts-h"><Words>For business owners in every industry</Words></h2><Link className="lnk" to="/blog">All articles</Link></div>
             <div className="rows">
               {posts.map((p) => (
                 <Link key={p.slug} to={`/blog/${p.slug}`} data-up><h3>{p.title}</h3><p>{p.excerpt}</p><span className="go">{readingTime(p.content) > 1 ? `${readingTime(p.content)} min read` : 'Short read'}</span></Link>

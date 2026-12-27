@@ -32,7 +32,7 @@ export const SERVICES: Service[] = [
     tagline: 'Not just pages: customers book, you manage it all.',
     description:
       'More than pages. Customers see your services and prices, pick a time and book on the site, and the confirmation goes out on WhatsApp. Want to stand out? We also build 3D scroll websites.',
-    forWho: 'Clinics, firms and local businesses that need to be found and trusted online.',
+    forWho: 'Any business that needs to be found, trusted and booked online, from HVAC and home services to clinics, salons, law firms and gyms.',
     examples: [
       { label: 'Greater Heights Hair', href: '/demos/greater-heights/' },
       { label: 'Sinma salon website', href: '/demos/sinma-3d/' },
@@ -51,7 +51,7 @@ export const SERVICES: Service[] = [
     tagline: 'The system remembers, so your staff don’t have to.',
     description:
       'Appointments without double bookings, digital queue tokens, and automatic WhatsApp reminders for fees, rent, invoices, refills and services — with a dashboard that shows who has paid.',
-    forWho: 'Salons, clinics, pharmacies, schools, landlords, workshops and freelancers.',
+    forWho: 'Any business that books time, sends a team out or collects regular payments: HVAC, plumbing, clinics, salons, schools, landlords, workshops and more.',
     examples: [
       { label: 'SalonBook demo', href: '/demos/salonbook' },
       { label: 'ClinicToken demo', href: '/demos/clinictoken' },
@@ -68,7 +68,7 @@ export const SERVICES: Service[] = [
     tagline: 'Every message answered — even at midnight.',
     description:
       'An AI assistant trained on your prices, timings and policies answers customers on WhatsApp and your website, takes orders and bookings, and hands the conversation to a person when it should.',
-    forWho: 'Restaurants, clinics, salons, shops and online stores that lose customers to unanswered messages.',
+    forWho: 'Any business that loses customers to unanswered messages, from restaurants and online stores to home services, clinics and salons.',
     examples: [
       { label: 'BizBot demo', href: '/demos/bizbot' },
       { label: 'FoodBot demo', href: '/demos/foodbot' },
@@ -85,7 +85,7 @@ export const SERVICES: Service[] = [
     tagline: 'Software shaped around how your business already works.',
     description:
       'CRMs, digital khata and profit dashboards, school management and offline Windows tools — built for your workflow, with your data in your hands.',
-    forWho: 'Businesses that have outgrown notebooks, spreadsheets and WhatsApp groups.',
+    forWho: 'Businesses in any industry that have outgrown notebooks, spreadsheets and WhatsApp groups.',
     examples: [
       { label: 'KhataBook demo', href: '/demos/khatabook' },
       { label: 'LeadCRM demo', href: '/demos/leadcrm' },

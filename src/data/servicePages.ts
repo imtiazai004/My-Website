@@ -40,7 +40,7 @@ export const SERVICE_PAGES: Record<string, ServicePageCopy> = {
     demos: ['salonbook', 'clinictoken', 'feechaser', 'rentguard', 'invoicechaser', 'scriptrefill'],
     faqs: [
       { q: 'How much does a booking system cost?', a: PRICE },
-      { q: 'Which businesses is this for?', a: 'Salons, clinics, pharmacies, schools, landlords, workshops and freelancers: anyone who books time or collects regular payments.' },
+      { q: 'Which businesses is this for?', a: 'Any business that books time, sends a team out or collects regular payments. HVAC and plumbing companies, salons, clinics, pharmacies, schools, landlords and workshops are common examples.' },
       { q: 'How long does it take to build?', a: 'A full web app usually takes 4 to 8 weeks. You get a detailed timeline before work begins.' },
     ],
   },

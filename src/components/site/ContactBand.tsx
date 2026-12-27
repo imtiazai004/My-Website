@@ -59,7 +59,7 @@ export default function ContactBand() {
               <label htmlFor="contact-email">Your email</label>
               <input id="contact-email" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@business.com" />
               <label htmlFor="contact-message">Your business and the problem</label>
-              <textarea id="contact-message" required value={message} onChange={(e) => setMessage(e.target.value)} placeholder="I run a clinic and patients keep calling to ask for a slot." />
+              <textarea id="contact-message" required value={message} onChange={(e) => setMessage(e.target.value)} placeholder="I run an HVAC company and we lose jobs when nobody picks up the phone." />
               <div className="trap" aria-hidden="true">
                 <label>Website<input type="text" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} /></label>
               </div>
