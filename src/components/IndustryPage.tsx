@@ -1,6 +1,8 @@
 import { Link, useParams } from 'react-router-dom';
 import { BUSINESS } from '../config/business';
+import { DEMO_APPS } from '../data/demos';
 import { INDUSTRIES, INDUSTRY_PAGES } from '../data/industries';
+import { WORK_SIZES, workSrcSet } from '../lib/images';
 import { usePageSeo } from '../lib/seo';
 import NotFound from './NotFound';
 import Faqs, { faqJsonLd } from './site/Faqs';
@@ -55,23 +57,38 @@ function IndustryView({ id }: { id: string }) {
 
       <section className="band" aria-labelledby="lost-h">
         <div className="in">
-          <div className="head"><h2 id="lost-h"><Words>Where jobs get lost</Words></h2></div>
+          <div className="head"><h2 id="lost-h"><Words>{copy.problemsTitle}</Words></h2></div>
           <div className="rows">
             {copy.problems.map((x) => <div key={x.problem} data-up><h3>{x.problem}</h3><p>{x.detail}</p><span className="go">{x.system}</span></div>)}
           </div>
         </div>
       </section>
 
+      {copy.project && (
+        <section className="band" style={{ paddingTop: 0 }} aria-labelledby="project-h">
+          <div className="in split" style={{ alignItems: 'center' }}>
+            <div>
+              <h2 id="project-h"><Words>{copy.project.title}</Words></h2>
+              <p style={{ margin: '20px 0 26px' }}>{copy.project.text}</p>
+              <div className="row"><Link className="btn blue" to={copy.project.to}>{copy.project.link}</Link></div>
+            </div>
+            <Link to={copy.project.to} aria-label={copy.project.link} data-up>
+              <img src={copy.project.image} srcSet={workSrcSet(copy.project.image, copy.project.width)} sizes={WORK_SIZES} alt={copy.project.alt} width={copy.project.width} height={copy.project.height} style={{ width: '100%', height: 'auto', borderRadius: 18 }} loading="lazy" decoding="async" />
+            </Link>
+          </div>
+        </section>
+      )}
+
       <section className="band lite" id="proof" aria-labelledby="demo-h">
         <div className="in split" style={{ alignItems: 'center' }}>
           <a href={demoUrl} target="_blank" rel="noopener" aria-label="Open the demo" data-up>
-            <img src={copy.demo.image} alt={`Screenshot of the ${copy.demo.title.toLowerCase()} demo with sample data`} width={1280} height={800} style={{ width: '100%', height: 'auto', borderRadius: 18 }} loading="lazy" decoding="async" />
+            <img src={copy.demo.image} srcSet={workSrcSet(copy.demo.image, 1280)} sizes={WORK_SIZES} alt={`Screenshot of the ${DEMO_APPS.find((d) => d.slug === copy.demo.slug)?.name} demo with sample data`} width={1280} height={800} style={{ width: '100%', height: 'auto', borderRadius: 18 }} loading="lazy" decoding="async" />
           </a>
           <div>
             <h2 id="demo-h"><Words>{copy.demo.title}</Words></h2>
             <p style={{ margin: '20px 0 26px' }}>{copy.demo.text}</p>
             <div className="row"><a className="btn blue" href={demoUrl} target="_blank" rel="noopener">Open the demo</a></div>
-            <p style={{ marginTop: 26 }}>For a finished client project with booking and a dashboard, see <Link className="lnk" to="/work/greater-heights-hair">how we built Greater Heights Hair</Link>.</p>
+            {!copy.project && <p style={{ marginTop: 26 }}>For a finished client project with booking and a dashboard, see <Link className="lnk" to="/work/greater-heights-hair">how we built Greater Heights Hair</Link>.</p>}
           </div>
         </div>
       </section>
@@ -100,11 +117,7 @@ function IndustryView({ id }: { id: string }) {
         <div className="in more" style={{ marginTop: 0 }}>
           <h3>Related pages</h3>
           <ul>
-            <li><b><Link className="lnk" to="/services/websites">Websites with a complete booking system</Link></b></li>
-            <li><b><Link className="lnk" to="/services/automation">Booking, reminder and payment systems</Link></b></li>
-            <li><b><Link className="lnk" to="/blog/home-service-job-scheduling-chaos">The plumber who shows up late loses twice</Link></b></li>
-            <li><b><Link className="lnk" to="/blog/ai-voice-receptionist-missed-calls">How to stop losing missed calls</Link></b></li>
-            <li><b><Link className="lnk" to="/industries">Every industry we work in</Link></b></li>
+            {copy.related.map((x) => <li key={x.to}><b><Link className="lnk" to={x.to}>{x.label}</Link></b></li>)}
           </ul>
         </div>
       </section>

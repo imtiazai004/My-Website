@@ -32,8 +32,8 @@ Any business in any field. All industries: https://aisofttechsolution.com/indust
 
 - **HVAC, heating and cooling** — Urgent calls go unanswered and yearly services are forgotten. We build: Online booking, technician scheduling, quote follow-up and service reminders. https://aisofttechsolution.com/industries/hvac
 - **Plumbing, electrical, cleaning and repairs** — Jobs sit in a notebook while customers ask where the technician is. We build: A job board with technicians, quotes and arrival updates for customers.
-- **Salons, barbers and beauty** — Empty chairs from no-shows, and bookings spread over calls and messages. We build: A website where clients pick a service and a time, with a dashboard for the team.
-- **Clinics, dentists and pharmacies** — Crowded waiting rooms, and patients who forget visits and refills. We build: Clinic websites, appointment booking, queue tokens and refill reminders.
+- **Salons, barbers and beauty** — Empty chairs from no-shows, and bookings spread over calls and messages. We build: A website where clients pick a service and a time, with a dashboard for the team. https://aisofttechsolution.com/industries/salons
+- **Clinics, dentists and pharmacies** — Crowded waiting rooms, and patients who forget visits and refills. We build: Clinic websites, appointment booking, queue tokens and refill reminders. https://aisofttechsolution.com/industries/clinics
 - **Restaurants, cafes and takeaways** — Orders are missed when the phone and WhatsApp are busy together. We build: WhatsApp ordering and an assistant that answers from your own menu.
 - **Shops and online stores** — Refused parcels, late dispatch, expired stock and unclear profit. We build: Order confirmation, dispatch tools, stock tracking and a daily profit view.
 - **Property, venues and co-working** — Missed viewings, late rent and double-booked rooms. We build: Viewing schedules, rent reminders and calendars that lock a taken date.
@@ -215,6 +215,42 @@ Yes. They mark the visit as urgent and it goes to the top of your board. You dec
 
 **Does it work for plumbing or electrical work too?** (https://aisofttechsolution.com/industries/hvac)
 Yes. The same booking and job board works for any company that sends a team out. We change the services, the questions and the messages to fit yours.
+
+**How much does a salon website with online booking cost?** (https://aisofttechsolution.com/industries/salons)
+It depends on whether you need the website alone, the website with booking, or the full dashboard for a team. After a free 30-minute call you get a written, fixed-price proposal, so you know the full cost before any work starts.
+
+**We already use Fresha, Booksy or Treatwell. Do we need our own website?** (https://aisofttechsolution.com/industries/salons)
+If the app brings you new clients and suits your salon, keep it. We can build the website and link its Book button to the app. Your own booking system makes sense when your services do not fit the app, or when you want the client list and the design to be yours.
+
+**How long does it take?** (https://aisofttechsolution.com/industries/salons)
+A landing page takes 1 to 2 weeks. A website with a full booking system usually takes 4 to 8 weeks. You get a detailed timeline before work begins.
+
+**Can I approve each booking myself?** (https://aisofttechsolution.com/industries/salons)
+Yes. Bookings can be confirmed at once, or wait until you accept them, suggest another time or decline. Greater Heights Hair works the second way.
+
+**Can clients pay a deposit when they book?** (https://aisofttechsolution.com/industries/salons)
+Yes, if you want it. You decide which services need a deposit and how much notice a client must give to get it back.
+
+**Does it suit a barber or someone who works alone?** (https://aisofttechsolution.com/industries/salons)
+Yes. With one chair the site is simpler: your services, your free times and a reminder. More staff can be added later.
+
+**How much does a clinic or dental website cost?** (https://aisofttechsolution.com/industries/clinics)
+It depends on the number of treatment pages and on whether you need appointment requests, a live calendar or queue tokens. After a free 30-minute call you get a written, fixed-price proposal, so you know the full cost before any work starts.
+
+**What must a dental practice website show in the UK?** (https://aisofttechsolution.com/industries/clinics)
+The General Dental Council asks for the practice’s name and address, its phone and email, the GDC’s contact details or a link to its site, the complaints procedure and the date the site was last updated. For each dental professional named, it asks for the qualification, the country it comes from and the GDC number. We build a place for each of these. Your practice checks the final text against the current GDC guidance.
+
+**We already use practice management software. Can we keep it?** (https://aisofttechsolution.com/industries/clinics)
+Yes. If your software has an online booking page, the website can send patients there. If it has none, requests can come to your team by email, WhatsApp or a simple dashboard.
+
+**What happens to patient information?** (https://aisofttechsolution.com/industries/clinics)
+The booking form asks only for what a visit needs, such as a name, a number and a preferred day. Medical details stay out of messages. Before we build, we agree with you what is stored, where, and who can see it, because the rules differ from country to country.
+
+**Does the assistant give medical advice?** (https://aisofttechsolution.com/industries/clinics)
+No. It books visits and answers questions about the clinic, such as hours and location. Medical questions are passed to your team.
+
+**How long does it take?** (https://aisofttechsolution.com/industries/clinics)
+A landing page takes 1 to 2 weeks. A website with a full booking system usually takes 4 to 8 weeks. You get a detailed timeline before work begins.
 
 **Can clients book without making an account?** (https://aisofttechsolution.com/work/greater-heights-hair)
 Yes. A first name and a mobile number are enough, and nothing is paid online.

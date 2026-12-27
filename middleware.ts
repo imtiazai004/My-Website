@@ -57,6 +57,8 @@ const STATIC_SNAPSHOTS: Record<string, string> = {
   '/services/government-systems': '/prerendered/services-government-systems.html',
   '/industries': '/prerendered/industries.html',
   '/industries/hvac': '/prerendered/industries-hvac.html',
+  '/industries/salons': '/prerendered/industries-salons.html',
+  '/industries/clinics': '/prerendered/industries-clinics.html',
   '/demos': '/prerendered/demos.html',
   '/guides': '/prerendered/guides.html',
   '/guides/amazon-return-rule': '/prerendered/guides-amazon-return-rule.html',

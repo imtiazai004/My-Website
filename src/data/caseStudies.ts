@@ -86,6 +86,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       { label: 'Websites with a complete booking system', to: '/services/websites' },
       { label: 'Booking, reminder and payment systems', to: '/services/automation' },
       { label: 'Family Dental: two websites for one clinic', to: '/work/family-dental' },
+      { label: 'Salon websites with online booking', to: '/industries/salons' },
     ],
   },
   'family-dental': {
@@ -136,6 +137,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       { label: 'Websites with a complete booking system', to: '/services/websites' },
       { label: 'AI assistants that answer and book', to: '/services/ai-assistants' },
       { label: 'Greater Heights Hair: website, booking and dashboard', to: '/work/greater-heights-hair' },
+      { label: 'Clinic and dental websites with booking', to: '/industries/clinics' },
     ],
   },
   'district-nerve-center': {

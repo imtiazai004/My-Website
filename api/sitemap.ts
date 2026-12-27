@@ -25,6 +25,8 @@ const STATIC_PAGES: Entry[] = [
   { loc: '/services/government-systems', lastmod: '2026-12-26', changefreq: 'monthly', priority: '0.9' },
   { loc: '/industries', lastmod: '2026-12-27', changefreq: 'weekly', priority: '0.9' },
   { loc: '/industries/hvac', lastmod: '2026-12-27', changefreq: 'monthly', priority: '0.9' },
+  { loc: '/industries/salons', lastmod: '2026-12-27', changefreq: 'monthly', priority: '0.9' },
+  { loc: '/industries/clinics', lastmod: '2026-12-27', changefreq: 'monthly', priority: '0.9' },
   { loc: '/demos', lastmod: '2026-10-20', changefreq: 'weekly', priority: '0.9' },
   { loc: '/demos/greater-heights/', lastmod: '2026-12-27', changefreq: 'monthly', priority: '0.5' },
   { loc: '/demos/family-dental/', lastmod: '2026-10-08', changefreq: 'monthly', priority: '0.5' },
