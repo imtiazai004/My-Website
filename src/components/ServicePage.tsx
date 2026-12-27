@@ -19,6 +19,7 @@ const RELATED_WORK: Record<string, string[]> = {
   websites: ['greater-heights-hair', 'family-dental-3d', 'sinma-hair-beauty', 'family-dental-classic'],
   'custom-apps': ['sellops', 'smart-education'],
   automation: ['school-finance-system', 'profitflow'],
+  ecommerce: ['pnl-dashboard', 'sellops'],
 };
 
 export default function ServicePage() {

@@ -42,7 +42,7 @@ export const INDUSTRIES: Industry[] = [
   { id: 'online-stores', name: 'Shops and online stores', page: true,
     problem: 'Refused parcels, late dispatch, expired stock and unclear profit.',
     build: 'Order confirmation, dispatch tools, stock tracking and a daily profit view.',
-    demos: ['codconfirm', 'tikfulfill', 'expiryguard', 'profitlens'], work: [{ label: 'SellOps', href: '/work#sellops' }] },
+    demos: ['codconfirm', 'tikfulfill', 'expiryguard', 'profitlens'], work: [{ label: 'SellOps', href: '/work#sellops' }, { label: 'Multi-Channel P&L Dashboard', href: '/work#pnl-dashboard' }] },
   { id: 'property', name: 'Property, venues and co-working',
     problem: 'Missed viewings, late rent and double-booked rooms.',
     build: 'Viewing schedules, rent reminders and calendars that lock a taken date.',
