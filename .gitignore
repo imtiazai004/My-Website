@@ -8,3 +8,6 @@ coverage/
 !.env.example
 
 .vercel
+
+# Written by scripts/generate-markdown.mjs before every build
+public/prerendered/*.md

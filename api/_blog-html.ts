@@ -374,10 +374,30 @@ ${opts.body}
 </body></html>`;
 }
 
-export function postHtml(
-  post: BlogPost,
-  related?: { newer?: { slug: string; title: string } | null; older?: { slug: string; title: string } | null }
-): string {
+interface Related {
+  newer?: { slug: string; title: string } | null;
+  older?: { slug: string; title: string } | null;
+}
+
+/**
+ * Related links (SEO audit F4): same "Keep reading" block the client template
+ * renders for humans, because crawlers must see the same internal links.
+ */
+function relatedLinks(post: BlogPost, related?: Related): { label: string; url: string; text: string }[] {
+  const guide =
+    GUIDES.find((g) => g.slug === post.slug) ??
+    (GUIDE_TWIN_BY_POST[post.slug] ? GUIDES.find((g) => g.slug === GUIDE_TWIN_BY_POST[post.slug]) : undefined);
+  const demo = DEMO_APPS.find((d) => d.post === post.slug);
+  const links: { label: string; url: string; text: string }[] = [];
+  if (demo)
+    links.push({ label: 'Try the interactive demo', url: `${SITE}/demos/${demo.slug}`, text: `${demo.name} — ${demo.description}` });
+  if (guide) links.push({ label: 'Free guide', url: `${SITE}/guides/${guide.slug}`, text: guide.title });
+  if (related?.newer) links.push({ label: 'Newer', url: `${SITE}/blog/${related.newer.slug}`, text: related.newer.title });
+  if (related?.older) links.push({ label: 'Older', url: `${SITE}/blog/${related.older.slug}`, text: related.older.title });
+  return links;
+}
+
+export function postHtml(post: BlogPost, related?: Related): string {
   const canonical = `${SITE}/blog/${post.slug}`;
   const image = post.coverImage || `${SITE}/og-image.jpg`;
   const date = post.createdAt ? new Date(post.createdAt).toISOString().split('T')[0] : undefined;
@@ -406,31 +426,11 @@ export function postHtml(
     ? `<div class="tags">${post.tags.map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join('')}</div>`
     : '';
   const byline = `<div class="meta">By ${escapeHtml(post.author || BRAND)}${date ? ` · ${date}` : ''}</div>`;
-  // Related links (SEO audit F4): same "Keep reading" block the client
-  // template renders for humans — crawlers must see the same internal links.
-  const guide =
-    GUIDES.find((g) => g.slug === post.slug) ??
-    (GUIDE_TWIN_BY_POST[post.slug] ? GUIDES.find((g) => g.slug === GUIDE_TWIN_BY_POST[post.slug]) : undefined);
-  const demo = DEMO_APPS.find((d) => d.post === post.slug);
-  const relatedItems: string[] = [];
-  if (demo)
-    relatedItems.push(
-      `<p>Try the interactive demo: <a href="${SITE}/demos/${demo.slug}"><strong>${escapeHtml(demo.name)} — ${escapeHtml(demo.description)}</strong></a></p>`
-    );
-  if (guide)
-    relatedItems.push(
-      `<p>Free guide: <a href="${SITE}/guides/${guide.slug}"><strong>${escapeHtml(guide.title)}</strong></a></p>`
-    );
-  if (related?.newer)
-    relatedItems.push(
-      `<p>Newer: <a href="${SITE}/blog/${related.newer.slug}"><strong>${escapeHtml(related.newer.title)}</strong></a></p>`
-    );
-  if (related?.older)
-    relatedItems.push(
-      `<p>Older: <a href="${SITE}/blog/${related.older.slug}"><strong>${escapeHtml(related.older.title)}</strong></a></p>`
-    );
-  const relatedNav = relatedItems.length
-    ? `<nav><h2>Keep reading</h2>${relatedItems.join('\n')}</nav>`
+  const links = relatedLinks(post, related);
+  const relatedNav = links.length
+    ? `<nav><h2>Keep reading</h2>${links
+        .map((l) => `<p>${l.label}: <a href="${l.url}"><strong>${escapeHtml(l.text)}</strong></a></p>`)
+        .join('\n')}</nav>`
     : '';
   return shell({
     title: `${post.title} | ${BRAND}`,
@@ -472,4 +472,39 @@ export function listHtml(posts: BlogPost[]): string {
     },
     body: `<main><h1>Blog</h1><p>Practical guides on AI, automation, and websites for growing businesses.</p>${cards}${SERVICE_LIST}</main>`,
   });
+}
+
+// ---------- Markdown for AI agents that ask for it (see wantsMarkdown in middleware.ts) ----------
+// Same text as postHtml and listHtml above. Change them together.
+
+const frontMatter = (title: string, description: string, url: string) =>
+  `---\ntitle: ${JSON.stringify(title)}\ndescription: ${JSON.stringify(description)}\nurl: ${url}\n---\n\n`;
+
+export function postMarkdown(post: BlogPost, related?: Related): string {
+  const canonical = `${SITE}/blog/${post.slug}`;
+  const date = post.createdAt ? new Date(post.createdAt).toISOString().split('T')[0] : undefined;
+  const content = post.content
+    .replace(/\r\n/g, '\n')
+    .replace(/^:::\s*demo\s+([a-z0-9-]+)(?:\s+desktop)?\s*:::\s*$/gm, `👉 [Try the interactive demo: $1](${SITE}/demos/$1)`)
+    .replace(/\]\(\//g, `](${SITE}/`);
+  const links = relatedLinks(post, related).map((l) => `- ${l.label}: [${l.text}](${l.url})`);
+  const text = encodeURIComponent(`Hi, I read this page: aisofttechsolution.com/blog/${post.slug}`);
+  return [
+    `${frontMatter(`${post.title} | ${BRAND}`, post.excerpt, canonical)}# ${post.title}`,
+    ...(post.tags.length ? [post.tags.join(', ')] : []),
+    `By ${post.author || BRAND}${date ? ` · ${date}` : ''}`,
+    content.trim(),
+    ...(links.length ? [`## Keep reading`, links.join('\n')] : []),
+    `Want this for your business? Try our [live demos](${SITE}/demos), see [what we have built](${SITE}/work), or message us on WhatsApp: [+44 7462 086661](https://wa.me/447462086661?text=${text}) or [+92 300 5863032](https://wa.me/923005863032?text=${text}).`,
+  ].join('\n\n') + '\n';
+}
+
+export function listMarkdown(posts: BlogPost[]): string {
+  return [
+    `${frontMatter(`Blog | ${BRAND}`, `${BRAND} blog: practical guides on AI, automation, and websites for growing businesses.`, `${SITE}/blog`)}# Blog`,
+    'Practical guides on AI, automation, and websites for growing businesses.',
+    ...posts.map((p) => `## [${p.title}](${SITE}/blog/${p.slug})\n\n${p.excerpt}`),
+    '## What we build',
+    SERVICES.map((s) => `- [${s.label}](${SITE}/services/${s.id}): ${s.tagline}`).join('\n'),
+  ].join('\n\n') + '\n';
 }

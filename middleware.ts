@@ -81,6 +81,30 @@ const STATIC_SNAPSHOTS: Record<string, string> = {
   '/compare/agency-vs-freelancer': '/prerendered/agency-vs-freelancer.html',
 };
 
+// Search engines always get HTML, whatever they ask for: it is what their results are built on.
+const SEARCH_ENGINES = /Googlebot|GoogleOther|Google-InspectionTool|Bingbot|DuckDuckBot|Applebot/i;
+
+/**
+ * True when the client asks for Markdown and does not prefer HTML. Some AI agents do; browsers never do.
+ * The text is the same as the page's (scripts/generate-markdown.mjs checks that), only lighter, so
+ * the choice rests on what the client asks for and never on who it is.
+ */
+function wantsMarkdown(request: Request): boolean {
+  if (SEARCH_ENGINES.test(request.headers.get('user-agent') || '')) return false;
+  const weight = (type: string): number => {
+    const part = (request.headers.get('accept') || '')
+      .toLowerCase()
+      .split(',')
+      .map((p) => p.trim())
+      .find((p) => p.split(';')[0].trim() === type);
+    if (!part) return 0;
+    const q = Number(part.match(/;\s*q=([\d.]+)/)?.[1] ?? 1);
+    return Number.isNaN(q) ? 0 : q;
+  };
+  const markdown = weight('text/markdown');
+  return markdown > 0 && markdown >= weight('text/html');
+}
+
 const ADMIN_PATH = '/sts-x9k2m7p4-console';
 
 /** Real routes that bots should simply pass through to (no snapshot needed). */
@@ -109,16 +133,29 @@ export default function middleware(request: Request) {
     return rewrite(new URL('/api/sitemap', request.url));
   }
 
+  const path = url.pathname.length > 1 ? url.pathname.replace(/\/+$/, '') : url.pathname;
+  const snapshot = STATIC_SNAPSHOTS[path];
+  const post = path.match(/^\/blog\/([A-Za-z0-9_-]{1,128})$/);
+
+  if (wantsMarkdown(request)) {
+    const markdown = snapshot
+      ? snapshot.replace(/\.html$/, '.md')
+      : path === '/blog'
+        ? '/api/blog-list-prerender?format=md'
+        : post && `/api/blog-prerender?slug=${post[1]}&format=md`;
+    if (markdown) {
+      return rewrite(new URL(markdown, request.url), {
+        headers: { 'Content-Type': 'text/markdown; charset=utf-8', Vary: 'Accept, User-Agent' },
+      });
+    }
+  }
+
   const userAgent = request.headers.get('user-agent') || '';
   if (!BOT_USER_AGENT.test(userAgent)) return next();
 
-  const path = url.pathname.length > 1 ? url.pathname.replace(/\/+$/, '') : url.pathname;
-
-  const snapshot = STATIC_SNAPSHOTS[path];
   if (snapshot) return rewrite(new URL(snapshot, request.url));
 
   if (path === '/blog') return rewrite(new URL('/api/blog-list-prerender', request.url));
-  const post = path.match(/^\/blog\/([A-Za-z0-9_-]{1,128})$/);
   if (post) return rewrite(new URL(`/api/blog-prerender?slug=${post[1]}`, request.url));
 
 

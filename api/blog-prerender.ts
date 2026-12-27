@@ -3,7 +3,7 @@
 // from Firestore and returns full HTML with SEO meta + BlogPosting JSON-LD,
 // so crawlers that don't execute JavaScript still see the real content.
 
-import { fetchPost, fetchSharedPosts, postHtml } from './_blog-html.js';
+import { fetchPost, fetchSharedPosts, postHtml, postMarkdown } from './_blog-html.js';
 
 export default async function handler(req: any, res: any) {
   const slug = String(req.query.slug || '').trim();
@@ -32,9 +32,10 @@ export default async function handler(req: any, res: any) {
     } catch (e) {
       console.error('blog-prerender related failed', slug, e);
     }
-    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    const markdown = req.query.format === 'md';
+    res.setHeader('Content-Type', `text/${markdown ? 'markdown' : 'html'}; charset=utf-8`);
     res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
-    res.status(200).send(postHtml(post, related));
+    res.status(200).send(markdown ? postMarkdown(post, related) : postHtml(post, related));
   } catch (e) {
     console.error('blog-prerender failed', slug, e);
     res.status(500).send('Error rendering article');
