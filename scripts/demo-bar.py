@@ -11,7 +11,7 @@ from pathlib import Path
 DEMOS = Path(__file__).resolve().parent.parent / 'public' / 'demos'
 SITE = 'https://aisofttechsolution.com'
 
-# Demo slug -> the /services page it is an example of.
+# Demo slug -> the /services page it is an example of, or the full path of an industry page.
 SERVICE = {
     **dict.fromkeys(['bizbot', 'foodbot', 'supportai', 'voicefront', 'profilebot', 'memocare', 'reviewdesk', 'textpilot',
                      'callagent', 'fallbackdesk'], 'ai-assistants'),
@@ -20,16 +20,19 @@ SERVICE = {
     **dict.fromkeys(['codconfirm', 'tikfulfill', 'shopconsole', 'profitlens', 'shopsense'], 'ecommerce'),
     **dict.fromkeys(['khatabook', 'leadcrm', 'classflow', 'jobtrack', 'expiryguard', 'hirepipe', 'proposalgen'], 'custom-apps'),
     'viewbook': 'websites',
+    'hvacdesk': '/industries/hvac',
 }
 
 BAR = re.compile(r'<!-- demo bar -->.*?<!-- /demo bar -->\n', re.S)
 
 
 def bar(slug: str, wa: str) -> str:
+    target = SERVICE[slug]
+    href = target if target.startswith('/') else f'/services/{target}'
     return (
         '<!-- demo bar -->\n'
         f'<aside class="sts-bar" id="sts-bar"><b>Want this for your business?</b>'
-        f'<a href="/services/{SERVICE[slug]}">See the service</a><a href="{wa}" target="_blank" rel="noopener">WhatsApp us</a></aside>\n'
+        f'<a href="{href}">See the service</a><a href="{wa}" target="_blank" rel="noopener">WhatsApp us</a></aside>\n'
         '<script src="/demos/bar.js"></script>\n'
         '<!-- /demo bar -->\n'
     )

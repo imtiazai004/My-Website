@@ -74,7 +74,7 @@ function Service({ id }: { id: string }) {
           </div>
           <div className="panel" data-up>
             <h3>Who it is for</h3>
-            <p>{service.forWho}</p>
+            <p>{service.forWho} <Link className="lnk" to="/industries">See every industry</Link></p>
             <h3 style={{ marginTop: 28 }}>Built with</h3>
             <p>{service.tags.join(', ')}</p>
           </div>

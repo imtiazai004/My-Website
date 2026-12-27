@@ -19,6 +19,7 @@ export default function SiteFooter() {
           <nav aria-label="Learn">
             <b>Learn</b>
             <ul>
+              <li><Link to="/industries">Industries</Link></li>
               <li><Link to="/demos">Live demos</Link></li>
               <li><Link to="/guides">Free guides</Link></li>
               <li><Link to="/blog">Blog</Link></li>

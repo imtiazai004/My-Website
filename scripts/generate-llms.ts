@@ -4,6 +4,7 @@ import { PROJECTS } from '../src/data/projects';
 import { SERVICES } from '../src/data/services';
 import { DEMO_APPS, DEMOS } from '../src/data/demos';
 import { SERVICE_PAGES } from '../src/data/servicePages';
+import { INDUSTRIES, INDUSTRY_PAGES } from '../src/data/industries';
 import { GUIDES } from '../src/data/guides';
 import { FAQS } from '../src/constants';
 
@@ -28,6 +29,8 @@ L.push('## Services', '');
 for (const s of SERVICES) {
   L.push(`- **${s.label}** — ${s.description} For: ${s.forWho} Page: ${SITE}/services/${s.id} Examples: ${s.examples.map((e) => `${e.label} (${abs(e.href)})`).join(', ')}.`);
 }
+L.push('', '## Industries', '', `Any business in any field. All industries: ${SITE}/industries`, '');
+for (const x of INDUSTRIES) L.push(`- **${x.name}** — ${x.problem} We build: ${x.build}${x.page ? ` ${SITE}/industries/${x.id}` : ''}`);
 L.push('', '## Products and projects', '');
 for (const p of PROJECTS) {
   const links = [p.links?.live && `live: ${abs(p.links.live)}`, p.links?.page && `page: ${abs(p.links.page)}`].filter(Boolean).join(' · ');
@@ -53,6 +56,9 @@ for (const [id, page] of Object.entries(SERVICE_PAGES)) {
     if (f.a.startsWith('We price per project')) continue; // same answer on every service, already covered above
     L.push(`**${f.q}** (${SITE}/services/${id})`, f.a, '');
   }
+}
+for (const [id, page] of Object.entries(INDUSTRY_PAGES)) {
+  for (const f of page.faqs) L.push(`**${f.q}** (${SITE}/industries/${id})`, f.a, '');
 }
 L.push('## Other pages', '');
 L.push(`- About the company and founder: ${SITE}/about`);

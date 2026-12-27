@@ -212,6 +212,12 @@ summary::after{transition:rotate .4s}[open] summary::after{rotate:180deg}
 .rows .go{font-weight:800;color:var(--blue);white-space:nowrap}
 .rows>a::before{content:"";position:absolute;inset:0 -20px;background:var(--sky);border-radius:18px;z-index:-1;transform:scaleY(0);transform-origin:bottom;transition:transform .45s cubic-bezier(.16,1,.3,1)}
 @media(hover:hover){.rows>a:hover::before{transform:none}}
+.rows.ind h2{font-size:clamp(21px,1.9vw,27px);line-height:1.2}
+.rows.ind>div{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(170px,.6fr)}
+.rows.ind h2 a{font-weight:inherit}.rows.ind p+p{margin-top:8px}.rows.ind strong{color:var(--ink)}.rows.ind li{padding:3px 0}
+@media(max-width:620px){.rows.ind>div{grid-template-columns:minmax(0,1fr)}}
+.how{counter-reset:s}.how li{counter-increment:s;position:relative;padding:0 0 20px 46px}.how li:last-child{padding-bottom:0}
+.how li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips a,.chips button{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:99px;background:#fff;color:var(--ink);font-weight:600;font-size:16px;cursor:pointer;transition:background .2s,color .2s}
 .chips a:hover,.chips button:hover,.chips [aria-pressed=true]{background:var(--ink);color:#fff}

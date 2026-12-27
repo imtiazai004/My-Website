@@ -27,6 +27,8 @@ const routes = {
   '/services/custom-apps': 'services-custom-apps.html',
   '/services/websites': 'services-websites.html',
   '/services/government-systems': 'services-government-systems.html',
+  '/industries': 'industries.html',
+  '/industries/hvac': 'industries-hvac.html',
   '/demos': 'demos.html',
   '/guides': 'guides.html',
   '/guides/amazon-return-rule': 'guides-amazon-return-rule.html',

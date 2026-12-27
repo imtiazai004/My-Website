@@ -20,6 +20,8 @@ const STATIC_PAGES: Entry[] = [
   { loc: '/services/custom-apps', lastmod: '2026-12-26', changefreq: 'monthly', priority: '0.9' },
   { loc: '/services/websites', lastmod: '2026-12-26', changefreq: 'monthly', priority: '0.9' },
   { loc: '/services/government-systems', lastmod: '2026-12-26', changefreq: 'monthly', priority: '0.9' },
+  { loc: '/industries', lastmod: '2026-12-27', changefreq: 'weekly', priority: '0.9' },
+  { loc: '/industries/hvac', lastmod: '2026-12-27', changefreq: 'monthly', priority: '0.9' },
   { loc: '/demos', lastmod: '2026-10-20', changefreq: 'weekly', priority: '0.9' },
   { loc: '/demos/greater-heights/', lastmod: '2026-12-27', changefreq: 'monthly', priority: '0.5' },
   { loc: '/demos/family-dental/', lastmod: '2026-10-08', changefreq: 'monthly', priority: '0.5' },
@@ -59,7 +61,7 @@ const BLOG_DEMO_SLUGS = [
   'memocare', 'winback', 'reviewdesk', 'aftercall', 'textpilot', 'shopsense', 'callagent', 'fallbackdesk',
 ];
 
-const NEW_DEMO_SLUGS: string[] = [];
+const NEW_DEMO_SLUGS: string[] = ['hvacdesk'];
 
 function esc(s: string): string {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -87,7 +89,7 @@ export default async function handler(_req: any, res: any) {
   }
 
   for (const slug of NEW_DEMO_SLUGS) {
-    entries.push({ loc: `/demos/${slug}`, lastmod: '2026-12-17', changefreq: 'monthly', priority: '0.5' });
+    entries.push({ loc: `/demos/${slug}`, lastmod: '2026-12-27', changefreq: 'monthly', priority: '0.5' });
   }
 
   // Firestore content: a failure here must not take the whole sitemap down.
@@ -110,7 +112,7 @@ export default async function handler(_req: any, res: any) {
       .pop();
     if (newestPost) setLastmod('/blog', newestPost);
     setLastmod('/', today);
-    setLastmod('/demos', '2026-12-17');
+    setLastmod('/demos', '2026-12-27');
     const newestGuide = STATIC_PAGES.filter((x) => x.loc.startsWith('/guides/'))
       .map((x) => x.lastmod)
       .sort()

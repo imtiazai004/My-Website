@@ -114,7 +114,7 @@ export default function HomePage() {
       {sections.services && (
         <section className="serv band" id="services" aria-labelledby="services-h">
           <div className="in">
-            <div className="head"><h2 id="services-h"><Words>What we build for you</Words></h2><p data-up>Each one has a working demo or a finished project you can look at before you decide.</p></div>
+            <div className="head"><h2 id="services-h"><Words>What we build for you</Words></h2><p data-up>Each one has a working demo or a finished project you can look at before you decide. <Link className="lnk" to="/industries">Find your industry</Link></p></div>
             <ul className="stack">
               {LEAD_SERVICES.flatMap((id) => SERVICES.find((s) => s.id === id) ?? []).map((s) => (
                 <li key={s.id}>

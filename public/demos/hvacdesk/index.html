@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HVACDesk: HVAC Online Booking and Dispatch Demo</title>
+<meta name="description" content="Live demo by Soft Tech Solution. A customer books a heating or cooling visit, and the office assigns a technician, sends quotes and chases maintenance from one board.">
+<link rel="canonical" href="https://aisofttechsolution.com/demos/hvacdesk">
+<meta property="og:title" content="HVACDesk: live HVAC booking demo">
+<meta property="og:description" content="Book a heating or cooling visit on the left, run the day on the right. Sample data.">
+<meta property="og:image" content="https://aisofttechsolution.com/demos/thumbs/hvacdesk.webp">
+<meta property="og:url" content="https://aisofttechsolution.com/demos/hvacdesk">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14242e;--soft:#51646f;--line:#d3dde2;--bg:#e9eff1;--cool:#0b6478;--cool-lo:#dcedf1;--heat:#b93c0a;--heat-lo:#fbe6dc;--ok:#246b3c;--ok-lo:#dff0e4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.45 Barlow,system-ui,sans-serif;padding:22px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--heat);outline-offset:2px}
+.head{max-width:1200px;margin:0 auto 18px;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline;justify-content:space-between}
+.head p:first-child{font:700 30px/1 "Barlow Condensed",sans-serif}
+.head p:last-child{color:var(--soft);font-size:15px}
+.switch{display:none}
+.grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:minmax(320px,400px) minmax(0,1fr);gap:20px;align-items:start}
+.pane{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.pane>header{padding:16px 20px;color:#fff;background:var(--cool)}
+.pane.office>header{background:var(--ink)}
+.pane>header h2{font:700 22px/1.1 "Barlow Condensed",sans-serif}
+.pane>header p{font-size:14px;opacity:.9;margin-top:3px}
+.in{padding:18px 20px 20px}
+fieldset{border:0;margin-bottom:18px}
+legend,.lab{font-weight:600;font-size:15px;margin-bottom:8px;display:block}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opts button,.slots button{border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:10px 12px;text-align:left;font-weight:500;min-height:46px}
+.opts button[aria-pressed=true],.slots button[aria-pressed=true]{border-color:var(--cool);background:var(--cool-lo)}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.slots button{text-align:center;padding:10px 4px}
+.slots button:disabled{color:#6f8089;background:#f2f5f6;cursor:not-allowed;text-decoration:line-through}
+.urgent{display:flex;gap:10px;align-items:flex-start;background:var(--heat-lo);border-radius:8px;padding:12px;margin-bottom:18px;font-size:15px}
+.urgent input{width:20px;height:20px;margin-top:1px;accent-color:var(--heat);flex:none}
+.field{width:100%;border:1.5px solid var(--line);border-radius:8px;padding:11px 12px;background:#fff}
+.go{width:100%;margin-top:14px;background:var(--heat);color:#fff;border:0;border-radius:8px;padding:14px;font-weight:600;font-size:17px}
+.go:hover{background:#97300a}
+.done{background:var(--ok-lo);border-radius:8px;padding:16px}
+.done b{display:block;font-size:18px;margin-bottom:6px}
+.done p+p{margin-top:8px}
+.again{margin-top:14px;background:none;border:0;color:var(--cool);font-weight:600;text-decoration:underline;padding:6px 0}
+.nums{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.nums div{flex:1 1 110px;padding:14px 20px;border-right:1px solid var(--line)}
+.nums div:last-child{border-right:0}
+.nums b{display:block;font:700 30px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.nums span{font-size:14px;color:var(--soft)}
+.tabs{display:flex;gap:4px;padding:12px 16px 0;border-bottom:1px solid var(--line)}
+.tabs button{border:0;background:none;padding:10px 12px;font-weight:600;color:var(--soft);border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--heat)}
+.job{display:grid;grid-template-columns:78px minmax(0,1fr) 190px;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
+.job:last-child{border-bottom:0;padding-bottom:0}
+.job:first-child{padding-top:0}
+.job .t{font:700 22px/1.1 "Barlow Condensed",sans-serif}
+.job h3{font-size:17px;font-weight:600}
+.job p{color:var(--soft);font-size:15px}
+.tag{display:inline-block;border-radius:5px;padding:2px 8px;font-size:13px;font-weight:600;margin-top:6px;margin-right:4px}
+.tag.hot{background:var(--heat-lo);color:var(--heat)}.tag.new{background:var(--cool-lo);color:var(--cool)}.tag.ok{background:var(--ok-lo);color:var(--ok)}
+.act{display:grid;gap:8px}
+.act button,.act select{width:100%;border-radius:7px;padding:9px 10px;border:1.5px solid var(--line);background:#fff;font-weight:600;font-size:15px}
+.act button.p{background:var(--cool);border-color:var(--cool);color:#fff}
+.act button:disabled{background:var(--ok-lo);border-color:var(--ok-lo);color:var(--ok);cursor:default}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;border-radius:8px;padding:12px 18px;width:max-content;max-width:min(92vw,460px);transition:opacity .2s,transform .2s;z-index:50}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.sts-about{max-width:1200px;margin:22px auto 0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:24px}
+.sts-about>*{max-width:760px}
+.sts-about h1{font:700 28px/1.15 "Barlow Condensed",sans-serif;margin-bottom:10px}
+.sts-about h2{font-size:17px;margin:18px 0 6px}
+.sts-about ul{padding-left:20px}
+.sts-about a{color:var(--cool)}
+.sts-about .small{color:var(--soft);font-size:14px;margin-top:14px}
+@media(max-width:860px){
+body{padding:14px}
+.switch{display:flex;gap:6px;margin:0 auto 12px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:5px}
+.switch button{flex:1;border:0;background:none;border-radius:7px;padding:11px 6px;font-weight:600}
+.switch button[aria-pressed=true]{background:var(--ink);color:#fff}
+.grid{display:block}
+.grid[data-view=customer] .office,.grid[data-view=office] .customer{display:none}
+.job{grid-template-columns:60px minmax(0,1fr)}
+.job .act{grid-column:1/-1}
+.nums div{flex-basis:33%;padding:12px 14px}
+.in{padding:16px}
+}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+<link rel="stylesheet" href="/demos/bar.css">
+</head>
+<body>
+<!-- demo bar -->
+<aside class="sts-bar" id="sts-bar"><b>Want this for your business?</b><a href="/industries/hvac">See the service</a><a href="https://wa.me/447462086661?text=Hi%2C%20I%20tried%20this%20demo%3A%20aisofttechsolution.com/demos/hvacdesk" target="_blank" rel="noopener">WhatsApp us</a></aside>
+<script src="/demos/bar.js"></script>
+<!-- /demo bar -->
+<div class="head"><p>Northside Heating &amp; Air</p><p>Sample company. Book a visit, then see it land in the office.</p></div>
+<div class="switch" role="group" aria-label="View"><button data-view="customer" aria-pressed="true">Customer</button><button data-view="office" aria-pressed="false">Office</button></div>
+<main class="grid" id="grid" data-view="customer">
+  <section class="pane customer" aria-labelledby="c-h">
+    <header><h2 id="c-h">Book a visit</h2><p>What the customer sees on your website</p></header>
+    <div class="in" id="book"></div>
+  </section>
+  <section class="pane office" aria-labelledby="o-h">
+    <header><h2 id="o-h">Office board, today</h2><p>What you and your team see</p></header>
+    <div class="nums"><div><b id="n-jobs"></b><span>Jobs left today</span></div><div><b id="n-un"></b><span>Need a technician</span></div><div><b id="n-q"></b><span>Quotes waiting</span></div></div>
+    <div class="tabs" role="tablist"><button role="tab" id="t-jobs" aria-controls="board" data-tab="jobs">Jobs</button><button role="tab" id="t-quotes" aria-controls="board" data-tab="quotes">Quotes</button><button role="tab" id="t-care" aria-controls="board" data-tab="care">Maintenance</button></div>
+    <div class="in" id="board" role="tabpanel" tabindex="-1"></div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const TECHS = ['Dana Ruiz', 'Marcus Hale', 'Priya Nair'];
+const TIMES = ['8:00', '10:00', '12:00', '14:00', '16:00', '18:00'];
+const PROBLEMS = ['No heat', 'No cooling', 'Strange noise', 'Yearly service'];
+let tab = 'jobs';
+let form = { problem: '', time: '', urgent: false, name: '' };
+let booked = null;
+let jobs = [
+  { id: 1, time: '8:00', name: 'Helen Brooks', work: 'Yearly service', area: 'Maple Street', tech: 0, state: 'done', told: true },
+  { id: 2, time: '10:00', name: 'Owen Fraser', work: 'No heat', area: 'Harbor Road', tech: 1, state: 'go', told: true, urgent: true },
+  { id: 3, time: '12:00', name: 'Lucia Moreno', work: 'Strange noise', area: 'Elm Court', tech: 0, state: 'set', told: false },
+  { id: 4, time: '12:00', name: 'Greg Tanner', work: 'Yearly service', area: 'Station Lane', tech: 1, state: 'set', told: false },
+  { id: 5, time: '12:00', name: 'Amara Cole', work: 'No cooling', area: 'Park View', tech: 2, state: 'set', told: true }
+];
+let quotes = [
+  { name: 'Owen Fraser', work: 'New gas furnace, fitted', amount: '$4,200', days: 3, state: '' },
+  { name: 'Nadia Petrov', work: 'Two-room mini split', amount: '$3,650', days: 6, state: '' }
+];
+let care = [
+  { name: 'Carol Whitman', work: 'Furnace, last serviced 13 months ago', sent: false },
+  { name: 'Theo Lindqvist', work: 'Heat pump, last serviced 12 months ago', sent: false },
+  { name: 'Rosa Delgado', work: 'Central air, last serviced 14 months ago', sent: false }
+];
+const $ = (id) => document.getElementById(id);
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const busy = (time, tech, except) => jobs.some((j) => j.time === time && j.tech === tech && j.id !== except && j.state !== 'done');
+// A visit waiting for a technician holds a place too, so a time is never promised to more customers than technicians.
+const taken = (time) => jobs.filter((j) => j.time === time && j.state !== 'done').length >= TECHS.length;
+
+function toast(text) {
+  $('toast').textContent = text;
+  $('toast').classList.add('on');
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => $('toast').classList.remove('on'), 2800);
+}
+
+function drawBook() {
+  if (booked) {
+    $('book').innerHTML = `<div class="done"><b>You are booked, ${esc(booked.name)}.</b><p>${booked.work}, today at ${booked.time}.</p><p>${booked.urgent ? 'Marked urgent, so the office sees it first.' : 'You will get a message when your technician is on the way.'}</p></div><button class="again" id="again">Book another visit</button>`;
+    $('again').onclick = () => { booked = null; form = { problem: '', time: '', urgent: false, name: '' }; drawBook(); };
+    return;
+  }
+  $('book').innerHTML = `
+    <fieldset><legend>What is wrong?</legend><div class="opts">${PROBLEMS.map((p) => `<button type="button" data-p="${p}" aria-pressed="${form.problem === p}">${p}</button>`).join('')}</div></fieldset>
+    <label class="urgent"><input type="checkbox" id="urgent" ${form.urgent ? 'checked' : ''}><span>This is urgent. There is a baby, an older person or someone unwell at home.</span></label>
+    <fieldset><legend>Pick a time today</legend><div class="slots">${TIMES.map((t) => `<button type="button" data-t="${t}" aria-pressed="${form.time === t}" ${taken(t) || TIMES.indexOf(t) < 2 ? 'disabled' : ''}>${t}</button>`).join('')}</div></fieldset>
+    <label class="lab" for="name">Your name</label><input class="field" id="name" maxlength="40" autocomplete="off" value="${esc(form.name)}" placeholder="Any name, this is a demo">
+    <button class="go" id="go">Book the visit</button>`;
+  $('book').querySelectorAll('[data-p]').forEach((b) => { b.onclick = () => pick('problem', b.dataset.p, `[data-p="${b.dataset.p}"]`); });
+  $('book').querySelectorAll('[data-t]').forEach((b) => { b.onclick = () => pick('time', b.dataset.t, `[data-t="${b.dataset.t}"]`); });
+  $('urgent').onchange = (e) => { form.urgent = e.target.checked; };
+  $('name').oninput = (e) => { form.name = e.target.value; };
+  $('go').onclick = book;
+}
+
+function pick(key, value, selector) {
+  form[key] = value;
+  drawBook();
+  $('book').querySelector(selector).focus();
+}
+
+function book() {
+  if (!form.problem) return toast('Choose what is wrong first.');
+  if (!form.time) return toast('Pick a time first.');
+  if (!form.name.trim()) { $('name').focus(); return toast('Add a name first.'); }
+  booked = { id: Date.now(), time: form.time, name: form.name.trim(), work: form.problem, area: 'Booked online', tech: -1, state: 'set', told: false, urgent: form.urgent, fresh: true };
+  jobs.push(booked);
+  tab = 'jobs';
+  drawBook();
+  drawOffice();
+  toast('Booked. It is on the office board now.');
+}
+
+function drawOffice() {
+  const open = jobs.filter((j) => j.state !== 'done');
+  $('n-jobs').textContent = open.length;
+  $('n-un').textContent = open.filter((j) => j.tech < 0).length;
+  $('n-q').textContent = quotes.filter((q) => !q.state).length;
+  document.querySelectorAll('[data-tab]').forEach((b) => b.setAttribute('aria-selected', b.dataset.tab === tab));
+  $('board').setAttribute('aria-labelledby', 't-' + tab);
+  $('board').innerHTML = tab === 'jobs' ? jobsHtml() : tab === 'quotes' ? quotesHtml() : careHtml();
+}
+
+function jobsHtml() {
+  const rank = (j) => (j.state === 'done' ? 2 : j.urgent && j.tech < 0 ? 0 : 1);
+  return [...jobs].sort((a, b) => rank(a) - rank(b) || TIMES.indexOf(a.time) - TIMES.indexOf(b.time)).map((j) => {
+    const tags = (j.urgent ? '<span class="tag hot">Urgent</span>' : '') + (j.fresh ? '<span class="tag new">New from website</span>' : '') + (j.state === 'done' ? '<span class="tag ok">Finished</span>' : j.state === 'go' ? '<span class="tag ok">Technician there now</span>' : '');
+    const select = `<select aria-label="Technician for ${esc(j.name)}" data-do="tech" data-id="${j.id}"><option value="-1" ${j.tech < 0 ? 'selected' : ''}>Choose technician</option>${TECHS.map((t, i) => `<option value="${i}" ${i === j.tech ? 'selected' : ''} ${busy(j.time, i, j.id) ? 'disabled' : ''}>${t}${busy(j.time, i, j.id) ? ' (busy)' : ''}</option>`).join('')}</select>`;
+    const button = j.state === 'go' ? `<button class="p" data-do="done" data-id="${j.id}">Mark finished</button>`
+      : j.told ? `<button class="p" data-do="start" data-id="${j.id}">Start the job</button>`
+      : `<button class="p" data-do="tell" data-id="${j.id}">Tell the customer</button>`;
+    return `<article class="job"><div class="t">${j.time}</div><div><h3>${esc(j.name)}</h3><p>${j.work}, ${j.area}</p>${tags}</div><div class="act">${j.state === 'done' ? `<p>${TECHS[j.tech]}</p>` : select + button}</div></article>`;
+  }).join('');
+}
+
+const quotesHtml = () => quotes.map((q, i) => `<article class="job"><div class="t">${q.amount}</div><div><h3>${q.name}</h3><p>${q.work}</p><span class="tag ${q.state === 'won' ? 'ok' : 'hot'}">${q.state === 'won' ? 'Accepted' : q.state === 'sent' ? 'Reminder sent' : `No answer for ${q.days} days`}</span></div><div class="act">${q.state === 'won' ? '' : `<button class="p" data-do="nudge" data-id="${i}" ${q.state ? 'disabled' : ''}>${q.state ? 'Reminder sent' : 'Send a reminder'}</button><button data-do="won" data-id="${i}">Customer accepted</button>`}</div></article>`).join('');
+
+const careHtml = () => care.map((c, i) => `<article class="job"><div class="t">Due</div><div><h3>${c.name}</h3><p>${c.work}</p></div><div class="act"><button class="p" data-do="care" data-id="${i}" ${c.sent ? 'disabled' : ''}>${c.sent ? 'Invite sent' : 'Invite to book'}</button></div></article>`).join('');
+
+function act(what, id, value) {
+  const j = jobs.find((x) => x.id === id);
+  if (what === 'tech') { j.tech = Number(value); j.told = false; toast(j.tech < 0 ? 'Technician removed.' : `${TECHS[j.tech]} is on the ${j.time} job.`); }
+  if (what === 'tell') { if (j.tech < 0) return toast('Choose a technician first.'); j.told = true; toast(`${j.name} knows ${TECHS[j.tech]} is coming at ${j.time}.`); }
+  if (what === 'start') { j.state = 'go'; toast(`${TECHS[j.tech]} has started.`); }
+  if (what === 'done') { j.state = 'done'; toast('Job finished.'); }
+  if (what === 'nudge') { quotes[id].state = 'sent'; toast(`Reminder sent to ${quotes[id].name}.`); }
+  if (what === 'won') { quotes[id].state = 'won'; toast(`${quotes[id].name} accepted ${quotes[id].amount}.`); }
+  if (what === 'care') { care[id].sent = true; toast(`${care[id].name} got a link to book the yearly service.`); }
+  drawOffice();
+  if (!booked) drawBook();
+}
+
+$('board').addEventListener('click', (e) => { const b = e.target.closest('button[data-do]'); if (b) { act(b.dataset.do, Number(b.dataset.id)); $('board').focus({ preventScroll: true }); } });
+$('board').addEventListener('change', (e) => { if (e.target.dataset.do === 'tech') act('tech', Number(e.target.dataset.id), e.target.value); });
+document.querySelectorAll('[data-tab]').forEach((b) => { b.onclick = () => { tab = b.dataset.tab; drawOffice(); }; });
+document.querySelectorAll('.switch button').forEach((b) => { b.onclick = () => {
+  $('grid').dataset.view = b.dataset.view;
+  document.querySelectorAll('.switch button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+}; });
+drawBook();
+drawOffice();
+</script>
+<section class="sts-about" aria-labelledby="about-h">
+<h1 id="about-h">HVACDesk: online booking and dispatch for HVAC companies</h1>
+<p>HVACDesk is our own demo with sample data, not a client's website. It shows how a heating and cooling company can take bookings day and night and run its technicians from one board.</p>
+<h2>What you can try</h2>
+<ul><li>Book a visit as a customer and mark it urgent</li><li>Watch it arrive on the office board and assign a technician</li><li>See how a busy technician cannot be given a second job at the same time</li><li>Remind a customer about a quote, and invite old customers back for a yearly service</li></ul>
+<h2>What we build for your business</h2>
+<p>We set it up with your services, areas, working hours and team. You get a written fixed price after a free 30-minute call, and you own the code.</p>
+<p><a href="/industries/hvac">HVAC websites and booking systems</a>, <a href="/demos">all demos</a>, <a href="https://wa.me/447462086661?text=Hi%2C%20I%20tried%20this%20demo%3A%20aisofttechsolution.com/demos/hvacdesk">WhatsApp UK</a>, <a href="https://wa.me/923005863032?text=Hi%2C%20I%20tried%20this%20demo%3A%20aisofttechsolution.com/demos/hvacdesk">WhatsApp Pakistan</a></p>
+<p class="small">Built by <a href="/">Soft Tech Solution</a>. Last updated <time datetime="2026-12-27">27 December 2026</time></p>
+</section>
+</body>
+</html>
