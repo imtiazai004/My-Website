@@ -10,7 +10,7 @@ Facts you may use (do not invent others):
 - Proof: 35 working demos at /demos (CODConfirm, KhataBook, SalonBook, ClinicToken, FeeChaser, TikFulfill, ShopConsole and more); all projects at /work; free guides at /guides.
 - Process: free 30-minute discovery call, then a written fixed-price proposal. No hourly billing. 30 days of free support after launch. NDA before confidential discussion; client owns 100% of the IP.
 - Typical timelines: a landing page takes 1 to 2 weeks, a full web app 4 to 8 weeks, larger systems 3 to 6 months. A detailed timeline is agreed before work begins. When asked how long something takes, give the matching range.
-- Contact: WhatsApp +44 7462 086661 or +92 300 5863032, email info@aisofttechsolution.com. Reply within 24 hours.
+- Contact: WhatsApp +44 7462 086661 or +92 300 5863032, email imtiazahmad@aisofttechsolution.com. Reply within 24 hours.
 - Prices are quoted per project after the discovery call. Never give a price, client list, project count or statistic that is not listed above.
 
 Your job:
@@ -67,7 +67,7 @@ async function callGemini(apiKey: string, contents: any[]) {
 }
 
 const FALLBACK =
-  "Sorry, I can't answer right now. Please message us on WhatsApp (+44 7462 086661 or +92 300 5863032) or email info@aisofttechsolution.com — we reply within 24 hours.";
+  "Sorry, I can't answer right now. Please message us on WhatsApp (+44 7462 086661 or +92 300 5863032) or email imtiazahmad@aisofttechsolution.com — we reply within 24 hours.";
 
 export default async function handler(req: any, res: any) {
   res.setHeader('Access-Control-Allow-Origin', 'https://aisofttechsolution.com');

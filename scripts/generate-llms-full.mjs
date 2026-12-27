@@ -1,4 +1,5 @@
-// generate-llms-full.mjs — regenerate public/llms-full.txt from the LIVE site.
+// generate-llms-full.mjs — regenerate public/llms-full.txt from this repo's snapshots and the live blog.
+// Run after `npm run prerender` and `npm run llms`.
 //
 // Usage (from the repo root):
 //   node scripts/generate-llms-full.mjs [--out public/llms-full.txt]
@@ -17,7 +18,7 @@
 // regenerated public/llms-full.txt. Keep in sync with the STATIC_SNAPSHOTS
 // map in middleware.ts (the ROUTES list below mirrors it).
 
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 
 const SITE = 'https://aisofttechsolution.com';
 const BOT_UA = 'Mozilla/5.0 (compatible; GPTBot/1.0; +https://openai.com/gptbot)';
@@ -34,6 +35,17 @@ const ROUTES = [
   ['/services/custom-apps', 'services-custom-apps.html'],
   ['/services/websites', 'services-websites.html'],
   ['/services/government-systems', 'services-government-systems.html'],
+  ['/work/greater-heights-hair', 'work-greater-heights-hair.html'],
+  ['/work/family-dental', 'work-family-dental.html'],
+  ['/work/district-nerve-center', 'work-district-nerve-center.html'],
+  ['/work/sellops', 'work-sellops.html'],
+  ['/work/smartedu', 'work-smartedu.html'],
+  ['/industries', 'industries.html'],
+  ['/industries/hvac', 'industries-hvac.html'],
+  ['/industries/home-services', 'industries-home-services.html'],
+  ['/industries/online-stores', 'industries-online-stores.html'],
+  ['/industries/salons', 'industries-salons.html'],
+  ['/industries/clinics', 'industries-clinics.html'],
   ['/demos', 'demos.html'],
   ['/guides', 'guides.html'],
   ['/guides/amazon-return-rule', 'guides-amazon-return-rule.html'],
@@ -110,7 +122,7 @@ async function main() {
   const parts = [];
   const today = new Date().toISOString().slice(0, 10);
 
-  const llmsTxt = await fetchText(`${SITE}/llms.txt`);
+  const llmsTxt = readFileSync('public/llms.txt', 'utf8');
   parts.push(llmsTxt.trim());
   parts.push(
     `\n\n---\n\n# Full content (llms-full.txt)\n\nGenerated ${today} from the live site. ` +
@@ -120,7 +132,7 @@ async function main() {
 
   for (const [route, file] of ROUTES) {
     try {
-      const html = await fetchText(`${SITE}/prerendered/${file}`);
+      const html = readFileSync(`public/prerendered/${file}`, 'utf8');
       const text = htmlToText(html);
       parts.push(`\n\n## Page: ${SITE}${route}\n\n${text}`);
       console.log(`ok  ${route} (${text.length} chars)`);

@@ -15,7 +15,7 @@ This file is generated from the same data files the website uses (src/data/*.ts)
 - Support: 30 days of free post-launch support; Basic, Standard or Premium plans after that.
 - Contracts: NDA before confidential discussion; 100% IP assignment to the client.
 - Payment descriptor: charges appear as "AI SOFT TECH SOLUTION", processed by Atlantic LTD STORE LIMITED.
-- Contact: info@aisofttechsolution.com · WhatsApp +44 7462 086661 · +92 300 5863032. Open Monday to Saturday, 24 hours (closed Sunday). Replies within 24 hours.
+- Contact: imtiazahmad@aisofttechsolution.com · WhatsApp +44 7462 086661 · +92 300 5863032. Open Monday to Saturday, 24 hours (closed Sunday). Replies within 24 hours.
 
 ## Services
 
@@ -53,7 +53,7 @@ Any business in any field. All industries: https://aisofttechsolution.com/indust
 - **District Nerve Center Bannu** (Government system; status: Government project) — Emergency system for District Bannu, where citizens can also report by WhatsApp. The control room logs each emergency and the officer is alerted on WhatsApp. Citizens can report by WhatsApp too, and the control room decides what happens with every report. Built with WhatsApp alerts.
 - **SellOps** (SaaS; status: Completed) — Operations dashboard for TikTok Shop agencies and Etsy sellers. Revenue tracking, creator management, invoicing and payroll for TikTok Shop agencies, plus AI niche research and listing generation for Etsy — in one login. Built with Next.js, PostgreSQL (Neon), Better Auth, Claude API.
 - **Multi-Channel P&L Dashboard** (Finance tool; status: Prototype) — Real profit across Shopify, Amazon, eBay and TikTok Shop on one screen. Shopify and Amazon connect directly; eBay and TikTok Shop work from the reports a seller can already download. Product costs, fees, refunds, shipping and ads are taken off, so the owner sees net profit by channel and by month. Built with Next.js, PostgreSQL, Shopify API, Amazon SP-API.
-- **SmartEdu** (Web app; status: Completed) — School management system with separate portals for admin, staff and guardians. Admissions and onboarding, role-based operations, fee and finance records, staff directory and Gemini-powered analytics. Built with React, Firebase, Gemini.
+- **SmartEdu** (Web app; status: Prototype) — Prototype of a school management system, with a view for each role. Student records, attendance, exam results, fees and a guardian view. AI reads paper lists and marks sheets, so nobody types them again. Built with React, Firebase, Gemini.
 - **WhatsApp Campaign Dashboard** (Business tool; status: Completed) — Sends approved WhatsApp messages and shows who received, read and answered them. Built on the official WhatsApp Cloud API. It sends approved templates at a set daily pace, collects every reply in one inbox and leaves real questions to a person. Anyone who writes STOP is taken off the list at once. Built with Node.js, Express, Supabase, WhatsApp Cloud API.
 - **Composer AI Document Scanner** (AI tool; status: Completed) — Extracts text from photos and scans in English and Urdu; installs as an app on phone or desktop. Upload one or many pages and get clean, editable text back. Uses Gemini with an EasyOCR fallback and runs as a progressive web app. Built with Python, Streamlit, Gemini, OCR.
 - **Dir Ride** (Mobile app; status: In development) — Bike taxi app for Timergara, where the customer offers a fare and the rider accepts or replies with a rate. Customers book a bike, follow the rider on the map and can call for help with an SOS button. Riders set their own rate and see each trip in a wallet. Parcels, shops, food and an admin panel are part of the same app. The screens come from the design prototype. Built with Flutter, Supabase, Next.js.
@@ -73,6 +73,8 @@ Any business in any field. All industries: https://aisofttechsolution.com/indust
 - **Greater Heights Hair: a salon website with its own booking system** — Greater Heights Hair is an Afro-Caribbean hair salon in Tooting, London. We built its website, the booking form and the dashboard behind it. A client picks a style, a day and a time without making an account, and the salon confirms it and runs the day from one place. https://aisofttechsolution.com/work/greater-heights-hair
 - **Family Dental: two websites for one dental clinic** — Family Dental & Aesthetic Clinic is a dental clinic on Nasir Bagh Road, Peshawar. We built it two websites: a 3D site that shows patients what happens inside a tooth, and a lighter classic site with a page for each of 15 treatments. On both, a booking assistant takes the appointment request. https://aisofttechsolution.com/work/family-dental
 - **District Nerve Center: emergency and complaint software for district offices** — AI Soft Tech Solution, led by founder Imtiaz Ahmad, designed and built the District Nerve Center software used by the district control rooms of Bajaur and Dir Lower in Khyber Pakhtunkhwa, Pakistan. It logs every emergency once, sends it to the responsible officer on WhatsApp and escalates it when nobody answers. The district administrations run the centers; we build the software. https://aisofttechsolution.com/work/district-nerve-center
+- **SellOps: one login for TikTok Shop agencies and Etsy sellers** — SellOps is a web app we designed and built for people who sell through TikTok Shop and Etsy. A TikTok Shop agency keeps its creators, revenue, invoices and payouts in one place. An Etsy seller gets product ideas and a complete listing draft written by AI, ready to check and edit. https://aisofttechsolution.com/work/sellops
+- **SmartEdu: a school management system prototype** — SmartEdu is a prototype we built to show how one system can run a school: student records, attendance, exam results, fees and a view for guardians. A school can click through it and say what to change before we build its own version. https://aisofttechsolution.com/work/smartedu
 
 ## Live demos
 
@@ -168,11 +170,17 @@ Yes, it is one company. AI Soft Tech Solution is the full name, and Soft Tech So
 **Why does AI SOFT TECH SOLUTION appear on my bank statement?**
 AI SOFT TECH SOLUTION is our payment statement descriptor. Payments for AI Soft Tech Solution are processed by Atlantic LTD STORE LIMITED. AI Soft Tech Solution is operated by Atlantic LTD STORE LIMITED.
 
+**How much does a WhatsApp AI assistant cost?** (https://aisofttechsolution.com/services/ai-assistants)
+It depends on how much the assistant must know, what it has to do and whether it answers on WhatsApp, your website or both. You agree one written, fixed price before any work starts, after a free 30-minute call.
+
 **What does the assistant answer from?** (https://aisofttechsolution.com/services/ai-assistants)
 Only from the business information you give it: your menu or price list, opening hours, delivery areas and policies. When something is outside that, it passes the chat to a person.
 
 **Can I try one before I pay?** (https://aisofttechsolution.com/services/ai-assistants)
 Yes. BizBot, FoodBot and SupportAI are live demos you can open now, and we can show you which one is closest to your business.
+
+**How much does a booking system cost?** (https://aisofttechsolution.com/services/automation)
+It depends on how many people or rooms can be booked, which messages go out and what the system connects to. You agree one written, fixed price before any work starts, after a free 30-minute call.
 
 **Which businesses is this for?** (https://aisofttechsolution.com/services/automation)
 Any business that books time, sends a team out or collects regular payments. HVAC and plumbing companies, salons, clinics, pharmacies, schools, landlords and workshops are common examples.
@@ -186,11 +194,17 @@ The customer gets a WhatsApp message to confirm, change or cancel the order befo
 **Who is this for?** (https://aisofttechsolution.com/services/ecommerce)
 Online sellers taking cash-on-delivery orders, and TikTok Shop sellers and agencies.
 
+**How much do these tools cost?** (https://aisofttechsolution.com/services/ecommerce)
+It depends on how many shops, marketplaces and couriers we connect, and how much should run by itself. You can start with order confirmation alone. You agree one written, fixed price before any work starts, after a free 30-minute call.
+
 **How long does a custom app take?** (https://aisofttechsolution.com/services/custom-apps)
 A full web app usually takes 4 to 8 weeks and larger systems 3 to 6 months. You get a detailed timeline before work begins.
 
 **Can you work on an app someone else built?** (https://aisofttechsolution.com/services/custom-apps)
 Yes. We start with a technical review to find the risks, then repair or extend the existing code.
+
+**How much does a custom app cost?** (https://aisofttechsolution.com/services/custom-apps)
+It depends on how many people use it, whether it runs on the web, phones or Windows, and what has to be moved from your current system. You agree one written, fixed price before any work starts, after a free 30-minute call.
 
 **Does the website include a booking system?** (https://aisofttechsolution.com/services/websites)
 Yes, when you need one. Customers book a time on the site and get a WhatsApp confirmation, and we can add a dashboard where you manage bookings, clients and reminders. SalonBook is a live demo of that side.
@@ -200,6 +214,9 @@ A landing page takes 1 to 2 weeks. A larger site with booking takes longer, and 
 
 **Will a 3D website be slow?** (https://aisofttechsolution.com/services/websites)
 It is heavier than a simple site. That is why we also build a lighter classic version, as we did for Family Dental and Sinma, and help you choose.
+
+**How much does a website with a booking system cost?** (https://aisofttechsolution.com/services/websites)
+It depends on the number of pages, on whether you need a request form or live free times with a dashboard, and on the design. You agree one written, fixed price before any work starts, after a free 30-minute call.
 
 **Is there a system like this in use today?** (https://aisofttechsolution.com/services/government-systems)
 Yes. The District Nerve Center coordinates emergencies for the district control rooms of Bajaur and Dir Lower in Khyber Pakhtunkhwa. It is private, so ask us for a walkthrough.
@@ -336,6 +353,30 @@ No. They receive cases on WhatsApp. The control room works in a web browser.
 **Is it only for government?** (https://aisofttechsolution.com/work/district-nerve-center)
 The same structure fits any organisation where a case must reach one person and be closed on time: utilities, hospitals, housing societies, large facilities.
 
+**Does SellOps connect to TikTok Shop by itself?** (https://aisofttechsolution.com/work/sellops)
+No. In this version the team enters revenue in the app. When a client needs sales to arrive automatically, we plan that connection as part of their project, because TikTok has to approve access.
+
+**Does it send the invoices?** (https://aisofttechsolution.com/work/sellops)
+It numbers them, keeps their status and shows what is unpaid. Sending happens outside the app. We can add email or WhatsApp sending in a version made for you.
+
+**Where do the Etsy demand scores come from?** (https://aisofttechsolution.com/work/sellops)
+They are estimates by the AI model, not figures from Etsy. Use them to choose what to look into, then check the real search results before you make a product.
+
+**Can you build the same thing for another kind of agency?** (https://aisofttechsolution.com/work/sellops)
+Yes. Any business that pays people a share of what they bring in has the same needs: sales teams, affiliates, talent agencies, resellers. We change the fields, the rules and the reports.
+
+**Can my school start using SmartEdu today?** (https://aisofttechsolution.com/work/smartedu)
+Not as it is. It is a prototype. We use it to agree on what your school needs, then build a version with your own database, accounts and access rules.
+
+**Which parts are still only a design?** (https://aisofttechsolution.com/work/smartedu)
+The finance totals and the salary screens show sample figures, and the messages are not sent to anyone. Transport, library and stock are in the menu but not built yet.
+
+**Can parents see their child’s results and fees?** (https://aisofttechsolution.com/work/smartedu)
+That is the plan for a finished version: each guardian signs in and sees only their own child. The prototype shows how those screens could look.
+
+**Can it work in Urdu or another language?** (https://aisofttechsolution.com/work/smartedu)
+Yes, in the version we build for you. We have already built a system with reports in English and Urdu for district offices in Pakistan.
+
 ## Other pages
 
 - About the company and founder: https://aisofttechsolution.com/about
@@ -361,10 +402,10 @@ A I Soft Tech Solution (/) Services (/#services)Work (/work)Live demos (/demos)G
 # Websites that run your business.
 AI Soft Tech Solution builds websites with complete booking systems, custom software, mobile apps and WhatsApp AI assistants for businesses worldwide.
 Start a project (#contact)See our work (/work)
-SmartEdu School system (/work#smart-education)
+SmartEdu School system (/work/smartedu)
 Family Dental 3D Dental website (/work/family-dental)
 District Nerve Center Government (/work/district-nerve-center)
-SellOps Business software (/work#sellops)
+SellOps Business software (/work/sellops)
 Family Dental Dental website (/work/family-dental)
 ProfitFlow Finance tool (/work#profitflow)
 Sinma Salon website (/work#sinma-hair-beauty)
@@ -469,7 +510,7 @@ Yes. Every project comes with 30 days of free post-launch support. After that we
 Message us on WhatsApp or use the contact form with two lines about your project. We reply within 24 hours and book a free 30-minute discovery call. No commitment required at that stage.
 ## Tell us what slows you down
 We reply within 24 hours with the demo that fits, or a plan and a fixed price.
-Email: info@aisofttechsolution.com (mailto:info@aisofttechsolution.com)
+Email: imtiazahmad@aisofttechsolution.com (mailto:imtiazahmad@aisofttechsolution.com)
 WhatsApp: +44 7462 086661 (https://wa.me/447462086661?text=Hi%2C%20I%20saw%20your%20website.)
 WhatsApp: +92 300 5863032 (https://wa.me/923005863032?text=Hi%2C%20I%20saw%20your%20website.) Your email Your business and the problem
 Website
@@ -545,9 +586,9 @@ Finance tool, prototype
 ### Multi-Channel P&L Dashboard
 Shopify and Amazon connect directly; eBay and TikTok Shop work from the reports a seller can already download. Product costs, fees, refunds, shipping and ads are taken off, so the owner sees net profit by channel and by month.
 Built with Next.js, PostgreSQL, Shopify API, Amazon SP-API Ask for a walkthrough (#contact)
-Web app, completed
+Web app, prototype
 ### SmartEdu
-Admissions and onboarding, role-based operations, fee and finance records, staff directory and Gemini-powered analytics.
+Student records, attendance, exam results, fees and a guardian view. AI reads paper lists and marks sheets, so nobody types them again.
 Built with React, Firebase, Gemini Ask for a walkthrough (#contact)
 Business tool, completed
 ### WhatsApp Campaign Dashboard
@@ -724,9 +765,18 @@ Open demo (/demos/foodbot)Read why (/blog/whatsapp-ai-restaurant-ordering)
 “Where is my order?” eats hours of support time.
 An AI support agent connected to order and courier data that gives real tracking answers instantly.
 Open demo (/demos/supportai)Read why (/blog/wismo-most-expensive-sentence)
+## What decides the price
+A small site and a full system are not the same work, so one price list would mislead you. You can start with the part you need most and add the rest later.
+### What it has to know
+Opening hours and a price list are quick to set up. Hundreds of products or detailed policies take longer.
+### What it has to do
+Answering questions is the smallest job. Taking orders, booking times or checking stock adds work.
+### Where it answers
+Your website, WhatsApp or both. Meta charges for some WhatsApp messages, and that fee goes to Meta, not to us.
+Get your fixed price (#contact)
 ## Common questions
 ### How much does a WhatsApp AI assistant cost?
-We price per project. After a free 30-minute call you get a written, fixed-price proposal, so you know the full cost before any work starts.
+It depends on how much the assistant must know, what it has to do and whether it answers on WhatsApp, your website or both. You agree one written, fixed price before any work starts, after a free 30-minute call.
 ### What does the assistant answer from?
 Only from the business information you give it: your menu or price list, opening hours, delivery areas and policies. When something is outside that, it passes the chat to a person.
 ### Can I try one before I pay?
@@ -791,8 +841,16 @@ Refill reminders for pharmacies that bring chronic patients back before their me
 Open demo (/demos/scriptrefill)Read why (/blog/pharmacy-refill-reminders)
 ### School Finance System
 ### ProfitFlow
+## What decides the price
+### What people book
+One person with one diary is simple. Several staff, rooms or branches need more rules.
+### Which messages go out
+A single reminder is quick. Payment follow-ups and replies that change the booking take more work.
+### What it connects to
+A system that stands alone costs less than one tied to your website, payments or existing software.
 ## Common questions
 ### How much does a booking system cost?
+It depends on how many people or rooms can be booked, which messages go out and what the system connects to. You agree one written, fixed price before any work starts, after a free 30-minute call.
 ### Which businesses is this for?
 Any business that books time, sends a team out or collects regular payments. HVAC and plumbing companies, salons, clinics, pharmacies, schools, landlords and workshops are common examples.
 ### How long does it take to build?
@@ -843,12 +901,21 @@ Shows real daily profit after costs, so the owner sees whether the shop is growi
 Open demo (/demos/profitlens)Read why (/blog/shopkeeper-real-profit)
 ### Multi-Channel P&L Dashboard
 ### SellOps
+Revenue tracking, creator management, invoicing and payroll for TikTok Shop agencies, plus AI niche research and listing generation for Etsy — in one login. How we built it (/work/sellops)
+## What decides the price
+### How many shops and channels
+One store is the simplest case. Each marketplace or courier we connect adds work.
+### How much runs by itself
+Confirming orders is a small start. Labels, stock and profit can be added when you need them.
+### What your accounts allow
+Some marketplaces give software full access to orders, others do not. We check this before we quote.
 ## Common questions
 ### How does COD confirmation reduce refused parcels?
 The customer gets a WhatsApp message to confirm, change or cancel the order before you pack it. Fake and impulse orders are caught before you pay for shipping.
 ### Who is this for?
 Online sellers taking cash-on-delivery orders, and TikTok Shop sellers and agencies.
-### How much does it cost?
+### How much do these tools cost?
+It depends on how many shops, marketplaces and couriers we connect, and how much should run by itself. You can start with order confirmation alone. You agree one written, fixed price before any work starts, after a free 30-minute call.
 ### Other services
 ## Tell us what slows you down
 WhatsApp: +44 7462 086661 (https://wa.me/447462086661?text=Hi%2C%20I%20saw%20your%20%22E-commerce%20%26%20TikTok%20Shop%20tools%22%20page.)
@@ -904,14 +971,23 @@ A hiring pipeline with interview scheduling and candidate follow-ups.
 Open demo (/demos/hirepipe)Read why (/blog/candidate-ghosting-recruiters)
 ### SellOps
 ### SmartEdu
+Student records, attendance, exam results, fees and a guardian view. AI reads paper lists and marks sheets, so nobody types them again. How we built it (/work/smartedu)
 ### Dir Ride
 ### Multi-Channel P&L Dashboard
+## What decides the price
+### How many people use it
+One owner with one screen is simple. Different roles, each with their own view, take longer.
+### Where it runs
+A web app is usually the lightest choice. Mobile apps and Windows apps that work offline add work.
+### What already exists
+Records to move, or an older app to repair, need a review first, so the price rests on facts.
 ## Common questions
 ### How long does a custom app take?
 A full web app usually takes 4 to 8 weeks and larger systems 3 to 6 months. You get a detailed timeline before work begins.
 ### Can you work on an app someone else built?
 Yes. We start with a technical review to find the risks, then repair or extend the existing code.
 ### How much does a custom app cost?
+It depends on how many people use it, whether it runs on the web, phones or Windows, and what has to be moved from your current system. You agree one written, fixed price before any work starts, after a free 30-minute call.
 ### Other services
 ## Tell us what slows you down
 WhatsApp: +44 7462 086661 (https://wa.me/447462086661?text=Hi%2C%20I%20saw%20your%20%22Custom%20web%2C%20mobile%20%26%20desktop%20apps%22%20page.)
@@ -962,6 +1038,13 @@ An Afro-Caribbean hair salon in Tooting, London. Clients pick a style, a day and
 ### Family Dental 3D Website
 ### Sinma Hair & Beauty
 ### Family Dental Clinic Website
+## What decides the price
+### How many pages you need
+A one-page site is the smallest job. A page for each service or treatment adds writing and design.
+### What happens when someone books
+A request form is simple. Live free times and a dashboard for your team are a system of their own.
+### How it looks and moves
+A clean, fast design costs less than a 3D site that visitors explore by scrolling.
 ## Common questions
 ### Does the website include a booking system?
 Yes, when you need one. Customers book a time on the site and get a WhatsApp confirmation, and we can add a dashboard where you manage bookings, clients and reminders. SalonBook is a live demo of that side.
@@ -969,7 +1052,8 @@ Yes, when you need one. Customers book a time on the site and get a WhatsApp con
 A landing page takes 1 to 2 weeks. A larger site with booking takes longer, and you get the timeline before work begins.
 ### Will a 3D website be slow?
 It is heavier than a simple site. That is why we also build a lighter classic version, as we did for Family Dental and Sinma, and help you choose.
-### How much does a website cost?
+### How much does a website with a booking system cost?
+It depends on the number of pages, on whether you need a request form or live free times with a dashboard, and on the design. You agree one written, fixed price before any work starts, after a free 30-minute call.
 ### Other services
 ## Tell us what slows you down
 WhatsApp: +44 7462 086661 (https://wa.me/447462086661?text=Hi%2C%20I%20saw%20your%20%22Websites%20with%20a%20complete%20booking%20system%22%20page.)
@@ -1003,6 +1087,13 @@ PostgreSQL, WhatsApp alerts, Audit trails
 ### Bannu
 ### Everything the district office needs, in one place
 Ask for a walkthrough (#contact)The full story (/work/district-nerve-center)
+## What decides the price
+### How many offices take part
+One control room is the starting point. Each department with its own officers and duties adds work.
+### How cases move
+Logging and assigning is the core. Escalation rules, public complaints and reports come on top.
+### Where it runs
+Your own server or a hosted one, and how staff sign in, both change the work.
 ## Common questions
 ### Is there a system like this in use today?
 Yes. The District Nerve Center coordinates emergencies for the district control rooms of Bajaur and Dir Lower in Khyber Pakhtunkhwa. It is private, so ask us for a walkthrough.
@@ -1015,6 +1106,663 @@ Yes. We sign an NDA before any confidential discussion, and the contract assigns
 WhatsApp: +44 7462 086661 (https://wa.me/447462086661?text=Hi%2C%20I%20saw%20your%20%22Government%20%26%20office%20systems%22%20page.)
 WhatsApp: +92 300 5863032 (https://wa.me/923005863032?text=Hi%2C%20I%20saw%20your%20%22Government%20%26%20office%20systems%22%20page.) Your email Your business and the problem
 Send message Use WhatsApp (https://wa.me/447462086661?text=Hi%2C%20I%20saw%20your%20%22Government%20%26%20office%20systems%22%20page.)
+
+
+## Page: https://aisofttechsolution.com/work/greater-heights-hair
+
+Salon Website With Booking System: Greater Heights Hair | AI Soft Tech Solution
+Home (/) / Work (/work)
+# Greater Heights Hair: a salon website with its own booking system
+Greater Heights Hair is an Afro-Caribbean hair salon in Tooting, London. We built its website, the booking form and the dashboard behind it. A client picks a style, a day and a time without making an account, and the salon confirms it and runs the day from one place.
+Get one like this (#contact)Open the website (/demos/greater-heights/)
+## What was needed
+Braids, twists and weaves take hours, so one wrong booking costs a large part of the day. The client also needs to know the starting price and the hair length to choose before she asks for a time.
+So the site had to answer those questions first, take the request in a few taps, and leave the final word on every appointment with the stylist.
+Client Hair salon in Tooting, London
+What we built Website, booking system and salon dashboard
+Where it stands Live
+## What it looks like
+The website clients see
+Step one of three: choose a style and see its price
+Requests waiting for the salon
+The week, with a colour for each stylist
+Earnings and no-shows
+The dashboard screens show made-up names and amounts, not the salon’s own data.
+## What we built
+### A page for each popular style
+Ghana braids, single plaits, kinky twist and more, each with its starting price, what to expect and a button to book it.
+### Booking in three short steps
+Service, day, details. No account, no app and nothing to pay online. Free times can be shown on the site.
+### A calendar for the whole team
+Day and week views, a colour for each stylist, and bookings that can be dragged to a new time.
+### Client profiles
+Past visits, notes, a "take care" warning and photos, visible only to signed-in staff.
+### Prices the salon changes itself
+Services, prices, offers, opening hours and days off are edited in the dashboard and show on the site without us.
+### Earnings and no-shows
+What was earned, the average spend, the busiest days and the share of clients who did not come.
+## What happens to one booking
+The client asks for a time
+She picks the style, the day and the length she wants, and leaves her first name and mobile number.
+The request reaches the salon
+It appears in the dashboard, and phones with notifications turned on get an alert.
+The stylist decides
+Confirm, suggest another time or decline. A wrong tap can be undone for 15 minutes.
+The client hears back on WhatsApp
+The dashboard writes the confirmation, ready to send from WhatsApp. The day before, it lists the reminders.
+The visit is closed
+The amount paid is saved, and it goes straight into the earnings page.
+### How it is made
+A fast HTML website, serverless functions on Netlify for the booking logic, and a dashboard that installs on a phone like an app. Automatic WhatsApp messages can be switched on through the official WhatsApp Business Platform.
+### Who led it
+Imtiaz Ahmad (/about), founder of AI Soft Tech Solution, led this project from the first call to the launch.
+## Common questions
+### Can clients book without making an account?
+Yes. A first name and a mobile number are enough, and nothing is paid online.
+### Does the salon approve each booking?
+Yes. Every request waits until someone at the salon confirms it, suggests another time or declines it.
+### Can the owner change prices without a developer?
+Yes. Prices, services, offers, opening hours and days off are all changed in the dashboard.
+### Can the same system work for another kind of business?
+Yes. Any business that sells time can use this structure: clinics, repair companies, studios, tutors. We change the services, the questions and the messages to fit.
+### Related pages
+Booking, reminder and payment systems (/services/automation)
+Family Dental: two websites for one clinic (/work/family-dental)
+Salon websites with online booking (/industries/salons)
+All our projects (/work)
+## Tell us what slows you down
+WhatsApp: +44 7462 086661 (https://wa.me/447462086661?text=Hi%2C%20I%20saw%20this%20page%3A%20aisofttechsolution.com%2Fwork%2Fgreater-heights-hair)
+WhatsApp: +92 300 5863032 (https://wa.me/923005863032?text=Hi%2C%20I%20saw%20this%20page%3A%20aisofttechsolution.com%2Fwork%2Fgreater-heights-hair) Your email Your business and the problem
+Send message Use WhatsApp (https://wa.me/447462086661?text=Hi%2C%20I%20saw%20this%20page%3A%20aisofttechsolution.com%2Fwork%2Fgreater-heights-hair)
+
+
+## Page: https://aisofttechsolution.com/work/family-dental
+
+Dental Clinic Website With Online Booking: Family Dental | AI Soft Tech Solution
+# Family Dental: two websites for one dental clinic
+Family Dental & Aesthetic Clinic is a dental clinic on Nasir Bagh Road, Peshawar. We built it two websites: a 3D site that shows patients what happens inside a tooth, and a lighter classic site with a page for each of 15 treatments. On both, a booking assistant takes the appointment request.
+Get one like this (#contact)Open the 3D website (/demos/family-dental/)Open the classic website (/demos/family-dental-classic/)
+## What was needed
+Most patients do not know what a root canal or an implant involves, and that makes them put the visit off. A list of treatments does not answer the fear.
+So the site had to explain treatments in plain pictures and words, and let patients ask for an appointment at any hour without a phone call.
+Client Dental clinic in Peshawar
+What we built Two websites, each with a booking assistant
+## What it looks like
+The 3D site: a tooth taken apart layer by layer
+The booking assistant
+The classic site, lighter for slow connections
+## What we built
+### A tooth that opens as you scroll
+Enamel, dentin, pulp and roots come apart one by one, each with a plain explanation.
+### Treatments shown step by step
+How an implant is placed and how an infected tooth is saved, in four steps each.
+### A whitening slider
+Patients drag between two shades to see what the treatment changes. The page says that results depend on the natural colour.
+### 15 treatment pages
+The classic site gives each treatment its own page, from check-ups to dentures, so patients land on the one they searched for.
+### A booking assistant
+It asks for the treatment, the day and the patient’s name and number, then hands the request to the clinic on WhatsApp.
+### Everything the first visit needs
+The dentist, the address, patient reviews and what happens at each stage of a first visit.
+## How a patient books
+Reads about the treatment
+In 3D or on a simple page, whichever version they opened.
+Opens the booking assistant
+It picks up the treatment they were reading about, or asks which one they need.
+Chooses a day and leaves a number
+The whole request takes about a minute.
+The clinic confirms on WhatsApp
+The final time always comes from the clinic, so nothing is promised that the dentist cannot keep.
+“They carefully understood all our requirements and built the website exactly according to our needs. They also successfully brought our storytelling vision to life, just the way we wanted.”
+Dr. Lubna Khan , Head of Department, Family Dental Clinic
+### How it is made
+The 3D site uses Three.js and GSAP. The classic site uses Next.js. The clinic confirms appointments on WhatsApp, so it has no new software to learn.
+### Who led it
+## Common questions
+### Why does one clinic have two websites?
+The 3D version explains treatments in a way people remember, but it is heavier to load. The classic version opens faster and gives every treatment its own page. The clinic can use either one.
+### Can patients pick an exact time?
+They ask for a day and a time of day, and the clinic confirms the exact time on WhatsApp. For clinics that want patients to pick from free slots, we build a live calendar like the one on Greater Heights Hair.
+### Does the assistant give medical advice?
+It books visits and answers quick questions about the clinic. Medical questions belong with the dentist.
+### Do I need a 3D website for my clinic?
+Usually not. If patients mainly search for a treatment and call, the classic site does the job. 3D is worth it when you want to explain treatments visually and stand out.
+### Related pages
+AI assistants that answer and book (/services/ai-assistants)
+Greater Heights Hair: website, booking and dashboard (/work/greater-heights-hair)
+Clinic and dental websites with booking (/industries/clinics)
+## Tell us what slows you down
+WhatsApp: +44 7462 086661 (https://wa.me/447462086661?text=Hi%2C%20I%20saw%20this%20page%3A%20aisofttechsolution.com%2Fwork%2Ffamily-dental)
+WhatsApp: +92 300 5863032 (https://wa.me/923005863032?text=Hi%2C%20I%20saw%20this%20page%3A%20aisofttechsolution.com%2Fwork%2Ffamily-dental) Your email Your business and the problem
+Send message Use WhatsApp (https://wa.me/447462086661?text=Hi%2C%20I%20saw%20this%20page%3A%20aisofttechsolution.com%2Fwork%2Ffamily-dental)
+
+
+## Page: https://aisofttechsolution.com/work/district-nerve-center
+
+District Nerve Center Software for District Offices | AI Soft Tech Solution
+# District Nerve Center: emergency and complaint software for district offices
+AI Soft Tech Solution, led by founder Imtiaz Ahmad, designed and built the District Nerve Center software used by the district control rooms of Bajaur and Dir Lower in Khyber Pakhtunkhwa, Pakistan. It logs every emergency once, sends it to the responsible officer on WhatsApp and escalates it when nobody answers. The district administrations run the centers; we build the software.
+Ask for a walkthrough (#contact)
+## What was needed
+A fire, a flood or a road accident can reach a district office by phone, by message and by word of mouth. Without one shared record, the same event is written down more than once and it is hard to say who is dealing with it.
+The control room needed one record for each case, one officer who has to answer for it, and a clock that does not depend on someone remembering to check.
+For District control rooms in Khyber Pakhtunkhwa
+Bajaur In daily use
+Dir Lower Live since November 2026
+Bannu Government project
+## What it looks like
+The control room screen
+Reporting an emergency
+## What we built
+### One control room screen
+Emergencies started today, officers who responded, cases resolved and the state of every open one.
+### Alerts on WhatsApp
+Officers get the details where they already are. They do not learn a new app.
+### Automatic escalation
+If there is no reply in the set time, the case moves up by itself.
+### Public complaints
+Citizens can report by WhatsApp, and the control room decides what happens with each report.
+### Daily work of the district
+Situation reports, department activities with photos and video, development projects, directives and meetings with due dates.
+### Records and reports
+Response times by officer and department, in English and Urdu, with nightly backups.
+## How a case moves
+Reported once
+Sent to one officer
+The control room assigns it and the officer gets the details on WhatsApp.
+Escalated if silent
+The server runs the clock. No reply in the set time and it moves up.
+Closed on record
+### How it is made
+TypeScript, Node.js and PostgreSQL, with alerts through WhatsApp. Each district runs its own separate system with its own data.
+### Who led it
+## Common questions
+### Who built the District Nerve Center for Bajaur and Dir Lower?
+The software was designed and built by AI Soft Tech Solution, led by founder Imtiaz Ahmad. The centers themselves are run by the district administrations.
+### Can another district get the same system?
+Yes. Each district gets its own separate installation with its own departments, officers and data. It can start with emergencies and grow into complaints, projects and daily reports, as Dir Lower did.
+### Can we see it before deciding?
+Yes. The live systems are private, so we show a walkthrough with sample data. Ask for one on WhatsApp or through the form below.
+### Do officers have to install an app?
+No. They receive cases on WhatsApp. The control room works in a web browser.
+### Is it only for government?
+The same structure fits any organisation where a case must reach one person and be closed on time: utilities, hospitals, housing societies, large facilities.
+### Related pages
+Government and office systems (/services/government-systems)
+Custom apps and dashboards (/services/custom-apps)
+Every industry we work in (/industries)
+## Tell us what slows you down
+WhatsApp: +44 7462 086661 (https://wa.me/447462086661?text=Hi%2C%20I%20saw%20this%20page%3A%20aisofttechsolution.com%2Fwork%2Fdistrict-nerve-center)
+WhatsApp: +92 300 5863032 (https://wa.me/923005863032?text=Hi%2C%20I%20saw%20this%20page%3A%20aisofttechsolution.com%2Fwork%2Fdistrict-nerve-center) Your email Your business and the problem
+Send message Use WhatsApp (https://wa.me/447462086661?text=Hi%2C%20I%20saw%20this%20page%3A%20aisofttechsolution.com%2Fwork%2Fdistrict-nerve-center)
+
+
+## Page: https://aisofttechsolution.com/work/sellops
+
+TikTok Shop Agency Software: Creators, Invoices, Payroll | AI Soft Tech Solution
+# SellOps: one login for TikTok Shop agencies and Etsy sellers
+SellOps is a web app we designed and built for people who sell through TikTok Shop and Etsy. A TikTok Shop agency keeps its creators, revenue, invoices and payouts in one place. An Etsy seller gets product ideas and a complete listing draft written by AI, ready to check and edit.
+## What was needed
+An agency that works with many creators has to know four things at any moment: who sold what, what commission each one is on, which invoices are open and who is still waiting to be paid. In separate spreadsheets, those four answers stop matching.
+SellOps ties all four to the same creator, so revenue, invoices and payouts always point at the same person.
+For TikTok Shop agencies and Etsy sellers
+What we built Web app with accounts, dashboards and AI tools
+Whose it is Our own product, not a client’s
+Still to come Etsy listings manager, Amazon section
+## What it looks like
+The agency dashboard
+Invoices, with the unpaid total on top
+Payouts for one pay period
+All names and amounts on these screens are made up.
+## What we built
+### A list of creators
+Name, username, category, commission rate and whether they are active, with notes and contact details.
+### Revenue by creator
+Every amount is saved with its date and creator, and the dashboard adds up the last 30 days.
+### Invoices that number themselves
+Each invoice gets the next number, a due date and a status: draft, sent or paid. The unpaid total stays at the top.
+### Payouts by period
+What each creator is owed for a pay period, what has been paid and what is pending.
+### Product ideas for Etsy
+Type a keyword and AI suggests niches with keywords, product ideas and its own estimate of demand and competition.
+### Listing drafts for Etsy
+AI writes the title, description, 13 tags and a suggested price, and keeps every draft in a library.
+## A month in a TikTok Shop agency
+Add the creators
+Each one with a category and a commission rate.
+Record what they sell
+Amount, date and creator. The dashboard updates by itself.
+Create the invoices
+The number is filled in for you. Mark each one as sent, then as paid.
+Close the pay period
+Enter each payout, mark it as paid, and see who is still waiting.
+### How it is made
+Next.js and TypeScript, with a PostgreSQL database on Neon. Every account sees only its own records. The Etsy tools use Claude, an AI model by Anthropic.
+### Who led it
+Imtiaz Ahmad (/about), founder of AI Soft Tech Solution, designed and led this project.
+## Common questions
+### Does SellOps connect to TikTok Shop by itself?
+No. In this version the team enters revenue in the app. When a client needs sales to arrive automatically, we plan that connection as part of their project, because TikTok has to approve access.
+### Does it send the invoices?
+It numbers them, keeps their status and shows what is unpaid. Sending happens outside the app. We can add email or WhatsApp sending in a version made for you.
+### Where do the Etsy demand scores come from?
+They are estimates by the AI model, not figures from Etsy. Use them to choose what to look into, then check the real search results before you make a product.
+### Can you build the same thing for another kind of agency?
+Yes. Any business that pays people a share of what they bring in has the same needs: sales teams, affiliates, talent agencies, resellers. We change the fields, the rules and the reports.
+### Related pages
+E-commerce and TikTok Shop tools (/services/ecommerce)
+Software for online stores and shops (/industries/online-stores)
+## Tell us what slows you down
+WhatsApp: +44 7462 086661 (https://wa.me/447462086661?text=Hi%2C%20I%20saw%20this%20page%3A%20aisofttechsolution.com%2Fwork%2Fsellops)
+WhatsApp: +92 300 5863032 (https://wa.me/923005863032?text=Hi%2C%20I%20saw%20this%20page%3A%20aisofttechsolution.com%2Fwork%2Fsellops) Your email Your business and the problem
+Send message Use WhatsApp (https://wa.me/447462086661?text=Hi%2C%20I%20saw%20this%20page%3A%20aisofttechsolution.com%2Fwork%2Fsellops)
+
+
+## Page: https://aisofttechsolution.com/work/smartedu
+
+School Management System Prototype: SmartEdu | AI Soft Tech Solution
+# SmartEdu: a school management system prototype
+SmartEdu is a prototype we built to show how one system can run a school: student records, attendance, exam results, fees and a view for guardians. A school can click through it and say what to change before we build its own version.
+## What was needed
+In many schools the admission register, the attendance sheet, the marks and the fee book are kept in different places by different people. A simple question from a parent then needs three of them.
+It is hard to describe the right system on paper. A prototype lets the principal, the teachers and the accountant see the same screens and argue about details early, when changes are cheap.
+For Schools, academies and colleges
+What we built A prototype to click through
+Whose it is Our own project, not a client’s
+Where it stands Prototype, not in use at a school
+## What it looks like
+Exam results for one class
+The student directory
+What guardians have seen and signed
+All names and marks on these screens are made up.
+## What we built
+### Student records
+Admission, class, guardian and status, with a search and a separate step for students who leave.
+### Attendance by class
+Mark a class, see who is present or absent, and download the list as a PDF.
+### Exam results
+Enter marks by hand, or upload a marks sheet and let AI read it. Results download as a PDF.
+### Student lists from a photo
+Upload a paper list and AI turns it into student records, so nobody types them again.
+### Fees and expenses
+Record a fee with its payment method, record what the school spends, and look up a student’s payments.
+### A view for each role
+Head, teacher, accountant, guardian and student each see their own menu.
+## From prototype to your school
+You click through it
+With your principal, a teacher and whoever collects the fees.
+You tell us what is different
+Your classes, fee rules, exam terms, languages and reports.
+We build your version
+With your own database, real accounts and strict access for each role.
+You start with one part
+Usually fees or attendance. The rest follows once the staff is used to it.
+### How it is made
+React and TypeScript with a Firebase database. Google’s Gemini reads uploaded lists and marks sheets and writes comments on a student’s results.
+### Who led it
+Imtiaz Ahmad (/about), founder of AI Soft Tech Solution, designed and led this prototype.
+## Common questions
+### Can my school start using SmartEdu today?
+Not as it is. It is a prototype. We use it to agree on what your school needs, then build a version with your own database, accounts and access rules.
+### Which parts are still only a design?
+The finance totals and the salary screens show sample figures, and the messages are not sent to anyone. Transport, library and stock are in the menu but not built yet.
+### Can parents see their child’s results and fees?
+That is the plan for a finished version: each guardian signs in and sees only their own child. The prototype shows how those screens could look.
+### Can it work in Urdu or another language?
+Yes, in the version we build for you. We have already built a system with reports in English and Urdu for district offices in Pakistan.
+### Related pages
+District Nerve Center: a system in daily use (/work/district-nerve-center)
+## Tell us what slows you down
+WhatsApp: +44 7462 086661 (https://wa.me/447462086661?text=Hi%2C%20I%20saw%20this%20page%3A%20aisofttechsolution.com%2Fwork%2Fsmartedu)
+WhatsApp: +92 300 5863032 (https://wa.me/923005863032?text=Hi%2C%20I%20saw%20this%20page%3A%20aisofttechsolution.com%2Fwork%2Fsmartedu) Your email Your business and the problem
+Send message Use WhatsApp (https://wa.me/447462086661?text=Hi%2C%20I%20saw%20this%20page%3A%20aisofttechsolution.com%2Fwork%2Fsmartedu)
+
+
+## Page: https://aisofttechsolution.com/industries
+
+Websites and Software for Every Industry | AI Soft Tech Solution
+# Websites and software for every industry
+We build websites, booking systems and custom software for any business, anywhere in the world. Find your field below and open a demo or a finished project. If your field is not listed, we start from how you work today.
+Tell us about your business (#contact)See all demos (/demos)
+## HVAC, heating and cooling (/industries/hvac)
+Urgent calls go unanswered and yearly services are forgotten.
+We build: Online booking, technician scheduling, quote follow-up and service reminders.
+HVACDesk (/demos/hvacdesk), demo
+JobTrack (/demos/jobtrack), demo
+## Plumbing, electrical, cleaning and repairs (/industries/home-services)
+Jobs sit in a notebook while customers ask where the technician is.
+We build: A job board with technicians, quotes and arrival updates for customers.
+CallAgent (/demos/callagent), demo
+## Salons, barbers and beauty (/industries/salons)
+Empty chairs from no-shows, and bookings spread over calls and messages.
+We build: A website where clients pick a service and a time, with a dashboard for the team.
+Greater Heights Hair (/work/greater-heights-hair), finished work
+Sinma (/demos/sinma-3d/), finished work
+SalonBook (/demos/salonbook), demo
+## Clinics, dentists and pharmacies (/industries/clinics)
+Crowded waiting rooms, and patients who forget visits and refills.
+We build: Clinic websites, appointment booking, queue tokens and refill reminders.
+Family Dental (/work/family-dental), finished work
+ClinicToken (/demos/clinictoken), demo
+ScriptRefill (/demos/scriptrefill), demo
+## Restaurants, cafes and takeaways
+Orders are missed when the phone and WhatsApp are busy together.
+We build: WhatsApp ordering and an assistant that answers from your own menu.
+FoodBot (/demos/foodbot), demo
+## Shops and online stores (/industries/online-stores)
+Refused parcels, late dispatch, expired stock and unclear profit.
+We build: Order confirmation, dispatch tools, stock tracking and a daily profit view.
+SellOps (/work/sellops), finished work
+CODConfirm (/demos/codconfirm), demo
+TikFulfill (/demos/tikfulfill), demo
+ExpiryGuard (/demos/expiryguard), demo
+ProfitLens (/demos/profitlens), demo
+## Property, venues and co-working
+Missed viewings, late rent and double-booked rooms.
+We build: Viewing schedules, rent reminders and calendars that lock a taken date.
+ViewBook (/demos/viewbook), demo
+RentGuard (/demos/rentguard), demo
+HallBook (/demos/hallbook), demo
+LeaseMind (/demos/leasemind), demo
+## Schools, academies and gyms
+Staff chase fees by hand, and members leave without a word.
+We build: Fee tracking with reminders, attendance and member follow-up.
+FeeChaser (/demos/feechaser), demo
+ClassFlow (/demos/classflow), demo
+## Car workshops and garages
+Customers forget their service and the bay stays empty.
+We build: Vehicle records, service reminders and digital job cards.
+CarCare (/demos/carcare), demo
+## Agencies, recruiters, freelancers and firms
+Leads go cold, proposals take days and invoices stay unpaid.
+We build: A small CRM, quick proposals, hiring pipelines and invoice reminders.
+LeadCRM (/demos/leadcrm), demo
+ProposalGen (/demos/proposalgen), demo
+HirePipe (/demos/hirepipe), demo
+InvoiceChaser (/demos/invoicechaser), demo
+## Government and district offices
+Cases get lost between desks and nobody knows who owns them.
+We build: Case tracking with a clear owner, alerts and reports.
+District Nerve Center (/work/district-nerve-center), finished work
+## Your field is not here?
+Law, construction, travel, logistics, farming: the list above is only what you can open today. Most businesses need the same few things, put together their own way: a site people find, a way to book or order, and one place to see what is happening.
+### What we can build
+## Tell us what slows you down
+WhatsApp: +44 7462 086661 (https://wa.me/447462086661?text=Hi%2C%20I%20saw%20this%20page%3A%20aisofttechsolution.com%2Findustries)
+WhatsApp: +92 300 5863032 (https://wa.me/923005863032?text=Hi%2C%20I%20saw%20this%20page%3A%20aisofttechsolution.com%2Findustries) Your email Your business and the problem
+Send message Use WhatsApp (https://wa.me/447462086661?text=Hi%2C%20I%20saw%20this%20page%3A%20aisofttechsolution.com%2Findustries)
+
+
+## Page: https://aisofttechsolution.com/industries/hvac
+
+HVAC Websites With Online Booking and Scheduling | AI Soft Tech Solution
+Home (/) / Industries (/industries)
+# HVAC websites with online booking and job scheduling
+We build websites for heating, cooling and ventilation companies where a customer describes the problem, picks a time and gets a confirmation. Behind the site, your office sees every visit, assigns a technician, and follows up quotes and yearly services from one board.
+Get a fixed price (#contact)Try the demo (/demos/hvacdesk)
+## Where jobs get lost
+### The heating fails at 9 pm and nobody picks up
+The customer books on the site or through a chat assistant. Urgent visits go to the top of your board. Booking that never closes
+### Two jobs, one technician, the same hour
+A technician who is busy at that hour cannot be given a second job. A schedule that blocks clashes
+### “When is he coming?”
+The customer gets a message with the technician’s name and the time. Arrival updates
+### A furnace quote sits for a week with no answer
+You see how long each quote has waited, and send a polite reminder. Quote follow-up
+### Quiet months in spring and autumn
+Customers whose last service was a year ago get a link to book the next one. Yearly service reminders
+(/demos/hvacdesk)
+## Book a visit, then run the day
+HVACDesk is our own demo with sample data, not a client’s website. Book a visit as the customer and watch it arrive on the office board, then assign a technician.
+Open the demo (/demos/hvacdesk)
+For a finished client project with booking and a dashboard, see how we built Greater Heights Hair (/work/greater-heights-hair).
+## What you get
+Pages for repair, installation and yearly service
+Pages for the areas you really cover
+Online booking with an urgent option
+A board for jobs, technicians and quotes
+Messages by WhatsApp, SMS or email, as your customers prefer
+Pages that load fast on a phone and that search engines can read
+### How it goes
+A free 30-minute call
+You tell us how jobs reach you today and where they get lost.
+A written fixed price
+You know the full cost and the timeline before any work starts.
+We build it, you check it
+You try the site with your own services, areas and team before it goes live.
+You own the code, the design and the data.
+## Common questions
+### How much does an HVAC website with online booking cost?
+It depends on whether you need the website alone, the website with booking, or the full board for jobs and quotes. After a free 30-minute call you get a written, fixed-price proposal, so you know the full cost before any work starts.
+### How long does it take?
+A landing page takes 1 to 2 weeks. A full web app with booking and a job board usually takes 4 to 8 weeks. You get a detailed timeline before work begins.
+### We already use ServiceTitan, Housecall Pro or Jobber. Do we need this?
+If it runs your office well, keep it. We can build the website and send customers to its booking page. Your own system makes sense when you pay for parts you never use, or when the way you work does not fit the software.
+### Can customers book an emergency visit?
+Yes. They mark the visit as urgent and it goes to the top of your board. You decide the hours and areas in which urgent visits can be booked.
+### Does it work for plumbing or electrical work too?
+Yes. The same booking and job board works for any company that sends a team out. We change the services, the questions and the messages to fit yours.
+### Related pages
+The plumber who shows up late loses twice (/blog/home-service-job-scheduling-chaos)
+How to stop losing missed calls (/blog/ai-voice-receptionist-missed-calls)
+## Tell us what slows you down
+WhatsApp: +44 7462 086661 (https://wa.me/447462086661?text=Hi%2C%20I%20saw%20this%20page%3A%20aisofttechsolution.com%2Findustries%2Fhvac)
+WhatsApp: +92 300 5863032 (https://wa.me/923005863032?text=Hi%2C%20I%20saw%20this%20page%3A%20aisofttechsolution.com%2Findustries%2Fhvac) Your email Your business and the problem
+Send message Use WhatsApp (https://wa.me/447462086661?text=Hi%2C%20I%20saw%20this%20page%3A%20aisofttechsolution.com%2Findustries%2Fhvac)
+
+
+## Page: https://aisofttechsolution.com/industries/home-services
+
+Websites for Plumbers, Electricians and Cleaners | AI Soft Tech Solution
+# Websites and job scheduling for home service companies
+We build websites for plumbers, electricians, cleaners, handymen and repair companies where a customer describes the job, adds a photo and asks for a time. Behind the site, one board shows every job, who is doing it and which quotes are still open.
+Get a fixed price (#contact)Try the demo (/demos/jobtrack)
+## Where the day goes wrong
+### You are under a sink and the phone rings
+The customer writes what is wrong, adds a photo and leaves an address. You read it when your hands are free. Requests without a call
+### You drive across town for a job you do not do
+The form asks for the kind of work, the area and the size, so you know what you are saying yes to. Questions before the visit
+### “Is the plumber still coming?”
+One tap tells the customer who is coming and when to expect them. On-the-way messages
+### The quote is in your head, or on the back of a receipt
+Written quotes, how long each has waited, and a reminder to the customer who has not answered. Quotes on one list
+### A weekly clean is typed into the calendar again and again
+Set the day once, and every later visit appears on the board with the same team and notes. Repeat visits
+## Run a plumber’s day
+JobTrack is our own demo with sample data, not a client’s system. Accept a job, send the customer an arrival update and mark the work as done.
+Open the demo (/demos/jobtrack)
+## What you get
+A page for each kind of work you take on
+A request form with photos
+A job board for the office and for phones on the road
+A place for your licences, insurance and reviews
+A call button that is always in reach on a phone
+### How it goes
+You tell us which jobs you want more of, and how they reach you now.
+You and one technician try it on your phones with real kinds of jobs before it goes live.
+## Common questions
+### How much does a website for a plumber or electrician cost?
+It depends on whether you need the website alone, the website with a request form, or the full job board for a team. After a free 30-minute call you get a written, fixed-price proposal, so you know the full cost before any work starts.
+### I work alone. Do I need a job board?
+Probably not at first. A clear website with your work, your area, your reviews and a request form with photos is enough for one person. The board can be added when you hire.
+### We already use Jobber or Tradify. Can we keep it?
+Yes. If it suits your team, keep it, and we build the website that brings requests to it. Your own system makes sense when the way you work does not fit the software.
+### Do I need a page for every town?
+Only for places where you really work and have something to show, such as finished jobs or reviews from there. Copies of one page with a different town name do not help customers, and Google can treat them as spam.
+### Can cleaning companies use it for regular visits?
+Yes. Weekly and monthly visits can repeat by themselves, with the same team, the notes for each home and a message to the customer the day before.
+### How long does it take?
+A landing page takes 1 to 2 weeks. A full web app with a job board usually takes 4 to 8 weeks. You get a detailed timeline before work begins.
+### Related pages
+HVAC websites with online booking (/industries/hvac)
+Custom web, mobile and desktop apps (/services/custom-apps)
+## Tell us what slows you down
+WhatsApp: +44 7462 086661 (https://wa.me/447462086661?text=Hi%2C%20I%20saw%20this%20page%3A%20aisofttechsolution.com%2Findustries%2Fhome-services)
+WhatsApp: +92 300 5863032 (https://wa.me/923005863032?text=Hi%2C%20I%20saw%20this%20page%3A%20aisofttechsolution.com%2Findustries%2Fhome-services) Your email Your business and the problem
+Send message Use WhatsApp (https://wa.me/447462086661?text=Hi%2C%20I%20saw%20this%20page%3A%20aisofttechsolution.com%2Findustries%2Fhome-services)
+
+
+## Page: https://aisofttechsolution.com/industries/online-stores
+
+Online Store Websites With Stock and Order Tools | AI Soft Tech Solution
+# Online store websites with stock and order tools
+We build websites for shops and online sellers where customers find a product, see if it is in stock and order it. Behind the store we add what the ready-made platforms leave to you: order checks before dispatch, stock and expiry alerts, and the profit left after every cost.
+Get a fixed price (#contact)Try the demo (/demos/codconfirm)
+## Where the profit leaks
+### The website says it is in stock, the shelf says no
+A sale in the shop and a sale online reduce the same number. One stock count
+### The parcel comes back unopened
+Cash-on-delivery orders are confirmed by message first, and repeat orders from one number are flagged. Order checks before dispatch
+### “Where is my order?”
+Customers get the status and the tracking link without asking. Order updates
+### Stock expires at the back of the shelf
+You see which batches run out of time first, while there is still time to discount them. Expiry alerts
+### Sales went up and the bank balance did not
+Product cost, fees, delivery, wages and rent come off before you see the number. Real daily profit
+## A finished system for sellers: SellOps
+One login for TikTok Shop agencies and Etsy sellers: revenue, creators, invoices and payroll on one side, product research and listing drafts on the other. The screen shows sample data.
+See how it works (/work/sellops) (/work/sellops)
+## Confirm an order before you pack it
+CODConfirm is our own demo with sample data, not a client’s store. Create a cash-on-delivery order, answer as the customer and watch the seller’s screen change.
+Open the demo (/demos/codconfirm)
+## What you get
+Product and category pages that search engines can read
+Checkout with a payment provider that works in your country
+Cash on delivery, if your customers expect it
+One list of orders from your website and marketplaces
+Stock, expiry and low-stock alerts
+A profit view you can check on a phone
+### How it goes
+You tell us what you sell, where you sell it and what goes wrong after the order.
+You place test orders with your own products before the store goes live.
+## Common questions
+### How much does an online store website cost?
+It depends on the number of products, the payment methods and whether you need stock or profit tools behind the store. After a free 30-minute call you get a written, fixed-price proposal, so you know the full cost before any work starts.
+### Should I use Shopify or have my own store built?
+If you sell standard products and the monthly fee is not a problem, Shopify is a quick and good start, and we can build the missing tools beside it. A store of your own makes sense when your prices, stock or order steps do not fit a ready-made platform.
+### I have a shop, not an online store. Is this for me?
+Yes. Many shops start with a simple website that shows products, prices and opening hours, and take orders by message. Stock, expiry and profit tools work without selling online.
+### Can it bring orders from TikTok Shop or a marketplace into one place?
+Usually yes, when the marketplace gives sellers’ software access to orders. We check this for your account and country before we quote.
+### How do you reduce refused cash-on-delivery parcels?
+The customer gets a message to confirm, change or cancel before the parcel is packed. Orders with no answer wait for you, so you do not pay to ship them.
+### How long does it take?
+A landing page takes 1 to 2 weeks. A full store with stock or order tools usually takes 4 to 8 weeks. You get a detailed timeline before work begins.
+### Related pages
+Our profit dashboard for Shopify, Amazon, eBay and TikTok Shop (prototype) (/work#pnl-dashboard)
+How to reduce cash-on-delivery returns (/blog/unconfirmed-cod-orders)
+Why customers keep asking “Where is my order?” (/blog/wismo-most-expensive-sentence)
+Is your shop really making a profit? (/blog/shopkeeper-real-profit)
+## Tell us what slows you down
+WhatsApp: +44 7462 086661 (https://wa.me/447462086661?text=Hi%2C%20I%20saw%20this%20page%3A%20aisofttechsolution.com%2Findustries%2Fonline-stores)
+WhatsApp: +92 300 5863032 (https://wa.me/923005863032?text=Hi%2C%20I%20saw%20this%20page%3A%20aisofttechsolution.com%2Findustries%2Fonline-stores) Your email Your business and the problem
+Send message Use WhatsApp (https://wa.me/447462086661?text=Hi%2C%20I%20saw%20this%20page%3A%20aisofttechsolution.com%2Findustries%2Fonline-stores)
+
+
+## Page: https://aisofttechsolution.com/industries/salons
+
+Salon Websites With Online Booking | AI Soft Tech Solution
+# Salon websites with online booking
+We build websites for hair salons, barbers, nail bars and beauty studios where a client sees the price, picks a stylist and books a time without calling. Behind the site you get one calendar for the whole team, with client history, reminders and earnings.
+Get a fixed price (#contact)Try the demo (/demos/salonbook)
+## Where bookings slip away
+### A client writes at 11 pm and gets an answer at noon
+They choose the service, the day and the time on your site while they still want it. Booking that never closes
+### Two clients arrive for the same chair
+Once a time is taken it disappears for everyone else, and a long service blocks all the hours it needs. Times that lock
+### “How much is it, and how long will it take?”
+Starting price, length of the visit and what to expect, so you stop typing the same answer. A page for each service
+### The chair is empty and nobody cancelled
+A message the day before with an easy way to change the time, and a deposit for long services if you want one. Reminders and deposits
+### A stylist leaves, and the client list leaves too
+Visits, notes and photos are kept in your own dashboard, for signed-in staff only. Client history that stays with you
+## A finished salon: Greater Heights Hair
+A hair salon in Tooting, London. Clients pick a braid style, see its starting price and ask for a time. The stylist confirms, suggests another time or declines from the salon’s own dashboard.
+See how we built it (/work/greater-heights-hair) (/work/greater-heights-hair)
+## Book a chair, then switch to the owner
+SalonBook is our own demo with sample data, not a client’s website. Book a service as the client, then open the owner view to see the day’s appointments and each client’s history.
+Open the demo (/demos/salonbook)
+## What you get
+A page for each service, with its starting price
+Booking by service, stylist and time, with no account to create
+A calendar with a colour for each member of the team
+Prices, offers and opening hours you change yourself
+Reminders by WhatsApp, SMS or email
+Earnings, busiest days and no-shows on one screen
+### How it goes
+You tell us your services, your team and how clients book today.
+You try the site with your own services, prices and stylists before it goes live.
+## Common questions
+### How much does a salon website with online booking cost?
+It depends on whether you need the website alone, the website with booking, or the full dashboard for a team. After a free 30-minute call you get a written, fixed-price proposal, so you know the full cost before any work starts.
+### We already use Fresha, Booksy or Treatwell. Do we need our own website?
+If the app brings you new clients and suits your salon, keep it. We can build the website and link its Book button to the app. Your own booking system makes sense when your services do not fit the app, or when you want the client list and the design to be yours.
+### How long does it take?
+A landing page takes 1 to 2 weeks. A website with a full booking system usually takes 4 to 8 weeks. You get a detailed timeline before work begins.
+### Can I approve each booking myself?
+Yes. Bookings can be confirmed at once, or wait until you accept them, suggest another time or decline. Greater Heights Hair works the second way.
+### Can clients pay a deposit when they book?
+Yes, if you want it. You decide which services need a deposit and how much notice a client must give to get it back.
+### Does it suit a barber or someone who works alone?
+Yes. With one chair the site is simpler: your services, your free times and a reminder. More staff can be added later.
+### Related pages
+How to reduce no-shows in a salon (/blog/salon-empty-chair)
+## Tell us what slows you down
+WhatsApp: +44 7462 086661 (https://wa.me/447462086661?text=Hi%2C%20I%20saw%20this%20page%3A%20aisofttechsolution.com%2Findustries%2Fsalons)
+WhatsApp: +92 300 5863032 (https://wa.me/923005863032?text=Hi%2C%20I%20saw%20this%20page%3A%20aisofttechsolution.com%2Findustries%2Fsalons) Your email Your business and the problem
+Send message Use WhatsApp (https://wa.me/447462086661?text=Hi%2C%20I%20saw%20this%20page%3A%20aisofttechsolution.com%2Findustries%2Fsalons)
+
+
+## Page: https://aisofttechsolution.com/industries/clinics
+
+Clinic and Dental Websites With Appointment Booking | AI Soft Tech Solution
+# Clinic and dental websites with appointment booking
+We build websites for dentists, clinics and medical practices that explain each treatment in plain words and let patients ask for an appointment at any hour. For busy waiting rooms we add queue tokens, and for missed visits we add reminders.
+Get a fixed price (#contact)Try the demo (/demos/clinictoken)
+## Where patients give up
+### A patient is afraid of the treatment and says nothing
+Each treatment has its own page: what happens, step by step, and what to expect afterwards. Pages that explain
+### Reception cannot pick up every call
+The patient leaves a name, a number and a preferred day. Your team confirms the time. Requests at any hour
+### A full waiting room and nobody knows who is next
+Patients see their number and an estimated wait on their phone, and get a message when their turn is near. Queue tokens
+### The patient forgot
+A short message before the visit, with an easy way to change the time and no medical details in it. Appointment reminders
+### The same five questions all day
+It answers about hours, location and booking. Medical questions go to your team. An assistant for simple questions
+## A finished clinic: Family Dental
+A dental clinic in Peshawar with two websites. One opens up a tooth in 3D, the other is a fast classic site with a page for each of 15 treatments. Both have a booking assistant.
+See how we built it (/work/family-dental) (/work/family-dental)
+## Take a token, then call the next patient
+ClinicToken is our own demo with sample data, not a client’s system. Take a token as the patient, then switch to the doctor and watch the queue move.
+Open the demo (/demos/clinictoken)
+## What you get
+A page for each treatment
+Profiles of your doctors or dentists, with their qualifications
+Appointment requests, or a calendar with free times
+Queue tokens for walk-in clinics
+Text that is easy to read on a phone and for search engines
+### How it goes
+You tell us how patients reach you, how they book and where they wait.
+Your team checks every treatment page and tries the booking before it goes live. Medical text is published only after you approve it.
+## Common questions
+### How much does a clinic or dental website cost?
+It depends on the number of treatment pages and on whether you need appointment requests, a live calendar or queue tokens. After a free 30-minute call you get a written, fixed-price proposal, so you know the full cost before any work starts.
+### What must a dental practice website show in the UK?
+The General Dental Council asks for the practice’s name and address, its phone and email, the GDC’s contact details or a link to its site, the complaints procedure and the date the site was last updated. For each dental professional named, it asks for the qualification, the country it comes from and the GDC number. We build a place for each of these. Your practice checks the final text against the current GDC guidance.
+### We already use practice management software. Can we keep it?
+Yes. If your software has an online booking page, the website can send patients there. If it has none, requests can come to your team by email, WhatsApp or a simple dashboard.
+### What happens to patient information?
+The booking form asks only for what a visit needs, such as a name, a number and a preferred day. Medical details stay out of messages. Before we build, we agree with you what is stored, where, and who can see it, because the rules differ from country to country.
+### Does the assistant give medical advice?
+No. It books visits and answers questions about the clinic, such as hours and location. Medical questions are passed to your team.
+### How long does it take?
+### Related pages
+How to reduce patient waiting time in a clinic (/blog/clinic-patient-token-queues)
+## Tell us what slows you down
+WhatsApp: +44 7462 086661 (https://wa.me/447462086661?text=Hi%2C%20I%20saw%20this%20page%3A%20aisofttechsolution.com%2Findustries%2Fclinics)
+WhatsApp: +92 300 5863032 (https://wa.me/923005863032?text=Hi%2C%20I%20saw%20this%20page%3A%20aisofttechsolution.com%2Findustries%2Fclinics) Your email Your business and the problem
+Send message Use WhatsApp (https://wa.me/447462086661?text=Hi%2C%20I%20saw%20this%20page%3A%20aisofttechsolution.com%2Findustries%2Fclinics)
 
 
 ## Page: https://aisofttechsolution.com/demos
@@ -1057,7 +1805,6 @@ Open demo (/demos/shopsense)Read why (/blog/ask-your-shop-anything-ai-agent)
 ### ScriptRefill
 ## Services & trades
 ### SalonBook
-(/demos/hvacdesk)
 ### HVACDesk
 Urgent heating and cooling calls come in when nobody can pick up.
 Customers book a visit online, and the office assigns technicians, follows up quotes and sends yearly service invites.
@@ -1664,7 +2411,7 @@ You may contact us to ask about personal information you have submitted, request
 ## 7. Updates to this policy
 We may update this policy when our website, services, or information-handling practices change. The latest version will be published on this page with its updated date.
 ## 8. Contact
-Privacy questions can be sent to info@aisofttechsolution.com (mailto:info@aisofttechsolution.com).
+Privacy questions can be sent to imtiazahmad@aisofttechsolution.com (mailto:imtiazahmad@aisofttechsolution.com).
 
 
 ## Page: https://aisofttechsolution.com/terms
@@ -1689,7 +2436,7 @@ You are responsible for providing accurate information, timely feedback, necessa
 ## 7. Intellectual property
 You own 100% of the code, designs and assets we produce for you. The assignment is written into your project contract. Third-party software, open-source components, fonts, media, and platform services remain subject to their own licence terms.
 ## 8. Contact
-Questions about these Terms or a purchase can be sent to info@aisofttechsolution.com (mailto:info@aisofttechsolution.com).
+Questions about these Terms or a purchase can be sent to imtiazahmad@aisofttechsolution.com (mailto:imtiazahmad@aisofttechsolution.com).
 
 
 ## Page: https://aisofttechsolution.com/profitscout-privacy
@@ -1717,7 +2464,6 @@ Amazon Autocomplete API (for keyword suggestions)
 We do not sell, trade, or share any user data with third parties.
 ## 7. Contact
 Imtiaz Ahmad, AI Soft Tech Solution, operated by Atlantic LTD STORE LIMITED
-Email: imtiazahmad@aisofttechsolution.com (mailto:imtiazahmad@aisofttechsolution.com)
 WhatsApp: +92 300 5863032 (https://wa.me/923005863032)
 
 

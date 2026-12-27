@@ -8,7 +8,7 @@ export const BUSINESS = {
   registeredOffice: '#243 4 Blenheim Court, Peppercorn Close, Peterborough, PE1 2DU, United Kingdom',
   /** ISO country of registration (England and Wales). */
   registeredCountry: 'GB',
-  supportEmail: 'info@aisofttechsolution.com',
+  supportEmail: 'imtiazahmad@aisofttechsolution.com',
   websiteUrl: 'https://aisofttechsolution.com',
   logoUrl: 'https://aisofttechsolution.com/logo.png',
   whatsapp: {
