@@ -5,7 +5,8 @@
 //   RESEND_API_KEY  added by the Resend integration in Vercel. Without it no email is sent.
 //   ALERT_EMAIL     who gets the alert (default below).
 //   ALERT_FROM      optional sender. The domain must be verified at Resend.
-const DEFAULT_ALERT_EMAIL = 'info@aisofttechsolution.com';
+// The company's only real mailbox. Other addresses on the domain must exist at Hostinger first.
+const DEFAULT_ALERT_EMAIL = 'imtiazahmad@aisofttechsolution.com';
 const DEFAULT_FROM = 'AI Soft Tech Solution website <website@aisofttechsolution.com>';
 const ADMIN_URL = 'https://aisofttechsolution.com/sts-x9k2m7p4-console';
 const ALLOWED_ORIGIN = /^https:\/\/(www\.)?aisofttechsolution\.com$/;
