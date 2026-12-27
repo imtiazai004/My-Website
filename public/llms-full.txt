@@ -9,7 +9,7 @@ This file is generated from the same data files the website uses (src/data/*.ts)
 - Company: AI Soft Tech Solution, also known as Soft Tech Solution (the same company), a brand operated by Atlantic LTD STORE LIMITED, a company registered in England and Wales, company number 15025294.
 - Founder: Imtiaz Ahmad, founder and CEO (https://www.linkedin.com/in/imtiazahmad004).
 - Clients: businesses anywhere in the world; all work is done remotely. Languages: English and Urdu.
-- Proof of work: 17 projects at https://aisofttechsolution.com/work and 29 interactive demos at https://aisofttechsolution.com/demos.
+- Proof of work: 23 projects at https://aisofttechsolution.com/work and 29 interactive demos at https://aisofttechsolution.com/demos.
 - Pricing model: fixed-price proposals after a free 30-minute discovery call; no hourly billing; no published price list.
 - Typical timelines: landing page 1–2 weeks, full web app 4–8 weeks, larger systems 3–6 months.
 - Support: 30 days of free post-launch support; Basic, Standard or Premium plans after that.
@@ -31,11 +31,11 @@ This file is generated from the same data files the website uses (src/data/*.ts)
 Any business in any field. All industries: https://aisofttechsolution.com/industries
 
 - **HVAC, heating and cooling** — Urgent calls go unanswered and yearly services are forgotten. We build: Online booking, technician scheduling, quote follow-up and service reminders. https://aisofttechsolution.com/industries/hvac
-- **Plumbing, electrical, cleaning and repairs** — Jobs sit in a notebook while customers ask where the technician is. We build: A job board with technicians, quotes and arrival updates for customers.
+- **Plumbing, electrical, cleaning and repairs** — Jobs sit in a notebook while customers ask where the technician is. We build: A job board with technicians, quotes and arrival updates for customers. https://aisofttechsolution.com/industries/home-services
 - **Salons, barbers and beauty** — Empty chairs from no-shows, and bookings spread over calls and messages. We build: A website where clients pick a service and a time, with a dashboard for the team. https://aisofttechsolution.com/industries/salons
 - **Clinics, dentists and pharmacies** — Crowded waiting rooms, and patients who forget visits and refills. We build: Clinic websites, appointment booking, queue tokens and refill reminders. https://aisofttechsolution.com/industries/clinics
 - **Restaurants, cafes and takeaways** — Orders are missed when the phone and WhatsApp are busy together. We build: WhatsApp ordering and an assistant that answers from your own menu.
-- **Shops and online stores** — Refused parcels, late dispatch, expired stock and unclear profit. We build: Order confirmation, dispatch tools, stock tracking and a daily profit view.
+- **Shops and online stores** — Refused parcels, late dispatch, expired stock and unclear profit. We build: Order confirmation, dispatch tools, stock tracking and a daily profit view. https://aisofttechsolution.com/industries/online-stores
 - **Property, venues and co-working** — Missed viewings, late rent and double-booked rooms. We build: Viewing schedules, rent reminders and calendars that lock a taken date.
 - **Schools, academies and gyms** — Staff chase fees by hand, and members leave without a word. We build: Fee tracking with reminders, attendance and member follow-up.
 - **Car workshops and garages** — Customers forget their service and the bay stays empty. We build: Vehicle records, service reminders and digital job cards.
@@ -52,15 +52,21 @@ Any business in any field. All industries: https://aisofttechsolution.com/indust
 - **District Nerve Center Dir Lower** (Government system; status: Live) — A separate emergency and coordination system for District Dir Lower, live since November 2026. The second district, live since November 2026. Dir Lower runs its own separate system with its own data, and it has grown beyond emergencies into complaints, development projects, directives and daily reporting. Built with TypeScript, Node.js, PostgreSQL, WhatsApp alerts.
 - **District Nerve Center Bannu** (Government system; status: Government project) — Emergency system for District Bannu, where citizens can also report by WhatsApp. The control room logs each emergency and the officer is alerted on WhatsApp. Citizens can report by WhatsApp too, and the control room decides what happens with every report. Built with WhatsApp alerts.
 - **SellOps** (SaaS; status: Completed) — Operations dashboard for TikTok Shop agencies and Etsy sellers. Revenue tracking, creator management, invoicing and payroll for TikTok Shop agencies, plus AI niche research and listing generation for Etsy — in one login. Built with Next.js, PostgreSQL (Neon), Better Auth, Claude API.
+- **Multi-Channel P&L Dashboard** (Finance tool; status: Prototype) — Real profit across Shopify, Amazon, eBay and TikTok Shop on one screen. Shopify and Amazon connect directly; eBay and TikTok Shop work from the reports a seller can already download. Product costs, fees, refunds, shipping and ads are taken off, so the owner sees net profit by channel and by month. Built with Next.js, PostgreSQL, Shopify API, Amazon SP-API.
 - **SmartEdu** (Web app; status: Completed) — School management system with separate portals for admin, staff and guardians. Admissions and onboarding, role-based operations, fee and finance records, staff directory and Gemini-powered analytics. Built with React, Firebase, Gemini.
+- **WhatsApp Campaign Dashboard** (Business tool; status: Completed) — Sends approved WhatsApp messages and shows who received, read and answered them. Built on the official WhatsApp Cloud API. It sends approved templates at a set daily pace, collects every reply in one inbox and leaves real questions to a person. Anyone who writes STOP is taken off the list at once. Built with Node.js, Express, Supabase, WhatsApp Cloud API.
 - **Composer AI Document Scanner** (AI tool; status: Completed) — Extracts text from photos and scans in English and Urdu; installs as an app on phone or desktop. Upload one or many pages and get clean, editable text back. Uses Gemini with an EasyOCR fallback and runs as a progressive web app. Built with Python, Streamlit, Gemini, OCR.
+- **Dir Ride** (Mobile app; status: In development) — Bike taxi app for Timergara, where the customer offers a fare and the rider accepts or replies with a rate. Customers book a bike, follow the rider on the map and can call for help with an SOS button. Riders set their own rate and see each trip in a wallet. Parcels, shops, food and an admin panel are part of the same app. The screens come from the design prototype. Built with Flutter, Supabase, Next.js.
+- **Soft Clipper** (Desktop app; status: Live product) — Windows and Mac app that turns long videos into ready-to-post vertical clips for TikTok, Reels and Shorts. AI finds the strongest moments in a long video, reframes them to 9:16 while keeping the speaker in frame, burns in captions and exports finished clips. Sold as a one-time purchase through its own website. Built with Python, FastAPI, React, Gemini. live: https://softclipper.pro
+- **Etsy Automation Tool** (Business tool; status: Prototype) — Helps Etsy sellers research a niche, make a digital product and prepare the listing. Compare niches and competitors, create printable PDF, SVG and image products with AI, keep them in one library and send them to a connected Etsy shop. Built with React, TypeScript, FastAPI, SQLite.
 - **VoxGen** (AI tool; status: Completed) — Text-to-speech app with several natural-sounding voices. Gemini-powered speech generation with voice selection and natural prosody. Built with React, Gemini TTS.
 - **ProfitFlow** (Finance tool; status: Completed) — Profit & loss and balance-sheet reports for small businesses, built from uploaded statements. AI reads bank and sales statements, categorises entries and produces P&L and balance-sheet PDFs a shop owner can hand to an accountant. Built with React, Express, SQLite, Gemini.
-- **Soft Clipper** (Desktop app; status: Live product) — Windows and Mac app that turns long videos into ready-to-post vertical clips for TikTok, Reels and Shorts. AI finds the strongest moments in a long video, reframes them to 9:16 while keeping the speaker in frame, burns in captions and exports finished clips. Sold as a one-time purchase through its own website. Built with Python, FastAPI, React, Gemini. live: https://softclipper.pro
 - **School Finance System** (Desktop app; status: Completed) — Offline fee management for schools on Windows — no internet needed. Student records, fee collection, receipts and payment tracking, shared across the school network from one PC. One-click setup. Built with Python, Flask, SQLite, Windows.
 - **Niche Researcher** (AI tool; status: Completed) — Finds similar YouTube channels and the topics trending in a niche over the last 24 hours. Scrapes channel data and uses Gemini to surface peak-performing videos, rising topics and look-alike creators. Built with React, Express, Gemini.
 - **Fixr AI** (AI agent; status: Hackathon build) — Voice-first booking agent for local services like AC repair, electricians and plumbers. Five cooperating agents (intent, discovery, ranking, booking, follow-up) turn a spoken request in English, Roman Urdu or Urdu into a confirmed booking, with a visible trace of every decision. Built for the Google Antigravity Hackathon 2026. Built with Node.js, Multi-agent, Web Speech API, Leaflet.
+- **Script to Video** (AI tool; status: Prototype) — Turns a written script into a video, one scene at a time. The script is split into scenes, an image model draws a picture for each one, and the pictures are joined into a finished video. It runs on your own computer. Built with TypeScript, Express, Stable Diffusion, FFmpeg.
 - **NurseNotes** (EdTech; status: Completed) — Turns a nursing student’s own slides and notes into summaries, MCQs and a study plan. Answers and questions are generated strictly from the uploaded material, so students revise what their course actually covers. Built with React, Gemini, Firebase.
+- **AI Video Clipper** (AI tool; status: Prototype) — A browser tool that finds the strongest moments in a long video and cuts them into short clips. Paste the link of a video and AI reads its transcript to suggest the best moments. Cut them all in one go, or set your own start and end times, then download the clips together. Built with Python, Streamlit, Gemini, FFmpeg.
 
 ## How we built them
 
@@ -255,6 +261,42 @@ No. It books visits and answers questions about the clinic, such as hours and lo
 **How long does it take?** (https://aisofttechsolution.com/industries/clinics)
 A landing page takes 1 to 2 weeks. A website with a full booking system usually takes 4 to 8 weeks. You get a detailed timeline before work begins.
 
+**How much does a website for a plumber or electrician cost?** (https://aisofttechsolution.com/industries/home-services)
+It depends on whether you need the website alone, the website with a request form, or the full job board for a team. After a free 30-minute call you get a written, fixed-price proposal, so you know the full cost before any work starts.
+
+**I work alone. Do I need a job board?** (https://aisofttechsolution.com/industries/home-services)
+Probably not at first. A clear website with your work, your area, your reviews and a request form with photos is enough for one person. The board can be added when you hire.
+
+**We already use Jobber or Tradify. Can we keep it?** (https://aisofttechsolution.com/industries/home-services)
+Yes. If it suits your team, keep it, and we build the website that brings requests to it. Your own system makes sense when the way you work does not fit the software.
+
+**Do I need a page for every town?** (https://aisofttechsolution.com/industries/home-services)
+Only for places where you really work and have something to show, such as finished jobs or reviews from there. Copies of one page with a different town name do not help customers, and Google can treat them as spam.
+
+**Can cleaning companies use it for regular visits?** (https://aisofttechsolution.com/industries/home-services)
+Yes. Weekly and monthly visits can repeat by themselves, with the same team, the notes for each home and a message to the customer the day before.
+
+**How long does it take?** (https://aisofttechsolution.com/industries/home-services)
+A landing page takes 1 to 2 weeks. A full web app with a job board usually takes 4 to 8 weeks. You get a detailed timeline before work begins.
+
+**How much does an online store website cost?** (https://aisofttechsolution.com/industries/online-stores)
+It depends on the number of products, the payment methods and whether you need stock or profit tools behind the store. After a free 30-minute call you get a written, fixed-price proposal, so you know the full cost before any work starts.
+
+**Should I use Shopify or have my own store built?** (https://aisofttechsolution.com/industries/online-stores)
+If you sell standard products and the monthly fee is not a problem, Shopify is a quick and good start, and we can build the missing tools beside it. A store of your own makes sense when your prices, stock or order steps do not fit a ready-made platform.
+
+**I have a shop, not an online store. Is this for me?** (https://aisofttechsolution.com/industries/online-stores)
+Yes. Many shops start with a simple website that shows products, prices and opening hours, and take orders by message. Stock, expiry and profit tools work without selling online.
+
+**Can it bring orders from TikTok Shop or a marketplace into one place?** (https://aisofttechsolution.com/industries/online-stores)
+Usually yes, when the marketplace gives sellers’ software access to orders. We check this for your account and country before we quote.
+
+**How do you reduce refused cash-on-delivery parcels?** (https://aisofttechsolution.com/industries/online-stores)
+The customer gets a message to confirm, change or cancel before the parcel is packed. Orders with no answer wait for you, so you do not pay to ship them.
+
+**How long does it take?** (https://aisofttechsolution.com/industries/online-stores)
+A landing page takes 1 to 2 weeks. A full store with stock or order tools usually takes 4 to 8 weeks. You get a detailed timeline before work begins.
+
 **Can clients book without making an account?** (https://aisofttechsolution.com/work/greater-heights-hair)
 Yes. A first name and a mobile number are enough, and nothing is paid online.
 
@@ -352,7 +394,7 @@ Write a review (/submit-testimonial)
 Dr. Lubna Khan Head of Department, Family Dental Clinic
 “I am in the retail business, and working with Imtiaz and his team has been truly satisfying. Although I prefer not to reveal my business publicly, I can confidently say that my client base has grown significantly since getting my website developed by Imtiaz and the Soft Tech Solution team. Their work has made a real difference to my business!”
 Umains Rizwe Retail business
-Start a project (#contact)See all 17 projects (/work)
+Start a project (#contact)See all 23 projects (/work)
 ## District Nerve Center
 The emergency system we built for three districts of Khyber Pakhtunkhwa. One control room, one record, and an officer who has to answer.
 In daily use
@@ -456,10 +498,10 @@ AI Soft Tech Solution
 
 ## Page: https://aisofttechsolution.com/work
 
-17 Projects: Booking Websites, Government Systems & Apps | AI Soft Tech Solution
+23 Projects: Booking Websites, Government Systems & Apps | AI Soft Tech Solution
 Home (/)
 # Our work, and where each project stands
-17 projects built by AI Soft Tech Solution, from websites with booking systems to the emergency systems of three districts, seller dashboards and AI tools. Each one says whether it is live, in use, completed or a hackathon build. App screens show sample data.
+23 projects built by AI Soft Tech Solution, from websites with booking systems to the emergency systems of three districts, seller dashboards and AI tools. Each one says whether it is live, in use, completed, in development, a prototype or a hackathon build. App screens show sample data.
 ## Websites and booking systems
 ### Greater Heights Hair
 An Afro-Caribbean hair salon in Tooting, London. Clients pick a style, a day and a free time without making an account. The owner and stylists confirm it from their own dashboard, which also holds the calendar, client records, prices, opening hours and earnings, and the client gets the confirmation on WhatsApp.
@@ -499,14 +541,35 @@ SaaS, completed
 ### SellOps
 Revenue tracking, creator management, invoicing and payroll for TikTok Shop agencies, plus AI niche research and listing generation for Etsy — in one login.
 Built with Next.js, PostgreSQL (Neon), Better Auth, Claude API Ask for a walkthrough (#contact)
+Finance tool, prototype
+### Multi-Channel P&L Dashboard
+Shopify and Amazon connect directly; eBay and TikTok Shop work from the reports a seller can already download. Product costs, fees, refunds, shipping and ads are taken off, so the owner sees net profit by channel and by month.
+Built with Next.js, PostgreSQL, Shopify API, Amazon SP-API Ask for a walkthrough (#contact)
 Web app, completed
 ### SmartEdu
 Admissions and onboarding, role-based operations, fee and finance records, staff directory and Gemini-powered analytics.
 Built with React, Firebase, Gemini Ask for a walkthrough (#contact)
+Business tool, completed
+### WhatsApp Campaign Dashboard
+Built on the official WhatsApp Cloud API. It sends approved templates at a set daily pace, collects every reply in one inbox and leaves real questions to a person. Anyone who writes STOP is taken off the list at once.
+Built with Node.js, Express, Supabase, WhatsApp Cloud API Ask for a walkthrough (#contact)
 AI tool, completed
 ### Composer AI Document Scanner
 Upload one or many pages and get clean, editable text back. Uses Gemini with an EasyOCR fallback and runs as a progressive web app.
 Built with Python, Streamlit, Gemini, OCR Ask for a walkthrough (#contact)
+Mobile app, in development
+### Dir Ride
+Customers book a bike, follow the rider on the map and can call for help with an SOS button. Riders set their own rate and see each trip in a wallet. Parcels, shops, food and an admin panel are part of the same app. The screens come from the design prototype.
+Built with Flutter, Supabase, Next.js Ask for a walkthrough (#contact)
+(https://softclipper.pro)
+Desktop app, live product
+### Soft Clipper
+AI finds the strongest moments in a long video, reframes them to 9:16 while keeping the speaker in frame, burns in captions and exports finished clips. Sold as a one-time purchase through its own website.
+Built with Python, FastAPI, React, Gemini Open it live (https://softclipper.pro)
+Business tool, prototype
+### Etsy Automation Tool
+Compare niches and competitors, create printable PDF, SVG and image products with AI, keep them in one library and send them to a connected Etsy shop.
+Built with React, TypeScript, FastAPI, SQLite Ask for a walkthrough (#contact)
 ### VoxGen
 Gemini-powered speech generation with voice selection and natural prosody.
 Built with React, Gemini TTS Ask for a walkthrough (#contact)
@@ -514,11 +577,6 @@ Finance tool, completed
 ### ProfitFlow
 AI reads bank and sales statements, categorises entries and produces P&L and balance-sheet PDFs a shop owner can hand to an accountant.
 Built with React, Express, SQLite, Gemini Ask for a walkthrough (#contact)
-(https://softclipper.pro)
-Desktop app, live product
-### Soft Clipper
-AI finds the strongest moments in a long video, reframes them to 9:16 while keeping the speaker in frame, burns in captions and exports finished clips. Sold as a one-time purchase through its own website.
-Built with Python, FastAPI, React, Gemini Open it live (https://softclipper.pro)
 Student added once
 Fee collected at the desk
 Receipt printed
@@ -534,10 +592,25 @@ AI agent, hackathon build
 ### Fixr AI
 Five cooperating agents (intent, discovery, ranking, booking, follow-up) turn a spoken request in English, Roman Urdu or Urdu into a confirmed booking, with a visible trace of every decision. Built for the Google Antigravity Hackathon 2026.
 Built with Node.js, Multi-agent, Web Speech API, Leaflet Ask for a walkthrough (#contact)
+Script typed in
+Split into scenes
+A picture made for each scene
+Joined into one video
+AI tool, prototype
+### Script to Video
+The script is split into scenes, an image model draws a picture for each one, and the pictures are joined into a finished video. It runs on your own computer.
+Built with TypeScript, Express, Stable Diffusion, FFmpeg Ask for a walkthrough (#contact)
 EdTech, completed
 ### NurseNotes
 Answers and questions are generated strictly from the uploaded material, so students revise what their course actually covers.
 Built with React, Gemini, Firebase Ask for a walkthrough (#contact)
+Video link pasted in
+AI suggests the best moments
+Clips cut in one go
+All clips downloaded together
+### AI Video Clipper
+Paste the link of a video and AI reads its transcript to suggest the best moments. Cut them all in one go, or set your own start and end times, then download the clips together.
+Built with Python, Streamlit, Gemini, FFmpeg Ask for a walkthrough (#contact)
 ## Want a tool like this for your business?
 Try one of our 29 working demos, from order confirmation to school fee reminders. Each can be set up for you. Browse the demos (/demos)
 ## Tell us what slows you down
@@ -569,7 +642,7 @@ A fixed price agreed before work starts
 An NDA before any confidential discussion
 100% of the code, designs and assets are yours
 30 days of free support after launch
-projects you can read about 17
+projects you can read about 23
 working demos to try 29
 free build guides 9
 services 6
@@ -768,6 +841,8 @@ Open demo (/demos/shopconsole)Read why (/blog/multiple-tiktok-shops-one-dashboar
 Sales are up but the shopkeeper doesn’t know the real profit.
 Shows real daily profit after costs, so the owner sees whether the shop is growing or just busy.
 Open demo (/demos/profitlens)Read why (/blog/shopkeeper-real-profit)
+### Multi-Channel P&L Dashboard
+### SellOps
 ## Common questions
 ### How does COD confirmation reduce refused parcels?
 The customer gets a WhatsApp message to confirm, change or cancel the order before you pack it. Fake and impulse orders are caught before you pay for shipping.
@@ -829,6 +904,8 @@ A hiring pipeline with interview scheduling and candidate follow-ups.
 Open demo (/demos/hirepipe)Read why (/blog/candidate-ghosting-recruiters)
 ### SellOps
 ### SmartEdu
+### Dir Ride
+### Multi-Channel P&L Dashboard
 ## Common questions
 ### How long does a custom app take?
 A full web app usually takes 4 to 8 weeks and larger systems 3 to 6 months. You get a detailed timeline before work begins.

@@ -17,7 +17,7 @@ import Words from './site/Words';
 
 const RELATED_WORK: Record<string, string[]> = {
   websites: ['greater-heights-hair', 'family-dental-3d', 'sinma-hair-beauty', 'family-dental-classic'],
-  'custom-apps': ['sellops', 'smart-education'],
+  'custom-apps': ['sellops', 'smart-education', 'dir-ride', 'pnl-dashboard'],
   automation: ['school-finance-system', 'profitflow'],
   ecommerce: ['pnl-dashboard', 'sellops'],
 };
