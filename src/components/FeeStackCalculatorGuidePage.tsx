@@ -20,7 +20,7 @@ export default function FeeStackCalculatorGuidePage() {
       author: { '@type': 'Person', name: FOUNDER.name, url: FOUNDER.url },
       publisher: {
         '@type': 'Organization',
-        name: BUSINESS.searchName,
+        name: BUSINESS.brandName,
         url: BUSINESS.websiteUrl,
       },
       mainEntityOfPage: `${BUSINESS.websiteUrl}/guides/fee-stack-calculator`,

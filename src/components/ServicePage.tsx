@@ -36,7 +36,7 @@ function Service({ id }: { id: string }) {
   const work = (RELATED_WORK[id] ?? []).flatMap((slug) => PROJECTS.find((p) => p.slug === slug) ?? []);
 
   usePageSeo({
-    title: `${copy.title} | ${BUSINESS.searchName}`,
+    title: `${copy.title} | ${BUSINESS.brandName}`,
     description: copy.description,
     canonical,
     jsonLd: {

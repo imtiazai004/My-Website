@@ -20,7 +20,7 @@ export default function MorningBriefingGuidePage() {
       author: { '@type': 'Person', name: FOUNDER.name, url: FOUNDER.url },
       publisher: {
         '@type': 'Organization',
-        name: BUSINESS.searchName,
+        name: BUSINESS.brandName,
         url: BUSINESS.websiteUrl,
       },
       mainEntityOfPage: `${BUSINESS.websiteUrl}/guides/morning-briefing-agent`,

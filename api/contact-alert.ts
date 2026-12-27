@@ -7,7 +7,7 @@
 //                   shared address, this must be the address the Resend account was made with.
 //   ALERT_FROM      optional sender, once the domain is verified at Resend.
 const DEFAULT_ALERT_EMAIL = 'info@aisofttechsolution.com';
-const DEFAULT_FROM = 'Soft Tech Solution website <onboarding@resend.dev>';
+const DEFAULT_FROM = 'AI Soft Tech Solution website <onboarding@resend.dev>';
 const ADMIN_URL = 'https://aisofttechsolution.com/sts-x9k2m7p4-console';
 const ALLOWED_ORIGIN = /^https:\/\/(www\.)?aisofttechsolution\.com$/;
 

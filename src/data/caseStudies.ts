@@ -144,7 +144,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     title: 'District Nerve Center Software for District Offices',
     description: 'Who built the District Nerve Center software for Bajaur and Dir Lower, how a case moves from report to closure, and what a district office gets.',
     h1: 'District Nerve Center: emergency and complaint software for district offices',
-    answer: 'Soft Tech Solution, led by founder Imtiaz Ahmad, designed and built the District Nerve Center software used by the district control rooms of Bajaur and Dir Lower in Khyber Pakhtunkhwa, Pakistan. It logs every emergency once, sends it to the responsible officer on WhatsApp and escalates it when nobody answers. The district administrations run the centers; we build the software.',
+    answer: 'AI Soft Tech Solution, led by founder Imtiaz Ahmad, designed and built the District Nerve Center software used by the district control rooms of Bajaur and Dir Lower in Khyber Pakhtunkhwa, Pakistan. It logs every emergency once, sends it to the responsible officer on WhatsApp and escalates it when nobody answers. The district administrations run the centers; we build the software.',
     facts: [
       { label: 'For', value: 'District control rooms in Khyber Pakhtunkhwa' },
       { label: 'Bajaur', value: 'In daily use' },
@@ -177,7 +177,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     shotsNote: 'Screens are from the Dir Lower system and show sample data only.',
     madeWith: 'TypeScript, Node.js and PostgreSQL, with alerts through WhatsApp. Each district runs its own separate system with its own data.',
     faqs: [
-      { q: 'Who built the District Nerve Center for Bajaur and Dir Lower?', a: 'The software was designed and built by Soft Tech Solution (AI Soft Tech Solution), led by founder Imtiaz Ahmad. The centers themselves are run by the district administrations.' },
+      { q: 'Who built the District Nerve Center for Bajaur and Dir Lower?', a: 'The software was designed and built by AI Soft Tech Solution, led by founder Imtiaz Ahmad. The centers themselves are run by the district administrations.' },
       { q: 'Can another district get the same system?', a: 'Yes. Each district gets its own separate installation with its own departments, officers and data. It can start with emergencies and grow into complaints, projects and daily reports, as Dir Lower did.' },
       { q: 'Can we see it before deciding?', a: 'Yes. The live systems are private, so we show a walkthrough with sample data. Ask for one on WhatsApp or through the form below.' },
       { q: 'Do officers have to install an app?', a: 'No. They receive cases on WhatsApp. The control room works in a web browser.' },

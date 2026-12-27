@@ -43,14 +43,14 @@ export default function BlogPostPage() {
       dateModified: (toDate(post.updatedAt) ?? toDate(post.createdAt))?.toISOString(),
       author: byFounder
         ? { '@type': 'Person', '@id': `${BUSINESS.websiteUrl}/#founder`, name: FOUNDER.name, url: `${BUSINESS.websiteUrl}/about` }
-        : { '@type': 'Organization', '@id': `${BUSINESS.websiteUrl}/#organization`, name: post.author || BUSINESS.searchName },
-      publisher: { '@type': 'Organization', '@id': `${BUSINESS.websiteUrl}/#organization`, name: BUSINESS.searchName },
+        : { '@type': 'Organization', '@id': `${BUSINESS.websiteUrl}/#organization`, name: post.author || BUSINESS.brandName },
+      publisher: { '@type': 'Organization', '@id': `${BUSINESS.websiteUrl}/#organization`, name: BUSINESS.brandName },
       mainEntityOfPage: canonical,
     }],
   }), [post, canonical, byFounder]);
 
   usePageSeo({
-    title: post ? `${post.title} | ${BUSINESS.searchName}` : `Article | ${BUSINESS.searchName}`,
+    title: post ? `${post.title} | ${BUSINESS.brandName}` : `Article | ${BUSINESS.brandName}`,
     description: post?.excerpt,
     canonical,
     image: post?.coverImage || undefined,

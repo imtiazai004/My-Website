@@ -8,7 +8,7 @@ const CANONICAL = `${BUSINESS.websiteUrl}/guides`;
 
 export default function GuidesLibraryPage() {
   usePageSeo({
-    title: `Free Guides: Build AI Tools for Your Business | ${BUSINESS.searchName}`,
+    title: `Free Guides: Build AI Tools for Your Business | ${BUSINESS.brandName}`,
     description: `${GUIDES.length} free step-by-step guides: build an AI seller copilot, a TikTok Shop fulfilment dashboard, a price watcher and more. Read online or download the PDF.`,
     canonical: CANONICAL,
     jsonLd: {
@@ -17,7 +17,7 @@ export default function GuidesLibraryPage() {
         '@type': 'CollectionPage',
         '@id': `${CANONICAL}#page`,
         url: CANONICAL,
-        name: `Free guides by ${BUSINESS.searchName}`,
+        name: `Free guides by ${BUSINESS.brandName}`,
         mainEntity: {
           '@type': 'ItemList',
           numberOfItems: GUIDES.length,

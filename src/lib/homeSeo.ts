@@ -4,7 +4,7 @@ import { GOVERNMENT_PROJECTS, WEBSITE_PROJECTS } from '../data/projects';
 import { DEMO_APPS } from '../data/demos';
 
 export const HOME_SEO = {
-  title: `Websites, Booking Systems & Software | ${BUSINESS.searchName}`,
+  title: `Websites, Booking Systems & Software | ${BUSINESS.brandName}`,
   description:
     `Websites with complete booking systems, custom software, mobile apps and WhatsApp AI assistants for businesses worldwide. Try ${DEMO_APPS.length} live demos.`,
   canonical: `${BUSINESS.websiteUrl}/`,
@@ -21,7 +21,7 @@ export const HOME_JSONLD = {
     {
       '@type': 'ProfessionalService',
       '@id': `${BUSINESS.websiteUrl}/#service`,
-      name: BUSINESS.searchName,
+      name: BUSINESS.brandName,
       url: BUSINESS.websiteUrl,
       image: BUSINESS.logoUrl,
       email: BUSINESS.supportEmail,

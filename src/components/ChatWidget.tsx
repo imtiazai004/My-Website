@@ -5,7 +5,7 @@ type Message = { role: 'user' | 'assistant'; content: string };
 
 const GREETING: Message = {
   role: 'assistant',
-  content: "Hi, I am the AI assistant for Soft Tech Solution. Ask about our services, or tell me what you want to build.",
+  content: "Hi, I am the AI assistant for AI Soft Tech Solution. Ask about our services, or tell me what you want to build.",
 };
 
 export default function ChatWidget() {

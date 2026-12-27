@@ -42,7 +42,7 @@ const FAQS = [
 
 export default function AgencyVsFreelancer() {
   usePageSeo({
-    title: `Software Agency vs Freelancer: Which to Hire | ${BUSINESS.searchName}`,
+    title: `Software Agency vs Freelancer: Which to Hire | ${BUSINESS.brandName}`,
     description: `${BUSINESS.brandName} vs a freelancer: fixed price, NDA and full IP ownership versus hourly, one-person work. An honest side-by-side comparison.`,
     canonical: `${BUSINESS.websiteUrl}/compare/agency-vs-freelancer`,
     jsonLd: {

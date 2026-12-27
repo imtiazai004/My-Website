@@ -16,7 +16,7 @@ const JSON_LD = {
   '@graph': [{
     '@type': 'Blog',
     '@id': `${BUSINESS.websiteUrl}/blog#blog`,
-    name: `${BUSINESS.searchName} Blog`,
+    name: `${BUSINESS.brandName} Blog`,
     url: `${BUSINESS.websiteUrl}/blog`,
     description: 'Practical articles on AI agents, WhatsApp automation and tools for online sellers and small businesses.',
     publisher: { '@id': `${BUSINESS.websiteUrl}/#organization` },
@@ -27,7 +27,7 @@ export default function BlogPage() {
   const [posts, setPosts] = useState<BlogPost[] | null>(null);
 
   usePageSeo({
-    title: `Blog: AI Agents and Automation for Small Business | ${BUSINESS.searchName}`,
+    title: `Blog: AI Agents and Automation for Small Business | ${BUSINESS.brandName}`,
     description: `Practical articles from ${BUSINESS.brandName} on AI agents, WhatsApp automation, TikTok Shop and Amazon selling, most with a working demo you can open.`,
     canonical: `${BUSINESS.websiteUrl}/blog`,
     jsonLd: JSON_LD,

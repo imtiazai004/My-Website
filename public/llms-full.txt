@@ -6,7 +6,7 @@ This file is generated from the same data files the website uses (src/data/*.ts)
 
 ## Facts
 
-- Company: AI Soft Tech Solution, shown on the website as Soft Tech Solution (the same company), a brand operated by Atlantic LTD STORE LIMITED, a company registered in England and Wales, company number 15025294.
+- Company: AI Soft Tech Solution, also known as Soft Tech Solution (the same company), a brand operated by Atlantic LTD STORE LIMITED, a company registered in England and Wales, company number 15025294.
 - Founder: Imtiaz Ahmad, founder and CEO (https://www.linkedin.com/in/imtiazahmad004).
 - Clients: businesses anywhere in the world; all work is done remotely. Languages: English and Urdu.
 - Proof of work: 17 projects at https://aisofttechsolution.com/work and 29 interactive demos at https://aisofttechsolution.com/demos.
@@ -66,7 +66,7 @@ Any business in any field. All industries: https://aisofttechsolution.com/indust
 
 - **Greater Heights Hair: a salon website with its own booking system** — Greater Heights Hair is an Afro-Caribbean hair salon in Tooting, London. We built its website, the booking form and the dashboard behind it. A client picks a style, a day and a time without making an account, and the salon confirms it and runs the day from one place. https://aisofttechsolution.com/work/greater-heights-hair
 - **Family Dental: two websites for one dental clinic** — Family Dental & Aesthetic Clinic is a dental clinic on Nasir Bagh Road, Peshawar. We built it two websites: a 3D site that shows patients what happens inside a tooth, and a lighter classic site with a page for each of 15 treatments. On both, a booking assistant takes the appointment request. https://aisofttechsolution.com/work/family-dental
-- **District Nerve Center: emergency and complaint software for district offices** — Soft Tech Solution, led by founder Imtiaz Ahmad, designed and built the District Nerve Center software used by the district control rooms of Bajaur and Dir Lower in Khyber Pakhtunkhwa, Pakistan. It logs every emergency once, sends it to the responsible officer on WhatsApp and escalates it when nobody answers. The district administrations run the centers; we build the software. https://aisofttechsolution.com/work/district-nerve-center
+- **District Nerve Center: emergency and complaint software for district offices** — AI Soft Tech Solution, led by founder Imtiaz Ahmad, designed and built the District Nerve Center software used by the district control rooms of Bajaur and Dir Lower in Khyber Pakhtunkhwa, Pakistan. It logs every emergency once, sends it to the responsible officer on WhatsApp and escalates it when nobody answers. The district administrations run the centers; we build the software. https://aisofttechsolution.com/work/district-nerve-center
 
 ## Live demos
 
@@ -122,7 +122,7 @@ All guides: https://aisofttechsolution.com/guides
 
 ## Compare
 
-- [Soft Tech Solution vs hiring a freelancer](https://aisofttechsolution.com/compare/agency-vs-freelancer) — side-by-side on pricing model, skill coverage, continuity risk, NDA/IP terms and timelines.
+- [AI Soft Tech Solution vs hiring a freelancer](https://aisofttechsolution.com/compare/agency-vs-freelancer) — side-by-side on pricing model, skill coverage, continuity risk, NDA/IP terms and timelines.
 
 ## FAQs
 
@@ -156,11 +156,11 @@ Yes. We sign NDAs before any confidential discussion and full IP assignment agre
 **How do we get started?**
 Message us on WhatsApp or use the contact form with two lines about your project. We reply within 24 hours and book a free 30-minute discovery call. No commitment required at that stage.
 
-**Is Soft Tech Solution the same company as AI Soft Tech Solution?**
-Yes, it is one company. It started as AI Soft Tech Solution, and we now use the shorter name Soft Tech Solution on our website. It was founded and is led by Imtiaz Ahmad.
+**Is AI Soft Tech Solution the same company as Soft Tech Solution?**
+Yes, it is one company. AI Soft Tech Solution is the full name, and Soft Tech Solution is a shorter form we have used. It was founded and is led by Imtiaz Ahmad.
 
 **Why does AI SOFT TECH SOLUTION appear on my bank statement?**
-AI SOFT TECH SOLUTION is our payment statement descriptor. Payments for Soft Tech Solution are processed by Atlantic LTD STORE LIMITED. Soft Tech Solution is operated by Atlantic LTD STORE LIMITED.
+AI SOFT TECH SOLUTION is our payment statement descriptor. Payments for AI Soft Tech Solution are processed by Atlantic LTD STORE LIMITED. AI Soft Tech Solution is operated by Atlantic LTD STORE LIMITED.
 
 **What does the assistant answer from?** (https://aisofttechsolution.com/services/ai-assistants)
 Only from the business information you give it: your menu or price list, opening hours, delivery areas and policies. When something is outside that, it passes the chat to a person.
@@ -280,7 +280,7 @@ It books visits and answers quick questions about the clinic. Medical questions 
 Usually not. If patients mainly search for a treatment and call, the classic site does the job. 3D is worth it when you want to explain treatments visually and stand out.
 
 **Who built the District Nerve Center for Bajaur and Dir Lower?** (https://aisofttechsolution.com/work/district-nerve-center)
-The software was designed and built by Soft Tech Solution (AI Soft Tech Solution), led by founder Imtiaz Ahmad. The centers themselves are run by the district administrations.
+The software was designed and built by AI Soft Tech Solution, led by founder Imtiaz Ahmad. The centers themselves are run by the district administrations.
 
 **Can another district get the same system?** (https://aisofttechsolution.com/work/district-nerve-center)
 Yes. Each district gets its own separate installation with its own departments, officers and data. It can start with emergencies and grow into complaints, projects and daily reports, as Dir Lower did.
@@ -315,9 +315,9 @@ Generated 2026-12-27 from the live site. Each section below is the full text of 
 
 Websites, Booking Systems & Software | AI Soft Tech Solution
 Skip to content (#main)
-Soft Tech Solution (/) Services (/#services)Work (/work)Live demos (/demos)Guides (/guides)Blog (/blog)About (/about) Start a project (#contact)
+A I Soft Tech Solution (/) Services (/#services)Work (/work)Live demos (/demos)Guides (/guides)Blog (/blog)About (/about) Start a project (#contact)
 # Websites that run your business.
-Soft Tech Solution builds websites with complete booking systems, custom software, mobile apps and WhatsApp AI assistants for businesses worldwide.
+AI Soft Tech Solution builds websites with complete booking systems, custom software, mobile apps and WhatsApp AI assistants for businesses worldwide.
 Start a project (#contact)See our work (/work)
 SmartEdu School system (/work#smart-education)
 Family Dental 3D Dental website (/work/family-dental)
@@ -399,7 +399,7 @@ A reply within 24 hours
 You own the code and the designs
 You talk to me, not to an account manager.
 ## Imtiaz Ahmad
-Founder & CEO, Soft Tech Solution
+Founder & CEO, AI Soft Tech Solution
 (https://www.linkedin.com/in/imtiazahmad004)
 (https://www.facebook.com/imtiaz.ahmad.3133)
 Talk to Imtiaz (https://wa.me/447462086661?text=Hi%2C%20I%20saw%20your%20website.)More about Imtiaz (/about)
@@ -432,7 +432,7 @@ WhatsApp: +44 7462 086661 (https://wa.me/447462086661?text=Hi%2C%20I%20saw%20you
 WhatsApp: +92 300 5863032 (https://wa.me/923005863032?text=Hi%2C%20I%20saw%20your%20website.) Your email Your business and the problem
 Website
 Send message Use WhatsApp (https://wa.me/447462086661?text=Hi%2C%20I%20saw%20your%20website.)
-Soft Tech Solution Websites, booking systems, custom software and WhatsApp AI assistants for businesses worldwide. Founded and led by Imtiaz Ahmad (/about). Services
+AI Soft Tech Solution Websites, booking systems, custom software and WhatsApp AI assistants for businesses worldwide. Founded and led by Imtiaz Ahmad (/about). Services
 Websites (/services/websites)
 Automation (/services/automation)
 AI assistants (/services/ai-assistants)
@@ -450,8 +450,8 @@ Questions (/faq)
 LinkedIn (https://www.linkedin.com/company/ai-soft-tech-solution)
 Privacy policy (/privacy)
 Terms (/terms)
-Soft Tech Solution
-© 2026 Soft Tech Solution, also known as AI Soft Tech Solution, is operated by Atlantic LTD STORE LIMITED, a company registered in England and Wales under company number 15025294. Registered office: #243 4 Blenheim Court, Peppercorn Close, Peterborough, PE1 2DU, United Kingdom
+AI Soft Tech Solution
+© 2026 AI Soft Tech Solution, also known as Soft Tech Solution, is operated by Atlantic LTD STORE LIMITED, a company registered in England and Wales under company number 15025294. Registered office: #243 4 Blenheim Court, Peppercorn Close, Peterborough, PE1 2DU, United Kingdom
 
 
 ## Page: https://aisofttechsolution.com/work
@@ -459,7 +459,7 @@ Soft Tech Solution
 17 Projects: Booking Websites, Government Systems & Apps | AI Soft Tech Solution
 Home (/)
 # Our work, and where each project stands
-17 projects built by Soft Tech Solution, from websites with booking systems to the emergency systems of three districts, seller dashboards and AI tools. Each one says whether it is live, in use, completed or a hackathon build. App screens show sample data.
+17 projects built by AI Soft Tech Solution, from websites with booking systems to the emergency systems of three districts, seller dashboards and AI tools. Each one says whether it is live, in use, completed or a hackathon build. App screens show sample data.
 ## Websites and booking systems
 ### Greater Heights Hair
 An Afro-Caribbean hair salon in Tooting, London. Clients pick a style, a day and a free time without making an account. The owner and stylists confirm it from their own dashboard, which also holds the calendar, client records, prices, opening hours and earnings, and the client gets the confirmation on WhatsApp.
@@ -550,9 +550,9 @@ Send message Use WhatsApp (https://wa.me/447462086661?text=Hi%2C%20I%20saw%20thi
 
 About AI Soft Tech Solution and Founder Imtiaz Ahmad
 # A small studio that ships real products
-Soft Tech Solution is a web and software studio founded by Imtiaz Ahmad. We build websites, booking systems, custom software and AI assistants for online sellers, shops, clinics, schools and government offices, anywhere in the world.
+AI Soft Tech Solution is a web and software studio founded by Imtiaz Ahmad. We build websites, booking systems, custom software and AI assistants for online sellers, shops, clinics, schools and government offices, anywhere in the world.
 ## Imtiaz Ahmad
-Imtiaz Ahmad founded Soft Tech Solution and leads every project, from the first call to the launch. There are no account managers in between, so what you describe on the first call is what gets built.
+Imtiaz Ahmad founded AI Soft Tech Solution and leads every project, from the first call to the launch. There are no account managers in between, so what you describe on the first call is what gets built.
 Talk to Imtiaz (https://wa.me/447462086661?text=Hi%2C%20I%20saw%20this%20page%3A%20aisofttechsolution.com%2Fabout)
 ### Projects led by Imtiaz
 Greater Heights Hair Websites with complete automated booking systems
@@ -574,7 +574,7 @@ working demos to try 29
 free build guides 9
 services 6
 ## Company facts
-Brand Soft Tech Solution, also known as AI Soft Tech Solution
+Brand AI Soft Tech Solution, also known as Soft Tech Solution
 Company Atlantic LTD STORE LIMITED, registered in England and Wales, number 15025294
 Registered office #243 4 Blenheim Court, Peppercorn Close, Peterborough, PE1 2DU, United Kingdom
 Founder Imtiaz Ahmad, Founder & CEO
@@ -607,10 +607,10 @@ Yes. We regularly audit, refactor and extend existing systems, starting with a t
 ## Do you sign NDAs and IP agreements?
 Yes. We sign NDAs before any confidential discussion and full IP assignment agreements are included in every project contract. You own 100% of the code, designs and assets we produce for you.
 ## How do we get started?
-## Is Soft Tech Solution the same company as AI Soft Tech Solution?
-Yes, it is one company. It started as AI Soft Tech Solution, and we now use the shorter name Soft Tech Solution on our website. It was founded and is led by Imtiaz Ahmad.
+## Is AI Soft Tech Solution the same company as Soft Tech Solution?
+Yes, it is one company. AI Soft Tech Solution is the full name, and Soft Tech Solution is a shorter form we have used. It was founded and is led by Imtiaz Ahmad.
 ## Why does AI SOFT TECH SOLUTION appear on my bank statement?
-AI SOFT TECH SOLUTION is our payment statement descriptor. Payments for Soft Tech Solution are processed by Atlantic LTD STORE LIMITED. Soft Tech Solution is operated by Atlantic LTD STORE LIMITED.
+AI SOFT TECH SOLUTION is our payment statement descriptor. Payments for AI Soft Tech Solution are processed by Atlantic LTD STORE LIMITED. AI Soft Tech Solution is operated by Atlantic LTD STORE LIMITED.
 ## Tell us what slows you down
 WhatsApp: +44 7462 086661 (https://wa.me/447462086661?text=Hi%2C%20I%20saw%20this%20page%3A%20aisofttechsolution.com%2Ffaq)
 WhatsApp: +92 300 5863032 (https://wa.me/923005863032?text=Hi%2C%20I%20saw%20this%20page%3A%20aisofttechsolution.com%2Ffaq) Your email Your business and the problem
@@ -1054,7 +1054,7 @@ Send message Use WhatsApp (https://wa.me/447462086661?text=Hi%2C%20I%20saw%20thi
 
 Free Guides: Build AI Tools for Your Business | AI Soft Tech Solution
 # Free guides to build it yourself
-9 step-by-step guides from Soft Tech Solution. Build real tools for your business with AI doing the heavy lifting. Read them here or download the PDFs free.
+9 step-by-step guides from AI Soft Tech Solution. Build real tools for your business with AI doing the heavy lifting. Read them here or download the PDFs free.
 ## The Amazon Return-Rule Dashboard
 PDF · 5 pages · English
 The app that saves Amazon sellers from losing dollars — a 7-day label clock on every FBM return, auto prepaid labels through the returns workflow, a returnless-refund guard, and fee-category alerts for the 31 October move. The illustrative $3,000-a-year refund math and the full build roadmap. Read guide (/guides/amazon-return-rule)
@@ -1349,7 +1349,7 @@ Automated outreach sequences. Personalized invitation messages go out on a sched
 Sample shipment tracking. You see exactly who received a free sample, who posted, and who went quiet. Samples to posting creators are inventory that sells itself; samples to silent ones get cut off.
 Commission plan management. Open collaborations at your published rate plus targeted plans with custom, higher rates for proven winners — all managed from one panel, synced with TikTok Shop Seller Center (seller.tiktok.com).
 Per-creator analytics and live feed. Every creator’s GMV, orders, and conversion rate on one dashboard, plus a live activity feed of affiliate sales as they happen. Your weekly review becomes: raise the winners, cut the silent, recruit lookalikes.
-This is not a plugin you rent or a spreadsheet you babysit — it is your application, built around your products, your margins, and your creators. That is the kind of system AI Soft Tech Solution builds.
+This is not a plugin you rent or a spreadsheet you babysit — it is your application, built around your products, your margins, and your creators. That is the kind of system AI AI Soft Tech Solution builds.
 ## 3. Why This Matters
 Creator content converts better than brand posts. A real person demoing your product beats a polished ad every time — it looks like a recommendation, not a commercial.
 You pay only for results. Commission costs you nothing until a sale completes. There is no ad-spend risk: no clicks bought, no impressions wasted.
@@ -1563,11 +1563,11 @@ Send message Use WhatsApp (https://wa.me/447462086661?text=Hi%2C%20I%20saw%20thi
 
 Privacy Policy | AI Soft Tech Solution
 # Privacy Policy
-This policy explains how information is handled when you visit Soft Tech Solution or contact us about our services — including what we collect through the contact form, how Firebase and Vercel process it on our behalf, and who to contact with questions.
+This policy explains how information is handled when you visit AI Soft Tech Solution or contact us about our services — including what we collect through the contact form, how Firebase and Vercel process it on our behalf, and who to contact with questions.
 Last updated: December 27, 2026
 ## 1. Business operator and responsibility
-For the purposes of this Privacy Policy, Soft Tech Solution is operated by Atlantic LTD STORE LIMITED.
-Atlantic LTD STORE LIMITED is responsible for operating the Soft Tech Solution platform and handling personal information in accordance with this Privacy Policy.
+For the purposes of this Privacy Policy, AI Soft Tech Solution is operated by Atlantic LTD STORE LIMITED.
+Atlantic LTD STORE LIMITED is responsible for operating the AI Soft Tech Solution platform and handling personal information in accordance with this Privacy Policy.
 Company number: 15025294
 Registered office: #243 4 Blenheim Court, Peppercorn Close, Peterborough, PE1 2DU, United Kingdom
 ## 2. Information we handle
@@ -1594,19 +1594,19 @@ Privacy questions can be sent to info@aisofttechsolution.com (mailto:info@aisoft
 
 Terms & Conditions | AI Soft Tech Solution
 # Terms & Conditions
-These Terms explain who operates Soft Tech Solution and the basis on which we provide our website and services, including cancellations, refunds, and who owns the finished work.
+These Terms explain who operates AI Soft Tech Solution and the basis on which we provide our website and services, including cancellations, refunds, and who owns the finished work.
 ## 1. Who we are
-Soft Tech Solution is a trading and customer-facing brand operated by Atlantic LTD STORE LIMITED, a company registered in England and Wales. In these Terms, “Soft Tech Solution”, “we”, “us”, and “our” refer to Atlantic LTD STORE LIMITED.
+AI Soft Tech Solution is a trading and customer-facing brand operated by Atlantic LTD STORE LIMITED, a company registered in England and Wales. In these Terms, “AI Soft Tech Solution”, “we”, “us”, and “our” refer to Atlantic LTD STORE LIMITED.
 ## 2. Scope of these Terms
 These Terms apply to your use of this website and to services purchased from us. A proposal, statement of work, order form, or other written agreement may include additional terms for a particular project. If that agreement conflicts with these website Terms, the specific written agreement will apply to that project.
 ## 3. Services and proposals
 Service scope, deliverables, timing, fees, dependencies, and acceptance criteria are confirmed in the applicable proposal or written agreement. Website descriptions are general information and do not create a project commitment until both parties agree the relevant scope.
 ## 4. Payments and statement descriptor
-Payments for Soft Tech Solution are processed by Atlantic LTD STORE LIMITED.
+Payments for AI Soft Tech Solution are processed by Atlantic LTD STORE LIMITED.
 Your bank or card statement may show AI SOFT TECH SOLUTION.
 The amount, currency, due date, and any recurring billing terms will be shown in the applicable proposal, invoice, order, or checkout before payment is due.
 ## 5. Cancellations and refunds
-This policy applies to purchases made from Soft Tech Solution, which is operated by Atlantic LTD STORE LIMITED. Any cancellation or refund terms for a service are set out in the applicable proposal, order, or written agreement. Please contact us before cancelling a project or disputing a charge so we can review the agreed terms and work completed.
+This policy applies to purchases made from AI Soft Tech Solution, which is operated by Atlantic LTD STORE LIMITED. Any cancellation or refund terms for a service are set out in the applicable proposal, order, or written agreement. Please contact us before cancelling a project or disputing a charge so we can review the agreed terms and work completed.
 ## 6. Customer responsibilities
 You are responsible for providing accurate information, timely feedback, necessary access, and any materials required for the agreed work. You must have permission to provide us with any content, data, credentials, or intellectual property used for your project.
 ## 7. Intellectual property
@@ -1619,7 +1619,7 @@ Questions about these Terms or a purchase can be sent to info@aisofttechsolution
 
 ProfitScout Privacy Policy | AI Soft Tech Solution
 # ProfitScout privacy policy
-ProfitScout is a free Chrome extension for e-commerce product research offered under the Soft Tech Solution brand. For the purposes of this Privacy Policy, Soft Tech Solution is operated by Atlantic LTD STORE LIMITED, which is responsible for handling personal information in accordance with this policy. It explains what data the extension handles and how it is used.
+ProfitScout is a free Chrome extension for e-commerce product research offered under the AI Soft Tech Solution brand. For the purposes of this Privacy Policy, AI Soft Tech Solution is operated by Atlantic LTD STORE LIMITED, which is responsible for handling personal information in accordance with this policy. It explains what data the extension handles and how it is used.
 Last updated: June 14, 2026
 ## 1. Data we collect
 ProfitScout does not collect any personal information. The extension reads publicly visible product data (title, price, reviews, BSR, images) from supported e-commerce websites solely to perform local analysis.
@@ -1639,7 +1639,7 @@ Amazon Autocomplete API (for keyword suggestions)
 ## 6. Data sharing
 We do not sell, trade, or share any user data with third parties.
 ## 7. Contact
-Imtiaz Ahmad, Soft Tech Solution, operated by Atlantic LTD STORE LIMITED
+Imtiaz Ahmad, AI Soft Tech Solution, operated by Atlantic LTD STORE LIMITED
 Email: imtiazahmad@aisofttechsolution.com (mailto:imtiazahmad@aisofttechsolution.com)
 WhatsApp: +92 300 5863032 (https://wa.me/923005863032)
 
@@ -1648,11 +1648,11 @@ WhatsApp: +92 300 5863032 (https://wa.me/923005863032)
 
 Software Agency vs Freelancer: Which to Hire | AI Soft Tech Solution
 # Agency or freelancer: which should you hire?
-Hire a freelancer for a small, narrow task. Hire a team like Soft Tech Solution when the project needs several skills, a fixed price, an NDA and support after launch. A freelancer is usually one person billed hourly; we agree one price in writing before work starts and include 30 days of support.
+Hire a freelancer for a small, narrow task. Hire a team like AI Soft Tech Solution when the project needs several skills, a fixed price, an NDA and support after launch. A freelancer is usually one person billed hourly; we agree one price in writing before work starts and include 30 days of support.
 Checked December 2026 against our own published terms
 ## Side by side
 Freelancer terms vary from person to person. That column describes common patterns, not any one individual.
-Soft Tech Solution A typical freelancer
+AI Soft Tech Solution A typical freelancer
 Pricing model Fixed price, agreed in a written proposal before work starts Usually hourly or per-task — final cost often moves with scope
 Skills covered under one contract Full-stack, mobile, AI/LLM integration, cloud/DevOps and API work together Typically one person's specialty — extra skills mean extra freelancers to coordinate
 Who leads the work Imtiaz Ahmad, the founder, leads every project from the first call to the launch The freelancer, alongside their other clients
@@ -1666,7 +1666,7 @@ Best for A multi-discipline project you want one studio accountable for, start t
 The task is small and narrow. A quick script, one bug fix or a single design tweak.
 Budget is very tight. A few hours of hourly work can cost less than any fixed-scope quote.
 You already know exactly what you want. You need less of the scoping a larger project includes.
-## Choose Soft Tech Solution when
+## Choose AI Soft Tech Solution when
 The project needs several skills. Web, mobile, AI and cloud work under one contract.
 You want to talk to the person in charge. The founder leads every project, with no account managers in between.
 Confidentiality must be formal. An NDA before any confidential talk, and 100% of the IP assigned to you.
@@ -1674,10 +1674,10 @@ You want the price fixed first. One proposal and one price, agreed before work s
 ## Common questions
 Still unsure? A free 30-minute call is the fastest way to find out.
 ### Is a freelancer cheaper than an agency?
-For one small, well-defined task, often yes on an hourly basis. But a project that needs full-stack development, mobile, AI integration and cloud infrastructure usually means hiring and coordinating several freelancers — and that coordination time is a real cost. Soft Tech Solution quotes one fixed price that covers the whole scope.
+For one small, well-defined task, often yes on an hourly basis. But a project that needs full-stack development, mobile, AI integration and cloud infrastructure usually means hiring and coordinating several freelancers — and that coordination time is a real cost. AI Soft Tech Solution quotes one fixed price that covers the whole scope.
 ### What happens if my freelancer becomes unavailable mid-project?
 Work can stall, and it is hard to recover if nothing was put in writing. Whoever you hire, ask for a written contract and clear ownership of the code. Our project contract gives you both, so the work stays yours whatever happens.
-### Is Soft Tech Solution a big agency or a small team?
+### Is AI Soft Tech Solution a big agency or a small team?
 It is a small, founder-led studio, not a large agency with account managers. Imtiaz Ahmad leads every project and you talk to them directly, with the contract and process structure (fixed price, NDA, IP assignment, 30 days of post-launch support) that a solo freelancer engagement typically doesn't formalise.
 ### When does hiring a freelancer make more sense?
 When the task is small, narrowly scoped, and squarely inside one person's specialty — a quick script, a single bug fix, a one-off design tweak. For that kind of work, a good freelancer is often the faster, cheaper choice.
@@ -1690,7 +1690,7 @@ Send message Use WhatsApp (https://wa.me/447462086661?text=Hi%2C%20I%20saw%20thi
 ## Blog post: https://aisofttechsolution.com/blog/whatsapp-evicts-ai-agents-december-14
 
 WhatsApp Removes Rival AI Agents on December 14 — Is Your Business Booking Agent Safe? | AI Soft Tech Solution
-Soft Tech Solution (https://aisofttechsolution.com) · Work (https://aisofttechsolution.com/work) · Demos (https://aisofttechsolution.com/demos) · Guides (https://aisofttechsolution.com/guides) · Blog (https://aisofttechsolution.com/blog)
+AI Soft Tech Solution (https://aisofttechsolution.com) · Work (https://aisofttechsolution.com/work) · Demos (https://aisofttechsolution.com/demos) · Guides (https://aisofttechsolution.com/guides) · Blog (https://aisofttechsolution.com/blog)
 AI Agents Small Business Automation
 # WhatsApp Removes Rival AI Agents on December 14 — Is Your Business Booking Agent Safe?
 By Imtiaz Ahmad · 2026-12-13
@@ -1709,7 +1709,7 @@ If your bookings depend on one channel today, see how we build AI assistants for
 Try the interactive demo: FallbackDesk — One booking agent on WhatsApp, website chat and SMS: if a channel goes dark, the same agent keeps booking through the others, with the diary and every conversation intact in one log. (https://aisofttechsolution.com/demos/fallbackdesk)
 Older: Your AI Agent Just Got Its Own Phone Number — Here's the Booking System a Small Business Should Build Behind It (https://aisofttechsolution.com/blog/ai-agents-get-their-own-phone-number)
 Want this for your business? Try our live demos (https://aisofttechsolution.com/demos), see what we have built (https://aisofttechsolution.com/work), or message us on WhatsApp: +44 7462 086661 (https://wa.me/447462086661?text=Hi%2C%20I%20read%20this%20page%3A%20aisofttechsolution.com%2Fblog%2Fwhatsapp-evicts-ai-agents-december-14) or +92 300 5863032 (https://wa.me/923005863032?text=Hi%2C%20I%20read%20this%20page%3A%20aisofttechsolution.com%2Fblog%2Fwhatsapp-evicts-ai-agents-december-14).
-Soft Tech Solution, also known as AI Soft Tech Solution — Websites, booking systems, custom software and AI assistants for businesses. Operated by Atlantic LTD STORE LIMITED (England and Wales). · aisofttechsolution.com (https://aisofttechsolution.com/) · WhatsApp +44 7462 086661 / +92 300 5863032
+AI Soft Tech Solution, also known as Soft Tech Solution — Websites, booking systems, custom software and AI assistants for businesses. Operated by Atlantic LTD STORE LIMITED (England and Wales). · aisofttechsolution.com (https://aisofttechsolution.com/) · WhatsApp +44 7462 086661 / +92 300 5863032
 
 
 ## Blog post: https://aisofttechsolution.com/blog/ai-agents-get-their-own-phone-number

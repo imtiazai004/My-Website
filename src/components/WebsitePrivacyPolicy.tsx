@@ -4,7 +4,7 @@ import { LegalPageLayout, LegalSection } from './LegalPageLayout';
 
 export default function WebsitePrivacyPolicy() {
   usePageSeo({
-    title: `Privacy Policy | ${BUSINESS.searchName}`,
+    title: `Privacy Policy | ${BUSINESS.brandName}`,
     description: `How ${BUSINESS.legalCompanyName}, operating as ${BUSINESS.brandName}, handles information submitted through this website.`,
     canonical: `${BUSINESS.websiteUrl}/privacy`,
   });

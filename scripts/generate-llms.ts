@@ -16,7 +16,7 @@ L.push('# AI Soft Tech Solution', '');
 L.push(`> Web and software studio that builds business websites with complete booking systems, custom software, mobile apps and AI assistants for businesses worldwide — websites, WhatsApp AI assistants, COD order confirmation, booking and reminder systems, TikTok Shop tools, custom web/mobile/desktop apps and government office systems. Visitors can try ${DEMO_APPS.length} working demos before they pay.`, '');
 L.push('This file is generated from the same data files the website uses (src/data/*.ts). Every project listed is real; statuses are stated honestly.', '');
 L.push('## Facts', '');
-L.push('- Company: AI Soft Tech Solution, shown on the website as Soft Tech Solution (the same company), a brand operated by Atlantic LTD STORE LIMITED, a company registered in England and Wales, company number 15025294.');
+L.push('- Company: AI Soft Tech Solution, also known as Soft Tech Solution (the same company), a brand operated by Atlantic LTD STORE LIMITED, a company registered in England and Wales, company number 15025294.');
 L.push('- Founder: Imtiaz Ahmad, founder and CEO (https://www.linkedin.com/in/imtiazahmad004).');
 L.push('- Clients: businesses anywhere in the world; all work is done remotely. Languages: English and Urdu.');
 L.push(`- Proof of work: ${PROJECTS.length} projects at ${SITE}/work and ${DEMO_APPS.length} interactive demos at ${SITE}/demos.`);
@@ -51,7 +51,7 @@ L.push('', '## Free guides', '');
 for (const g of GUIDES) L.push(`- **${g.title}** — ${g.description} ${g.meta}. ${SITE}/guides/${g.slug}`);
 L.push('', `All guides: ${SITE}/guides`, '');
 L.push('## Compare', '');
-L.push(`- [Soft Tech Solution vs hiring a freelancer](${SITE}/compare/agency-vs-freelancer) — side-by-side on pricing model, skill coverage, continuity risk, NDA/IP terms and timelines.`, '');
+L.push(`- [AI Soft Tech Solution vs hiring a freelancer](${SITE}/compare/agency-vs-freelancer) — side-by-side on pricing model, skill coverage, continuity risk, NDA/IP terms and timelines.`, '');
 L.push('## FAQs', '');
 for (const f of FAQS) L.push(`**${f.question}**`, f.answer, '');
 for (const [id, page] of Object.entries(SERVICE_PAGES)) {

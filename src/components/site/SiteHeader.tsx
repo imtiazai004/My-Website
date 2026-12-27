@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
-import { BUSINESS } from '../../config/business';
+import BrandWordmark from './BrandWordmark';
 
 const LINKS = [
   { to: '/#services', label: 'Services' },
@@ -37,7 +37,7 @@ export default function SiteHeader() {
         <div className="in">
           <Link className="logo" to="/">
             <img src="/mark.webp" width={112} height={164} alt="" />
-            {BUSINESS.brandName}
+            <BrandWordmark />
           </Link>
           <nav aria-label="Main">{LINKS.map(item)}</nav>
           <a className="btn" href="#contact">Start a project</a>

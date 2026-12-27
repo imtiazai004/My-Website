@@ -21,7 +21,7 @@ const JSON_LD = {
       '@type': 'CollectionPage',
       '@id': `${CANONICAL}#page`,
       url: CANONICAL,
-      name: `Our work — ${BUSINESS.searchName}`,
+      name: `Our work — ${BUSINESS.brandName}`,
       about: { '@id': `${BUSINESS.websiteUrl}/#organization` },
       mainEntity: {
         '@type': 'ItemList',
@@ -46,7 +46,7 @@ const JSON_LD = {
 
 export default function WorkPage() {
   usePageSeo({
-    title: `${PROJECTS.length} Projects: Booking Websites, Government Systems & Apps | ${BUSINESS.searchName}`,
+    title: `${PROJECTS.length} Projects: Booking Websites, Government Systems & Apps | ${BUSINESS.brandName}`,
     description: `${PROJECTS.length} real projects by ${BUSINESS.brandName}: salon and clinic websites with booking, the District Nerve Center, SellOps and more.`,
     canonical: CANONICAL,
     jsonLd: JSON_LD,

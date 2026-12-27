@@ -16,11 +16,11 @@ export default function ClaimbackGuidePage() {
       '@type': 'Article',
       headline: 'ClaimBack — The FBA Reimbursement Finder (Free Guide)',
       description:
-        'How ClaimBack (a custom app by Soft Tech Solution) recovers the $2,000–$8,000 in FBA reimbursements Amazon owes most sellers: report pulling, mismatch auditing, claim case building and payout tracking — plus the step-by-step build roadmap.',
+        'How ClaimBack (a custom app by AI Soft Tech Solution) recovers the $2,000–$8,000 in FBA reimbursements Amazon owes most sellers: report pulling, mismatch auditing, claim case building and payout tracking — plus the step-by-step build roadmap.',
       author: { '@type': 'Person', name: FOUNDER.name, url: FOUNDER.url },
       publisher: {
         '@type': 'Organization',
-        name: BUSINESS.searchName,
+        name: BUSINESS.brandName,
         url: BUSINESS.websiteUrl,
       },
       mainEntityOfPage: `${BUSINESS.websiteUrl}/guides/claimback`,

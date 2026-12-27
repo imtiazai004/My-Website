@@ -6,7 +6,7 @@ This file is generated from the same data files the website uses (src/data/*.ts)
 
 ## Facts
 
-- Company: AI Soft Tech Solution, shown on the website as Soft Tech Solution (the same company), a brand operated by Atlantic LTD STORE LIMITED, a company registered in England and Wales, company number 15025294.
+- Company: AI Soft Tech Solution, also known as Soft Tech Solution (the same company), a brand operated by Atlantic LTD STORE LIMITED, a company registered in England and Wales, company number 15025294.
 - Founder: Imtiaz Ahmad, founder and CEO (https://www.linkedin.com/in/imtiazahmad004).
 - Clients: businesses anywhere in the world; all work is done remotely. Languages: English and Urdu.
 - Proof of work: 17 projects at https://aisofttechsolution.com/work and 29 interactive demos at https://aisofttechsolution.com/demos.
@@ -66,7 +66,7 @@ Any business in any field. All industries: https://aisofttechsolution.com/indust
 
 - **Greater Heights Hair: a salon website with its own booking system** — Greater Heights Hair is an Afro-Caribbean hair salon in Tooting, London. We built its website, the booking form and the dashboard behind it. A client picks a style, a day and a time without making an account, and the salon confirms it and runs the day from one place. https://aisofttechsolution.com/work/greater-heights-hair
 - **Family Dental: two websites for one dental clinic** — Family Dental & Aesthetic Clinic is a dental clinic on Nasir Bagh Road, Peshawar. We built it two websites: a 3D site that shows patients what happens inside a tooth, and a lighter classic site with a page for each of 15 treatments. On both, a booking assistant takes the appointment request. https://aisofttechsolution.com/work/family-dental
-- **District Nerve Center: emergency and complaint software for district offices** — Soft Tech Solution, led by founder Imtiaz Ahmad, designed and built the District Nerve Center software used by the district control rooms of Bajaur and Dir Lower in Khyber Pakhtunkhwa, Pakistan. It logs every emergency once, sends it to the responsible officer on WhatsApp and escalates it when nobody answers. The district administrations run the centers; we build the software. https://aisofttechsolution.com/work/district-nerve-center
+- **District Nerve Center: emergency and complaint software for district offices** — AI Soft Tech Solution, led by founder Imtiaz Ahmad, designed and built the District Nerve Center software used by the district control rooms of Bajaur and Dir Lower in Khyber Pakhtunkhwa, Pakistan. It logs every emergency once, sends it to the responsible officer on WhatsApp and escalates it when nobody answers. The district administrations run the centers; we build the software. https://aisofttechsolution.com/work/district-nerve-center
 
 ## Live demos
 
@@ -122,7 +122,7 @@ All guides: https://aisofttechsolution.com/guides
 
 ## Compare
 
-- [Soft Tech Solution vs hiring a freelancer](https://aisofttechsolution.com/compare/agency-vs-freelancer) — side-by-side on pricing model, skill coverage, continuity risk, NDA/IP terms and timelines.
+- [AI Soft Tech Solution vs hiring a freelancer](https://aisofttechsolution.com/compare/agency-vs-freelancer) — side-by-side on pricing model, skill coverage, continuity risk, NDA/IP terms and timelines.
 
 ## FAQs
 
@@ -156,11 +156,11 @@ Yes. We sign NDAs before any confidential discussion and full IP assignment agre
 **How do we get started?**
 Message us on WhatsApp or use the contact form with two lines about your project. We reply within 24 hours and book a free 30-minute discovery call. No commitment required at that stage.
 
-**Is Soft Tech Solution the same company as AI Soft Tech Solution?**
-Yes, it is one company. It started as AI Soft Tech Solution, and we now use the shorter name Soft Tech Solution on our website. It was founded and is led by Imtiaz Ahmad.
+**Is AI Soft Tech Solution the same company as Soft Tech Solution?**
+Yes, it is one company. AI Soft Tech Solution is the full name, and Soft Tech Solution is a shorter form we have used. It was founded and is led by Imtiaz Ahmad.
 
 **Why does AI SOFT TECH SOLUTION appear on my bank statement?**
-AI SOFT TECH SOLUTION is our payment statement descriptor. Payments for Soft Tech Solution are processed by Atlantic LTD STORE LIMITED. Soft Tech Solution is operated by Atlantic LTD STORE LIMITED.
+AI SOFT TECH SOLUTION is our payment statement descriptor. Payments for AI Soft Tech Solution are processed by Atlantic LTD STORE LIMITED. AI Soft Tech Solution is operated by Atlantic LTD STORE LIMITED.
 
 **What does the assistant answer from?** (https://aisofttechsolution.com/services/ai-assistants)
 Only from the business information you give it: your menu or price list, opening hours, delivery areas and policies. When something is outside that, it passes the chat to a person.
@@ -280,7 +280,7 @@ It books visits and answers quick questions about the clinic. Medical questions 
 Usually not. If patients mainly search for a treatment and call, the classic site does the job. 3D is worth it when you want to explain treatments visually and stand out.
 
 **Who built the District Nerve Center for Bajaur and Dir Lower?** (https://aisofttechsolution.com/work/district-nerve-center)
-The software was designed and built by Soft Tech Solution (AI Soft Tech Solution), led by founder Imtiaz Ahmad. The centers themselves are run by the district administrations.
+The software was designed and built by AI Soft Tech Solution, led by founder Imtiaz Ahmad. The centers themselves are run by the district administrations.
 
 **Can another district get the same system?** (https://aisofttechsolution.com/work/district-nerve-center)
 Yes. Each district gets its own separate installation with its own departments, officers and data. It can start with emergencies and grow into complaints, projects and daily reports, as Dir Lower did.

@@ -91,7 +91,7 @@ export default function HomeHero() {
             <span className="kh-l"><span>your <em>business.</em></span></span>
           </h1>
           <div className="kh-say">
-            <p className="answer">Soft Tech Solution builds websites with complete booking systems, custom software, mobile apps and WhatsApp AI assistants for businesses worldwide.</p>
+            <p className="answer">AI Soft Tech Solution builds websites with complete booking systems, custom software, mobile apps and WhatsApp AI assistants for businesses worldwide.</p>
             <div className="kh-go">
               <a className="btn" href="#contact">Start a project</a>
               <Link className="lnk" to="/work">See our work</Link>

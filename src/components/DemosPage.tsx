@@ -14,7 +14,7 @@ const JSON_LD = {
       '@type': 'CollectionPage',
       '@id': `${CANONICAL}#page`,
       url: CANONICAL,
-      name: `Live demos — ${BUSINESS.searchName}`,
+      name: `Live demos — ${BUSINESS.brandName}`,
       mainEntity: {
         '@type': 'ItemList',
         numberOfItems: DEMO_APPS.length + DEMOS.length,
@@ -41,7 +41,7 @@ const JSON_LD = {
 
 export default function DemosPage() {
   usePageSeo({
-    title: `${DEMO_APPS.length} Live Business App Demos to Try Free | ${BUSINESS.searchName}`,
+    title: `${DEMO_APPS.length} Live Business App Demos to Try Free | ${BUSINESS.brandName}`,
     description: `Try ${DEMO_APPS.length} working demos: COD confirmation, digital khata, WhatsApp ordering, salon booking, clinic tokens, TikTok Shop fulfilment and more.`,
     canonical: CANONICAL,
     jsonLd: JSON_LD,

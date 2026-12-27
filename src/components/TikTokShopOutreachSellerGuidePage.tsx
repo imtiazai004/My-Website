@@ -20,7 +20,7 @@ export default function TikTokShopOutreachSellerGuidePage() {
       author: { '@type': 'Person', name: FOUNDER.name, url: FOUNDER.url },
       publisher: {
         '@type': 'Organization',
-        name: BUSINESS.searchName,
+        name: BUSINESS.brandName,
         url: BUSINESS.websiteUrl,
       },
       mainEntityOfPage: `${BUSINESS.websiteUrl}/guides/tiktok-shop-outreach-seller-guide`,
@@ -146,7 +146,7 @@ export default function TikTokShopOutreachSellerGuidePage() {
                       This is not a plugin you rent or a spreadsheet you babysit
                       &mdash; it is your application, built around your products,
                       your margins, and your creators. That is the kind of system AI
-                      Soft Tech Solution builds.
+                      AI Soft Tech Solution builds.
                     </p>
 
                     <h2>3. Why This Matters</h2>

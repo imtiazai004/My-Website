@@ -25,6 +25,11 @@ body{overflow-x:clip}
 .site-head .in{display:flex;align-items:center;gap:26px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.02em;margin-right:auto;line-height:1.1}
 .logo img{height:40px;width:auto}
+.wm{white-space:nowrap}.wm-ai{--ink:#0a55ff;--dot:#19c3ff;color:var(--ink)}
+.wm-i{display:inline-block;position:relative;width:.15em;margin:0 .08em 0 .09em;color:transparent}
+.wm-i:before,.wm-i:after{content:"";position:absolute;left:50%;transform:translateX(-50%)}
+.wm-i:before{bottom:.25em;width:.15em;height:.42em;background:var(--ink)}
+.wm-i:after{bottom:.75em;width:.22em;height:.22em;border-radius:50%;background:var(--dot)}
 .site-head nav{display:flex;gap:24px}
 .site-head nav a{font-weight:600;padding:11px 0;background:linear-gradient(var(--cyan),var(--cyan)) 0 84%/0 3px no-repeat;transition:background-size .35s}
 .site-head nav a:hover,.site-head nav a[aria-current=page]{background-size:100% 3px}
@@ -462,6 +467,7 @@ background:radial-gradient(48vw 34vw at 50% 22%,#2c74ff,#2c74ff00 72%),radial-gr
 @media(hover:hover){.kh-row a:hover{translate:0 -12px;box-shadow:0 0 0 1px #fff,0 46px 60px -26px #020c4a,0 10px 22px -8px #020c4a99}}
 body:has(.kh):not(.moved):not(:has(.drawer)) .site-head{color:#fff}
 body:has(.kh):not(.moved):not(:has(.drawer)) .logo img{filter:brightness(0) invert(1)}
+body:has(.kh):not(.moved):not(:has(.drawer)) .wm-ai{--ink:#9fdcff;--dot:#fff}
 body:has(.kh):not(.moved) .burger{color:var(--ink)}
 .site-head{transition:background .3s,border-color .3s}
 body:has(.kh):not(.moved):not(:has(.drawer)) .site-head{background:none;border-color:transparent}
@@ -480,7 +486,7 @@ body:has(.kh):not(.past) .site-head .btn{background:none;color:inherit;box-shado
 .hp .nerve .nv-head h2{font-size:clamp(32px,6vw,88px);max-width:none}
 .hp .ph h1{font-size:clamp(31px,4.1vw,56px);line-height:1.1;letter-spacing:-.045em;max-width:19ch}
 .hp.post-page .ph h1,.hp.g-page .ph h1,.post-page .ph h1,.g-page .ph h1{font-size:clamp(28px,3.4vw,46px);max-width:24ch}
-.site-foot .big{font-size:min(8.3vw,116px);letter-spacing:-.06em}
+.site-foot .big{font-size:min(7.3vw,101px);letter-spacing:-.06em}
 .hp .mq{background:#f4f6fb;color:var(--ink);border-block:1px solid var(--line);padding:18px 0}
 .hp .mq>div{font-family:var(--font-display);font-weight:700;font-size:clamp(22px,2.7vw,38px);letter-spacing:-.045em}
 .frame,.hp .trio .shot{padding:7px;border-radius:20px;background:#fff;box-shadow:0 0 0 1px var(--line),0 30px 46px -30px #08123a59;transition:translate .5s cubic-bezier(.16,1,.3,1),box-shadow .5s}

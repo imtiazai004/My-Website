@@ -18,7 +18,7 @@ function CaseView({ slug }: { slug: string }) {
   const canonical = `${BUSINESS.websiteUrl}/work/${slug}`;
 
   usePageSeo({
-    title: `${c.title} | ${BUSINESS.searchName}`,
+    title: `${c.title} | ${BUSINESS.brandName}`,
     description: c.description,
     canonical,
     image: `${BUSINESS.websiteUrl}${c.shots[0].src}`,

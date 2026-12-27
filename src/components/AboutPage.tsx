@@ -13,8 +13,8 @@ const CANONICAL = `${BUSINESS.websiteUrl}/about`;
 
 export default function AboutPage() {
   usePageSeo({
-    title: `About ${BUSINESS.searchName} and Founder ${FOUNDER.name}`,
-    description: `${BUSINESS.searchName} is a web and software studio led by ${FOUNDER.name}. We build websites, booking systems, custom apps and AI assistants.`,
+    title: `About ${BUSINESS.brandName} and Founder ${FOUNDER.name}`,
+    description: `${BUSINESS.brandName} is a web and software studio led by ${FOUNDER.name}. We build websites, booking systems, custom apps and AI assistants.`,
     canonical: CANONICAL,
     jsonLd: {
       '@context': 'https://schema.org',
@@ -23,7 +23,7 @@ export default function AboutPage() {
   });
 
   const facts: [string, string][] = [
-    ['Brand', `${BUSINESS.brandName}, also known as ${BUSINESS.searchName}`],
+    ['Brand', `${BUSINESS.brandName}, also known as ${BUSINESS.shortName}`],
     ['Company', `${BUSINESS.legalCompanyName}, registered in England and Wales, number ${BUSINESS.companyNumber}`],
     ['Registered office', BUSINESS.registeredOffice],
     ['Founder', `${FOUNDER.name}, ${FOUNDER.jobTitle}`],
