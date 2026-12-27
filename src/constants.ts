@@ -23,6 +23,7 @@ export const FAQS: FAQ[] = [
   { id: '5', question: 'Can you work with an existing codebase?', answer: 'Yes. We regularly audit, refactor and extend existing systems, starting with a technical review to identify risks before writing new code.', order: 8 },
   { id: '6', question: 'Do you sign NDAs and IP agreements?', answer: 'Yes. We sign NDAs before any confidential discussion and full IP assignment agreements are included in every project contract. You own 100% of the code, designs and assets we produce for you.', order: 9 },
   { id: '8', question: 'How do we get started?', answer: 'Message us on WhatsApp or use the contact form with two lines about your project. We reply within 24 hours and book a free 30-minute discovery call. No commitment required at that stage.', order: 10 },
+  { id: '12', question: `Is ${BUSINESS.brandName} the same company as ${BUSINESS.searchName}?`, answer: `Yes, it is one company. It started as ${BUSINESS.searchName}, and we now use the shorter name ${BUSINESS.brandName} on our website. It was founded and is led by Imtiaz Ahmad.`, order: 12 },
   BILLING_FAQ,
 ];
 

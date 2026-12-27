@@ -5,7 +5,7 @@ import PageHero from './site/PageHero';
 
 /** Real 404 page: noindex for browsers here, and a true 404 status for crawlers via middleware.ts. */
 export default function NotFound() {
-  usePageSeo({ title: `Page not found | ${BUSINESS.brandName}`, noindex: true });
+  usePageSeo({ title: `Page not found | ${BUSINESS.searchName}`, noindex: true });
   return (
     <main id="main" className="hp">
       <PageHero title="This page does not exist" lead="The link may be old or mistyped. Try one of these instead.">

@@ -6,7 +6,7 @@ const PDF_URL = '/guides/morning-briefing-agent.pdf';
 
 export default function MorningBriefingGuidePage() {
   usePageSeo({
-    title: 'How to Build an AI Morning Briefing Agent | Soft Tech Solution',
+    title: 'How to Build an AI Morning Briefing Agent | AI Soft Tech Solution',
     description:
       'How to build an AI agent that collects overnight email, messages, orders and invoices, ranks them and sends one WhatsApp briefing at 6 AM. Prompts included.',
     canonical: `${BUSINESS.websiteUrl}/guides/morning-briefing-agent`,
@@ -20,7 +20,7 @@ export default function MorningBriefingGuidePage() {
       author: { '@type': 'Person', name: FOUNDER.name, url: FOUNDER.url },
       publisher: {
         '@type': 'Organization',
-        name: BUSINESS.brandName,
+        name: BUSINESS.searchName,
         url: BUSINESS.websiteUrl,
       },
       mainEntityOfPage: `${BUSINESS.websiteUrl}/guides/morning-briefing-agent`,

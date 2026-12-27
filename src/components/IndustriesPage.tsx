@@ -41,7 +41,7 @@ function IndustryRow({ industry: x }: { industry: Industry }) {
 
 export default function IndustriesPage() {
   usePageSeo({
-    title: `Websites and Software for Every Industry | ${BUSINESS.brandName}`,
+    title: `Websites and Software for Every Industry | ${BUSINESS.searchName}`,
     description: 'Websites, booking systems and custom software for any business: HVAC, home services, salons, clinics, restaurants, shops, property, schools and more. Try a demo.',
     canonical: CANONICAL,
     jsonLd: JSON_LD,

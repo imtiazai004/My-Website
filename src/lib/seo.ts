@@ -14,7 +14,7 @@ interface SeoOptions {
 }
 
 const DEFAULTS = {
-  title: `Websites, Booking Systems & Software | ${BUSINESS.brandName}`,
+  title: `Websites, Booking Systems & Software | ${BUSINESS.searchName}`,
   description: `Websites with complete booking systems, custom software, mobile apps and WhatsApp AI assistants for businesses worldwide.`,
   image: `${BUSINESS.websiteUrl}/og-image.jpg`,
 };

@@ -5,7 +5,7 @@ import { LegalPageLayout, LegalSection } from './LegalPageLayout';
 /** Privacy policy of the ProfitScout Chrome extension. The website's own policy is WebsitePrivacyPolicy. */
 export default function PrivacyPolicy() {
   usePageSeo({
-    title: 'ProfitScout Privacy Policy | Soft Tech Solution',
+    title: 'ProfitScout Privacy Policy | AI Soft Tech Solution',
     description: 'Privacy policy for the ProfitScout Chrome extension. Your data stays in your browser. No personal data collected, no data sold, no account required.',
     canonical: `${BUSINESS.websiteUrl}/profitscout-privacy`,
   });

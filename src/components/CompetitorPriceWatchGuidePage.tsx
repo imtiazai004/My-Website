@@ -6,7 +6,7 @@ const PDF_URL = '/guides/competitor-price-watch.pdf';
 
 export default function CompetitorPriceWatchGuidePage() {
   usePageSeo({
-    title: 'How to Track Competitor Prices Automatically | Soft Tech Solution',
+    title: 'How to Track Competitor Prices Automatically | AI Soft Tech Solution',
     description:
       'How an app can track competitor prices, alert you when a rival cuts, guard your margin with a price floor and reprice by your rules. Free guide and PDF.',
     canonical: `${BUSINESS.websiteUrl}/guides/competitor-price-watch`,
@@ -20,7 +20,7 @@ export default function CompetitorPriceWatchGuidePage() {
       author: { '@type': 'Person', name: FOUNDER.name, url: FOUNDER.url },
       publisher: {
         '@type': 'Organization',
-        name: BUSINESS.brandName,
+        name: BUSINESS.searchName,
         url: BUSINESS.websiteUrl,
       },
       mainEntityOfPage: `${BUSINESS.websiteUrl}/guides/competitor-price-watch`,

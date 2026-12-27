@@ -1,5 +1,8 @@
 export const BUSINESS = {
+  /** The name visitors see: logo, headings and text. */
   brandName: 'Soft Tech Solution',
+  /** The full name search engines and AI assistants should know: page titles and structured data (owner's decision, December 2026). */
+  searchName: 'AI Soft Tech Solution',
   legalCompanyName: 'Atlantic LTD STORE LIMITED',
   statementDescriptor: 'AI SOFT TECH SOLUTION',
   companyNumber: '15025294',
@@ -36,7 +39,7 @@ export const FOUNDER = {
   sameAs: [BUSINESS.social.linkedin, BUSINESS.social.facebook],
 } as const;
 
-export const FOOTER_DISCLOSURE = `${BUSINESS.brandName} is operated by ${BUSINESS.legalCompanyName}, a company registered in England and Wales${
+export const FOOTER_DISCLOSURE = `${BUSINESS.brandName}, also known as ${BUSINESS.searchName}, is operated by ${BUSINESS.legalCompanyName}, a company registered in England and Wales${
   BUSINESS.companyNumber ? ` under company number ${BUSINESS.companyNumber}` : ''
 }.`;
 
@@ -60,7 +63,8 @@ export const FOUNDER_JSONLD = {
 export const ORGANIZATION_JSONLD = {
   '@type': 'Organization',
   '@id': `${BUSINESS.websiteUrl}/#organization`,
-  name: BUSINESS.brandName,
+  name: BUSINESS.searchName,
+  alternateName: BUSINESS.brandName,
   legalName: BUSINESS.legalCompanyName,
   url: BUSINESS.websiteUrl,
   logo: BUSINESS.logoUrl,

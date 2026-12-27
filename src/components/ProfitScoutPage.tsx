@@ -124,7 +124,7 @@ const JSON_LD = {
 
 export default function ProfitScoutPage() {
   usePageSeo({
-    title: `ProfitScout: Free Product Research Extension | ${BUSINESS.brandName}`,
+    title: `ProfitScout: Free Product Research Extension | ${BUSINESS.searchName}`,
     description: 'Free Chrome extension for product research on Amazon, eBay, TikTok Shop, Walmart and Etsy: X-Ray niche scanner, ROI calculator and price tracker. No sign-up.',
     canonical: `${BUSINESS.websiteUrl}/profitscout`,
     jsonLd: JSON_LD,

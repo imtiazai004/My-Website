@@ -6,7 +6,7 @@ const PDF_URL = '/guides/claimback.pdf';
 
 export default function ClaimbackGuidePage() {
   usePageSeo({
-    title: 'How to Find Amazon FBA Reimbursements You Are Owed | Soft Tech Solution',
+    title: 'How to Find Amazon FBA Reimbursements You Are Owed | AI Soft Tech Solution',
     description:
       'ClaimBack finds lost, damaged and miscounted Amazon FBA units, builds the claim with evidence and tracks it to payout. Free guide with the build roadmap.',
     canonical: `${BUSINESS.websiteUrl}/guides/claimback`,
@@ -20,7 +20,7 @@ export default function ClaimbackGuidePage() {
       author: { '@type': 'Person', name: FOUNDER.name, url: FOUNDER.url },
       publisher: {
         '@type': 'Organization',
-        name: BUSINESS.brandName,
+        name: BUSINESS.searchName,
         url: BUSINESS.websiteUrl,
       },
       mainEntityOfPage: `${BUSINESS.websiteUrl}/guides/claimback`,

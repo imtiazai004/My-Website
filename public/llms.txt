@@ -1,4 +1,4 @@
-# Soft Tech Solution
+# AI Soft Tech Solution
 
 > Web and software studio that builds business websites with complete booking systems, custom software, mobile apps and AI assistants for businesses worldwide — websites, WhatsApp AI assistants, COD order confirmation, booking and reminder systems, TikTok Shop tools, custom web/mobile/desktop apps and government office systems. Visitors can try 29 working demos before they pay.
 
@@ -6,7 +6,7 @@ This file is generated from the same data files the website uses (src/data/*.ts)
 
 ## Facts
 
-- Company: Soft Tech Solution, a brand operated by Atlantic LTD STORE LIMITED, a company registered in England and Wales, company number 15025294.
+- Company: AI Soft Tech Solution, shown on the website as Soft Tech Solution (the same company), a brand operated by Atlantic LTD STORE LIMITED, a company registered in England and Wales, company number 15025294.
 - Founder: Imtiaz Ahmad, founder and CEO (https://www.linkedin.com/in/imtiazahmad004).
 - Clients: businesses anywhere in the world; all work is done remotely. Languages: English and Urdu.
 - Proof of work: 17 projects at https://aisofttechsolution.com/work and 29 interactive demos at https://aisofttechsolution.com/demos.
@@ -155,6 +155,9 @@ Yes. We sign NDAs before any confidential discussion and full IP assignment agre
 
 **How do we get started?**
 Message us on WhatsApp or use the contact form with two lines about your project. We reply within 24 hours and book a free 30-minute discovery call. No commitment required at that stage.
+
+**Is Soft Tech Solution the same company as AI Soft Tech Solution?**
+Yes, it is one company. It started as AI Soft Tech Solution, and we now use the shorter name Soft Tech Solution on our website. It was founded and is led by Imtiaz Ahmad.
 
 **Why does AI SOFT TECH SOLUTION appear on my bank statement?**
 AI SOFT TECH SOLUTION is our payment statement descriptor. Payments for Soft Tech Solution are processed by Atlantic LTD STORE LIMITED. Soft Tech Solution is operated by Atlantic LTD STORE LIMITED.

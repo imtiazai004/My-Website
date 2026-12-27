@@ -20,7 +20,7 @@ function IndustryView({ id }: { id: string }) {
   const demoUrl = `/demos/${copy.demo.slug}`;
 
   usePageSeo({
-    title: `${copy.title} | ${BUSINESS.brandName}`,
+    title: `${copy.title} | ${BUSINESS.searchName}`,
     description: copy.description,
     canonical,
     image: `${BUSINESS.websiteUrl}${copy.demo.image}`,

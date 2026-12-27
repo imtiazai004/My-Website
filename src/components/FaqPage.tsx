@@ -10,7 +10,7 @@ const ITEMS = [...FAQS.filter((f) => f.question !== BILLING_FAQ.question), BILLI
 /** Every question we are asked. The homepage shows six of them; the FAQ structured data is only here. */
 export default function FaqPage() {
   usePageSeo({
-    title: `Questions About Price, Time and Support | ${BUSINESS.brandName}`,
+    title: `Questions About Price, Time and Support | ${BUSINESS.searchName}`,
     description: 'How long a website or app takes, how the fixed price works, what support you get after launch, who owns the code and how to start.',
     canonical: CANONICAL,
     jsonLd: { '@context': 'https://schema.org', ...faqJsonLd(ITEMS), '@id': `${CANONICAL}#faq`, url: CANONICAL },

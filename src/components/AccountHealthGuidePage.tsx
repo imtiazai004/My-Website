@@ -6,7 +6,7 @@ const PDF_URL = '/guides/account-health.pdf';
 
 export default function AccountHealthGuidePage() {
   usePageSeo({
-    title: 'How to Track TikTok Shop Account Health Rating | Soft Tech Solution',
+    title: 'How to Track TikTok Shop Account Health Rating | AI Soft Tech Solution',
     description:
       'How to watch your TikTok Shop Account Health Rating: live score, violation breakdown, cancellation and dispatch gauges, and a recovery path. Free guide.',
     canonical: `${BUSINESS.websiteUrl}/guides/account-health`,
@@ -20,7 +20,7 @@ export default function AccountHealthGuidePage() {
       author: { '@type': 'Person', name: FOUNDER.name, url: FOUNDER.url },
       publisher: {
         '@type': 'Organization',
-        name: BUSINESS.brandName,
+        name: BUSINESS.searchName,
         url: BUSINESS.websiteUrl,
       },
       mainEntityOfPage: `${BUSINESS.websiteUrl}/guides/account-health`,

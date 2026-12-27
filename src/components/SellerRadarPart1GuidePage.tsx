@@ -6,7 +6,7 @@ const PDF_URL = '/guides/sellerradar-part-1.pdf';
 
 export default function SellerRadarPart1GuidePage() {
   usePageSeo({
-    title: 'How to Do TikTok Shop Product Research | Soft Tech Solution',
+    title: 'How to Do TikTok Shop Product Research | AI Soft Tech Solution',
     description:
       'SellerRadar Part 1: a TikTok Shop research app that ranks products by sales velocity and X-rays competitor shops for gaps. Free guide with the build roadmap.',
     canonical: `${BUSINESS.websiteUrl}/guides/sellerradar-part-1`,
@@ -20,7 +20,7 @@ export default function SellerRadarPart1GuidePage() {
       author: { '@type': 'Person', name: FOUNDER.name, url: FOUNDER.url },
       publisher: {
         '@type': 'Organization',
-        name: BUSINESS.brandName,
+        name: BUSINESS.searchName,
         url: BUSINESS.websiteUrl,
       },
       mainEntityOfPage: `${BUSINESS.websiteUrl}/guides/sellerradar-part-1`,

@@ -6,7 +6,7 @@ const PDF_URL = '/guides/tiktok-shop-outreach-seller-guide.pdf';
 
 export default function TikTokShopOutreachSellerGuidePage() {
   usePageSeo({
-    title: 'TikTok Shop Creator Outreach: A Seller Guide | Soft Tech Solution',
+    title: 'TikTok Shop Creator Outreach: A Seller Guide | AI Soft Tech Solution',
     description:
       'Free guide: build AffiliatePilot, an app that recruits TikTok Shop creators to sell your products on commission, with zero ad spend up front.',
     canonical: `${BUSINESS.websiteUrl}/guides/tiktok-shop-outreach-seller-guide`,
@@ -20,7 +20,7 @@ export default function TikTokShopOutreachSellerGuidePage() {
       author: { '@type': 'Person', name: FOUNDER.name, url: FOUNDER.url },
       publisher: {
         '@type': 'Organization',
-        name: BUSINESS.brandName,
+        name: BUSINESS.searchName,
         url: BUSINESS.websiteUrl,
       },
       mainEntityOfPage: `${BUSINESS.websiteUrl}/guides/tiktok-shop-outreach-seller-guide`,

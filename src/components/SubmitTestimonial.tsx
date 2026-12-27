@@ -5,7 +5,7 @@ import { usePageSeo } from '../lib/seo';
 import PageHero from './site/PageHero';
 
 export default function SubmitTestimonial() {
-  usePageSeo({ title: 'Leave a review | Soft Tech Solution', noindex: true });
+  usePageSeo({ title: 'Leave a review | AI Soft Tech Solution', noindex: true });
   const [form, setForm] = useState({ name: '', role: '', company: '', content: '' });
   const [honeypot, setHoneypot] = useState('');
   const [loading, setLoading] = useState(false);

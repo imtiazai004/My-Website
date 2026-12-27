@@ -8,7 +8,7 @@ const SLIDE_4_URL = '/guides/amazon-return-rule-fees.png';
 
 export default function AmazonReturnRuleGuidePage() {
   usePageSeo({
-    title: 'How Amazon Sellers Can Track FBM Return Deadlines | Soft Tech Solution',
+    title: 'How Amazon Sellers Can Track FBM Return Deadlines | AI Soft Tech Solution',
     description:
       'From 18 December 2026 US FBM returns need a prepaid label within 7 days. See the dashboard that tracks every deadline, with the maths and build roadmap.',
     canonical: `${BUSINESS.websiteUrl}/guides/amazon-return-rule`,
@@ -22,7 +22,7 @@ export default function AmazonReturnRuleGuidePage() {
       author: { '@type': 'Person', name: FOUNDER.name, url: FOUNDER.url },
       publisher: {
         '@type': 'Organization',
-        name: BUSINESS.brandName,
+        name: BUSINESS.searchName,
         url: BUSINESS.websiteUrl,
       },
       mainEntityOfPage: `${BUSINESS.websiteUrl}/guides/amazon-return-rule`,

@@ -6,7 +6,7 @@ const PDF_URL = '/guides/fee-stack-calculator.pdf';
 
 export default function FeeStackCalculatorGuidePage() {
   usePageSeo({
-    title: 'How to Calculate All Marketplace Selling Fees | Soft Tech Solution',
+    title: 'How to Calculate All Marketplace Selling Fees | AI Soft Tech Solution',
     description:
       'Work out the fees your calculator misses on TikTok Shop, Amazon, Etsy and eBay. The verified fee stacks, a $50,000-month example and the build roadmap.',
     canonical: `${BUSINESS.websiteUrl}/guides/fee-stack-calculator`,
@@ -20,7 +20,7 @@ export default function FeeStackCalculatorGuidePage() {
       author: { '@type': 'Person', name: FOUNDER.name, url: FOUNDER.url },
       publisher: {
         '@type': 'Organization',
-        name: BUSINESS.brandName,
+        name: BUSINESS.searchName,
         url: BUSINESS.websiteUrl,
       },
       mainEntityOfPage: `${BUSINESS.websiteUrl}/guides/fee-stack-calculator`,

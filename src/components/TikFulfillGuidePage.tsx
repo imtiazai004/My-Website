@@ -6,7 +6,7 @@ const PDF_URL = '/guides/tikfulfill-build-guide.pdf';
 
 export default function TikFulfillGuidePage() {
   usePageSeo({
-    title: 'How to Build a TikTok Shop Fulfilment Dashboard | Soft Tech Solution',
+    title: 'How to Build a TikTok Shop Fulfilment Dashboard | AI Soft Tech Solution',
     description:
       'Free step-by-step guide: build your own TikTok Shop auto-fulfilment dashboard in VS Code with Claude Code. Every prompt included, copy-paste ready.',
     canonical: `${BUSINESS.websiteUrl}/guides/tikfulfill-build-guide`,
@@ -20,7 +20,7 @@ export default function TikFulfillGuidePage() {
       author: { '@type': 'Person', name: FOUNDER.name, url: FOUNDER.url },
       publisher: {
         '@type': 'Organization',
-        name: BUSINESS.brandName,
+        name: BUSINESS.searchName,
         url: BUSINESS.websiteUrl,
       },
       mainEntityOfPage: `${BUSINESS.websiteUrl}/guides/tikfulfill-build-guide`,

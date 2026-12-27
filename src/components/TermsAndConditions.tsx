@@ -4,7 +4,7 @@ import { LegalPageLayout, LegalSection } from './LegalPageLayout';
 
 export default function TermsAndConditions() {
   usePageSeo({
-    title: `Terms & Conditions | ${BUSINESS.brandName}`,
+    title: `Terms & Conditions | ${BUSINESS.searchName}`,
     description: `Terms governing use of the ${BUSINESS.brandName} website and services operated by ${BUSINESS.legalCompanyName}.`,
     canonical: `${BUSINESS.websiteUrl}/terms`,
   });

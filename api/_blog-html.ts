@@ -31,6 +31,8 @@ const KEY = 'AIzaSyAOIkyhFjsa99A93xf_2_EW4y1X3iVxsIE'; // placeholder, replaced 
 const BASE = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/${DATABASE_ID}/documents`;
 const SITE = 'https://aisofttechsolution.com';
 const BRAND = 'Soft Tech Solution';
+/** The full name for search engines: page titles and structured data (searchName in src/config/business.ts). */
+const SEARCH_NAME = 'AI Soft Tech Solution';
 
 export interface BlogPost {
   slug: string;
@@ -355,7 +357,7 @@ function shell(opts: {
 <link rel="canonical" href="${opts.canonical}">
 <meta property="og:type" content="${opts.ogType}">
 <meta property="og:url" content="${opts.canonical}">
-<meta property="og:site_name" content="${BRAND}">
+<meta property="og:site_name" content="${SEARCH_NAME}">
 <meta property="og:title" content="${escapeHtml(opts.title)}">
 <meta property="og:description" content="${escapeHtml(opts.description)}">
 <meta property="og:image" content="${opts.image}">
@@ -369,7 +371,7 @@ ${jsonLd}
 <body>
 <header><a href="${SITE}"><span class="brand">Soft Tech Solution</span></a> · <a href="${SITE}/work">Work</a> · <a href="${SITE}/demos">Demos</a> · <a href="${SITE}/guides">Guides</a> · <a href="${SITE}/blog">Blog</a></header>
 ${opts.body}
-<footer>${BRAND} — Websites, booking systems, custom software and AI assistants for businesses. Operated by Atlantic LTD STORE LIMITED (England and Wales). · <a href="${SITE}/">aisofttechsolution.com</a> · WhatsApp +44 7462 086661 / +92 300 5863032</footer>
+<footer>${BRAND}, also known as ${SEARCH_NAME} — Websites, booking systems, custom software and AI assistants for businesses. Operated by Atlantic LTD STORE LIMITED (England and Wales). · <a href="${SITE}/">aisofttechsolution.com</a> · WhatsApp +44 7462 086661 / +92 300 5863032</footer>
 </body></html>`;
 }
 
@@ -392,7 +394,8 @@ export function postHtml(
     publisher: {
       '@type': 'Organization',
       '@id': `${SITE}/#organization`,
-      name: BRAND,
+      name: SEARCH_NAME,
+      alternateName: BRAND,
       legalName: 'Atlantic LTD STORE LIMITED',
       logo: { '@type': 'ImageObject', url: `${SITE}/logo.png` },
     },
@@ -431,7 +434,7 @@ export function postHtml(
     ? `<nav><h2>Keep reading</h2>${relatedItems.join('\n')}</nav>`
     : '';
   return shell({
-    title: `${post.title} — ${BRAND} Blog`,
+    title: `${post.title} | ${SEARCH_NAME}`,
     description: post.excerpt,
     canonical,
     ogType: 'article',
@@ -457,7 +460,7 @@ export function listHtml(posts: BlogPost[]): string {
     )
     .join('\n');
   return shell({
-    title: `Blog — ${BRAND}`,
+    title: `Blog | ${SEARCH_NAME}`,
     description: `${BRAND} blog: practical guides on AI, automation, and websites for growing businesses.`,
     canonical: `${SITE}/blog`,
     ogType: 'website',
@@ -465,7 +468,7 @@ export function listHtml(posts: BlogPost[]): string {
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'Blog',
-      name: `${BRAND} Blog`,
+      name: `${SEARCH_NAME} Blog`,
       url: `${SITE}/blog`,
     },
     body: `<main><h1>Blog</h1><p>Practical guides on AI, automation, and websites for growing businesses.</p>${cards}${SERVICE_LIST}</main>`,
