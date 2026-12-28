@@ -18,7 +18,7 @@ L.push('This file is generated from the same data files the website uses (src/da
 L.push('## Facts', '');
 L.push('- Company: AI Soft Tech Solution, also known as Soft Tech Solution (the same company), a brand operated by Atlantic LTD STORE LIMITED, a company registered in England and Wales, company number 15025294.');
 L.push('- Founder: Imtiaz Ahmad, founder and CEO (https://www.linkedin.com/in/imtiazahmad004).');
-L.push('- Clients: businesses anywhere in the world; all work is done remotely. Languages: English and Urdu.');
+L.push('- Clients: businesses anywhere in the world; we work remotely and also meet clients in person. Languages: English and Urdu.');
 L.push(`- Proof of work: ${PROJECTS.length} projects at ${SITE}/work and ${DEMO_APPS.length} interactive demos at ${SITE}/demos.`);
 L.push('- Pricing model: fixed-price proposals after a free 30-minute discovery call; no hourly billing; no published price list.');
 L.push('- Typical timelines: landing page 1–2 weeks, full web app 4–8 weeks, larger systems 3–6 months.');
